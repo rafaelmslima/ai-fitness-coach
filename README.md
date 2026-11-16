@@ -1,5 +1,8 @@
 # AI Fitness Coach
 
+Repositório privado: [rafaelmslima/ai-fitness-coach](https://github.com/rafaelmslima/ai-fitness-coach).
+Veja o [estado da publicação e acesso do time](docs/github.md).
+
 ## Desenvolvimento colaborativo — estado atual em 16/11/2026
 
 Workspace preparado para Rafael (ML + Backend) e Emersom (Frontend Streamlit), conforme

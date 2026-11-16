@@ -1,5 +1,8 @@
 # Entrega — preparação do workspace, 16/11/2026
 
+Este relatório registra a preparação anterior ao primeiro push. A publicação posterior
+autorizada e as verificações do clone estão em [github.md](github.md).
+
 Preparação local para Rafael (ML + Backend) e Emersom (Frontend), baseada na arquitetura
 v1.0 fornecida em PDF. Nenhuma funcionalidade futura de ML, contagem, upload ou tela de
 resultados foi implementada. A entrada Streamlit é provisória; o classificador continua

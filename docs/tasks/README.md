@@ -3,7 +3,8 @@
 Fonte: arquitetura v1.0 de 16/11/2026, identificada em [workspace_audit.md](../workspace_audit.md).
 Todos os tickets estão **planejados**. Preparar contrato/mock/entrada provisória não
 encerra nenhum ticket. Responsáveis são nomes do time; contas GitHub não foram
-confirmadas para atribuição. Não existem URLs ou números de Issues publicados nesta entrega.
+confirmadas para atribuição. Os tickets foram publicados nas
+[Issues do repositório](https://github.com/rafaelmslima/ai-fitness-coach/issues).
 
 | Ticket | Responsável | Dependências | Entrega |
 | --- | --- | --- | --- |
@@ -26,8 +27,9 @@ backend real ocorre após RA-06 e EM-03. Contrato e mudanças compartilhadas sã
 
 ## Publicação posterior de Issues
 
-Não houve publicação: falta remoto oficial e autenticação válida, e o pedido exige
-autorização posterior antes de alterar o remoto. Os 11 corpos Markdown estão prontos.
+Os 11 tickets e as labels foram publicados após autorização de Rafael. Os corpos
+Markdown continuam sendo a fonte versionada. A lista atual está nas Issues do
+repositório; o script pode consultar o destino e pular os IDs já existentes.
 O script usa arquivos locais como fonte; não cria PRs, não encerra Issues e não atribui
 contas não confirmadas. Dependências usam IDs estáveis, sem números inventados.
 

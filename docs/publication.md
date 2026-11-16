@@ -1,5 +1,9 @@
 # Primeiro commit e publicação segura
 
+Registro histórico da preparação. O repositório já foi criado e recebeu publicação
+autorizada; veja [github.md](github.md) para o estado atual. Os comandos abaixo ficam
+como referência do processo do primeiro push, não devem ser repetidos em um clone.
+
 Estado desta entrega: Git local inicializado em `main`, sem commits, sem staging e sem
 remoto. Nenhum push, Issue, label, convite ou configuração de branch foi publicado.
 O GitHub CLI está instalado, mas a autenticação observada estava inválida. A URL oficial

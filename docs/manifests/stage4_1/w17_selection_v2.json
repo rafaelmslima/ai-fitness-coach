@@ -1,0 +1,444 @@
+{
+  "schema_version": 1,
+  "session": "w17",
+  "purpose": "Partial interior examples only; no full-series repetition targets.",
+  "video_frame_convention": "zero_based_inclusive",
+  "sources": {
+    "video": {
+      "path": "data/raw/mm-fit/w17/w17_rgb.mp4",
+      "md5": "97b36eff9989b797368040d1ef8d4ebb",
+      "sha256": "c874595e95bbaee1d29e011bd71513449eccd5b1f44a35118475a105d7f554b9",
+      "size_bytes": 742972491,
+      "fps": 30.0,
+      "frame_count": 67558,
+      "width": 1280,
+      "height": 720
+    },
+    "labels": {
+      "path": "data/raw/mm-fit/w17/w17_labels.csv",
+      "sha256": "23c8c0fd7f3774532cb3e93acd8ec05fc4348f4cf89453346d16d1d6d35999e2"
+    }
+  },
+  "mapping": {
+    "status": "unresolved",
+    "csv_origin": null,
+    "offset_frames": null,
+    "scale": null,
+    "inspection_hypothesis": "Identity used only to locate inspection neighborhoods; not calibrated."
+  },
+  "protocol": {
+    "window_frames": 120,
+    "context_frames": 60,
+    "step_frames": 30
+  },
+  "entries": [
+    {
+      "id": "w17-row001",
+      "session": "w17",
+      "exercise": "squats",
+      "source_csv_record": 1,
+      "original_frames": {
+        "start": 2295,
+        "end": 3003
+      },
+      "original_repetitions": 11,
+      "candidate_video_frames": {
+        "start": 2589,
+        "end": 2708
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "approved_human",
+      "usable_for_pose": true,
+      "assessment": "reliable_interior",
+      "justification": "Usuário relatou revisão favorável dos três clipes apresentados.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": "Usuário desta conversa; nome não informado",
+        "reviewed_at": "2026-11-16T11:50:19.250866+00:00",
+        "timestamp_basis": "Recording time only; the user did not supply the time when the videos were watched.",
+        "reason": "Usuário relatou revisão favorável dos três clipes apresentados.",
+        "decision_source": "Explicit user-reported visual review in this conversation.",
+        "scope": "Exact displayed partial candidate clip only; not full series, all boundaries, other clips, poses or global temporal mapping.",
+        "outcome": "approved",
+        "qualitative_caveat": null,
+        "actual_viewing_time": null,
+        "review_report": "docs/reports/stage4_1_human_review_v1.json"
+      },
+      "evidence": {
+        "start_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row001_start_boundary.jpg",
+        "original_interior": "data/processed/training_preparation/stage4_1/review/w17/w17-row001_original_interior.jpg",
+        "end_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row001_end_boundary.jpg",
+        "candidate_interior": "data/processed/training_preparation/stage4_1/review/w17/w17-row001_candidate_interior.jpg",
+        "reviewed_candidate_webm": "data/processed/training_preparation/stage4_1/browser_previews_v1/w17-row001.webm",
+        "reviewed_candidate_original_mp4": "data/processed/training_preparation/stage4_1/review/w17/priority_clips/w17-row001.mp4"
+      }
+    },
+    {
+      "id": "w17-row002",
+      "session": "w17",
+      "exercise": "squats",
+      "source_csv_record": 2,
+      "original_frames": {
+        "start": 4028,
+        "end": 4439
+      },
+      "original_repetitions": 7,
+      "candidate_video_frames": {
+        "start": 4174,
+        "end": 4293
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "assessment": "candidate_interior",
+      "justification": "Janela central parcial sugerida geometricamente; classe e fronteiras exigem decisão humana.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "reason": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row002_start_boundary.jpg",
+        "original_interior": "data/processed/training_preparation/stage4_1/review/w17/w17-row002_original_interior.jpg",
+        "end_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row002_end_boundary.jpg",
+        "candidate_interior": "data/processed/training_preparation/stage4_1/review/w17/w17-row002_candidate_interior.jpg"
+      }
+    },
+    {
+      "id": "w17-row003",
+      "session": "w17",
+      "exercise": "squats",
+      "source_csv_record": 3,
+      "original_frames": {
+        "start": 5285,
+        "end": 5934
+      },
+      "original_repetitions": 11,
+      "candidate_video_frames": {
+        "start": 5550,
+        "end": 5669
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "assessment": "candidate_interior",
+      "justification": "Janela central parcial sugerida geometricamente; classe e fronteiras exigem decisão humana.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "reason": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row003_start_boundary.jpg",
+        "original_interior": "data/processed/training_preparation/stage4_1/review/w17/w17-row003_original_interior.jpg",
+        "end_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row003_end_boundary.jpg",
+        "candidate_interior": "data/processed/training_preparation/stage4_1/review/w17/w17-row003_candidate_interior.jpg"
+      }
+    },
+    {
+      "id": "w17-row004",
+      "session": "w17",
+      "exercise": "squats",
+      "source_csv_record": 4,
+      "original_frames": {
+        "start": 6606,
+        "end": 7205
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 6846,
+        "end": 6965
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "assessment": "candidate_interior",
+      "justification": "Janela central parcial sugerida geometricamente; classe e fronteiras exigem decisão humana.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "reason": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row004_start_boundary.jpg",
+        "original_interior": "data/processed/training_preparation/stage4_1/review/w17/w17-row004_original_interior.jpg",
+        "end_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row004_end_boundary.jpg",
+        "candidate_interior": "data/processed/training_preparation/stage4_1/review/w17/w17-row004_candidate_interior.jpg"
+      }
+    },
+    {
+      "id": "w17-row025",
+      "session": "w17",
+      "exercise": "bicep_curls",
+      "source_csv_record": 25,
+      "original_frames": {
+        "start": 45270,
+        "end": 45866
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 45508,
+        "end": 45627
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "approved_human",
+      "usable_for_pose": true,
+      "assessment": "reliable_interior",
+      "justification": "Usuário relatou revisão favorável dos três clipes apresentados.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": "Usuário desta conversa; nome não informado",
+        "reviewed_at": "2026-11-16T11:50:19.250866+00:00",
+        "timestamp_basis": "Recording time only; the user did not supply the time when the videos were watched.",
+        "reason": "Usuário relatou revisão favorável dos três clipes apresentados.",
+        "decision_source": "Explicit user-reported visual review in this conversation.",
+        "scope": "Exact displayed partial candidate clip only; not full series, all boundaries, other clips, poses or global temporal mapping.",
+        "outcome": "approved",
+        "qualitative_caveat": null,
+        "actual_viewing_time": null,
+        "review_report": "docs/reports/stage4_1_human_review_v1.json"
+      },
+      "evidence": {
+        "start_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row025_start_boundary.jpg",
+        "original_interior": "data/processed/training_preparation/stage4_1/review/w17/w17-row025_original_interior.jpg",
+        "end_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row025_end_boundary.jpg",
+        "candidate_interior": "data/processed/training_preparation/stage4_1/review/w17/w17-row025_candidate_interior.jpg",
+        "reviewed_candidate_webm": "data/processed/training_preparation/stage4_1/browser_previews_v1/w17-row025.webm",
+        "reviewed_candidate_original_mp4": "data/processed/training_preparation/stage4_1/review/w17/priority_clips/w17-row025.mp4"
+      }
+    },
+    {
+      "id": "w17-row026",
+      "session": "w17",
+      "exercise": "bicep_curls",
+      "source_csv_record": 26,
+      "original_frames": {
+        "start": 47995,
+        "end": 48584
+      },
+      "original_repetitions": 11,
+      "candidate_video_frames": {
+        "start": 48230,
+        "end": 48349
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "assessment": "candidate_interior",
+      "justification": "Janela central parcial sugerida geometricamente; classe e fronteiras exigem decisão humana.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "reason": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row026_start_boundary.jpg",
+        "original_interior": "data/processed/training_preparation/stage4_1/review/w17/w17-row026_original_interior.jpg",
+        "end_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row026_end_boundary.jpg",
+        "candidate_interior": "data/processed/training_preparation/stage4_1/review/w17/w17-row026_candidate_interior.jpg"
+      }
+    },
+    {
+      "id": "w17-row027",
+      "session": "w17",
+      "exercise": "bicep_curls",
+      "source_csv_record": 27,
+      "original_frames": {
+        "start": 49339,
+        "end": 49893
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 49556,
+        "end": 49675
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "assessment": "candidate_interior",
+      "justification": "Janela central parcial sugerida geometricamente; classe e fronteiras exigem decisão humana.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "reason": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row027_start_boundary.jpg",
+        "original_interior": "data/processed/training_preparation/stage4_1/review/w17/w17-row027_original_interior.jpg",
+        "end_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row027_end_boundary.jpg",
+        "candidate_interior": "data/processed/training_preparation/stage4_1/review/w17/w17-row027_candidate_interior.jpg"
+      }
+    },
+    {
+      "id": "w17-row031",
+      "session": "w17",
+      "exercise": "jumping_jacks",
+      "source_csv_record": 31,
+      "original_frames": {
+        "start": 61209,
+        "end": 61409
+      },
+      "original_repetitions": 6,
+      "candidate_video_frames": null,
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "assessment": "needs_review",
+      "justification": "Intervalo curto demais para sugerir esta janela com margem; exige revisão.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "reason": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row031_start_boundary.jpg",
+        "original_interior": "data/processed/training_preparation/stage4_1/review/w17/w17-row031_original_interior.jpg",
+        "end_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row031_end_boundary.jpg"
+      }
+    },
+    {
+      "id": "w17-row032",
+      "session": "w17",
+      "exercise": "jumping_jacks",
+      "source_csv_record": 32,
+      "original_frames": {
+        "start": 61486,
+        "end": 61790
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 61578,
+        "end": 61697
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "approved_human",
+      "usable_for_pose": true,
+      "assessment": "reliable_interior",
+      "justification": "Usuário relatou revisão favorável dos três clipes apresentados.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": "Usuário desta conversa; nome não informado",
+        "reviewed_at": "2026-11-16T11:50:19.250866+00:00",
+        "timestamp_basis": "Recording time only; the user did not supply the time when the videos were watched.",
+        "reason": "Usuário relatou revisão favorável dos três clipes apresentados.",
+        "decision_source": "Explicit user-reported visual review in this conversation.",
+        "scope": "Exact displayed partial candidate clip only; not full series, all boundaries, other clips, poses or global temporal mapping.",
+        "outcome": "approved",
+        "qualitative_caveat": null,
+        "actual_viewing_time": null,
+        "review_report": "docs/reports/stage4_1_human_review_v1.json"
+      },
+      "evidence": {
+        "start_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row032_start_boundary.jpg",
+        "original_interior": "data/processed/training_preparation/stage4_1/review/w17/w17-row032_original_interior.jpg",
+        "end_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row032_end_boundary.jpg",
+        "candidate_interior": "data/processed/training_preparation/stage4_1/review/w17/w17-row032_candidate_interior.jpg",
+        "reviewed_candidate_webm": "data/processed/training_preparation/stage4_1/browser_previews_v1/w17-row032.webm",
+        "reviewed_candidate_original_mp4": "data/processed/training_preparation/stage4_1/review/w17/priority_clips/w17-row032.mp4"
+      }
+    },
+    {
+      "id": "w17-row033",
+      "session": "w17",
+      "exercise": "jumping_jacks",
+      "source_csv_record": 33,
+      "original_frames": {
+        "start": 65275,
+        "end": 65602
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 65379,
+        "end": 65498
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "assessment": "candidate_interior",
+      "justification": "Janela central parcial sugerida geometricamente; classe e fronteiras exigem decisão humana.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "reason": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row033_start_boundary.jpg",
+        "original_interior": "data/processed/training_preparation/stage4_1/review/w17/w17-row033_original_interior.jpg",
+        "end_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row033_end_boundary.jpg",
+        "candidate_interior": "data/processed/training_preparation/stage4_1/review/w17/w17-row033_candidate_interior.jpg"
+      }
+    },
+    {
+      "id": "w17-row034",
+      "session": "w17",
+      "exercise": "jumping_jacks",
+      "source_csv_record": 34,
+      "original_frames": {
+        "start": 66308,
+        "end": 66620
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 66404,
+        "end": 66523
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "assessment": "candidate_interior",
+      "justification": "Janela central parcial sugerida geometricamente; classe e fronteiras exigem decisão humana.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "reason": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row034_start_boundary.jpg",
+        "original_interior": "data/processed/training_preparation/stage4_1/review/w17/w17-row034_original_interior.jpg",
+        "end_boundary": "data/processed/training_preparation/stage4_1/review/w17/w17-row034_end_boundary.jpg",
+        "candidate_interior": "data/processed/training_preparation/stage4_1/review/w17/w17-row034_candidate_interior.jpg"
+      }
+    }
+  ]
+}

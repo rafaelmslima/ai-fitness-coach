@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "session": "w18",
+  "purpose": "Partial interior examples only; no full-series repetition targets.",
+  "video_frame_convention": "zero_based_inclusive",
+  "sources": {
+    "video": {
+      "path": "data/raw/mm-fit/w18/w18_rgb.mp4",
+      "md5": "9f20bdd81af23c9e5205ecb5514660ee",
+      "sha256": "d9dd2cd890c3f3da66de20cc42019f46a51d9951ebf605e6266ed4a2462963d8",
+      "size_bytes": 1298572253,
+      "fps": 30.0,
+      "frame_count": 123089,
+      "width": 1280,
+      "height": 720
+    },
+    "labels": {
+      "path": "data/raw/mm-fit/w18/w18_labels.csv",
+      "sha256": "b99d8e69fd0331abe1ea39d2c50e270decea4e40f56bdef6f4efa78f6dd4279b"
+    }
+  },
+  "mapping": {
+    "status": "unresolved",
+    "csv_origin": null,
+    "offset_frames": null,
+    "scale": null,
+    "inspection_hypothesis": "Identity used only to locate inspection neighborhoods; not calibrated."
+  },
+  "protocol": {
+    "window_frames": 120,
+    "context_frames": 60,
+    "step_frames": 30
+  },
+  "entries": [
+    {
+      "id": "w18-row001",
+      "session": "w18",
+      "exercise": "squats",
+      "source_csv_record": 1,
+      "original_frames": {
+        "start": 1785,
+        "end": 2500
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 2083,
+        "end": 2202
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "assessment": "candidate_interior",
+      "justification": "Janela central parcial sugerida geometricamente; classe e fronteiras exigem decisão humana.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "reason": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/training_preparation/stage4_1/review/w18/w18-row001_start_boundary.jpg",
+        "original_interior": "data/processed/training_preparation/stage4_1/review/w18/w18-row001_original_interior.jpg",
+        "end_boundary": "data/processed/training_preparation/stage4_1/review/w18/w18-row001_end_boundary.jpg",
+        "candidate_interior": "data/processed/training_preparation/stage4_1/review/w18/w18-row001_candidate_interior.jpg"
+      }
+    },
+    {
+      "id": "w18-row002",
+      "session": "w18",
+      "exercise": "squats",
+      "source_csv_record": 2,
+      "original_frames": {
+        "start": 3566,
+        "end": 4325
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 3886,
+        "end": 4005
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "assessment": "candidate_interior",
+      "justification": "Janela central parcial sugerida geometricamente; classe e fronteiras exigem decisão humana.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "reason": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/training_preparation/stage4_1/review/w18/w18-row002_start_boundary.jpg",
+        "original_interior": "data/processed/training_preparation/stage4_1/review/w18/w18-row002_original_interior.jpg",
+        "end_boundary": "data/processed/training_preparation/stage4_1/review/w18/w18-row002_end_boundary.jpg",
+        "candidate_interior": "data/processed/training_preparation/stage4_1/review/w18/w18-row002_candidate_interior.jpg"
+      }
+    },
+    {
+      "id": "w18-row003",
+      "session": "w18",
+      "exercise": "squats",
+      "source_csv_record": 3,
+      "original_frames": {
+        "start": 7663,
+        "end": 8406
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 7975,
+        "end": 8094
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "assessment": "candidate_interior",
+      "justification": "Janela central parcial sugerida geometricamente; classe e fronteiras exigem decisão humana.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "reason": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/training_preparation/stage4_1/review/w18/w18-row003_start_boundary.jpg",
+        "original_interior": "data/processed/training_preparation/stage4_1/review/w18/w18-row003_original_interior.jpg",
+        "end_boundary": "data/processed/training_preparation/stage4_1/review/w18/w18-row003_end_boundary.jpg",
+        "candidate_interior": "data/processed/training_preparation/stage4_1/review/w18/w18-row003_candidate_interior.jpg"
+      }
+    },
+    {
+      "id": "w18-row022",
+      "session": "w18",
+      "exercise": "bicep_curls",
+      "source_csv_record": 22,
+      "original_frames": {
+        "start": 88761,
+        "end": 89273
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 88957,
+        "end": 89076
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "assessment": "candidate_interior",
+      "justification": "Janela central parcial sugerida geometricamente; classe e fronteiras exigem decisão humana.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "reason": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/training_preparation/stage4_1/review/w18/w18-row022_start_boundary.jpg",
+        "original_interior": "data/processed/training_preparation/stage4_1/review/w18/w18-row022_original_interior.jpg",
+        "end_boundary": "data/processed/training_preparation/stage4_1/review/w18/w18-row022_end_boundary.jpg",
+        "candidate_interior": "data/processed/training_preparation/stage4_1/review/w18/w18-row022_candidate_interior.jpg"
+      }
+    },
+    {
+      "id": "w18-row023",
+      "session": "w18",
+      "exercise": "bicep_curls",
+      "source_csv_record": 23,
+      "original_frames": {
+        "start": 96987,
+        "end": 97563
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 97215,
+        "end": 97334
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "assessment": "candidate_interior",
+      "justification": "Janela central parcial sugerida geometricamente; classe e fronteiras exigem decisão humana.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "reason": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/training_preparation/stage4_1/review/w18/w18-row023_start_boundary.jpg",
+        "original_interior": "data/processed/training_preparation/stage4_1/review/w18/w18-row023_original_interior.jpg",
+        "end_boundary": "data/processed/training_preparation/stage4_1/review/w18/w18-row023_end_boundary.jpg",
+        "candidate_interior": "data/processed/training_preparation/stage4_1/review/w18/w18-row023_candidate_interior.jpg"
+      }
+    },
+    {
+      "id": "w18-row024",
+      "session": "w18",
+      "exercise": "bicep_curls",
+      "source_csv_record": 24,
+      "original_frames": {
+        "start": 102140,
+        "end": 102705
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 102363,
+        "end": 102482
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "assessment": "candidate_interior",
+      "justification": "Janela central parcial sugerida geometricamente; classe e fronteiras exigem decisão humana.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "reason": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/training_preparation/stage4_1/review/w18/w18-row024_start_boundary.jpg",
+        "original_interior": "data/processed/training_preparation/stage4_1/review/w18/w18-row024_original_interior.jpg",
+        "end_boundary": "data/processed/training_preparation/stage4_1/review/w18/w18-row024_end_boundary.jpg",
+        "candidate_interior": "data/processed/training_preparation/stage4_1/review/w18/w18-row024_candidate_interior.jpg"
+      }
+    },
+    {
+      "id": "w18-row028",
+      "session": "w18",
+      "exercise": "jumping_jacks",
+      "source_csv_record": 28,
+      "original_frames": {
+        "start": 117011,
+        "end": 117334
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 117113,
+        "end": 117232
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "assessment": "candidate_interior",
+      "justification": "Janela central parcial sugerida geometricamente; classe e fronteiras exigem decisão humana.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "reason": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/training_preparation/stage4_1/review/w18/w18-row028_start_boundary.jpg",
+        "original_interior": "data/processed/training_preparation/stage4_1/review/w18/w18-row028_original_interior.jpg",
+        "end_boundary": "data/processed/training_preparation/stage4_1/review/w18/w18-row028_end_boundary.jpg",
+        "candidate_interior": "data/processed/training_preparation/stage4_1/review/w18/w18-row028_candidate_interior.jpg"
+      }
+    },
+    {
+      "id": "w18-row029",
+      "session": "w18",
+      "exercise": "jumping_jacks",
+      "source_csv_record": 29,
+      "original_frames": {
+        "start": 118625,
+        "end": 118948
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 118727,
+        "end": 118846
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "assessment": "candidate_interior",
+      "justification": "Janela central parcial sugerida geometricamente; classe e fronteiras exigem decisão humana.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "reason": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/training_preparation/stage4_1/review/w18/w18-row029_start_boundary.jpg",
+        "original_interior": "data/processed/training_preparation/stage4_1/review/w18/w18-row029_original_interior.jpg",
+        "end_boundary": "data/processed/training_preparation/stage4_1/review/w18/w18-row029_end_boundary.jpg",
+        "candidate_interior": "data/processed/training_preparation/stage4_1/review/w18/w18-row029_candidate_interior.jpg"
+      }
+    },
+    {
+      "id": "w18-row030",
+      "session": "w18",
+      "exercise": "jumping_jacks",
+      "source_csv_record": 30,
+      "original_frames": {
+        "start": 121292,
+        "end": 121612
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 121392,
+        "end": 121511
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "assessment": "candidate_interior",
+      "justification": "Janela central parcial sugerida geometricamente; classe e fronteiras exigem decisão humana.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "reason": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/training_preparation/stage4_1/review/w18/w18-row030_start_boundary.jpg",
+        "original_interior": "data/processed/training_preparation/stage4_1/review/w18/w18-row030_original_interior.jpg",
+        "end_boundary": "data/processed/training_preparation/stage4_1/review/w18/w18-row030_end_boundary.jpg",
+        "candidate_interior": "data/processed/training_preparation/stage4_1/review/w18/w18-row030_candidate_interior.jpg"
+      }
+    }
+  ]
+}

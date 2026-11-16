@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "session": "w16",
+  "participant_id": 5,
+  "source_type": "official_mmfit_notebook_workout_participant_mapping",
+  "source_url": "https://raw.githubusercontent.com/KDMStromback/mm-fit/e4b6b7e1fff68e3d93130ed087d23593c9016c94/EDA.ipynb",
+  "source_commit": "e4b6b7e1fff68e3d93130ed087d23593c9016c94",
+  "source_size_bytes": 1461727,
+  "source_sha256": "0cdfcc877803d202478ca11ac61c7915088d07b0ba60bffe45c4dd1a5ea73cf7",
+  "evidence": "Workout-Participant ID mapping: 'w16': 5",
+  "verification_note": "Notebook oficial consultado por HTTP nesta etapa; nenhuma célula foi executada e nenhum vídeo/array adicional foi obtido. Confirma a associação já documentada em docs/dataset.md.",
+  "usage": "Proveniência e agrupamento para futura divisão por participante; não é atributo preditivo."
+}

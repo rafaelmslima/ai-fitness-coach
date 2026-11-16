@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "quality_report_sha256": "b934f627c946c0ce383187ea2b82f9fd21bcd61dbfd45f7fc660ec624c15e1c4",
+  "scope": "new_quality_analysis_and_masking_policy; prior overlay decisions remain separate",
+  "allowed_statuses": ["aprovado", "aprovado_com_ressalvas", "reprovado", "pendente"],
+  "instructions": "Copiar para novo arquivo, preencher status/revisor/justificativa/data com fuso após decisão humana explícita. Não sobrescrever o histórico.",
+  "template_path": "data/processed/pose_quality/w16/v2/review_template.json",
+  "decision_origin_detail": "Revisão humana relatada pelo usuário nesta conversa, com apoio de análise técnica; apenas três gráficos examinados.",
+  "recorded_at_utc": "2026-11-15T23:51:50+00:00",
+  "reviewed_at": null,
+  "timestamp_basis": "Horário UTC consultado para registrar a decisão nesta conversa; a data/hora de visualização não foi informada.",
+  "policy_approval_status": "pendente",
+  "numerical_landmark_accuracy_validated": false,
+  "exploratory_authorization": {
+    "authorized": true,
+    "decision_origin": "explicit_human_review",
+    "reported_by": "Usuário desta conversa; nome não informado",
+    "scope": "Engenharia exploratória de atributos XY nos três segmentos aprovados, respeitando máscaras e ressalvas; não aprova integralmente a política ou os sete gráficos restantes."
+  },
+  "segments": [
+    {
+      "segment_id": "w16-row001",
+      "status": "pendente",
+      "reviewer": "Usuário desta conversa; nome não informado",
+      "reason": "A avaliação integral permanece pendente. Foi relatada avaliação favorável com ressalvas do gráfico hip.png para engenharia exploratória.",
+      "recorded_at": "2026-11-15T23:51:50+00:00",
+      "decision_origin": "explicit_human_review",
+      "limited_review": {
+        "examined_plot": "w16-row001/hip.png",
+        "assessment": "favoravel_com_ressalvas_para_engenharia_exploratoria",
+        "observations": ["O quadril apresenta dois ciclos coerentes de descida e subida.", "As curvas esquerda e direita são consistentes.", "Os scores são elevados.", "A ponta do pé esquerdo permanece uma ressalva da auditoria anterior."],
+        "scope_note": "Ciclos descrevem as curvas observadas; não constituem anotação de contagem de repetições."
+      },
+      "unreviewed_plots": ["w16-row001/knee.png", "w16-row001/ankle.png"]
+    },
+    {
+      "segment_id": "w16-row024",
+      "status": "pendente",
+      "reviewer": "Usuário desta conversa; nome não informado",
+      "reason": "A avaliação integral permanece pendente. Foi relatada avaliação favorável do gráfico elbow.png para engenharia exploratória.",
+      "recorded_at": "2026-11-15T23:51:50+00:00",
+      "decision_origin": "explicit_human_review",
+      "limited_review": {
+        "examined_plot": "w16-row024/elbow.png",
+        "assessment": "favoravel_para_engenharia_exploratoria",
+        "observations": ["As posições dos cotovelos permanecem relativamente estáveis.", "Os scores são elevados.", "Não há alertas temporais relevantes de XY nos cotovelos.", "O ângulo entre ombro, cotovelo e punho ainda precisará ser analisado."]
+      },
+      "unreviewed_plots": ["w16-row024/shoulder.png", "w16-row024/wrist.png"]
+    },
+    {
+      "segment_id": "w16-row031",
+      "status": "pendente",
+      "reviewer": "Usuário desta conversa; nome não informado",
+      "reason": "A avaliação integral permanece pendente. Foi relatada avaliação favorável com ressalvas do gráfico wrist.png para engenharia exploratória.",
+      "recorded_at": "2026-11-15T23:51:50+00:00",
+      "decision_origin": "explicit_human_review",
+      "limited_review": {
+        "examined_plot": "w16-row031/wrist.png",
+        "assessment": "favoravel_com_ressalvas_para_engenharia_exploratoria",
+        "observations": ["Os punhos apresentam oscilações periódicas coerentes com o movimento.", "As máscaras marcam corretamente períodos em que os punhos saem do enquadramento.", "Existem alertas temporais em Z."]
+      },
+      "unreviewed_plots": ["w16-row031/shoulder.png", "w16-row031/hip.png", "w16-row031/ankle.png"]
+    }
+  ]
+}

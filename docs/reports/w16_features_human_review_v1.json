@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "report_id": "w16-features-human-review-v1",
+  "report_type": "human_feature_visual_review",
+  "recorded_at_utc": "2026-11-16T03:52:33+00:00",
+  "recorded_at_local": "2026-11-16T00:52:33-03:00",
+  "timezone": "America/Fortaleza",
+  "reviewed_at": null,
+  "timestamp_basis": "Horário consultado para registrar a decisão; a data/hora em que os gráficos foram examinados não foi informada.",
+  "decision_origin": {
+    "type": "user_reported_visual_review_in_conversation",
+    "reviewer": "Usuário desta conversa; nome não informado",
+    "user_statement": "Os gráficos foram considerados visualmente coerentes para continuar os experimentos de engenharia de atributos e classificação. A aprovação não certifica precisão biomecânica nem valida o desempenho de um modelo de Machine Learning.",
+    "recorded_by": "Assistente, registrando a decisão explícita informada pelo usuário."
+  },
+  "status": "approved_for_exploratory_experiments",
+  "assessment_pt": "Gráficos considerados visualmente coerentes para continuar os experimentos de engenharia de atributos e classificação.",
+  "scope": {
+    "review_subject": "Conjunto de gráficos de atributos XY da Etapa 3.3, execução features/w16/v2, apresentados na entrega anterior.",
+    "review_granularity": "Avaliação qualitativa do conjunto; não foram fornecidas avaliações detalhadas por figura.",
+    "qualitative_visual_coherence_approved": true,
+    "exploratory_feature_engineering_authorized": true,
+    "exploratory_classification_experiments_authorized": true,
+    "biomechanical_precision_certified": false,
+    "numerical_landmark_accuracy_validated": false,
+    "machine_learning_performance_validated": false,
+    "new_feature_values_human_numerical_validation": false,
+    "full_previous_quality_policy_status": "pendente",
+    "extends_approval_to_seven_previously_unreviewed_quality_plots": false,
+    "limitations_note": "Não atribui precisão biomecânica ou métricas de classificação, não elimina ausências/ressalvas e não aprova a avaliação integral da política anterior."
+  },
+  "source": {
+    "session": "w16",
+    "participant_id": 5,
+    "run_path": "data/processed/features/w16/v2",
+    "features_metadata_sha256": "7260dd0a5c5bdb6cc7b9a2057f4b48cda58eeb810912743a95ad828c5d1573b6",
+    "validation_report_sha256": "44ed554ed5ee7b03dd3e86df652a99029b8cc16662a953225f2b9c6cdcb25807",
+    "frame_features_npz_sha256": "35e55353094f0a65e945e2e2c5fb33952f9fdd22868fffc24d3b0b2f5362cb47",
+    "window_features_npz_sha256": "69ebd5fc43c22eaa672bbfbe72eb5c92ff8a7fee7d51c7cdc1dced2c20717ebc",
+    "segment_ids": ["w16-row001", "w16-row024", "w16-row031"],
+    "frame_count": 360,
+    "window_count": 12,
+    "plots": {
+      "knee_angles.png": {"sha256": "8c29c4a83df20fb80f3f3c5ccdd5a94bc054f07d7c17f448aef1b4a49de06762"},
+      "elbow_angles.png": {"sha256": "8f75090e58e4a01add8216eb7233df93e79e946c7e38cb991d9c73ae6a1de782"},
+      "shoulder_angles.png": {"sha256": "bab861f54ff802b5723481c82d3d44fb7f70a137af9aed067e3baee7aab97f90"},
+      "ankle_distance.png": {"sha256": "8067650b51a6d4f58fc26a4e0c8f3ddac0c751a31264af3769e7a3109734ddbd"},
+      "hip_motion.png": {"sha256": "1774cb04b45afe7c7d20f9024a4937ec6bbd4a5bffa02774c1a9948fe34b4db9"}
+    }
+  },
+  "preservation": {
+    "previous_reports_edited": false,
+    "raw_landmarks_or_masks_edited": false,
+    "feature_outputs_edited": false,
+    "historical_status_note": "O status pendente dos relatórios originais foi preservado como histórico. Este arquivo registra a decisão humana posterior, sem reescrever a extração, a análise de qualidade ou os atributos."
+  },
+  "work_performed_in_this_update": "Somente registro e validação da revisão; nenhum classificador foi treinado."
+}

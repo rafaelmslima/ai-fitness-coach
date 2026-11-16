@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "report_id": "w16-pose-quality-human-review-v1",
+  "report_type": "human_pose_quality_review",
+  "recorded_at_utc": "2026-11-15T23:10:03+00:00",
+  "reviewed_at": null,
+  "timestamp_basis": "Horário UTC consultado ao registrar a decisão nesta conversa. O horário em que o usuário assistiu aos vídeos não foi informado.",
+  "decision_origin": {
+    "type": "user_reported_visual_review_in_conversation",
+    "reviewer": "Usuário desta conversa; nome não informado",
+    "method": "Revisão qualitativa e visual dos três vídeos com esqueleto sobreposto, informada pelo usuário.",
+    "user_statement": "O usuário assistiu aos três vídeos com esqueleto sobreposto e confirmou que os landmarks acompanham corretamente os movimentos, sem problemas visuais relevantes.",
+    "recorded_by": "Assistente, transcrevendo a avaliação informada; não substitui a decisão humana."
+  },
+  "source_execution": {
+    "session": "w16",
+    "run_path": "data/processed/poses/w16/mediapipe_full_run03",
+    "run_metadata_path": "data/processed/poses/w16/mediapipe_full_run03/run_metadata.json",
+    "run_metadata_sha256": "f21c4cc1ddf8aa44e9309815fb30026c862f4a46bb219c91077d907375d6a43f",
+    "selection_manifest_path": "docs/manifests/w16_selection_v2.json",
+    "selection_manifest_sha256": "4c898dfa60cadf6b6da4003c0ff3c28e028b89743980c66bf1a04e2a7fdf8ed6",
+    "frame_convention": "zero_based_inclusive",
+    "total_frames": 360
+  },
+  "assessment_scope": {
+    "qualitative_visual_review": true,
+    "numerical_landmark_accuracy_validated": false,
+    "comparison_against_reference_landmarks_performed": false,
+    "exploratory_feature_engineering_authorized": true,
+    "interpretation": "A aprovação permite experimentos exploratórios de engenharia de atributos nos três segmentos. Não certifica precisão numérica, profundidade, qualidade biomecânica ou generalização."
+  },
+  "segments": [
+    {
+      "segment_id": "w16-row001",
+      "session": "w16",
+      "exercise": "squats",
+      "exercise_pt": "Agachamento",
+      "video_frames": {"start": 4045, "end": 4164},
+      "frame_count": 120,
+      "status": "approved_human_with_reservations",
+      "assessment_pt": "Aprovado com ressalvas",
+      "human_assessment": "Os landmarks acompanham corretamente os movimentos, sem problemas visuais relevantes. A ponta do pé esquerdo foi estimada fora da imagem.",
+      "reservations": ["left_foot_index_estimated_outside_image"],
+      "usable_for_exploratory_feature_engineering": true,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "artifacts": {
+        "overlay.mp4": {"sha256": "a50199f8e1045808b3e723b0e33e094a8c59d74d7afde26542746764df9256c6"},
+        "landmarks.npz": {"sha256": "1fc9bfc2a00eaf5e337beb2bae1e66f997fde1446cf71a4873a2f5d515eb8934"},
+        "raw_results.jsonl": {"sha256": "5ea1c9ca7b4d51f23f46f2567ed8834d91f84c6b82070d55130836de496311e3"}
+      }
+    },
+    {
+      "segment_id": "w16-row024",
+      "session": "w16",
+      "exercise": "bicep_curls",
+      "exercise_pt": "Rosca bíceps",
+      "video_frames": {"start": 61052, "end": 61171},
+      "frame_count": 120,
+      "status": "approved_human",
+      "assessment_pt": "Aprovado",
+      "human_assessment": "Os landmarks acompanham corretamente os movimentos. Nenhum problema visual relevante observado.",
+      "reservations": [],
+      "usable_for_exploratory_feature_engineering": true,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "artifacts": {
+        "overlay.mp4": {"sha256": "48fff6b900b9ca358b5d00b207639f3dd6f46b8600c1fcfd9522ed8759f958d4"},
+        "landmarks.npz": {"sha256": "c067398043637345e62cbb766a3cbaf22364b8cca5f4f0212226d800a6b09bbd"},
+        "raw_results.jsonl": {"sha256": "23f62ad79842332cbbfc74f5f6369a7d0f95ea8ad9a8e5d5db539c42e8698eb9"}
+      }
+    },
+    {
+      "segment_id": "w16-row031",
+      "session": "w16",
+      "exercise": "jumping_jacks",
+      "exercise_pt": "Polichinelo",
+      "video_frames": {"start": 76604, "end": 76723},
+      "frame_count": 120,
+      "status": "approved_human_with_reservations",
+      "assessment_pt": "Aprovado com ressalvas",
+      "human_assessment": "Os landmarks acompanham corretamente os movimentos, sem problemas visuais relevantes. Os punhos saem temporariamente do enquadramento.",
+      "reservations": ["wrists_temporarily_out_of_frame"],
+      "usable_for_exploratory_feature_engineering": true,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "artifacts": {
+        "overlay.mp4": {"sha256": "c39f197b93088693b0342be529c9277ef7b2bec228b3402ede070295ca0be148"},
+        "landmarks.npz": {"sha256": "e9ff324ec6f5ab27079e4d3d49de94c4fcdb60b38e4959ea7cc72cd6eb98f951"},
+        "raw_results.jsonl": {"sha256": "44185bdf526f67ada98042d117f6b7511d6d79484a312f7e998ec66c08c8eca4"}
+      }
+    }
+  ],
+  "preservation_policy": {
+    "previous_reports_edited": false,
+    "raw_results_edited": false,
+    "original_dataset_or_selection_manifests_edited": false,
+    "historical_status_note": "Os status pending_human nos relatórios de extração foram preservados como histórico. Este relatório registra a decisão humana posterior sem reescrever os resultados anteriores.",
+    "artifact_path_rule": "Cada arquivo em segments[].artifacts está em source_execution.run_path/segment_id/nome_do_arquivo."
+  }
+}

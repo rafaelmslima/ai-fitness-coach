@@ -1,0 +1,597 @@
+{
+  "schema_version": 1,
+  "session": "w16",
+  "purpose": "Partial interior examples only; no full-series repetition targets.",
+  "video_frame_convention": "zero_based_inclusive",
+  "sources": {
+    "video": {
+      "path": "data/raw/mm-fit/w16/w16_rgb.mp4",
+      "md5": "fb72897e28c1481a0ca93a0716b3e238",
+      "sha256": "4fcd63e9d4b0a0758841224b9c45391c4ba02d9093aafc65232ab67975191966",
+      "size_bytes": 693408886,
+      "fps": 30.0,
+      "frame_count": 81640,
+      "width": 1280,
+      "height": 720
+    },
+    "labels": {
+      "path": "data/raw/mm-fit/w16/w16_labels.csv",
+      "sha256": "cb8bbff394f1321d39d8acd2770985ce83a4379e53770d020ff5c58fe7a1eeb5"
+    }
+  },
+  "mapping": {
+    "status": "unresolved",
+    "csv_origin": null,
+    "offset_frames": null,
+    "scale": null,
+    "inspection_hypothesis": "Identity used only to locate inspection neighborhoods; not calibrated."
+  },
+  "protocol": {
+    "window_frames": 120,
+    "context_frames": 120,
+    "step_frames": 15
+  },
+  "entries": [
+    {
+      "id": "w16-row001",
+      "session": "w16",
+      "exercise": "squats",
+      "source_csv_record": 1,
+      "original_frames": {
+        "start": 3772,
+        "end": 4438
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 4045,
+        "end": 4164
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "approved_human",
+      "usable_for_pose": true,
+      "assessment": "reliable_interior",
+      "justification": "Trecho parcial aprovado pelo usuário quanto à classe, execução e visibilidade suficiente; manter a seleção sem alvo de repetições.",
+      "assistant_observation": "Nas amostras de fronteira, 3771/3772 mostram postura ereta e 3787 descida; 4423 j? retorna ? postura ereta. Interior central mostra agachamentos. N?o identifica limites exatos.",
+      "human_review": {
+        "reviewer": "Usuário desta conversa (nome não informado)",
+        "reviewed_at": "2026-11-15T21:44:09.672577+00:00",
+        "timestamp_basis": "Time the user decision was recorded; exact viewing time was not supplied.",
+        "reason": "O usuário confirmou agachamento, execução e visibilidade suficiente no clipe candidato.",
+        "decision_source": "Explicit user feedback in this conversation about the candidate clip.",
+        "scope": "Candidate partial clip only: exercise identity, execution and sufficient visibility."
+      },
+      "evidence": {
+        "start_boundary": "data/processed/w16_temporal_audit/v1/w16-row001_start_boundary.jpg",
+        "original_interior": "data/processed/w16_temporal_audit/v1/w16-row001_original_interior.jpg",
+        "end_boundary": "data/processed/w16_temporal_audit/v1/w16-row001_end_boundary.jpg",
+        "candidate_interior": "data/processed/w16_temporal_audit/v1/w16-row001_candidate_interior.jpg",
+        "candidate_clip": "data/processed/w16_temporal_audit/v1/human_review_clips/w16-row001.mp4"
+      }
+    },
+    {
+      "id": "w16-row002",
+      "session": "w16",
+      "exercise": "squats",
+      "source_csv_record": 2,
+      "original_frames": {
+        "start": 5819,
+        "end": 6385
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 6042,
+        "end": 6161
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "approved_human",
+      "usable_for_pose": true,
+      "assessment": "reliable_interior",
+      "justification": "Testa sendo cortada no inicio, mas o movimento em si está todo sendo visualizado",
+      "assistant_observation": "5804 ereto e 5818 em descida; 6370/6385 ereto. Interior central compat?vel com agachamentos; in?cio j? em movimento nas amostras junto ao ?ndice original.",
+      "human_review": {
+        "reviewer": "User of this conversation; name not supplied",
+        "reviewed_at": "2026-11-16T13:23:21.780342+00:00",
+        "timestamp_basis": "Time this explicit decision was recorded, not the unknown video viewing time.",
+        "actual_viewing_time": null,
+        "reason": "Testa sendo cortada no inicio, mas o movimento em si está todo sendo visualizado",
+        "outcome": "aprovado",
+        "notes_verbatim": "Testa sendo cortada no inicio, mas o movimento em si está todo sendo visualizado",
+        "decision_source": "Explicit user summary in this conversation; source text and clip hashes preserved in round-2 report.",
+        "review_report": "docs/reports/stage4_1_human_review_round2_v1.json",
+        "scope": "Exact displayed partial interval only; no approval of full original series, global alignment, landmarks, or model accuracy.",
+        "reviewed_material_frames": {
+          "start": 6042,
+          "end": 6161
+        },
+        "reported_video_frames": {
+          "start": 6042,
+          "end": 6161
+        },
+        "accepted_video_frames": {
+          "start": 6042,
+          "end": 6161
+        },
+        "motion_interruption_reported": false,
+        "uniform_active_exercise_throughout_interval_confirmed": null,
+        "partial_selection_repetitions": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/w16_temporal_audit/v1/w16-row002_start_boundary.jpg",
+        "original_interior": "data/processed/w16_temporal_audit/v1/w16-row002_original_interior.jpg",
+        "end_boundary": "data/processed/w16_temporal_audit/v1/w16-row002_end_boundary.jpg",
+        "candidate_interior": "data/processed/w16_temporal_audit/v1/w16-row002_candidate_interior.jpg",
+        "round2_reviewed_video": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w16-row002.webm",
+        "round2_reviewed_poster": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w16-row002.jpg"
+      }
+    },
+    {
+      "id": "w16-row003",
+      "session": "w16",
+      "exercise": "squats",
+      "source_csv_record": 3,
+      "original_frames": {
+        "start": 7413,
+        "end": 7950
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 7622,
+        "end": 7741
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "approved_human",
+      "usable_for_pose": true,
+      "assessment": "reliable_interior",
+      "justification": "Testa sendo cortada no inicio, mas o movimento em si está todo sendo visualizado",
+      "assistant_observation": "7398 ereto e 7412 em descida; 7935/7950 ereto. Interior compat?vel; os primeiros/?ltimos frames da a??o n?o foram reanotados.",
+      "human_review": {
+        "reviewer": "User of this conversation; name not supplied",
+        "reviewed_at": "2026-11-16T13:23:21.780342+00:00",
+        "timestamp_basis": "Time this explicit decision was recorded, not the unknown video viewing time.",
+        "actual_viewing_time": null,
+        "reason": "Testa sendo cortada no inicio, mas o movimento em si está todo sendo visualizado",
+        "outcome": "aprovado",
+        "notes_verbatim": "Testa sendo cortada no inicio, mas o movimento em si está todo sendo visualizado",
+        "decision_source": "Explicit user summary in this conversation; source text and clip hashes preserved in round-2 report.",
+        "review_report": "docs/reports/stage4_1_human_review_round2_v1.json",
+        "scope": "Exact displayed partial interval only; no approval of full original series, global alignment, landmarks, or model accuracy.",
+        "reviewed_material_frames": {
+          "start": 7622,
+          "end": 7741
+        },
+        "reported_video_frames": {
+          "start": 7622,
+          "end": 7741
+        },
+        "accepted_video_frames": {
+          "start": 7622,
+          "end": 7741
+        },
+        "motion_interruption_reported": false,
+        "uniform_active_exercise_throughout_interval_confirmed": null,
+        "partial_selection_repetitions": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/w16_temporal_audit/v1/w16-row003_start_boundary.jpg",
+        "original_interior": "data/processed/w16_temporal_audit/v1/w16-row003_original_interior.jpg",
+        "end_boundary": "data/processed/w16_temporal_audit/v1/w16-row003_end_boundary.jpg",
+        "candidate_interior": "data/processed/w16_temporal_audit/v1/w16-row003_candidate_interior.jpg",
+        "round2_reviewed_video": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w16-row003.webm",
+        "round2_reviewed_poster": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w16-row003.jpg"
+      }
+    },
+    {
+      "id": "w16-row024",
+      "session": "w16",
+      "exercise": "bicep_curls",
+      "source_csv_record": 24,
+      "original_frames": {
+        "start": 60804,
+        "end": 61420
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 61052,
+        "end": 61171
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "approved_human",
+      "usable_for_pose": true,
+      "assessment": "reliable_interior",
+      "justification": "Trecho parcial aprovado pelo usuário quanto à classe, execução e visibilidade suficiente; manter a seleção sem alvo de repetições.",
+      "assistant_observation": "60759/60774 mostram flex?o com halteres antes de 60804; 61390/61420 mostram apoio dos halteres. Interior central compat?vel com rosca b?ceps; fronteiras requerem decis?o humana.",
+      "human_review": {
+        "reviewer": "Usuário desta conversa (nome não informado)",
+        "reviewed_at": "2026-11-15T21:44:09.672577+00:00",
+        "timestamp_basis": "Time the user decision was recorded; exact viewing time was not supplied.",
+        "reason": "O usuário confirmou rosca bíceps, somente execução e movimento bem visível e reconhecível.",
+        "decision_source": "Explicit user feedback in this conversation about the candidate clip.",
+        "scope": "Candidate partial clip only: exercise identity, execution and sufficient visibility."
+      },
+      "evidence": {
+        "start_boundary": "data/processed/w16_temporal_audit/v1/w16-row024_start_boundary.jpg",
+        "original_interior": "data/processed/w16_temporal_audit/v1/w16-row024_original_interior.jpg",
+        "end_boundary": "data/processed/w16_temporal_audit/v1/w16-row024_end_boundary.jpg",
+        "candidate_interior": "data/processed/w16_temporal_audit/v1/w16-row024_candidate_interior.jpg",
+        "candidate_clip": "data/processed/w16_temporal_audit/v1/human_review_clips/w16-row024.mp4"
+      }
+    },
+    {
+      "id": "w16-row025",
+      "session": "w16",
+      "exercise": "bicep_curls",
+      "source_csv_record": 25,
+      "original_frames": {
+        "start": 63421,
+        "end": 64136
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 63719,
+        "end": 63838
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "approved_human",
+      "usable_for_pose": true,
+      "assessment": "reliable_interior",
+      "justification": "Explicit user approval of the exact reviewed partial clip.",
+      "assistant_observation": "63361/63376 mostram flex?o antes de 63421; 64106/64136 mostram apoio dos halteres. Interior central compat?vel; intervalo original inclui transi??o.",
+      "human_review": {
+        "reviewer": "User of this conversation; name not supplied",
+        "reviewed_at": "2026-11-16T13:23:21.780342+00:00",
+        "timestamp_basis": "Time this explicit decision was recorded, not the unknown video viewing time.",
+        "actual_viewing_time": null,
+        "reason": "Explicit user approval of the exact reviewed partial clip.",
+        "outcome": "aprovado",
+        "notes_verbatim": "",
+        "decision_source": "Explicit user summary in this conversation; source text and clip hashes preserved in round-2 report.",
+        "review_report": "docs/reports/stage4_1_human_review_round2_v1.json",
+        "scope": "Exact displayed partial interval only; no approval of full original series, global alignment, landmarks, or model accuracy.",
+        "reviewed_material_frames": {
+          "start": 63719,
+          "end": 63838
+        },
+        "reported_video_frames": {
+          "start": 63719,
+          "end": 63838
+        },
+        "accepted_video_frames": {
+          "start": 63719,
+          "end": 63838
+        },
+        "motion_interruption_reported": false,
+        "uniform_active_exercise_throughout_interval_confirmed": null,
+        "partial_selection_repetitions": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/w16_temporal_audit/v1/w16-row025_start_boundary.jpg",
+        "original_interior": "data/processed/w16_temporal_audit/v1/w16-row025_original_interior.jpg",
+        "end_boundary": "data/processed/w16_temporal_audit/v1/w16-row025_end_boundary.jpg",
+        "candidate_interior": "data/processed/w16_temporal_audit/v1/w16-row025_candidate_interior.jpg",
+        "round2_reviewed_video": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w16-row025.webm",
+        "round2_reviewed_poster": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w16-row025.jpg"
+      }
+    },
+    {
+      "id": "w16-row026",
+      "session": "w16",
+      "exercise": "bicep_curls",
+      "source_csv_record": 26,
+      "original_frames": {
+        "start": 66033,
+        "end": 66793
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 66353,
+        "end": 66472
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "approved_human",
+      "usable_for_pose": true,
+      "assessment": "reliable_interior",
+      "justification": "Explicit user approval of the exact reviewed partial clip.",
+      "assistant_observation": "65988 mostra flex?o antes de 66033; 66748/66793 mostram inclina??o/apoio dos halteres. Interior central compat?vel; fronteiras n?o calibradas.",
+      "human_review": {
+        "reviewer": "User of this conversation; name not supplied",
+        "reviewed_at": "2026-11-16T13:23:21.780342+00:00",
+        "timestamp_basis": "Time this explicit decision was recorded, not the unknown video viewing time.",
+        "actual_viewing_time": null,
+        "reason": "Explicit user approval of the exact reviewed partial clip.",
+        "outcome": "aprovado",
+        "notes_verbatim": "",
+        "decision_source": "Explicit user summary in this conversation; source text and clip hashes preserved in round-2 report.",
+        "review_report": "docs/reports/stage4_1_human_review_round2_v1.json",
+        "scope": "Exact displayed partial interval only; no approval of full original series, global alignment, landmarks, or model accuracy.",
+        "reviewed_material_frames": {
+          "start": 66353,
+          "end": 66472
+        },
+        "reported_video_frames": {
+          "start": 66353,
+          "end": 66472
+        },
+        "accepted_video_frames": {
+          "start": 66353,
+          "end": 66472
+        },
+        "motion_interruption_reported": false,
+        "uniform_active_exercise_throughout_interval_confirmed": null,
+        "partial_selection_repetitions": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/w16_temporal_audit/v1/w16-row026_start_boundary.jpg",
+        "original_interior": "data/processed/w16_temporal_audit/v1/w16-row026_original_interior.jpg",
+        "end_boundary": "data/processed/w16_temporal_audit/v1/w16-row026_end_boundary.jpg",
+        "candidate_interior": "data/processed/w16_temporal_audit/v1/w16-row026_candidate_interior.jpg",
+        "round2_reviewed_video": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w16-row026.webm",
+        "round2_reviewed_poster": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w16-row026.jpg"
+      }
+    },
+    {
+      "id": "w16-row030",
+      "session": "w16",
+      "exercise": "jumping_jacks",
+      "source_csv_record": 30,
+      "original_frames": {
+        "start": 76070,
+        "end": 76109
+      },
+      "original_repetitions": 1,
+      "candidate_video_frames": null,
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "rejected_human",
+      "usable_for_pose": false,
+      "assessment": "needs_review",
+      "justification": "Não fez nada, pessoa parada",
+      "assistant_observation": "75980/75995 mostram abertura dos bra?os/pernas antes de 76070. Nas amostras entre 76070 e 76109 predominam postura ereta/movimento de m?os. Registro curto e alinhamento duvidoso; nenhum candidato de quatro segundos sugerido.",
+      "human_review": {
+        "reviewer": "User of this conversation; name not supplied",
+        "reviewed_at": "2026-11-16T13:23:21.780342+00:00",
+        "timestamp_basis": "Time this explicit decision was recorded, not the unknown video viewing time.",
+        "actual_viewing_time": null,
+        "reason": "Não fez nada, pessoa parada",
+        "outcome": "reprovado",
+        "notes_verbatim": "Não fez nada, pessoa parada",
+        "decision_source": "Explicit user summary in this conversation; source text and clip hashes preserved in round-2 report.",
+        "review_report": "docs/reports/stage4_1_human_review_round2_v1.json",
+        "scope": "Exact displayed partial interval only; no approval of full original series, global alignment, landmarks, or model accuracy.",
+        "reviewed_material_frames": {
+          "start": 76010,
+          "end": 76169
+        },
+        "reported_video_frames": {
+          "start": 76010,
+          "end": 76010
+        },
+        "accepted_video_frames": null,
+        "motion_interruption_reported": false,
+        "uniform_active_exercise_throughout_interval_confirmed": null,
+        "partial_selection_repetitions": null,
+        "rejected_single_frame_note": "The reported 76010-76010 is preserved only as part of the rejection feedback; it is not an approved one-frame selection. The displayed context was 76010-76169."
+      },
+      "evidence": {
+        "start_boundary": "data/processed/w16_temporal_audit/v1/w16-row030_start_boundary.jpg",
+        "original_interior": "data/processed/w16_temporal_audit/v1/w16-row030_original_interior.jpg",
+        "end_boundary": "data/processed/w16_temporal_audit/v1/w16-row030_end_boundary.jpg",
+        "round2_reviewed_video": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w16-row030.webm",
+        "round2_reviewed_poster": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w16-row030.jpg"
+      }
+    },
+    {
+      "id": "w16-row031",
+      "session": "w16",
+      "exercise": "jumping_jacks",
+      "source_csv_record": 31,
+      "original_frames": {
+        "start": 76490,
+        "end": 76838
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 76604,
+        "end": 76723
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "approved_human",
+      "usable_for_pose": true,
+      "assessment": "reliable_interior",
+      "justification": "Trecho parcial aprovado pelo usuário quanto à classe, execução e visibilidade suficiente; manter a seleção sem alvo de repetições.",
+      "assistant_observation": "76400/76415 mostram abertura antes de 76490; 76763 j? mostra postura ereta antes de 76838. Candidato central cont?m abertura/fechamento, mas n?o valida limites ou dez repeti??es.",
+      "human_review": {
+        "reviewer": "Usuário desta conversa (nome não informado)",
+        "reviewed_at": "2026-11-15T21:44:09.672577+00:00",
+        "timestamp_basis": "Time the user decision was recorded; exact viewing time was not supplied.",
+        "reason": "O usuário confirmou polichinelo e execução reconhecível, observando que as mãos saem momentaneamente do enquadramento quando elevadas.",
+        "decision_source": "Explicit user feedback in this conversation about the candidate clip.",
+        "scope": "Candidate partial clip only: exercise identity, execution and sufficient visibility.",
+        "visibility_note": "Mãos saem do enquadramento por um instante quando elevadas; usuário considerou o exercício reconhecível."
+      },
+      "evidence": {
+        "start_boundary": "data/processed/w16_temporal_audit/v1/w16-row031_start_boundary.jpg",
+        "original_interior": "data/processed/w16_temporal_audit/v1/w16-row031_original_interior.jpg",
+        "end_boundary": "data/processed/w16_temporal_audit/v1/w16-row031_end_boundary.jpg",
+        "candidate_interior": "data/processed/w16_temporal_audit/v1/w16-row031_candidate_interior.jpg",
+        "candidate_clip": "data/processed/w16_temporal_audit/v1/human_review_clips/w16-row031.mp4"
+      },
+      "pose_limitations": [
+        "hands_temporarily_out_of_frame"
+      ]
+    },
+    {
+      "id": "w16-row032",
+      "session": "w16",
+      "exercise": "jumping_jacks",
+      "source_csv_record": 32,
+      "original_frames": {
+        "start": 78177,
+        "end": 78527
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 78292,
+        "end": 78411
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "approved_human",
+      "usable_for_pose": true,
+      "assessment": "reliable_interior",
+      "justification": "O movimento está aí, mas as mãos ficam cortadas até o braço e a cabeça também é cortada quando pula",
+      "assistant_observation": "78087/78102 mostram abertura antes de 78177; 78452/78527 mostram postura ereta/movimento de m?os. Interior compat?vel; revis?o de fronteiras necess?ria.",
+      "human_review": {
+        "reviewer": "User of this conversation; name not supplied",
+        "reviewed_at": "2026-11-16T13:23:21.780342+00:00",
+        "timestamp_basis": "Time this explicit decision was recorded, not the unknown video viewing time.",
+        "actual_viewing_time": null,
+        "reason": "O movimento está aí, mas as mãos ficam cortadas até o braço e a cabeça também é cortada quando pula",
+        "outcome": "aprovado_com_ressalvas",
+        "notes_verbatim": "O movimento está aí, mas as mãos ficam cortadas até o braço e a cabeça também é cortada quando pula",
+        "decision_source": "Explicit user summary in this conversation; source text and clip hashes preserved in round-2 report.",
+        "review_report": "docs/reports/stage4_1_human_review_round2_v1.json",
+        "scope": "Exact displayed partial interval only; no approval of full original series, global alignment, landmarks, or model accuracy.",
+        "reviewed_material_frames": {
+          "start": 78292,
+          "end": 78411
+        },
+        "reported_video_frames": {
+          "start": 78292,
+          "end": 78411
+        },
+        "accepted_video_frames": {
+          "start": 78292,
+          "end": 78411
+        },
+        "motion_interruption_reported": false,
+        "uniform_active_exercise_throughout_interval_confirmed": null,
+        "partial_selection_repetitions": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/w16_temporal_audit/v1/w16-row032_start_boundary.jpg",
+        "original_interior": "data/processed/w16_temporal_audit/v1/w16-row032_original_interior.jpg",
+        "end_boundary": "data/processed/w16_temporal_audit/v1/w16-row032_end_boundary.jpg",
+        "candidate_interior": "data/processed/w16_temporal_audit/v1/w16-row032_candidate_interior.jpg",
+        "round2_reviewed_video": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w16-row032.webm",
+        "round2_reviewed_poster": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w16-row032.jpg"
+      }
+    },
+    {
+      "id": "w16-row033",
+      "session": "w16",
+      "exercise": "jumping_jacks",
+      "source_csv_record": 33,
+      "original_frames": {
+        "start": 80046,
+        "end": 80400
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 80163,
+        "end": 80282
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "approved_human",
+      "usable_for_pose": true,
+      "assessment": "reliable_interior",
+      "justification": "O movimento está aí, mas as mãos ficam cortadas até o braço e a cabeça também é cortada quando pula",
+      "assistant_observation": "79956/79971 mostram abertura antes de 80046; 80325/80400 mostram postura ereta/movimento de m?os. Interior compat?vel; revis?o de fronteiras necess?ria.",
+      "human_review": {
+        "reviewer": "User of this conversation; name not supplied",
+        "reviewed_at": "2026-11-16T13:23:21.780342+00:00",
+        "timestamp_basis": "Time this explicit decision was recorded, not the unknown video viewing time.",
+        "actual_viewing_time": null,
+        "reason": "O movimento está aí, mas as mãos ficam cortadas até o braço e a cabeça também é cortada quando pula",
+        "outcome": "aprovado_com_ressalvas",
+        "notes_verbatim": "O movimento está aí, mas as mãos ficam cortadas até o braço e a cabeça também é cortada quando pula",
+        "decision_source": "Explicit user summary in this conversation; source text and clip hashes preserved in round-2 report.",
+        "review_report": "docs/reports/stage4_1_human_review_round2_v1.json",
+        "scope": "Exact displayed partial interval only; no approval of full original series, global alignment, landmarks, or model accuracy.",
+        "reviewed_material_frames": {
+          "start": 80163,
+          "end": 80282
+        },
+        "reported_video_frames": {
+          "start": 80163,
+          "end": 80282
+        },
+        "accepted_video_frames": {
+          "start": 80163,
+          "end": 80282
+        },
+        "motion_interruption_reported": false,
+        "uniform_active_exercise_throughout_interval_confirmed": null,
+        "partial_selection_repetitions": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/w16_temporal_audit/v1/w16-row033_start_boundary.jpg",
+        "original_interior": "data/processed/w16_temporal_audit/v1/w16-row033_original_interior.jpg",
+        "end_boundary": "data/processed/w16_temporal_audit/v1/w16-row033_end_boundary.jpg",
+        "candidate_interior": "data/processed/w16_temporal_audit/v1/w16-row033_candidate_interior.jpg",
+        "round2_reviewed_video": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w16-row033.webm",
+        "round2_reviewed_poster": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w16-row033.jpg"
+      }
+    }
+  ],
+  "audit_observations": {
+    "observer": "assistant",
+    "method": "Visual inspection of all 20 boundary sheets and nine candidate sheets; sampled frames, not continuous manual labeling.",
+    "all_target_records_materialized": [
+      1,
+      2,
+      3,
+      24,
+      25,
+      26,
+      30,
+      31,
+      32,
+      33
+    ],
+    "global_offset": "not_established",
+    "time_scale": "not_established",
+    "interpretation": "Earlier exercise motion near late-session boundaries warrants testing drift/scale as well as boundary imprecision; no cause or universal correction established.",
+    "suggested_first_human_reviews": [],
+    "approval": "Three partial clips approved by the user; seven entries pending. Global mapping and complete-series counts remain unvalidated.",
+    "initial_human_reviews_completed": [
+      "w16-row001",
+      "w16-row024",
+      "w16-row031"
+    ]
+  },
+  "revision": {
+    "version": 2,
+    "parent_manifest": "docs/manifests/w16_selection_v1.json",
+    "parent_sha256": "728e0f9460a304a033da643b59eb30c5d5f975be8ec86e624911033ca6abafc6",
+    "recorded_at_utc": "2026-11-15T21:44:09.672577+00:00",
+    "reason": "Record the user decisions for row001, row024 and row031; retain all other entries pending."
+  }
+}

@@ -1,0 +1,51 @@
+w05-row002: aprovado | frames 3834–3953
+w05-row003: aprovado | frames 5352–5471
+w05-row023: aprovado | frames 47559–47678
+w05-row024: aprovado | frames 48683–48802
+w05-row029: aprovado | frames 57830–57919
+w05-row030: aprovado | frames 58997–59086
+w11-row002: aprovado | frames 6203–6322
+w11-row003: aprovado | frames 9017–9136
+w11-row023: aprovado | frames 52193–52312
+w11-row024: aprovado | frames 53585–53704
+w11-row029: aprovado_com_ressalvas | frames 62441–62560 | Uma pequena parte da mão sai do frame.
+w11-row030: aprovado_com_ressalvas | frames 64175–64294 | A mão sai do frame no polichinelo.
+w14-row002: aprovado | frames 3135–3254
+w14-row003: aprovado | frames 4854–4973
+w14-row020: aprovado | frames 34727–34846
+w14-row021: aprovado | frames 36003–36122
+w14-row029: aprovado | frames 47912–48031
+w14-row030: aprovado | frames 49008–49127
+w17-row002: aprovado | frames 4174–4293
+w17-row003: aprovado | frames 5550–5669
+w17-row004: aprovado | frames 6846–6965
+w17-row026: aprovado | frames 48230–48349
+w17-row027: aprovado | frames 49556–49675
+w17-row031: reprovado | frames 61264–61353 | Faz 1 movimento até 1s e depois para por algum problema que ocorreu.
+w17-row033: aprovado | frames 65379–65498
+w17-row034: aprovado_com_ressalvas | frames 66404–66523 | Nos 3 segundos ele para, mas o video acaba antes desse movimento ser muito problematico.
+w18-row002: aprovado | frames 3886–4005
+w18-row003: aprovado | frames 7975–8094
+w18-row023: aprovado | frames 97215–97334
+w18-row024: aprovado | frames 102363–102482
+w18-row028: aprovado_com_ressalvas | frames 116951–117152 | Dos 0 aos 5 segundos ela está fazaendo o polichinelo, depois para.
+w18-row029: reprovado | frames 118727–118846 | Faz um polichinelo e para de vez.
+w18-row030: reprovado | frames 121392–121511 | FAz 1 polichinelo e para
+w19-row002: aprovado | frames 2652–2771
+w19-row003: aprovado | frames 4046–4165
+w19-row023: aprovado | frames 45381–45500
+w19-row024: aprovado | frames 48334–48453
+w19-row025: aprovado | frames 49466–49585
+w20-row002: aprovado | frames 4363–4482
+w20-row003: aprovado | frames 6964–7083
+w20-row020: aprovado | frames 70049–70168
+w20-row021: aprovado | frames 73056–73175
+w20-row026: aprovado | frames 92100–92219
+w20-row027: aprovado | frames 94624–94743
+w16-row002: aprovado | frames 6042–6161 | Testa sendo cortada no inicio, mas o movimento em si está todo sendo visualizado
+w16-row003: aprovado | frames 7622–7741 | Testa sendo cortada no inicio, mas o movimento em si está todo sendo visualizado
+w16-row025: aprovado | frames 63719–63838
+w16-row026: aprovado | frames 66353–66472
+w16-row030: reprovado | frames 76010–76010 | Não fez nada, pessoa parada
+w16-row032: aprovado_com_ressalvas | frames 78292–78411 | O movimento está aí, mas as mãos ficam cortadas até o braço e a cabeça também é cortada quando pula
+w16-row033: aprovado_com_ressalvas | frames 80163–80282 | O movimento está aí, mas as mãos ficam cortadas até o braço e a cabeça também é cortada quando pula

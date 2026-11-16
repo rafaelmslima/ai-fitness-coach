@@ -1,0 +1,50 @@
+{
+  "origin": "explicit_user_feedback_in_this_conversation",
+  "original_feedback": [
+    {"reported_id": "w05-row028", "text": "Aprovado, possivel ver tudo."},
+    {"reported_id": "w05-row029", "text": "Aprovado"},
+    {"reported_id": "w05-row030", "text": "Aprovado"},
+    {"reported_id": "w16-row032", "text": "Aprovado com ressalva, cabeça cortada e mãos cortadas"},
+    {"reported_id": "w16-row033", "text": "Mesma coisa do 032."},
+    {"reported_id": "w17-row025", "text": "Cotovelo direito dele e braço direito dele ficam com as bolas amarelas na execução"},
+    {"reported_id": "w17-row026", "text": "Mesma coisa, quando está abaixado fica amarelo"},
+    {"reported_id": "w17-row027", "text": "Mesma coisa, mas qualidade melhor"},
+    {"reported_id": "w17-row034", "text": "Aprovado"},
+    {"reported_id": "w18-row023", "text": "Aprovado"},
+    {"reported_id": "w18-row038", "text": "Aprovado"},
+    {"reported_id": "w20-row025", "text": "Aprovado com ressalva, ele para de fazer o movimento aos 2 segundos"},
+    {"reported_id": "w20-row026", "text": "Aprovado com ressalva, ele para de fazer o movimento aos 3 segundos (o mapeamento dos membros está correto)"},
+    {"reported_id": "w20-row027", "text": "Parece certo, mas vejo que o esqueleto fica 'piscando'/'trocando de posição', mas pode ser só um erro no video mesmo."}
+  ],
+  "explicit_clarifications": [
+    {"subject": "w18-row038", "question": "Confirma que a aprovação se refere a w18-row028?", "answer": "Sim, era w18-row028", "resolved_id": "w18-row028"},
+    {"subjects": ["w17-row025", "w17-row026", "w17-row027"], "question": "Como deseja registrar esses três overlays?", "answer": "Aprovados com ressalvas", "status": "aprovado_com_ressalvas"},
+    {"subject": "w20-row027", "question": "Qual status deseja registrar?", "answer": "Aprovado com ressalvas", "status": "aprovado_com_ressalvas"}
+  ],
+  "resolved_decisions": [
+    {"segment_id": "w05-row028", "status": "aprovado", "reason": "Usuário aprovou o overlay e informou que é possível ver tudo."},
+    {"segment_id": "w05-row029", "status": "aprovado", "reason": "Usuário aprovou o overlay."},
+    {"segment_id": "w05-row030", "status": "aprovado", "reason": "Usuário aprovou o overlay."},
+    {"segment_id": "w16-row032", "status": "aprovado_com_ressalvas", "reason": "Cabeça e mãos cortadas, conforme revisão informada pelo usuário."},
+    {"segment_id": "w16-row033", "status": "aprovado_com_ressalvas", "reason": "Mesmas ressalvas de cabeça e mãos cortadas de w16-row032, conforme referência explícita do usuário."},
+    {"segment_id": "w17-row025", "status": "aprovado_com_ressalvas", "reason": "Usuário observou pontos amarelos no cotovelo/braço direito durante a execução e confirmou aprovação com ressalvas."},
+    {"segment_id": "w17-row026", "status": "aprovado_com_ressalvas", "reason": "Usuário observou pontos amarelos quando o braço está abaixado e confirmou aprovação com ressalvas."},
+    {"segment_id": "w17-row027", "status": "aprovado_com_ressalvas", "reason": "Usuário relatou a mesma limitação dos dois clipes anteriores, com qualidade melhor, e confirmou aprovação com ressalvas."},
+    {"segment_id": "w17-row034", "status": "aprovado", "reason": "Usuário aprovou o overlay; a pausa relatada na revisão anterior continua preservada separadamente."},
+    {"segment_id": "w18-row023", "status": "aprovado", "reason": "Usuário aprovou o overlay."},
+    {"segment_id": "w18-row028", "status": "aprovado", "reason": "Usuário aprovou o overlay e confirmou a correção do ID digitado w18-row038 para w18-row028; a ressalva temporal anterior permanece."},
+    {"segment_id": "w20-row025", "status": "aprovado_com_ressalvas", "reason": "Usuário aprovou com ressalva e relatou parada aproximadamente aos dois segundos, sem informar frames exatos de transição.", "motion_interruption_reported": true, "reported_stop_seconds": 2},
+    {"segment_id": "w20-row026", "status": "aprovado_com_ressalvas", "reason": "Usuário confirmou que o mapeamento dos membros está correto e relatou parada aproximadamente aos três segundos, sem informar frames exatos de transição.", "motion_interruption_reported": true, "reported_stop_seconds": 3},
+    {"segment_id": "w20-row027", "status": "aprovado_com_ressalvas", "reason": "Usuário confirmou aprovação com ressalvas após relatar esqueleto piscando/trocando de posição; a causa não foi estabelecida.", "tracking_instability_reported": true}
+  ],
+  "scope": {
+    "qualitative_overlay_review_only": true,
+    "new_overlays_reviewed": 14,
+    "extends_to_other_52_new_overlays": false,
+    "numerical_landmark_precision_validated": false,
+    "full_quality_policy_approved": false,
+    "pure_class_label_for_every_window_confirmed": false,
+    "classifier_performance_validated": false,
+    "exact_pause_boundaries_provided": false
+  }
+}

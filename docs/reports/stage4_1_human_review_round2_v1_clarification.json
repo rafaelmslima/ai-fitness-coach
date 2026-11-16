@@ -1,0 +1,10 @@
+{
+  "origin": "explicit_user_reply_to_clarification_in_this_conversation",
+  "segment_id": "w18-row028",
+  "question": "Em w18-row028, os frames 116951–117152 correspondem a 6,73 segundos, mas sua observação diz que a execução ocorre até cerca de 5 segundos. Quer manter o intervalo informado com a pausa incluída ou deixar o final pendente de confirmação? Vou preservar sua aprovação visual e registrar essa diferença separadamente.",
+  "user_answer": "Manter os frames informados com ressalva",
+  "confirmed_video_frames": {"start": 116951, "end": 117152},
+  "decision": "aprovado_com_ressalvas",
+  "automatic_trimming_authorized": false,
+  "meaning": "Manter o intervalo explícito de 202 frames, inclusive a pausa relatada, com ressalva temporal. Não converter automaticamente a referência aproximada a cinco segundos em outro índice final."
+}

@@ -1,0 +1,1496 @@
+{
+  "schema_version": 1,
+  "report_type": "user_reported_visual_review_round2",
+  "recorded_at_utc": "2026-11-16T13:23:21.780342+00:00",
+  "recorded_at_local": "2026-11-16T10:23:21.780342-03:00",
+  "timezone": "America/Fortaleza",
+  "actual_viewing_time": null,
+  "timestamp_basis": "Recording time only; exact viewing time not supplied.",
+  "decision_origin": "Explicit user feedback and explicit follow-up confirmation in this conversation.",
+  "source_response": {
+    "path": "data/processed/training_preparation/stage4_1/human_review_round2_v1/user_response.json",
+    "sha256": "53b44d979ed9c301a3c44b91e86b0294b7883d2da63bdcdf061cac84da239396"
+  },
+  "source_queue": {
+    "path": "data/processed/training_preparation/stage4_1/review_round2_v1/queue_manifest.json",
+    "sha256": "1bc083cc3a14439131d7a1f952e51d14643b5ad72d4725688531d1c6f5020f75"
+  },
+  "confirmation": {
+    "path": "docs/reports/stage4_1_human_review_round2_v1_clarification.json",
+    "sha256": "66e4f09e9c3b8a01fbdb77bc016beaa2b677091da0fcefc6ebaf25618e916297",
+    "content": {
+      "origin": "explicit_user_reply_to_clarification_in_this_conversation",
+      "segment_id": "w18-row028",
+      "question": "Em w18-row028, os frames 116951–117152 correspondem a 6,73 segundos, mas sua observação diz que a execução ocorre até cerca de 5 segundos. Quer manter o intervalo informado com a pausa incluída ou deixar o final pendente de confirmação? Vou preservar sua aprovação visual e registrar essa diferença separadamente.",
+      "user_answer": "Manter os frames informados com ressalva",
+      "confirmed_video_frames": {
+        "start": 116951,
+        "end": 117152
+      },
+      "decision": "aprovado_com_ressalvas",
+      "automatic_trimming_authorized": false,
+      "meaning": "Manter o intervalo explícito de 202 frames, inclusive a pausa relatada, com ressalva temporal. Não converter automaticamente a referência aproximada a cinco segundos em outro índice final."
+    }
+  },
+  "scope": {
+    "qualitative_clip_review_only": true,
+    "original_series_boundaries_approved": false,
+    "global_time_mapping_calibrated": false,
+    "numerical_landmark_accuracy_validated": false,
+    "biomechanical_precision_certified": false,
+    "classifier_performance_validated": false,
+    "new_pose_or_feature_extraction": false,
+    "partial_segments_are_complete_series": false
+  },
+  "decisions": [
+    {
+      "segment_id": "w05-row002",
+      "session": "w05",
+      "participant_id": 2,
+      "exercise": "squats",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 3834,
+        "end": 3953
+      },
+      "accepted_video_frames": {
+        "start": 3834,
+        "end": 3953
+      },
+      "reviewed_material_frames": {
+        "start": 3834,
+        "end": 3953
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w05-row002.webm",
+      "clip_sha256": "8f16db600d4f114d2bac169b89c375023e67522b618a16583ba17eca64e29545",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w05-row003",
+      "session": "w05",
+      "participant_id": 2,
+      "exercise": "squats",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 5352,
+        "end": 5471
+      },
+      "accepted_video_frames": {
+        "start": 5352,
+        "end": 5471
+      },
+      "reviewed_material_frames": {
+        "start": 5352,
+        "end": 5471
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w05-row003.webm",
+      "clip_sha256": "032a977e8e986203113ad6d082e9bbe03e4d396b908f7e0d69e5019ccba49bfc",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w05-row023",
+      "session": "w05",
+      "participant_id": 2,
+      "exercise": "bicep_curls",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 47559,
+        "end": 47678
+      },
+      "accepted_video_frames": {
+        "start": 47559,
+        "end": 47678
+      },
+      "reviewed_material_frames": {
+        "start": 47559,
+        "end": 47678
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w05-row023.webm",
+      "clip_sha256": "fed15ccce3fdba71782ab0d911790af29782f56449588672fe1744b8040bd2f5",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w05-row024",
+      "session": "w05",
+      "participant_id": 2,
+      "exercise": "bicep_curls",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 48683,
+        "end": 48802
+      },
+      "accepted_video_frames": {
+        "start": 48683,
+        "end": 48802
+      },
+      "reviewed_material_frames": {
+        "start": 48683,
+        "end": 48802
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w05-row024.webm",
+      "clip_sha256": "883afd75b0a0535bc789ef8b2d601752ee3dbca00eb2b0378359ba7ca34e2d81",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w05-row029",
+      "session": "w05",
+      "participant_id": 2,
+      "exercise": "jumping_jacks",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 57830,
+        "end": 57919
+      },
+      "accepted_video_frames": {
+        "start": 57830,
+        "end": 57919
+      },
+      "reviewed_material_frames": {
+        "start": 57830,
+        "end": 57919
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w05-row029.webm",
+      "clip_sha256": "cf58db4afcc9b6436039a8c3ebd34591b142342f6df4554a928649c214df00fe",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w05-row030",
+      "session": "w05",
+      "participant_id": 2,
+      "exercise": "jumping_jacks",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 58997,
+        "end": 59086
+      },
+      "accepted_video_frames": {
+        "start": 58997,
+        "end": 59086
+      },
+      "reviewed_material_frames": {
+        "start": 58997,
+        "end": 59086
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w05-row030.webm",
+      "clip_sha256": "adc9450a19b00dd543e8c451e6a60dbfc01b20230411a4214fab85326cdc8961",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w11-row002",
+      "session": "w11",
+      "participant_id": 1,
+      "exercise": "squats",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 6203,
+        "end": 6322
+      },
+      "accepted_video_frames": {
+        "start": 6203,
+        "end": 6322
+      },
+      "reviewed_material_frames": {
+        "start": 6203,
+        "end": 6322
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w11-row002.webm",
+      "clip_sha256": "63c89fd70d5bc4bd17194ec6a8af5c9233ee76db2f1a781578c8d1b65cc5e2f0",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w11-row003",
+      "session": "w11",
+      "participant_id": 1,
+      "exercise": "squats",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 9017,
+        "end": 9136
+      },
+      "accepted_video_frames": {
+        "start": 9017,
+        "end": 9136
+      },
+      "reviewed_material_frames": {
+        "start": 9017,
+        "end": 9136
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w11-row003.webm",
+      "clip_sha256": "923e5db7b2b724c4c3e942dbfb988f09aa3a6b84d4ee6a8fa07adb382ae24524",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w11-row023",
+      "session": "w11",
+      "participant_id": 1,
+      "exercise": "bicep_curls",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 52193,
+        "end": 52312
+      },
+      "accepted_video_frames": {
+        "start": 52193,
+        "end": 52312
+      },
+      "reviewed_material_frames": {
+        "start": 52193,
+        "end": 52312
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w11-row023.webm",
+      "clip_sha256": "7eee1f035e09fedbd43fa6e8a95c3b0ac74e21710eb4ed2f6f8b01ae1728bf95",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w11-row024",
+      "session": "w11",
+      "participant_id": 1,
+      "exercise": "bicep_curls",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 53585,
+        "end": 53704
+      },
+      "accepted_video_frames": {
+        "start": 53585,
+        "end": 53704
+      },
+      "reviewed_material_frames": {
+        "start": 53585,
+        "end": 53704
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w11-row024.webm",
+      "clip_sha256": "efedbf9e3eb385537a7c25d12be04aea76d6c5d27f0b21cc1fce5ef4936ab320",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w11-row029",
+      "session": "w11",
+      "participant_id": 1,
+      "exercise": "jumping_jacks",
+      "user_status": "aprovado_com_ressalvas",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 62441,
+        "end": 62560
+      },
+      "accepted_video_frames": {
+        "start": 62441,
+        "end": 62560
+      },
+      "reviewed_material_frames": {
+        "start": 62441,
+        "end": 62560
+      },
+      "notes_verbatim": "Uma pequena parte da mão sai do frame.",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w11-row029.webm",
+      "clip_sha256": "65485a0c1592fded79808a4a22105146abbb1d2d3bb031b054d0a8894ae90aa9",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w11-row030",
+      "session": "w11",
+      "participant_id": 1,
+      "exercise": "jumping_jacks",
+      "user_status": "aprovado_com_ressalvas",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 64175,
+        "end": 64294
+      },
+      "accepted_video_frames": {
+        "start": 64175,
+        "end": 64294
+      },
+      "reviewed_material_frames": {
+        "start": 64175,
+        "end": 64294
+      },
+      "notes_verbatim": "A mão sai do frame no polichinelo.",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w11-row030.webm",
+      "clip_sha256": "a5b9de26ceb57611bb45d5d3edbd3b9abf035b472528c60a6549aa7782f11577",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w14-row002",
+      "session": "w14",
+      "participant_id": 0,
+      "exercise": "squats",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 3135,
+        "end": 3254
+      },
+      "accepted_video_frames": {
+        "start": 3135,
+        "end": 3254
+      },
+      "reviewed_material_frames": {
+        "start": 3135,
+        "end": 3254
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w14-row002.webm",
+      "clip_sha256": "018ea7e6d06ba9096ce46347b2b807ed3656f30a8fc69e6dbd2e8c388811cb18",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w14-row003",
+      "session": "w14",
+      "participant_id": 0,
+      "exercise": "squats",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 4854,
+        "end": 4973
+      },
+      "accepted_video_frames": {
+        "start": 4854,
+        "end": 4973
+      },
+      "reviewed_material_frames": {
+        "start": 4854,
+        "end": 4973
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w14-row003.webm",
+      "clip_sha256": "47db54f9c0ee3f812974949c956964050e6bacd882ab4e37db02357a6fca3ffc",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w14-row020",
+      "session": "w14",
+      "participant_id": 0,
+      "exercise": "bicep_curls",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 34727,
+        "end": 34846
+      },
+      "accepted_video_frames": {
+        "start": 34727,
+        "end": 34846
+      },
+      "reviewed_material_frames": {
+        "start": 34727,
+        "end": 34846
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w14-row020.webm",
+      "clip_sha256": "e581b94e9b56af5adb93ee1470f0e4eeaa325cd33c7139305254b2f8c80c7e95",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w14-row021",
+      "session": "w14",
+      "participant_id": 0,
+      "exercise": "bicep_curls",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 36003,
+        "end": 36122
+      },
+      "accepted_video_frames": {
+        "start": 36003,
+        "end": 36122
+      },
+      "reviewed_material_frames": {
+        "start": 36003,
+        "end": 36122
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w14-row021.webm",
+      "clip_sha256": "7f877216a135a106a627b28cc2bbc28f8c4fd4da144d1734569176175ed24045",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w14-row029",
+      "session": "w14",
+      "participant_id": 0,
+      "exercise": "jumping_jacks",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 47912,
+        "end": 48031
+      },
+      "accepted_video_frames": {
+        "start": 47912,
+        "end": 48031
+      },
+      "reviewed_material_frames": {
+        "start": 47912,
+        "end": 48031
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w14-row029.webm",
+      "clip_sha256": "67459381727097e3a641984a73cf64079775ab0f1669869016f8227395f77115",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w14-row030",
+      "session": "w14",
+      "participant_id": 0,
+      "exercise": "jumping_jacks",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 49008,
+        "end": 49127
+      },
+      "accepted_video_frames": {
+        "start": 49008,
+        "end": 49127
+      },
+      "reviewed_material_frames": {
+        "start": 49008,
+        "end": 49127
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w14-row030.webm",
+      "clip_sha256": "459d28714b7d69758d28aa607b0c24c068163c6190f06d323fe1070c99914e09",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w17-row002",
+      "session": "w17",
+      "participant_id": 6,
+      "exercise": "squats",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 4174,
+        "end": 4293
+      },
+      "accepted_video_frames": {
+        "start": 4174,
+        "end": 4293
+      },
+      "reviewed_material_frames": {
+        "start": 4174,
+        "end": 4293
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w17-row002.webm",
+      "clip_sha256": "19cafb17e3ff655addc170a3afa096051fb67187f689a6c91531f89c40424ebc",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w17-row003",
+      "session": "w17",
+      "participant_id": 6,
+      "exercise": "squats",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 5550,
+        "end": 5669
+      },
+      "accepted_video_frames": {
+        "start": 5550,
+        "end": 5669
+      },
+      "reviewed_material_frames": {
+        "start": 5550,
+        "end": 5669
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w17-row003.webm",
+      "clip_sha256": "dcb448c01870ae8ce5d8a613f0a004b089aa504051e9c743ffb4f4a79008ce72",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w17-row004",
+      "session": "w17",
+      "participant_id": 6,
+      "exercise": "squats",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 6846,
+        "end": 6965
+      },
+      "accepted_video_frames": {
+        "start": 6846,
+        "end": 6965
+      },
+      "reviewed_material_frames": {
+        "start": 6846,
+        "end": 6965
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w17-row004.webm",
+      "clip_sha256": "c3d1b212c078374ebdc1d2e046b1ba985552ff31c96eae471b7f91519d121ed2",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w17-row026",
+      "session": "w17",
+      "participant_id": 6,
+      "exercise": "bicep_curls",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 48230,
+        "end": 48349
+      },
+      "accepted_video_frames": {
+        "start": 48230,
+        "end": 48349
+      },
+      "reviewed_material_frames": {
+        "start": 48230,
+        "end": 48349
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w17-row026.webm",
+      "clip_sha256": "edcbac47998cb9e38e7e57492e4804cc725d305d5a4a4c3e6fe3dec721b30960",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w17-row027",
+      "session": "w17",
+      "participant_id": 6,
+      "exercise": "bicep_curls",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 49556,
+        "end": 49675
+      },
+      "accepted_video_frames": {
+        "start": 49556,
+        "end": 49675
+      },
+      "reviewed_material_frames": {
+        "start": 49556,
+        "end": 49675
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w17-row027.webm",
+      "clip_sha256": "33c44f6c1bccbe9a10c9b5de271bd76d5c9ca3c33839e4674a8d09591e4da2a7",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w17-row031",
+      "session": "w17",
+      "participant_id": 6,
+      "exercise": "jumping_jacks",
+      "user_status": "reprovado",
+      "manifest_status": "rejected_human",
+      "reported_video_frames": {
+        "start": 61264,
+        "end": 61353
+      },
+      "accepted_video_frames": null,
+      "reviewed_material_frames": {
+        "start": 61264,
+        "end": 61353
+      },
+      "notes_verbatim": "Faz 1 movimento até 1s e depois para por algum problema que ocorreu.",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w17-row031.webm",
+      "clip_sha256": "7e9a1ece6df8b98e884702a0ee0ec52191ba7cf74bbba0702e8b1f705ebe3ad0",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w17-row033",
+      "session": "w17",
+      "participant_id": 6,
+      "exercise": "jumping_jacks",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 65379,
+        "end": 65498
+      },
+      "accepted_video_frames": {
+        "start": 65379,
+        "end": 65498
+      },
+      "reviewed_material_frames": {
+        "start": 65379,
+        "end": 65498
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w17-row033.webm",
+      "clip_sha256": "4f9875144fe61cf9bb7a78ebdf3458fe6887f2b4ed7f657d2ecfa00dd398b11a",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w17-row034",
+      "session": "w17",
+      "participant_id": 6,
+      "exercise": "jumping_jacks",
+      "user_status": "aprovado_com_ressalvas",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 66404,
+        "end": 66523
+      },
+      "accepted_video_frames": {
+        "start": 66404,
+        "end": 66523
+      },
+      "reviewed_material_frames": {
+        "start": 66404,
+        "end": 66523
+      },
+      "notes_verbatim": "Nos 3 segundos ele para, mas o video acaba antes desse movimento ser muito problematico.",
+      "motion_interruption_reported": true,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w17-row034.webm",
+      "clip_sha256": "20cb37cb46c5caa1037eaf3f202cec50b7af38ee669af95edd3bbe22162306ad",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w18-row002",
+      "session": "w18",
+      "participant_id": 7,
+      "exercise": "squats",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 3886,
+        "end": 4005
+      },
+      "accepted_video_frames": {
+        "start": 3886,
+        "end": 4005
+      },
+      "reviewed_material_frames": {
+        "start": 3886,
+        "end": 4005
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w18-row002.webm",
+      "clip_sha256": "f159476a726772c5cca535e7a6de67a5ce26e4a04eae467a17ec736dbee8d0cf",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w18-row003",
+      "session": "w18",
+      "participant_id": 7,
+      "exercise": "squats",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 7975,
+        "end": 8094
+      },
+      "accepted_video_frames": {
+        "start": 7975,
+        "end": 8094
+      },
+      "reviewed_material_frames": {
+        "start": 7975,
+        "end": 8094
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w18-row003.webm",
+      "clip_sha256": "f54a4f8fdc26661f0af47e55472a3617c727c825ef94a0c799d2230c4a1206b1",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w18-row023",
+      "session": "w18",
+      "participant_id": 7,
+      "exercise": "bicep_curls",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 97215,
+        "end": 97334
+      },
+      "accepted_video_frames": {
+        "start": 97215,
+        "end": 97334
+      },
+      "reviewed_material_frames": {
+        "start": 97215,
+        "end": 97334
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w18-row023.webm",
+      "clip_sha256": "ab7a8b1e35e7eca64e3e2c04f3d97133f0700f305db8c19ccf6917e90e471c16",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w18-row024",
+      "session": "w18",
+      "participant_id": 7,
+      "exercise": "bicep_curls",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 102363,
+        "end": 102482
+      },
+      "accepted_video_frames": {
+        "start": 102363,
+        "end": 102482
+      },
+      "reviewed_material_frames": {
+        "start": 102363,
+        "end": 102482
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w18-row024.webm",
+      "clip_sha256": "8e43a6d35b74db881ca8bd420bc573a90ff280221e25d94506e050482d3b41e3",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w18-row028",
+      "session": "w18",
+      "participant_id": 7,
+      "exercise": "jumping_jacks",
+      "user_status": "aprovado_com_ressalvas",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 116951,
+        "end": 117152
+      },
+      "accepted_video_frames": {
+        "start": 116951,
+        "end": 117152
+      },
+      "reviewed_material_frames": {
+        "start": 116951,
+        "end": 117394
+      },
+      "notes_verbatim": "Dos 0 aos 5 segundos ela está fazaendo o polichinelo, depois para.",
+      "motion_interruption_reported": true,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w18-row028.webm",
+      "clip_sha256": "f0757de8461fe06199a9ab4efa308121698122a338a744de83fd4eb2efcc7686",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w18-row029",
+      "session": "w18",
+      "participant_id": 7,
+      "exercise": "jumping_jacks",
+      "user_status": "reprovado",
+      "manifest_status": "rejected_human",
+      "reported_video_frames": {
+        "start": 118727,
+        "end": 118846
+      },
+      "accepted_video_frames": null,
+      "reviewed_material_frames": {
+        "start": 118727,
+        "end": 118846
+      },
+      "notes_verbatim": "Faz um polichinelo e para de vez.",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w18-row029.webm",
+      "clip_sha256": "767a112633a6e4c2204e95aba275890be3ef80c3afd51a8d27183cc7a1d711c2",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w18-row030",
+      "session": "w18",
+      "participant_id": 7,
+      "exercise": "jumping_jacks",
+      "user_status": "reprovado",
+      "manifest_status": "rejected_human",
+      "reported_video_frames": {
+        "start": 121392,
+        "end": 121511
+      },
+      "accepted_video_frames": null,
+      "reviewed_material_frames": {
+        "start": 121392,
+        "end": 121511
+      },
+      "notes_verbatim": "FAz 1 polichinelo e para",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w18-row030.webm",
+      "clip_sha256": "bb98b2c51d84c0bc213f91f9ee767a9036dee87a3c3336b5b690a33087d421ff",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w19-row002",
+      "session": "w19",
+      "participant_id": 8,
+      "exercise": "squats",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 2652,
+        "end": 2771
+      },
+      "accepted_video_frames": {
+        "start": 2652,
+        "end": 2771
+      },
+      "reviewed_material_frames": {
+        "start": 2652,
+        "end": 2771
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w19-row002.webm",
+      "clip_sha256": "f5cf933556b3252934a0e5e2aec9a326c2bce9031a7d2ece7bc9da60fd91c9e2",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w19-row003",
+      "session": "w19",
+      "participant_id": 8,
+      "exercise": "squats",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 4046,
+        "end": 4165
+      },
+      "accepted_video_frames": {
+        "start": 4046,
+        "end": 4165
+      },
+      "reviewed_material_frames": {
+        "start": 4046,
+        "end": 4165
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w19-row003.webm",
+      "clip_sha256": "2fd70c5fbb382026d4032e1e78761c2b81caa165e3f0526853930f135e43ee62",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w19-row023",
+      "session": "w19",
+      "participant_id": 8,
+      "exercise": "bicep_curls",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 45381,
+        "end": 45500
+      },
+      "accepted_video_frames": {
+        "start": 45381,
+        "end": 45500
+      },
+      "reviewed_material_frames": {
+        "start": 45381,
+        "end": 45500
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w19-row023.webm",
+      "clip_sha256": "afae2a746190fe44f950bb18d679e64537d4d0a5bb1c474804cd3e3c0e16c9c4",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w19-row024",
+      "session": "w19",
+      "participant_id": 8,
+      "exercise": "bicep_curls",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 48334,
+        "end": 48453
+      },
+      "accepted_video_frames": {
+        "start": 48334,
+        "end": 48453
+      },
+      "reviewed_material_frames": {
+        "start": 48334,
+        "end": 48453
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w19-row024.webm",
+      "clip_sha256": "0f958be9e17b542ef37a8a88e2c8097a5ea102e95ea72d86e12dc8a036d68b98",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w19-row025",
+      "session": "w19",
+      "participant_id": 8,
+      "exercise": "bicep_curls",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 49466,
+        "end": 49585
+      },
+      "accepted_video_frames": {
+        "start": 49466,
+        "end": 49585
+      },
+      "reviewed_material_frames": {
+        "start": 49466,
+        "end": 49585
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w19-row025.webm",
+      "clip_sha256": "3d077691cadff54078ef5aa303bb48732f6fa86a320f05268077ee7d6cb0aae2",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w20-row002",
+      "session": "w20",
+      "participant_id": 9,
+      "exercise": "squats",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 4363,
+        "end": 4482
+      },
+      "accepted_video_frames": {
+        "start": 4363,
+        "end": 4482
+      },
+      "reviewed_material_frames": {
+        "start": 4363,
+        "end": 4482
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w20-row002.webm",
+      "clip_sha256": "14910aa31c3b49074cf5eb443b590a59b8d81f57384225749d1803c708a033e0",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w20-row003",
+      "session": "w20",
+      "participant_id": 9,
+      "exercise": "squats",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 6964,
+        "end": 7083
+      },
+      "accepted_video_frames": {
+        "start": 6964,
+        "end": 7083
+      },
+      "reviewed_material_frames": {
+        "start": 6964,
+        "end": 7083
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w20-row003.webm",
+      "clip_sha256": "6781002b577be7eb3727f9bab8ff485913340ba3f82f2e9ed4521ffc9b8630ac",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w20-row020",
+      "session": "w20",
+      "participant_id": 9,
+      "exercise": "bicep_curls",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 70049,
+        "end": 70168
+      },
+      "accepted_video_frames": {
+        "start": 70049,
+        "end": 70168
+      },
+      "reviewed_material_frames": {
+        "start": 70049,
+        "end": 70168
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w20-row020.webm",
+      "clip_sha256": "6f0f2c49c07d43918c6a7017f2895f82310fddd372ea469aa57390a7b3d81627",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w20-row021",
+      "session": "w20",
+      "participant_id": 9,
+      "exercise": "bicep_curls",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 73056,
+        "end": 73175
+      },
+      "accepted_video_frames": {
+        "start": 73056,
+        "end": 73175
+      },
+      "reviewed_material_frames": {
+        "start": 73056,
+        "end": 73175
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w20-row021.webm",
+      "clip_sha256": "5ad7067ea1e7be1050e46425aa0be0e1ea0f7e62da41c1e6151959ce0ad178ce",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w20-row026",
+      "session": "w20",
+      "participant_id": 9,
+      "exercise": "jumping_jacks",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 92100,
+        "end": 92219
+      },
+      "accepted_video_frames": {
+        "start": 92100,
+        "end": 92219
+      },
+      "reviewed_material_frames": {
+        "start": 92100,
+        "end": 92219
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w20-row026.webm",
+      "clip_sha256": "a80f1a98a439f9abe0ef2388a06bd5e68651f780d4718516bdab1e745779762c",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w20-row027",
+      "session": "w20",
+      "participant_id": 9,
+      "exercise": "jumping_jacks",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 94624,
+        "end": 94743
+      },
+      "accepted_video_frames": {
+        "start": 94624,
+        "end": 94743
+      },
+      "reviewed_material_frames": {
+        "start": 94624,
+        "end": 94743
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w20-row027.webm",
+      "clip_sha256": "c5747acb33e073f93e156bc1b9933f0c098b6de68b740febc2d6132e753901b8",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w16-row002",
+      "session": "w16",
+      "participant_id": 5,
+      "exercise": "squats",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 6042,
+        "end": 6161
+      },
+      "accepted_video_frames": {
+        "start": 6042,
+        "end": 6161
+      },
+      "reviewed_material_frames": {
+        "start": 6042,
+        "end": 6161
+      },
+      "notes_verbatim": "Testa sendo cortada no inicio, mas o movimento em si está todo sendo visualizado",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w16-row002.webm",
+      "clip_sha256": "57ca90f5d644d2ff8e69d45a47785f5b2f16f8ccdeef882760c7875f984d48ee",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w16-row003",
+      "session": "w16",
+      "participant_id": 5,
+      "exercise": "squats",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 7622,
+        "end": 7741
+      },
+      "accepted_video_frames": {
+        "start": 7622,
+        "end": 7741
+      },
+      "reviewed_material_frames": {
+        "start": 7622,
+        "end": 7741
+      },
+      "notes_verbatim": "Testa sendo cortada no inicio, mas o movimento em si está todo sendo visualizado",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w16-row003.webm",
+      "clip_sha256": "811514b48eb6bea4df01c69061cd3ee872dd7ea6e9878c989d87b229b8d4a223",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w16-row025",
+      "session": "w16",
+      "participant_id": 5,
+      "exercise": "bicep_curls",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 63719,
+        "end": 63838
+      },
+      "accepted_video_frames": {
+        "start": 63719,
+        "end": 63838
+      },
+      "reviewed_material_frames": {
+        "start": 63719,
+        "end": 63838
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w16-row025.webm",
+      "clip_sha256": "efdac0b479f7fc73d58724f51396dedab584b31ad54a6174fcf7e13fdf107485",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w16-row026",
+      "session": "w16",
+      "participant_id": 5,
+      "exercise": "bicep_curls",
+      "user_status": "aprovado",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 66353,
+        "end": 66472
+      },
+      "accepted_video_frames": {
+        "start": 66353,
+        "end": 66472
+      },
+      "reviewed_material_frames": {
+        "start": 66353,
+        "end": 66472
+      },
+      "notes_verbatim": "",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w16-row026.webm",
+      "clip_sha256": "47539f17fcc231f1850b4c712933460ec5719565321dc8c340f713056fece09d",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w16-row030",
+      "session": "w16",
+      "participant_id": 5,
+      "exercise": "jumping_jacks",
+      "user_status": "reprovado",
+      "manifest_status": "rejected_human",
+      "reported_video_frames": {
+        "start": 76010,
+        "end": 76010
+      },
+      "accepted_video_frames": null,
+      "reviewed_material_frames": {
+        "start": 76010,
+        "end": 76169
+      },
+      "notes_verbatim": "Não fez nada, pessoa parada",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w16-row030.webm",
+      "clip_sha256": "dd991a2a9e43dd367b63d8437628239b896146f3645122b4a0ffda573f5e1473",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w16-row032",
+      "session": "w16",
+      "participant_id": 5,
+      "exercise": "jumping_jacks",
+      "user_status": "aprovado_com_ressalvas",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 78292,
+        "end": 78411
+      },
+      "accepted_video_frames": {
+        "start": 78292,
+        "end": 78411
+      },
+      "reviewed_material_frames": {
+        "start": 78292,
+        "end": 78411
+      },
+      "notes_verbatim": "O movimento está aí, mas as mãos ficam cortadas até o braço e a cabeça também é cortada quando pula",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w16-row032.webm",
+      "clip_sha256": "0bb22db632c950a0437ec6c4c399b70b6478b92c718c0d51b175c229bf4e7798",
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w16-row033",
+      "session": "w16",
+      "participant_id": 5,
+      "exercise": "jumping_jacks",
+      "user_status": "aprovado_com_ressalvas",
+      "manifest_status": "approved_human",
+      "reported_video_frames": {
+        "start": 80163,
+        "end": 80282
+      },
+      "accepted_video_frames": {
+        "start": 80163,
+        "end": 80282
+      },
+      "reviewed_material_frames": {
+        "start": 80163,
+        "end": 80282
+      },
+      "notes_verbatim": "O movimento está aí, mas as mãos ficam cortadas até o braço e a cabeça também é cortada quando pula",
+      "motion_interruption_reported": false,
+      "clip_path": "data/processed/training_preparation/stage4_1/review_round2_v1/clips/w16-row033.webm",
+      "clip_sha256": "955d222f27134a509c53a117558cf65a3f5ea69e1798db7478e991a765a43dca",
+      "selection_repetitions": null
+    }
+  ],
+  "manifest_versions": [
+    {
+      "session": "w05",
+      "previous_path": "docs/manifests/stage4_1/w05_selection_v2.json",
+      "previous_sha256": "d3cec1fe72ce595304d3cb9c803e3fe58c68da2c4e40f86659e47424af0ae1cf",
+      "path": "docs/manifests/stage4_1/w05_selection_v3.json",
+      "sha256": "40b9db038d5da97d9f48bcd9f714cbba946ffcc15989a25774fdb36df46a913c",
+      "summary": {
+        "entries": 9,
+        "pending_human": 0,
+        "approved_human": 9,
+        "rejected_human": 0,
+        "candidates": 7
+      }
+    },
+    {
+      "session": "w11",
+      "previous_path": "docs/manifests/stage4_1/w11_selection_v2.json",
+      "previous_sha256": "fc45a0add64cf1d0c7dfb8f2350c41d7885dc32dd2b1260d6de20aa9adf2d0a1",
+      "path": "docs/manifests/stage4_1/w11_selection_v3.json",
+      "sha256": "c3bfc41340cd7978f9ce5e6dceb17e5a3c720dbee7adfb09ec2fd936551fccfb",
+      "summary": {
+        "entries": 9,
+        "pending_human": 0,
+        "approved_human": 9,
+        "rejected_human": 0,
+        "candidates": 9
+      }
+    },
+    {
+      "session": "w14",
+      "previous_path": "docs/manifests/stage4_1/w14_selection_v2.json",
+      "previous_sha256": "55ff679afa001aed24e00fd22d6ca1333c559e1a2c343b13e414997d24a88d38",
+      "path": "docs/manifests/stage4_1/w14_selection_v3.json",
+      "sha256": "a79243fcac8a8bbeef5fdd2190e5aaf0953b110993b28623934512eb91d5b997",
+      "summary": {
+        "entries": 9,
+        "pending_human": 0,
+        "approved_human": 9,
+        "rejected_human": 0,
+        "candidates": 9
+      }
+    },
+    {
+      "session": "w17",
+      "previous_path": "docs/manifests/stage4_1/w17_selection_v2.json",
+      "previous_sha256": "a07ca88043eec23b7d5bcc3be1180549096ffcd0ab5dd41a82ed53e0756f73a2",
+      "path": "docs/manifests/stage4_1/w17_selection_v3.json",
+      "sha256": "29c1d90caad06622fe4df07b3ead793c4e933b46116eaa842c5dae2ce46604f6",
+      "summary": {
+        "entries": 11,
+        "pending_human": 0,
+        "approved_human": 10,
+        "rejected_human": 1,
+        "candidates": 10
+      }
+    },
+    {
+      "session": "w18",
+      "previous_path": "docs/manifests/stage4_1/w18_selection_v2.json",
+      "previous_sha256": "6f2c9eedcd79469ca26b0ceee0ec1ed01bed2335b6af70b23421555733be0fd8",
+      "path": "docs/manifests/stage4_1/w18_selection_v3.json",
+      "sha256": "2b436952d96ced3c370b6a143f66ae817368113ca3be241dd43c66da8bc41961",
+      "summary": {
+        "entries": 9,
+        "pending_human": 0,
+        "approved_human": 7,
+        "rejected_human": 2,
+        "candidates": 9
+      }
+    },
+    {
+      "session": "w19",
+      "previous_path": "docs/manifests/stage4_1/w19_selection_v2.json",
+      "previous_sha256": "f86fee72fbc984cc6fd3355fe750c342cb4251c8a7c7925e289564d6bc9df859",
+      "path": "docs/manifests/stage4_1/w19_selection_v3.json",
+      "sha256": "a9eb37bfd5fe7b7a29654c63fe192b36403659d8a66c78c8950900a551d9b295",
+      "summary": {
+        "entries": 7,
+        "pending_human": 0,
+        "approved_human": 7,
+        "rejected_human": 0,
+        "candidates": 7
+      }
+    },
+    {
+      "session": "w20",
+      "previous_path": "docs/manifests/stage4_1/w20_selection_v2.json",
+      "previous_sha256": "d23a975f4e6575765beecd6962e1f225e89343775ea708ce7fcdb0855d3d6134",
+      "path": "docs/manifests/stage4_1/w20_selection_v3.json",
+      "sha256": "15c3e7aea836f77a744fffdcaea4106721b3f95b9c83374cd1c27079b919ba89",
+      "summary": {
+        "entries": 9,
+        "pending_human": 0,
+        "approved_human": 9,
+        "rejected_human": 0,
+        "candidates": 9
+      }
+    },
+    {
+      "session": "w16",
+      "previous_path": "docs/manifests/w16_selection_v2.json",
+      "previous_sha256": "4c898dfa60cadf6b6da4003c0ff3c28e028b89743980c66bf1a04e2a7fdf8ed6",
+      "path": "docs/manifests/w16_selection_v3.json",
+      "sha256": "622f47f4f72db7648411ae11466d2bf1d912789e57a387163c85fa28586b11fa",
+      "summary": {
+        "entries": 10,
+        "pending_human": 0,
+        "approved_human": 9,
+        "rejected_human": 1,
+        "candidates": 9
+      }
+    }
+  ],
+  "summary": {
+    "responses": 51,
+    "approved": 41,
+    "approved_with_caveats": 6,
+    "rejected": 4,
+    "new_human_approved_segments": 47,
+    "new_human_approved_frames": 5662,
+    "previous_approved_segments_preserved": 22,
+    "total_visual_approved_segments": 69,
+    "total_visual_approved_frames": 8302,
+    "total_rejected_records": 4,
+    "pending_records": 0,
+    "approved_segments_by_class": {
+      "squats": 25,
+      "bicep_curls": 25,
+      "jumping_jacks": 19
+    },
+    "approved_segments_by_split": {
+      "train": 43,
+      "validation": 10,
+      "test": 16
+    },
+    "motion_interruption_caveats": [
+      "w17-row034",
+      "w18-row028"
+    ]
+  },
+  "methodological_notes": {
+    "temporal_caveats": "Visual approval with a reported stop does not establish a pure exercise label for every frame/window. Retain pause flags for later window-level label assessment; no automatic trimming.",
+    "framing_caveats": "Preserve all user notes and use the existing landmark-quality masks after pose extraction; do not invent cropped points.",
+    "w16_approved_with_forehead_notes": "w16-row002 and w16-row003 retain user status aprovado, with their notes; not automatically recategorized.",
+    "no_synthetic_repetition_targets": true,
+    "no_training_performed": true
+  },
+  "preserved_prior_files": {
+    "docs/manifests/w16_participant_provenance.json": "d4ac575a0671fcbadc457ace0f5de99ef52dbcdb2246c7b23d28f278de9bd567",
+    "docs/manifests/w16_selection_v1.json": "728e0f9460a304a033da643b59eb30c5d5f975be8ec86e624911033ca6abafc6",
+    "docs/manifests/w16_selection_v2.json": "4c898dfa60cadf6b6da4003c0ff3c28e028b89743980c66bf1a04e2a7fdf8ed6",
+    "docs/manifests/stage4_1/w05_selection_pending_v1.json": "e605776a02ce09ec89bcdce31aab35d1ea1a68e600de87b484bf3ddd00206ee4",
+    "docs/manifests/stage4_1/w05_selection_v2.json": "d3cec1fe72ce595304d3cb9c803e3fe58c68da2c4e40f86659e47424af0ae1cf",
+    "docs/manifests/stage4_1/w11_selection_pending_v1.json": "c540fce3aae801ecf8b18b460bddde1badf97e92e490320003a8bc4ec84ac22a",
+    "docs/manifests/stage4_1/w11_selection_v2.json": "fc45a0add64cf1d0c7dfb8f2350c41d7885dc32dd2b1260d6de20aa9adf2d0a1",
+    "docs/manifests/stage4_1/w14_selection_pending_v1.json": "cb41b64d5a33cfd3e5c40ee31fe21de3875d512ef528138a914f74cdf0bd848d",
+    "docs/manifests/stage4_1/w14_selection_v2.json": "55ff679afa001aed24e00fd22d6ca1333c559e1a2c343b13e414997d24a88d38",
+    "docs/manifests/stage4_1/w17_selection_pending_v1.json": "3913b3aa4efda23ac899526077f3cee5123ada02bed85f21002baa7176111af8",
+    "docs/manifests/stage4_1/w17_selection_v2.json": "a07ca88043eec23b7d5bcc3be1180549096ffcd0ab5dd41a82ed53e0756f73a2",
+    "docs/manifests/stage4_1/w18_selection_pending_v1.json": "4d67c033fb826a25628794596ad4c59e13720252fcf7d6302d0a782bf88103f1",
+    "docs/manifests/stage4_1/w18_selection_v2.json": "6f2c9eedcd79469ca26b0ceee0ec1ed01bed2335b6af70b23421555733be0fd8",
+    "docs/manifests/stage4_1/w19_selection_pending_v1.json": "a45b5dabf1b17036ce75fc82f12e3e8b4e9b36e5d18c4372b2a51aafb552ed5c",
+    "docs/manifests/stage4_1/w19_selection_v2.json": "f86fee72fbc984cc6fd3355fe750c342cb4251c8a7c7925e289564d6bc9df859",
+    "docs/manifests/stage4_1/w20_selection_pending_v1.json": "6ffd5b0ce99fd9d44a6ef6f85b77e93c5d749c21a204b78ed2eb50a37ed28177",
+    "docs/manifests/stage4_1/w20_selection_v2.json": "d23a975f4e6575765beecd6962e1f225e89343775ea708ce7fcdb0855d3d6134",
+    "docs/reports/stage4_1_dataset_report.md": "2c3da7248fa55819a1dcaab64766de9860d039943c108cc32932e51683c030d7",
+    "docs/reports/stage4_1_human_review_round2_v1_clarification.json": "66e4f09e9c3b8a01fbdb77bc016beaa2b677091da0fcefc6ebaf25618e916297",
+    "docs/reports/stage4_1_human_review_round2_v1_input.txt": "36a26762ef0158e113644c68c0e36f0c4d3048a8fbc2b877a9d7cfed78cfdb2a",
+    "docs/reports/stage4_1_human_review_v1.json": "3ef9a2c4fa59d2195fa7f40cb43bd60c71ad82dc3e6bc4e7aca931741d6903db",
+    "docs/reports/stage4_1_human_review_v1.md": "106fbf719623da808d67fc1a25f8d82b83f518d42fcc2e131b7724a55ca0c2cf",
+    "docs/reports/stage4_1_review_playback_fix.md": "56b996016fa4e111dc91dd1d69be2ac01ae40803db1461c9f6d9be22271fe422",
+    "docs/reports/stage4_1_review_round2_v1.md": "6f8001077872f6af0b9de128239eb6b862dd51ca13b7434495d4b9144401d662",
+    "docs/reports/w16_features_analysis_v1.md": "0374e6c76b4beaadb3b2a5016bd498def92ec19bf8a357a96b589713b06c1521",
+    "docs/reports/w16_features_human_review_v1.json": "4909d5af688723b4b95616ce8e44a8ae84979ebf42648492b370bacb76c35805",
+    "docs/reports/w16_features_human_review_v1.md": "7d60fd84dcb893a89a615ec7c38e2909bf471e2194ae98fab7a0997eaa6ee54d",
+    "docs/reports/w16_pose_quality_analysis_v1.md": "65b9cba98d5fa366cd645ca4732bf36a2286f5f9d1325871649126b0d29313cb",
+    "docs/reports/w16_pose_quality_human_review_v1.json": "84bab69f26b1a607c4be55fe0a6de26e7a0abdb902a75af2b0f9e86bf321a84f",
+    "docs/reports/w16_pose_quality_human_review_v1.md": "8c33a57f8659aa4b386031c078689e49e4d314313e87538efb479b39532103dd",
+    "docs/reports/w16_quality_partial_review_v1.json": "09326b1f651a236c59b635972bbb147ae8b5c9ec3c3ac99942a6472bb8838c2e",
+    "data/processed/training_preparation/stage4_1/review_round2_v1/queue_manifest.json": "1bc083cc3a14439131d7a1f952e51d14643b5ad72d4725688531d1c6f5020f75",
+    "data/processed/training_preparation/stage4_1/human_review_round2_v1/user_response.json": "53b44d979ed9c301a3c44b91e86b0294b7883d2da63bdcdf061cac84da239396",
+    "data/processed/training_preparation/stage4_1/review_round2_v1/review.html": "0a65fbab16b5f6d0210e8bd1bffdfccccf752dd0d0690385f0653cf0eb8586c7",
+    "data/processed/training_preparation/stage4_1/consolidated_inventory.json": "ce052ce441626791e7a828792e6b20dbddf9c7941b19bc6e3222b02fa96b17a6",
+    "data/raw/mmfit_acquisition/stage4_1/budget.json": "43aea9d271d72e4ce83c3e5c9a904535afe708d8954e261a10f5810d5cbb7fc7"
+  }
+}

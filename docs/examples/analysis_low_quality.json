@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "message": "DEMONSTRAÇÃO: exemplo com contagem indisponível por baixa qualidade.",
+  "exercise": "jumping_jacks",
+  "repetitions": null,
+  "confidence": null,
+  "warnings": [
+    "DEMONSTRAÇÃO: dados sintéticos fixos; o vídeo não foi analisado.",
+    "Enquadramento insuficiente no cenário sintético; contagem indisponível."
+  ],
+  "duration_seconds": null,
+  "processed_frames": null
+}

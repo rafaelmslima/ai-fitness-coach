@@ -1,0 +1,12 @@
+{
+  "status": "error",
+  "message": "[INVALID_VIDEO] DEMONSTRAÇÃO: exemplo de vídeo inválido.",
+  "exercise": null,
+  "repetitions": null,
+  "confidence": null,
+  "warnings": [
+    "DEMONSTRAÇÃO: dados sintéticos fixos; o vídeo não foi analisado."
+  ],
+  "duration_seconds": null,
+  "processed_frames": null
+}

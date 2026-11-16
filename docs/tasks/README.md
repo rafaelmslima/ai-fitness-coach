@@ -1,0 +1,51 @@
+# Tickets e dependências
+
+Fonte: arquitetura v1.0 de 16/11/2026, identificada em [workspace_audit.md](../workspace_audit.md).
+Todos os tickets estão **planejados**. Preparar contrato/mock/entrada provisória não
+encerra nenhum ticket. Responsáveis são nomes do time; contas GitHub não foram
+confirmadas para atribuição. Não existem URLs ou números de Issues publicados nesta entrega.
+
+| Ticket | Responsável | Dependências | Entrega |
+| --- | --- | --- | --- |
+| [RA-01](RA-01.md) | Rafael | Etapa 4.3.1 + revisão humana | Dados elegíveis congelados |
+| [RA-02](RA-02.md) | Rafael | RA-01 | Baseline e Random Forest avaliados |
+| [RA-03](RA-03.md) | Rafael | RA-02 | Inferência e esquema de features |
+| [RA-04](RA-04.md) | Rafael | Poses/features; paralelo a RA-03 | Contadores das três classes |
+| [RA-05](RA-05.md) | Rafael | RA-03 + RA-04 | Pipeline real analyze_video |
+| [RA-06](RA-06.md) | Rafael | RA-05 | Testes e handoff real |
+| [EM-01](EM-01.md) | Emersom | Contrato preliminar (disponível) | Estrutura Streamlit |
+| [EM-02](EM-02.md) | Emersom | EM-01 | Upload e temporários |
+| [EM-03](EM-03.md) | Emersom | EM-02 + contrato (disponível) | Resultados com mock |
+| [EM-04](EM-04.md) | Emersom | EM-03 + RA-05 + RA-06 | Integração real |
+| [EM-05](EM-05.md) | Emersom | EM-04 | Polimento e demonstração |
+
+RA-04 pode começar com as poses/features existentes; a escolha automática do contador
+depende de RA-03 na integração RA-05. Emersom começa EM-01/02 agora e EM-03 com o
+mock; treino e aquisição não bloqueiam esses tickets. O checkpoint para troca pelo
+backend real ocorre após RA-06 e EM-03. Contrato e mudanças compartilhadas são revistos pelos dois.
+
+## Publicação posterior de Issues
+
+Não houve publicação: falta remoto oficial e autenticação válida, e o pedido exige
+autorização posterior antes de alterar o remoto. Os 11 corpos Markdown estão prontos.
+O script usa arquivos locais como fonte; não cria PRs, não encerra Issues e não atribui
+contas não confirmadas. Dependências usam IDs estáveis, sem números inventados.
+
+```powershell
+# Plano local, sem rede e sem alterar arquivos:
+.\.venv\Scripts\python.exe scripts/publish_issues.py
+
+# Após configurar origin e autenticar, simulação com consulta ao destino:
+$repo = Read-Host 'Repositório oficial no formato OWNER/REPO'
+.\.venv\Scripts\python.exe scripts/publish_issues.py --repo $repo
+
+# Somente após autorização explícita posterior para publicar Issues:
+.\.venv\Scripts\python.exe scripts/publish_issues.py --repo $repo --publish
+```
+
+Com `--repo`, o script compara identidade com origin de fetch/push e com GitHub.
+Com `--publish`, atualiza/verifica a main antes de criar labels ausentes e Issues.
+Lista Issues abertas **e fechadas** com paginação e pula IDs já existentes, inclusive
+em retomadas. Não executar duas instâncias simultâneas: GitHub não oferece criação
+atômica por ID; outro operador pode criar uma Issue entre consulta e criação.
+Labels: frontend, backend, machine-learning, documentation e testing.

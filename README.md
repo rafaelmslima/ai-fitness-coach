@@ -1,0 +1,163 @@
+# AI Fitness Coach
+
+## Desenvolvimento colaborativo — estado atual em 16/11/2026
+
+Workspace preparado para Rafael (ML + Backend) e Emersom (Frontend Streamlit), conforme
+a arquitetura v1.0. **O Random Forest ainda não foi treinado e o pipeline online ainda
+não está implementado.** A interface de produto será construída nos tickets EM-01 a EM-05.
+
+- [Começar: ambiente Python 3.14 e Streamlit](docs/development.md).
+- [11 tickets e dependências](docs/tasks/README.md).
+- [Contrato frontend/backend e mock DEMONSTRAÇÃO](docs/integration_contract.md).
+- [Fluxo de colaboração, branches e PRs](docs/team_workflow.md).
+- [Auditoria inicial e preservação](docs/workspace_audit.md).
+- [Primeiro commit e publicação segura](docs/publication.md).
+- [Entrega e verificações finais](docs/workspace_preparation.md).
+
+Emersom pode trabalhar sem dataset/modelo: em ambiente Python 3.14 novo, instale
+`requirements-frontend.txt` e execute:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app/main.py
+```
+
+Nesta máquina há `.venv-frontend` separado; veja o guia de desenvolvimento. A tela
+atual é somente uma entrada provisória executável. Upload, layout final e resultados
+continuam como tarefas de Emersom, sem implementação antecipada nesta preparação.
+
+Contrato: `from src.pipeline import AnalysisResult, analyze_video`. A função real
+retorna erro explícito `BACKEND_NOT_READY`. Para desenvolver a UI, use separadamente
+`from src.pipeline.demo import analyze_video_demo`: cenários success/error/low_quality,
+sempre rotulados DEMONSTRAÇÃO, sem confiança inventada. Não há API HTTP nesta versão.
+
+Dados atuais: 69 segmentos/8 participantes/8.302 frames, 276 janelas. Após a
+[revisão parcial](docs/reports/stage4_3_overlay_human_review_v1.md): 236 candidatas
+completas, 10 candidatas adicionais com NaN e 30 incertas; 52 overlays novos ainda
+pendentes. A ampliação 4.3.1 não é considerada concluída. Os relatos abaixo registram
+etapas anteriores e são preservados como histórico científico.
+
+## Histórico do projeto e das etapas anteriores
+
+Projeto acadêmico de reconhecimento de exercícios físicos por vídeo, com desenvolvimento local em Python **3.14** e prazo previsto de **1 a 3 semanas**. Os exercícios iniciais são **agachamento, rosca bíceps e polichinelo**. O dataset planejado é o **MM-Fit**.
+
+## Estado atual
+
+Há 21 CSVs reais e o vídeo oficial `w16_rgb.mp4`, íntegros. O [manifesto v2](docs/manifests/w16_selection_v2.json) aprova três interiores parciais, um por classe, totalizando 360 frames (12 segundos); sete entradas permanecem pendentes. A Etapa 3.1 extraiu 33 landmarks por frame com MediaPipe Tasks, gerando dados numéricos e prévias. Houve detecção nos 360 frames, mas pontos fora da imagem exigem revisão visual: detecção não comprova precisão. Veja [os resultados](docs/dataset.md#etapa-31-extração-exploratória-de-poses) e o [guia de extração](docs/pose_extraction.md). Não há classificador treinado ou interface de produto.
+
+A revisão visual do usuário aprovou os três overlays para engenharia exploratória, com ressalvas em agachamento/polichinelo, conforme [registro humano preservado](docs/reports/w16_pose_quality_human_review_v1.md). A **Etapa 3.2** acrescentou estatísticas, dez gráficos temporais e máscaras reversíveis, sem alterar landmarks. Veja o [relatório de qualidade](docs/reports/w16_pose_quality_analysis_v1.md) e a [política inicial](docs/pose_quality.md). Os novos gráficos/política começam com revisão pendente, separada da aprovação anterior dos overlays.
+
+A **Etapa 3.3** registra a [revisão parcial de três gráficos](docs/reports/w16_quality_partial_review_v1.json), mantendo a avaliação integral pendente, e gera nove atributos XY por frame e 36 agregados por janela. São 360 frames e 12 janelas da mesma pessoa, com ausências preservadas por NaN/máscaras. Consulte o [guia de atributos](docs/features.md) e os [resultados observados](docs/reports/w16_features_analysis_v1.md). Não há treino ou métricas de classificação.
+
+## Arquitetura planejada
+
+O sistema terá três módulos:
+
+1. **Interface:** recebe o vídeo e apresenta os resultados; ficará em `app/`.
+2. **IA:** prepara dados, extrai poses e características e classifica exercícios; ficará em `src/data/`, `src/pose/`, `src/features/` e `src/models/`.
+3. **Resposta:** transforma a classificação em uma saída compreensível; ficará em `src/reporting/`. `src/counting/` fica reservado para uma futura contagem de repetições.
+
+OpenCV é usado para inspeção de vídeo e MediaPipe Tasks para extração exploratória de poses em CPU. Streamlit (interface) e scikit-learn (classificação) continuam para etapas futuras; não há configuração de CUDA ou GPU.
+
+## Organização
+
+| Diretório | Responsabilidade planejada |
+| --- | --- |
+| `app/` | Interface e coordenação das ações do usuário. |
+| `src/data/` | Código para carregar, validar e preparar os dados. |
+| `src/pose/` | Código para extrair pontos do corpo a partir dos frames. |
+| `src/features/` | Atributos geométricos XY, máscaras por atributo e agregação temporal exploratória. |
+| `src/models/` | Código de treinamento, avaliação e inferência do classificador. |
+| `src/counting/` | Futura lógica de contagem de repetições. |
+| `src/reporting/` | Formatação das respostas e dos resultados. |
+| `scripts/` | Inspeção local do dataset; futuros comandos de preparação e avaliação. |
+| `tests/` | Testes automatizados. |
+| `docs/` | Requisitos e decisões de arquitetura. |
+| `data/raw/` | Dados originais locais, sem alterações. |
+| `data/processed/` | Dados derivados, poses e características preparadas. |
+| `models/` | Modelos externos pré-treinados e futuros artefatos treinados; não contém código-fonte. |
+
+As pastas vazias contêm `.gitkeep`, um arquivo marcador para permitir que o Git preserve a estrutura. Ele não implementa funcionalidades. Dados e modelos serão mantidos fora do versionamento.
+
+## Preparar o ambiente local
+
+Execute os comandos na raiz do projeto, no PowerShell do Windows. Use Python 3.14.
+
+Em uma nova cópia, **somente se `.venv/` ainda não existir**, crie o ambiente virtual:
+
+```powershell
+python --version
+python -m venv .venv
+```
+
+Se a pasta já existir, reutilize-a e confira sua versão. Nesta máquina ela foi encontrada com Python 3.14.7. O ambiente virtual mantém as dependências do projeto separadas das de outros projetos.
+
+```powershell
+.\.venv\Scripts\python.exe --version
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider
+```
+
+Esses comandos usam diretamente o Python do ambiente, dispensando a ativação. Opcionalmente, ative-o com `.\.venv\Scripts\Activate.ps1` e use `python -m pytest -q`. Se a política do PowerShell impedir a ativação, os comandos diretos acima continuam válidos.
+
+`requirements.txt` contém `pytest`, `numpy`, `opencv-contrib-python==5.0.0.93` e `mediapipe==1.2.3`. A variante contrib substitui `opencv-python`, pois MediaPipe a exige; mantenha somente uma distribuição OpenCV no ambiente. Ao atualizar um ambiente antigo que tenha `opencv-python`, remova esse pacote antes de instalar os requisitos (`python -m pip uninstall opencv-python`). O modelo externo `.task` é separado do pacote Python: origem, licença e SHA estão no [guia](docs/pose_extraction.md). NumPy e pytest ainda não estão fixados no arquivo; as versões testadas completas estão no relatório da execução.
+
+## Testes
+
+Na Etapa 3.1, **102 testes passaram** (71 anteriores e 31 novos); `pip check` passou. O teste de extração usa detector controlado e vídeo pequeno; separadamente, a execução real de 360 frames teve esquema, hashes e prévias auditados, com revisão humana da qualidade ainda pendente.
+
+Na Etapa 3.2, **138 testes passaram** (102 anteriores e 36 novos); `pip check` passou. Os testes novos validam máscaras, diagnóstico temporal, esquema bruto, gráficos e registro manual de revisão. As aprovações visuais posteriores à extração permanecem em relatórios próprios.
+
+Na Etapa 3.3, **179 testes passaram** (138 anteriores e 41 novos); `pip check` passou. Há testes de geometrias conhecidas, escala 1280×720, ausência, causalidade da referência corporal, máscaras, janelas/cobertura, timestamps, revisão parcial e preservação.
+
+O pytest procura arquivos `test_*.py` e executa funções `test_*`. Os testes verificam Python 3.14, inspeção de dados e inspeção/prévias de vídeo usando arquivos temporários sintéticos pequenos. `tests/test_inspect_video.py` inclui um vídeo de 20 frames para conferir metadados, busca de frames e preservação do original. Uma condição `assert` falsa faz o teste falhar com uma mensagem explicativa. Os testes não medem reconhecimento de exercícios. A opção `-p no:cacheprovider` desativa apenas o cache entre execuções, evitando o aviso de permissão observado nesta máquina.
+
+## Inspecionar dados locais
+
+```powershell
+.\.venv\Scripts\python.exe scripts/inspect_dataset.py data/raw
+```
+
+O script lista arquivos sem baixá-los. Para um CSV, mostra registros sem presumir cabeçalho; com `--mmfit-labels`, interpreta explicitamente as quatro colunas documentadas. Para `.npy`, informa dimensões e tipo dos dados usando mapeamento de memória somente de leitura. Vídeos têm somente nome/tamanho inspecionados. Veja [a investigação do MM-Fit e os exemplos de uso](docs/dataset.md).
+
+Para metadados do vídeo real e leitura das anotações, sem presumir alinhamento:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/inspect_video.py data/raw/mm-fit/w16/w16_rgb.mp4 --labels data/raw/mm-fit/w16/w16_labels.csv
+```
+
+O novo script informa FPS, frames, resolução e duração nominal. `--scan` audita toda a sequência; as prévias exigem uma hipótese explícita de origem das anotações e uma pasta nova. Gerar uma prévia não confirma automaticamente a sincronização.
+
+Para conferir a seleção pendente e os arquivos de origem:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/review_alignment.py validate --manifest docs/manifests/w16_selection_v2.json
+```
+
+`src/data/selection.py` valida o manifesto. `approved_segments` retorna apenas decisões humanas explícitas: três entradas no v2. O v1 foi preservado como histórico pendente. Repetições originais não são transferidas para janelas parciais. Os comandos para reproduzir imagens e relatório estão em [dataset.md](docs/dataset.md).
+
+## Documentação e próximos passos
+
+- [Requisitos e escopo](docs/requirements.md).
+- [Fluxo e arquitetura](docs/architecture.md).
+- [MM-Fit: fontes, organização, limitações e inspeção](docs/dataset.md).
+- [Extração de poses: conceitos, comandos, esquema e revisão](docs/pose_extraction.md).
+- [Qualidade das poses: estatísticas, critérios temporais, máscaras e revisão](docs/pose_quality.md).
+- [Atributos XY: fórmulas, dependências, janelas, X/y e limites](docs/features.md).
+
+Para extrair somente os três segmentos aprovados, com modelo oficial já disponível, use uma pasta nova:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/extract_poses.py --output data/processed/poses/w16/nova_execucao
+```
+
+Antes de treinar, revise as prévias com esqueleto e os pontos problemáticos, defina características e o protocolo de avaliação por participante. As saídas exploratórias não resolvem todo o alinhamento do MM-Fit. Treinamento, avaliação de classificador, interface e resposta continuam para etapas posteriores.
+
+## Versionamento
+
+Na inspeção inicial, a pasta não era um repositório Git e não tinha remoto configurado.
+Nesta preparação foi inicializado Git local em `main`, sem commit, staging ou remoto.
+Nenhum push foi executado. Sem URL oficial não foi possível verificar a main remota.
+Ao configurar um remoto, confira o estado do workspace e atualize a referência da
+`main` antes de trabalhar, preservando alterações locais; siga o guia de publicação.
+
+O `.gitignore` exclui ambientes virtuais, caches, dados, vídeos e modelos treinados. Ele evita a inclusão acidental de novos arquivos no Git; não criptografa os dados nem remove arquivos que já tenham sido versionados.

@@ -1,0 +1,14 @@
+{
+  "report_type": "assistant_sampled_visual_observation_not_human_approval",
+  "scope": "Six sampled frames from each of the three new w13 jumping-jack candidate clips; not a full temporal review or numerical pose analysis.",
+  "segments": [
+    {"segment_id": "w13-row028", "reviewed_sheet": "data/processed/dataset_expansion/stage4_3_1/v1/w13/clips/w13-row028_temporal.jpg", "observation_pt": "Nas amostras há diferentes fases de abertura/fechamento das pernas e braços. As mãos tocam ou ultrapassam a borda superior em parte das fases de braços elevados. Cabeça, quadris, joelhos e tornozelos aparecem nas amostras. A continuidade e a utilidade do enquadramento exigem revisão humana."},
+    {"segment_id": "w13-row029", "reviewed_sheet": "data/processed/dataset_expansion/stage4_3_1/v1/w13/clips/w13-row029_temporal.jpg", "observation_pt": "As amostras incluem braços elevados com mãos fora do topo, braços em abertura e posturas eretas com braços baixos. Amostras isoladas não distinguem repouso de uma fase do movimento; conferir o clipe completo, sem inventar um limite de pausa."},
+    {"segment_id": "w13-row030", "reviewed_sheet": "data/processed/dataset_expansion/stage4_3_1/v1/w13/clips/w13-row030_temporal.jpg", "observation_pt": "As amostras mostram diferentes fases de movimento de braços/pernas. As mãos ficam junto à borda superior ou fora dela em parte das fases elevadas. Essa limitação poderá afetar a observabilidade dos punhos e deve ser avaliada pelo usuário e, depois de aprovação, pela política de máscaras."}
+  ],
+  "human_approval": false,
+  "pose_extraction_performed": false,
+  "global_alignment_calibrated": false,
+  "automatic_clip_trimming_or_selection_changes": false,
+  "conclusion_pt": "A aquisição amplia diversidade de pessoas, mas não comprova melhoria da qualidade de polichinelo no teste. Há limitação de enquadramento nas amostras de w13. Os três candidatos precisam de decisão humana e, se aprovados, extração/qualidade com os mesmos critérios do pipeline. Nenhuma métrica de landmarks foi estimada nesta inspeção."
+}

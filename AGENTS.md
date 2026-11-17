@@ -19,7 +19,13 @@ Nunca sobrescreva ou descarte alterações do usuário. Não use automaticamente
 relatórios, manifestos e históricos; não mova arquivos sem necessidade.
 
 Rafael: `src/`, `scripts/`, processamento e testes correspondentes.
-Emersom: `app/`, interface e testes correspondentes.
+Emersom: `frontend/`, interface web e testes correspondentes; `app/` é o protótipo Streamlit preservado.
 Contrato público, dependências e arquivos compartilhados requerem revisão dos dois.
 Não implemente treinamento ou funcionalidades futuras como parte de tarefas de preparação.
 Não publique, faça push, crie Issues ou altere permissões remotas sem autorização explícita.
+
+Arquitetura v2.0: React/TypeScript comunica-se com FastAPI por `/api/v1`, conforme
+`docs/api_contract.md` e `docs/openapi.json`. Não acoplar frontend a módulos Python,
+dados de treinamento ou arquivos de modelo. Mocks são opt-in e sempre identificados
+como DEMONSTRAÇÃO, sem fallback automático após falha real. Não tratar o scaffold
+de preparação como implementação completa dos tickets RA-07/08 ou EM-06 a EM-11.

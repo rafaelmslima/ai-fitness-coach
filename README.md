@@ -3,6 +3,36 @@
 Repositório privado: [rafaelmslima/ai-fitness-coach](https://github.com/rafaelmslima/ai-fitness-coach).
 Veja o [estado da publicação e acesso do time](docs/github.md).
 
+## Arquitetura v2.0 — preparação para frontend web
+
+Evolução adotada: **React + TypeScript + Vite** em frontend/ e **FastAPI + Python 3.14**
+em src/api/, preservando o pipeline científico e o protótipo Streamlit em app/.
+Esta branch prepara contratos, scaffold e backlog; não conclui as telas ou a API real.
+
+- [Arquitetura e diagramas](docs/architecture.md) e [decisão ADR](docs/adr/0002-react-fastapi.md).
+- [Contrato REST / OpenAPI](docs/api_contract.md), [guia web](frontend/README.md) e [UI/UX](docs/frontend_guidelines.md).
+- [Roadmap e milestones](docs/roadmap.md), [19 tickets](docs/tasks/README.md) e [fluxo do time](docs/team_workflow.md).
+- [Diagnóstico e verificações v2](docs/architecture_v2_audit.md), [compatibilidade](docs/compatibility.md).
+
+Emersom começa por EM-06; Rafael continua o experimento científico em sua frente e
+pode iniciar RA-07 em paralelo. O frontend usa mock explícito até RA-08/EM-04, sempre
+com DEMONSTRAÇÃO. Dados/modelos binários não acompanham o clone. Não há autenticação,
+pagamentos, banco ou histórico persistente nesta versão.
+
+```powershell
+cd frontend
+npm.cmd ci
+npm.cmd run typecheck
+npm.cmd test
+npm.cmd run build
+npm.cmd run dev
+```
+
+A porta 5173 mostra somente a entrada provisória; API 8000 será entregue em RA-07/08.
+O protótipo Streamlit completo auditado está na branch feature/em-01-streamlit,
+commit 4d7d0c0, ainda sem PR no início desta tarefa. app/ não foi alterado nesta migração.
+As seções seguintes preservam o registro da preparação e ciência v1.
+
 ## Desenvolvimento colaborativo — estado atual em 16/11/2026
 
 Workspace preparado para Rafael (ML + Backend) e Emersom (Frontend Streamlit), conforme

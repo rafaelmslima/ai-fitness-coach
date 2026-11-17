@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --background: #0b0f14;
+  --surface: #151b23;
+  --accent: #bef264;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --error: #f87171;
+  --warning: #fbbf24;
+  font-family: Inter, Manrope, system-ui, sans-serif;
+  color: var(--text);
+  background: var(--background);
+}
+body { margin: 0; }
+main { max-width: 64rem; margin: 4rem auto; padding: 1.5rem; }
+*:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,546 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AI Fitness Coach — contrato planejado",
+    "version": "2.0.0",
+    "description": "Especificação v1 da futura API. Rotas não implementadas nesta preparação (RA-07/RA-08)."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000"
+    }
+  ],
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "operationId": "getHealth",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "API viva; engine_available distingue o motor.",
+            "headers": {
+              "X-Analysis-Mode": {
+                "description": "Obrigatório em toda resposta; demo exige banner DEMONSTRAÇÃO.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "real",
+                    "demo"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exercises": {
+      "get": {
+        "operationId": "listExercises",
+        "tags": [
+          "analysis"
+        ],
+        "responses": {
+          "200": {
+            "description": "Exercícios suportados pelo contrato.",
+            "headers": {
+              "X-Analysis-Mode": {
+                "description": "Obrigatório em toda resposta; demo exige banner DEMONSTRAÇÃO.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "real",
+                    "demo"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExercisesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyze": {
+      "post": {
+        "operationId": "analyzeVideo",
+        "tags": [
+          "analysis"
+        ],
+        "description": "Upload síncrono: um MP4, até 50 MiB e 30 s. Validação/cleanup serão implementados em RA-07/08.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              },
+              "encoding": {
+                "file": {
+                  "contentType": "video/mp4"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Classe disponível; contagem pode ser null com aviso.",
+            "headers": {
+              "X-Analysis-Mode": {
+                "description": "Obrigatório em toda resposta; demo exige banner DEMONSTRAÇÃO.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "real",
+                    "demo"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                },
+                "examples": {
+                  "success": {
+                    "summary": "DEMONSTRAÇÃO: success",
+                    "value": {
+                      "status": "success",
+                      "message": "DEMONSTRAÇÃO: exemplo de resultado de sucesso.",
+                      "exercise": "squats",
+                      "repetitions": 5,
+                      "confidence": null,
+                      "warnings": [
+                        "DEMONSTRAÇÃO: dados sintéticos fixos; o vídeo não foi analisado."
+                      ],
+                      "duration_seconds": null,
+                      "processed_frames": null
+                    }
+                  },
+                  "low_quality": {
+                    "summary": "DEMONSTRAÇÃO: low_quality",
+                    "value": {
+                      "status": "success",
+                      "message": "DEMONSTRAÇÃO: exemplo com contagem indisponível por baixa qualidade.",
+                      "exercise": "jumping_jacks",
+                      "repetitions": null,
+                      "confidence": null,
+                      "warnings": [
+                        "DEMONSTRAÇÃO: dados sintéticos fixos; o vídeo não foi analisado.",
+                        "Enquadramento insuficiente no cenário sintético; contagem indisponível."
+                      ],
+                      "duration_seconds": null,
+                      "processed_frames": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "EMPTY_UPLOAD",
+            "headers": {
+              "X-Analysis-Mode": {
+                "description": "Obrigatório em toda resposta; demo exige banner DEMONSTRAÇÃO.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "real",
+                    "demo"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "FILE_TOO_LARGE",
+            "headers": {
+              "X-Analysis-Mode": {
+                "description": "Obrigatório em toda resposta; demo exige banner DEMONSTRAÇÃO.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "real",
+                    "demo"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "UNSUPPORTED_FORMAT",
+            "headers": {
+              "X-Analysis-Mode": {
+                "description": "Obrigatório em toda resposta; demo exige banner DEMONSTRAÇÃO.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "real",
+                    "demo"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "INVALID_REQUEST / INVALID_VIDEO / VIDEO_TOO_LONG / INSUFFICIENT_POSE",
+            "headers": {
+              "X-Analysis-Mode": {
+                "description": "Obrigatório em toda resposta; demo exige banner DEMONSTRAÇÃO.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "real",
+                    "demo"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                },
+                "examples": {
+                  "error": {
+                    "summary": "DEMONSTRAÇÃO: error",
+                    "value": {
+                      "status": "error",
+                      "message": "[INVALID_VIDEO] DEMONSTRAÇÃO: exemplo de vídeo inválido.",
+                      "exercise": null,
+                      "repetitions": null,
+                      "confidence": null,
+                      "warnings": [
+                        "DEMONSTRAÇÃO: dados sintéticos fixos; o vídeo não foi analisado."
+                      ],
+                      "duration_seconds": null,
+                      "processed_frames": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "headers": {
+              "X-Analysis-Mode": {
+                "description": "Obrigatório em toda resposta; demo exige banner DEMONSTRAÇÃO.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "real",
+                    "demo"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "BACKEND_NOT_READY / MODEL_UNAVAILABLE",
+            "headers": {
+              "X-Analysis-Mode": {
+                "description": "Obrigatório em toda resposta; demo exige banner DEMONSTRAÇÃO.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "real",
+                    "demo"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalysisResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "enum": [
+              "success",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "exercise": {
+            "anyOf": [
+              {
+                "enum": [
+                  "squats",
+                  "bicep_curls",
+                  "jumping_jacks"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exercise"
+          },
+          "repetitions": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repetitions"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "duration_seconds": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Seconds"
+          },
+          "processed_frames": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Processed Frames"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "message": {
+            "minLength": 1,
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "exercise",
+          "repetitions",
+          "confidence",
+          "duration_seconds",
+          "processed_frames",
+          "warnings",
+          "message"
+        ],
+        "title": "AnalysisResponse",
+        "type": "object",
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "success"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "exercise": {
+                  "enum": [
+                    "squats",
+                    "bicep_curls",
+                    "jumping_jacks"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "error"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "exercise": {
+                  "type": "null"
+                },
+                "repetitions": {
+                  "type": "null"
+                },
+                "confidence": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ExerciseItem": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "enum": [
+              "squats",
+              "bicep_curls",
+              "jumping_jacks"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "ExerciseItem",
+        "type": "object"
+      },
+      "ExercisesResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "exercises": {
+            "items": {
+              "$ref": "#/components/schemas/ExerciseItem"
+            },
+            "title": "Exercises",
+            "type": "array"
+          }
+        },
+        "required": [
+          "exercises"
+        ],
+        "title": "ExercisesResponse",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "const": "ok",
+            "title": "Status",
+            "type": "string"
+          },
+          "api_version": {
+            "const": "v1",
+            "title": "Api Version",
+            "type": "string"
+          },
+          "analysis_mode": {
+            "enum": [
+              "real",
+              "demo"
+            ],
+            "title": "Analysis Mode",
+            "type": "string"
+          },
+          "engine_available": {
+            "title": "Engine Available",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "api_version",
+          "analysis_mode",
+          "engine_available"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      }
+    }
+  }
+}

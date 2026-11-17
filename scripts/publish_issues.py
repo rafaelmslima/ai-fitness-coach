@@ -1,4 +1,7 @@
-"""Planeja os 11 tickets; só altera GitHub com --repo OWNER/REPO --publish."""
+"""Publicador histórico v1 (11 IDs). Para backlog v2 use sync_backlog_v2.py.
+
+Só altera GitHub com --repo OWNER/REPO --publish.
+"""
 
 import argparse
 from dataclasses import dataclass

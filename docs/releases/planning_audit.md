@@ -32,6 +32,12 @@ RA-03 possui evidência local posterior da Etapa 5.2 (348 testes e motor validad
 com publicação/revisão próprias. A Issue #3 contém registro de progresso; permanece
 com o estado do GitHub preservado. Esta tarefa não refaz o motor nem encerra sua Issue.
 
+Na conferência final, a outra execução já havia criado implementação preliminar de
+RA-04 (Etapa 5.3, 381 testes registrados). Referências humanas dos clipes e avaliação
+quantitativa continuam pendentes, com MAE/fração exata null. Isso não é aceite completo
+do contador. A prioridade passa a ser concluir essa validação humana/publicação e
+seguir para RA-05, sem refazer o trabalho local. Esses testes são da outra etapa.
+
 ## Organização remota
 
 Repositório confirmado: rafaelmslima/ai-fitness-coach. Antes da atualização havia

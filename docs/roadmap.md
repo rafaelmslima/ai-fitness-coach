@@ -75,8 +75,9 @@ seta de um ticket 2.0 volta para o aceite 1.0. O grafo completo está em
 
 ## Prioridade imediata
 
-Rafael: finalizar revisão/publicação de RA-03 e avançar RA-04 (contagem); RA-07 pode
-continuar em paralelo. Não reiniciar RA-02 já treinado. Emersom: EM-06, seguido de
+Rafael: finalizar revisão/publicação de RA-03 e a validação humana de RA-04, cujo
+contador preliminar já existe localmente; depois integrar RA-05. RA-07 pode continuar
+em paralelo. Não reiniciar RA-02 nem refazer o contador. Emersom: EM-06, seguido de
 EM-07, com mock explícito até integração real. Os PRs de preparação ainda precisam
 de revisão; o código local não foi misturado por esta tarefa de planejamento.
 

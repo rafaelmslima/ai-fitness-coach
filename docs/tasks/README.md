@@ -50,7 +50,7 @@ O primeiro RF já foi treinado, e RA-03 tem verificação local da Etapa 5.2; re
 
 ## Próximos tickets
 
-Rafael: concluir revisão/publicação de RA-03 e priorizar RA-04 (contagem), depois RA-05; RA-07 pode avançar em paralelo. Emersom: EM-06 e EM-07, seguidos das telas e integração 1.0. Não iniciar as cinco melhorias futuras antes do gate 1.0.
+Rafael: concluir revisão/publicação de RA-03 e as referências humanas/avaliação de RA-04, já preliminarmente implementado localmente; depois RA-05. RA-07 pode avançar em paralelo. Emersom: EM-06 e EM-07, seguidos das telas e integração 1.0. Não iniciar as cinco melhorias futuras antes do gate 1.0.
 
 ## Histórico e limites
 

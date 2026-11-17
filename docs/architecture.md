@@ -1,94 +1,69 @@
-# Arquitetura v2.0 — React + FastAPI
+# Arquitetura do produto — MVP 1.0 e evolução 2.0
 
-Decisão: [ADR-0002](adr/0002-react-fastapi.md). Esta entrega prepara contratos,
-estrutura e backlog. Não implementa a aplicação web nem a API completa. O plano
-anterior foi preservado integralmente em [architecture_v1.md](history/architecture_v1.md)
-e no histórico Git. Relatórios científicos e módulos existentes não são reorganizados.
+React/TypeScript/Tailwind e FastAPI/Python 3.14 continuam sendo a stack do MVP 1.0.
+A nomenclatura anterior “arquitetura v2.0” descrevia a revisão da stack, preservada em
+[architecture_web_v2.md](history/architecture_web_v2.md) e na ADR-0002. O produto 2.0
+é a evolução hierárquica posterior, conforme [ADR-0003](adr/0003-product-release-boundaries.md).
+Esta alteração é somente planejamento/documentação; modelos, schemas e runtime não mudam.
 
-## Componentes e responsabilidades
-
-| Componente | Responsável | Caminho / fronteira |
-| --- | --- | --- |
-| Frontend web | Emersom | frontend/: React, TypeScript, Vite, Tailwind, shadcn/ui, Lucide, Recharts e Motion. |
-| API REST | Rafael | src/api/: FastAPI, Pydantic v2, upload, CORS e tradução HTTP. |
-| Motor científico | Rafael | src/data, pose, features, models, counting, reporting e pipeline existentes. |
-| Protótipo | Emersom | app/: Streamlit preservado, continua com chamada Python direta. |
-| Contratos e integração | Ambos | AnalysisResult, OpenAPI, tipos TS e testes; revisão dos dois. |
+## Versão 1.0 — um classificador de exercícios
 
 ```mermaid
 flowchart LR
-  User[Usuário] --> Web["React e TypeScript<br/>frontend/"]
-  Web -->|REST multipart e JSON| API["FastAPI<br/>src/api/"]
-  API -->|caminho temporário confiável| Facade["analyze_video<br/>src/pipeline/"]
-  Facade --> Pose[OpenCV e MediaPipe]
-  Pose --> Features[Qualidade e features XY]
-  Features --> Model[Random Forest treinado]
-  Model --> Count[Contagem temporal]
-  Count --> Result[AnalysisResult]
-  Result --> API
-  API --> Web
-  Proto[Streamlit app/ preservado] -. chamada Python .-> Facade
-  Demo[Mock explícito e rotulado] -. desenvolvimento independente .-> Web
+  User[MP4 no React] --> API[FastAPI /api/v1]
+  API --> Pose[MediaPipe e qualidade]
+  Pose --> Features[Features geométricas e temporais]
+  Features --> RF[RF original de três exercícios]
+  RF --> Count[Contagem por exercício]
+  Count --> Result[Resultado e avisos]
+  Result --> UI[Interface React]
+  Pose -->|dados insuficientes| Unknown[Erro ou inconclusivo e avisos]
+  Unknown --> UI
+  Proto[Streamlit preservado] -. chamada Python .-> Pose
 ```
 
-Modelo e contador respondem perguntas distintas. Não recalcular features ou contar
-no navegador. API não expõe pastas internas nem treina por upload. Protótipo pode
-continuar funcionando durante a migração; não fazer merge da branch de Emersom
-automaticamente nem sobrescrever seus arquivos.
+O RF identifica squats, bicep_curls e jumping_jacks. Não tem classe de repouso;
+features válidas em repouso podem ser forçadas para uma classe conhecida. Scores de
+landmarks e concordância de votos não são métricas de atividade. O MVP não produz
+tempo em repouso/atividade nem é condicionado a treinar um segundo modelo.
 
-## Fluxo de análise futuro
+Frentes: Rafael mantém src/, scripts/, modelos, contagem, pipeline e API; Emersom
+mantém frontend/, interface/testes e o protótipo app/. Contratos são revisados pelos
+dois. Caminhos científicos, dados e artefatos continuam nos locais existentes.
+Uploads, limites de 50 MiB/30 s, portas, CORS e nove campos permanecem no
+[contrato v1](api_contract.md). Sem autenticação, banco, pagamentos ou nova infraestrutura.
+
+## Versão 2.0 — dois estágios, após aceite do MVP
 
 ```mermaid
-flowchart TD
-  Upload[Um MP4 até 50 MiB e 30 s] --> Guard[Validação superficial no navegador]
-  Guard --> HTTP[POST /api/v1/analyze]
-  HTTP --> Technical[Validação técnica e temporário seguro]
-  Technical -->|válido| Pipeline[Pose, qualidade, features, modelo e contador]
-  Technical -->|inválido| Error[AnalysisResult error + HTTP apropriado]
-  Pipeline --> Output["Resposta de nove campos<br/>null quando indisponível"]
-  Pipeline -->|falha esperada| Error
-  Output --> Cleanup[Fechar recursos e limpar temporário]
-  Error --> Cleanup
-  Cleanup --> UI[Renderização com modo real ou DEMONSTRAÇÃO]
+flowchart LR
+  Video[Vídeo] --> MP[MediaPipe]
+  MP --> F[Features e máscaras]
+  F --> Quality{Qualidade elegível?}
+  Quality -->|não| I[Inconclusivo]
+  Quality -->|sim| AD[Activity Detector]
+  AD -->|repouso elegível| R[Repouso sem classe de exercício]
+  AD -->|atividade elegível| EC[Exercise Classifier RF original]
+  AD -->|ambíguo ou transição| I
+  EC --> RC[Contagem nos segmentos de atividade]
+  RC --> Report[Relatório temporal futuro]
+  R --> Report
+  I --> Report
 ```
 
-Contrato detalhado em [api_contract.md](api_contract.md). MVP síncrono; não há jobs,
-fila ou polling. RA-08 medirá a requisição completa antes de propor outra arquitetura.
-Não existem métricas de classificação ou séries temporais novas nesta entrega.
+RA-09 prepara rótulos humanos nos vídeos já disponíveis; RA-10 compara referência
+matemática, Regressão Logística e RF para atividade/repouso; RA-11 integra a cascata
+preservando o modelo original; RA-12 mede efeitos e propagação de erros em vídeos
+independentes. EM-12 consome exclusivamente os dados reais do contrato futuro.
 
-## Estrutura e estado implementado
+Qualidade e atividade são eixos diferentes. Ausência de pose, cortes/visibilidade,
+movimento lento, preparação e transição não recebem rótulo de repouso automaticamente.
+Um detector binário não elimina a necessidade de estado inconclusivo fora de suas
+condições de validade. Preservar participantes, dados, modelos e teste original;
+nenhum ajuste é feito a partir do teste reservado.
 
-```text
-frontend/
-  src/{assets,components,pages,layouts,hooks,services,types,mocks,styles}/
-  public/  package.json  package-lock.json  vite.config.ts  .env.example
-src/
-  api/             # contratos preparados; rotas RA-07 e integração RA-08 pendentes
-  data/ pose/ features/ models/ counting/ reporting/ pipeline/
-app/               # Streamlit original preservado
-scripts/ tests/ docs/ .github/
-data/ models/      # arquivos locais, fora do Git; código não reside aqui
-```
-
-Há tipos TS, cliente multipart validado, mock separado, tokens e página estática
-provisória. Não há raiz React/telas, autenticação, pagamentos, banco ou histórico
-persistente. Pydantic/JSON/OpenAPI são contratos, não prova de servidor funcional.
-O método Python em origin/main ainda retorna BACKEND_NOT_READY.
-
-O contexto científico local mais recente registra 82 segmentos, dez participantes,
-282 candidatas completas (328 janelas totais). Isso não comprova treinamento final.
-Código de primeiro experimento/inferência estava sendo criado em outra execução,
-fora da main publicada; esta tarefa não executa nem interrompe treinamento. Verifique
-seus recibos e aceite em RA-02/03 antes de repetir o trabalho.
-
-## Fronteiras, segurança e evolução
-
-API em loopback:8000, Vite:5173, Streamlit:8501. CORS restringe origens configuradas.
-Frontend recebe somente dados de resposta; nenhum acesso a joblib, CSVs, NPZ, paths
-internos ou credenciais. Mock exige opt-in e banner persistente. Sem fallback demo
-em falha real e sem transformar confiança em nota de postura.
-
-O contrato Python permanece compatível; REST acrescenta health/exercises, códigos
-HTTP e header de modo, sem novos campos fictícios em AnalysisResult. Alterações
-incompatíveis exigem revisão conjunta e versionamento. Dados e relatórios históricos
-permanecem protegidos por Git/ignore e pela separação da worktree.
+O contrato temporal será versionado em RA-11, mantendo os consumidores de /api/v1.
+Não incluir rest no enum atual de exercício, nem preencher métricas fictícias.
+Activity confidence e exercise confidence, se existirem, terão semânticas distintas.
+Aprendizado ativo/retreinamento periódico ficam como pesquisa opcional, não como
+componentes obrigatórios destas duas entregas. Veja [o roadmap](roadmap.md).

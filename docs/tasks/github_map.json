@@ -1,135 +1,207 @@
 {
   "repository": "rafaelmslima/ai-fitness-coach",
-  "created": [
-    "RA-07",
-    "RA-08",
-    "EM-06",
-    "EM-07",
-    "EM-08",
-    "EM-09",
-    "EM-10",
-    "EM-11"
-  ],
+  "id_mapping": {
+    "RA-09": "RA-09",
+    "RA-10": "RA-10",
+    "RA-11": "RA-11",
+    "RA-12": "RA-12",
+    "EM-12": "EM-12"
+  },
   "milestones": {
-    "Milestone 1 — Machine Learning": 1,
-    "Milestone 2 — Backend e API": 2,
-    "Milestone 3 — Frontend Web": 3,
-    "Milestone 4 — Integração e entrega": 4
+    "1.0": {
+      "number": 5,
+      "title": "AI Fitness Coach 1.0 — MVP funcional",
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/milestone/5"
+    },
+    "2.0": {
+      "number": 6,
+      "title": "AI Fitness Coach 2.0 — Atividade e repouso",
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/milestone/6"
+    }
   },
   "issues": {
-    "EM-05": {
-      "number": 11,
-      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/11",
-      "state": "open",
-      "assignees": []
+    "EM-12": {
+      "number": 25,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/25",
+      "state": "OPEN",
+      "assignees": [],
+      "milestone": "AI Fitness Coach 2.0 — Atividade e repouso"
     },
-    "EM-04": {
-      "number": 10,
-      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/10",
-      "state": "open",
-      "assignees": []
+    "RA-12": {
+      "number": 24,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/24",
+      "state": "OPEN",
+      "assignees": [
+        "rafaelmslima"
+      ],
+      "milestone": "AI Fitness Coach 2.0 — Atividade e repouso"
     },
-    "EM-03": {
-      "number": 9,
-      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/9",
-      "state": "open",
-      "assignees": []
+    "RA-11": {
+      "number": 23,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/23",
+      "state": "OPEN",
+      "assignees": [
+        "rafaelmslima"
+      ],
+      "milestone": "AI Fitness Coach 2.0 — Atividade e repouso"
     },
-    "EM-02": {
-      "number": 8,
-      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/8",
-      "state": "open",
-      "assignees": []
+    "RA-10": {
+      "number": 22,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/22",
+      "state": "OPEN",
+      "assignees": [
+        "rafaelmslima"
+      ],
+      "milestone": "AI Fitness Coach 2.0 — Atividade e repouso"
     },
-    "EM-01": {
-      "number": 7,
-      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/7",
-      "state": "open",
-      "assignees": []
-    },
-    "RA-06": {
-      "number": 6,
-      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/6",
-      "state": "open",
-      "assignees": []
-    },
-    "RA-05": {
-      "number": 5,
-      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/5",
-      "state": "open",
-      "assignees": []
-    },
-    "RA-04": {
-      "number": 4,
-      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/4",
-      "state": "open",
-      "assignees": []
-    },
-    "RA-03": {
-      "number": 3,
-      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/3",
-      "state": "open",
-      "assignees": []
-    },
-    "RA-02": {
-      "number": 2,
-      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/2",
-      "state": "open",
-      "assignees": []
-    },
-    "RA-01": {
-      "number": 1,
-      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/1",
-      "state": "open",
-      "assignees": []
-    },
-    "RA-07": {
-      "number": 12,
-      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/12",
-      "state": "open",
-      "assignees": []
-    },
-    "RA-08": {
-      "number": 13,
-      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/13",
-      "state": "open",
-      "assignees": []
-    },
-    "EM-06": {
-      "number": 14,
-      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/14",
-      "state": "open",
-      "assignees": []
-    },
-    "EM-07": {
-      "number": 15,
-      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/15",
-      "state": "open",
-      "assignees": []
-    },
-    "EM-08": {
-      "number": 16,
-      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/16",
-      "state": "open",
-      "assignees": []
-    },
-    "EM-09": {
-      "number": 17,
-      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/17",
-      "state": "open",
-      "assignees": []
-    },
-    "EM-10": {
-      "number": 18,
-      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/18",
-      "state": "open",
-      "assignees": []
+    "RA-09": {
+      "number": 21,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/21",
+      "state": "OPEN",
+      "assignees": [
+        "rafaelmslima"
+      ],
+      "milestone": "AI Fitness Coach 2.0 — Atividade e repouso"
     },
     "EM-11": {
       "number": 19,
       "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/19",
-      "state": "open",
-      "assignees": []
+      "state": "OPEN",
+      "assignees": [],
+      "milestone": "AI Fitness Coach 1.0 — MVP funcional"
+    },
+    "EM-10": {
+      "number": 18,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/18",
+      "state": "OPEN",
+      "assignees": [],
+      "milestone": "AI Fitness Coach 1.0 — MVP funcional"
+    },
+    "EM-09": {
+      "number": 17,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/17",
+      "state": "OPEN",
+      "assignees": [],
+      "milestone": "AI Fitness Coach 1.0 — MVP funcional"
+    },
+    "EM-08": {
+      "number": 16,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/16",
+      "state": "OPEN",
+      "assignees": [],
+      "milestone": "AI Fitness Coach 1.0 — MVP funcional"
+    },
+    "EM-07": {
+      "number": 15,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/15",
+      "state": "OPEN",
+      "assignees": [],
+      "milestone": "AI Fitness Coach 1.0 — MVP funcional"
+    },
+    "EM-06": {
+      "number": 14,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/14",
+      "state": "OPEN",
+      "assignees": [],
+      "milestone": "AI Fitness Coach 1.0 — MVP funcional"
+    },
+    "RA-08": {
+      "number": 13,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/13",
+      "state": "OPEN",
+      "assignees": [],
+      "milestone": "AI Fitness Coach 1.0 — MVP funcional"
+    },
+    "RA-07": {
+      "number": 12,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/12",
+      "state": "OPEN",
+      "assignees": [],
+      "milestone": "AI Fitness Coach 1.0 — MVP funcional"
+    },
+    "EM-05": {
+      "number": 11,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/11",
+      "state": "OPEN",
+      "assignees": [],
+      "milestone": "AI Fitness Coach 1.0 — MVP funcional"
+    },
+    "EM-04": {
+      "number": 10,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/10",
+      "state": "OPEN",
+      "assignees": [],
+      "milestone": "AI Fitness Coach 1.0 — MVP funcional"
+    },
+    "EM-03": {
+      "number": 9,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/9",
+      "state": "OPEN",
+      "assignees": [],
+      "milestone": null
+    },
+    "EM-02": {
+      "number": 8,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/8",
+      "state": "OPEN",
+      "assignees": [],
+      "milestone": null
+    },
+    "EM-01": {
+      "number": 7,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/7",
+      "state": "OPEN",
+      "assignees": [],
+      "milestone": null
+    },
+    "RA-06": {
+      "number": 6,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/6",
+      "state": "OPEN",
+      "assignees": [],
+      "milestone": "AI Fitness Coach 1.0 — MVP funcional"
+    },
+    "RA-05": {
+      "number": 5,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/5",
+      "state": "OPEN",
+      "assignees": [],
+      "milestone": "AI Fitness Coach 1.0 — MVP funcional"
+    },
+    "RA-04": {
+      "number": 4,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/4",
+      "state": "OPEN",
+      "assignees": [],
+      "milestone": "AI Fitness Coach 1.0 — MVP funcional"
+    },
+    "RA-03": {
+      "number": 3,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/3",
+      "state": "OPEN",
+      "assignees": [],
+      "milestone": "AI Fitness Coach 1.0 — MVP funcional"
+    },
+    "RA-02": {
+      "number": 2,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/2",
+      "state": "OPEN",
+      "assignees": [],
+      "milestone": "AI Fitness Coach 1.0 — MVP funcional"
+    },
+    "RA-01": {
+      "number": 1,
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/1",
+      "state": "OPEN",
+      "assignees": [],
+      "milestone": "AI Fitness Coach 1.0 — MVP funcional"
     }
-  }
+  },
+  "existing_states_assignees_comments_preserved": true,
+  "historical_streamlit_bodies_preserved": true,
+  "projects_updated": false,
+  "project_limitation": "Token missing read:project scope.",
+  "pending_assignee": [
+    "EM-12"
+  ]
 }

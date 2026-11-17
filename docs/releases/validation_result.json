@@ -1,0 +1,9 @@
+{
+  "unique_ticket_ids": 24,
+  "dependency_graph_acyclic": true,
+  "mvp_depends_on_v2": false,
+  "future_tickets_gated": 5,
+  "trained_bundle_files_unchanged": 6,
+  "runtime_and_contract_schemas_unchanged": true,
+  "new_training_or_inference": false
+}

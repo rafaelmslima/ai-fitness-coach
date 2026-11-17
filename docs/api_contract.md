@@ -1,9 +1,21 @@
-# Contrato REST v1 — arquitetura v2.0
+# Contrato REST v1 — MVP do produto 1.0
 
 Esta é uma especificação versionada, não um serviço já implementado. Os modelos
 Pydantic estão em `src/api/contracts.py`; o OpenAPI 3.1 está em [openapi.json](openapi.json).
 RA-07 entregará as rotas e RA-08 a integração real. A fachada Python permanece
 `src.pipeline.analyze_video(video_path: str) -> AnalysisResult`, sem alteração.
+
+
+## Limite entre as entregas do produto
+
+Este contrato atende o MVP **1.0**, com um classificador de três exercícios e sem
+classe de repouso. A antiga “arquitetura v2.0” era a revisão da stack web; não exige
+o segundo modelo. Ausência de pose/qualidade não significa repouso. Não retornar
+rest em exercise nem inventar tempo em atividade/repouso ou uma confiança de atividade.
+
+Os nove campos e os schemas OpenAPI/Pydantic/TypeScript existentes permanecem
+inalterados nesta tarefa. A numeração histórica de revisão do documento OpenAPI não
+ativa uma nova versão do produto. A rota /api/v1 continua sendo a fronteira do MVP.
 
 ## Rotas
 
@@ -149,3 +161,21 @@ py -3.14 -m venv .venv-api
 
 Instalação científica original fica separada. Não criar de novo um ambiente existente.
 Compatibilidade observada e fontes: [compatibility.md](compatibility.md).
+
+
+## Proposta futura 2.0 — não implementada
+
+Somente após o gate de entrega 1.0, RA-11 definirá com o frontend um recurso versionado
+(proposta /api/v2) para períodos de atividade, repouso e inconclusivo. /api/v1 e seus
+consumidores permanecem estáveis. Esta documentação não cria endpoint, campo, enum,
+schema, timeline ou segunda implementação de inferência.
+
+O contrato futuro deverá definir tempo total/atividade/repouso/inconclusivo, intervalos,
+unidades, fronteiras temporais, tolerância de soma, motivos de inconclusão, transições,
+contagem segmentada e warnings. Não preencher lacunas com repouso. Confiança de
+atividade e de exercício só aparecem se definidas e validadas separadamente; ausência
+usa null. Não reaproveitar accuracy/macro-F1 do RF como métrica do detector.
+
+EM-12 depende do contrato RA-11 e só mostra valores reais fornecidos pelo backend
+em produção, mantendo o Design System 1.0. O dashboard temporal não bloqueia EM-04/05.
+Detalhes: [release 2.0](releases/2.0.md) e [RA-11](tasks/RA-11.md).

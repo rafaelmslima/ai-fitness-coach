@@ -3,6 +3,23 @@
 Repositório privado: [rafaelmslima/ai-fitness-coach](https://github.com/rafaelmslima/ai-fitness-coach).
 Veja o [estado da publicação e acesso do time](docs/github.md).
 
+## Entregas do produto — prioridade MVP 1.0
+
+**1.0:** inferência dos três exercícios, contagem, pipeline, FastAPI, React, avaliação
+externa e entrega acadêmica. O RF já treinado não tem classe de repouso. Os resultados
+originais de teste (96,34%/macro-F1 0,9596) não são métricas de atividade/repouso.
+
+**2.0, futura:** detector atividade/repouso, classificação hierárquica preservando o
+RF original, avaliação da cascata e dashboard temporal. Só começa após o MVP entregue;
+RA-09..12 e EM-12 não bloqueiam a versão 1.0. Baixa qualidade continua inconclusiva.
+
+- [Roadmap por versão](docs/roadmap.md), [gate 1.0](docs/releases/1.0.md) e [plano 2.0](docs/releases/2.0.md).
+- [Backlog/URLs](docs/tasks/README.md), [dependências estruturadas](docs/releases/release_plan.json) e [registro da decisão](docs/adr/0003-product-release-boundaries.md).
+
+A numeração “arquitetura v2.0” nas seções históricas abaixo descreve a revisão da
+stack React/FastAPI, que integra o produto 1.0. Não confundir com a evolução de dois
+modelos do produto 2.0. Esta tarefa não implementa nem treina esse segundo modelo.
+
 ## Arquitetura v2.0 — preparação para frontend web
 
 Evolução adotada: **React + TypeScript + Vite** em frontend/ e **FastAPI + Python 3.14**

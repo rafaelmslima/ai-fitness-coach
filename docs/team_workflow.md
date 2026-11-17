@@ -5,6 +5,25 @@ testes web e documentação; app/ permanece o protótipo Streamlit. Contratos Py
 OpenAPI, requirements e arquivos compartilhados são revisados pelos dois. Não editar
 arquivos da outra frente sem combinar. O [fluxo v1](history/team_workflow_v1.md) é histórico.
 
+
+## Prioridade por entrega do produto
+
+O MVP 1.0 é a prioridade absoluta. Os atuais tickets de inferência/contagem/API/React
+seguem em paralelo conforme dependências; RA-09..12 e EM-12 só começam depois da
+entrega comprovada 1.0. Nenhum requisito de 1.0 depende da evolução hierárquica.
+Baixa qualidade não é rótulo de repouso. Aprendizado ativo/retreinamento periódico
+não são requisitos de nenhuma dessas entregas.
+
+O plano atual é docs/releases/release_plan.json. Os quatro milestones anteriores eram
+recortes por área e ficam como histórico; a execução agora é agrupada por release.
+Os utilitários antigos scripts/sync_backlog_v2.py e scripts/publish_issues.py refletem
+o backlog anterior: **não reaplicá-los para esta reorganização**, pois restaurariam
+milestones/corpos antigos. Use docs/releases/github_sync.md para o procedimento atual.
+
+Responsáveis por função não mudam. Contas precisam ser confirmadas antes de atribuir;
+assignees/comentários/estados existentes são preservados. Publicação de código científico
+e revisão de aceite não são substituídas por uma atualização de planejamento.
+
 ## Regra obrigatória antes de qualquer tarefa
 
 ```powershell
@@ -66,11 +85,11 @@ EM-01/02/03 mantêm corpo/histórico de Streamlit; EM-04/05 evoluem para web/RES
 Não alterar responsáveis sem contas confirmadas. Comentários e estados existentes
 não são modificados pelo script de sincronização. Confira o mapa em docs/tasks/.
 
-Use scripts/sync_backlog_v2.py (simulação padrão; --apply somente com autorização).
-Ele faz backup local, preserva corpos anteriores, adiciona labels sem remover outras,
-reutiliza milestones equivalentes e verifica duplicação por ID, inclusive encerradas.
-Não executar duas instâncias simultâneas. scripts/publish_issues.py é o publicador v1
-dos onze tickets originais; não é o sincronizador do backlog v2.
+O procedimento atual é docs/releases/github_sync.md, com plano por entrega em
+docs/releases/release_plan.json. scripts/sync_backlog_v2.py e scripts/publish_issues.py
+ficam como utilitários históricos da organização anterior; não reaplicar suas mutações
+sobre o plano atual. Toda atualização posterior exige snapshot remoto, verificação de
+IDs abertos/encerrados e autorização própria, sem exclusão de histórico.
 
 Projects só será alterado quando houver acesso/capacidade: o token auditado não tem
 read:project. Não ampliar escopos ou permissões de colaboradores automaticamente.

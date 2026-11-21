@@ -6,7 +6,7 @@
   --color-card: var(--surface);
   --color-card-foreground: var(--text);
   --color-primary: var(--accent);
-  --color-primary-foreground: var(--background);
+  --color-primary-foreground: var(--on-accent);
   --color-secondary: var(--surface-raised);
   --color-secondary-foreground: var(--text);
   --color-muted-foreground: var(--muted);
@@ -14,9 +14,9 @@
   --color-accent-foreground: var(--text);
   --color-border: var(--border);
   --color-input: var(--border);
-  --color-ring: var(--accent);
+  --color-ring: var(--accent-ink);
   --color-destructive: var(--error);
-  --color-destructive-foreground: var(--background);
+  --color-destructive-foreground: var(--on-accent);
   --color-warning: var(--warning);
 }
 
@@ -27,18 +27,37 @@
   --surface-raised: #25303e;
   --border: #66788e;
   --accent: #bef264;
+  /* Lima para traço/texto; no tema claro escurece para manter contraste. */
+  --accent-ink: #bef264;
+  --on-accent: #0b0f14;
   --text: #f8fafc;
   --muted: #94a3b8;
   --error: #f87171;
   --warning: #fbbf24;
   font-family: "Inter Variable", Inter, Manrope, system-ui, sans-serif;
+  /* cv11: "a" de um andar; ss01: algarismos abertos, mais legíveis em contagens. */
+  font-feature-settings: "cv11", "ss01";
   color: var(--text);
   background: var(--background);
 }
+
+/* Tema claro opcional. O escuro é o padrão, independente da preferência do sistema. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f3f5f7;
+  --surface: #ffffff;
+  --surface-raised: #e3e8ee;
+  --border: #7d8a99;
+  --accent-ink: #4d7c0f;
+  --text: #0b0f14;
+  --muted: #4f5d6e;
+  --error: #b91c1c;
+  --warning: #a14b06;
+}
+
 body { margin: 0; }
-main { max-width: 64rem; margin: 4rem auto; padding: 1.5rem; }
-*:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-::selection { color: var(--background); background: var(--accent); }
+*:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; }
+::selection { color: var(--on-accent); background: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

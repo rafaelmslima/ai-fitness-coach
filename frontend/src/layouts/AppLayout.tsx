@@ -1,4 +1,8 @@
 import type { ReactNode, Ref } from "react";
+import { Moon, Sun } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { useTheme } from "@/hooks/useTheme";
 
 interface AppLayoutProps {
   links: { href: string; label: string; current: boolean }[];
@@ -6,12 +10,24 @@ interface AppLayoutProps {
   children: ReactNode;
 }
 
+// Leitura direta para não acoplar o shell ao cliente HTTP.
+const isDemo = import.meta.env.VITE_ANALYSIS_MODE === "demo";
+
 export function AppLayout({ links, contentRef, children }: AppLayoutProps) {
+  const { theme, setTheme } = useTheme();
+  const nextTheme = theme === "dark" ? "light" : "dark";
+
   return (
-    <>
+    <div className="app-shell">
       <header className="app-header">
         <div className="app-header__inner">
-          <a className="app-brand" href="#/">AI Fitness Coach</a>
+          <a className="app-brand" href="#/">
+            <span className="app-brand__mark" aria-hidden="true">
+              <i /><i /><i />
+            </span>
+            AI Fitness Coach
+          </a>
+          {isDemo && <Badge variant="outline" className="app-demo">Demonstração</Badge>}
           <nav aria-label="Navegação principal">
             <ul className="app-nav">
               {links.map(({ href, label, current }) => (
@@ -23,11 +39,25 @@ export function AppLayout({ links, contentRef, children }: AppLayoutProps) {
               ))}
             </ul>
           </nav>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="app-theme"
+            aria-label={nextTheme === "light" ? "Usar tema claro" : "Usar tema escuro"}
+            title={nextTheme === "light" ? "Usar tema claro" : "Usar tema escuro"}
+            onClick={() => setTheme(nextTheme)}
+          >
+            {nextTheme === "light" ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+          </Button>
         </div>
       </header>
       <main className="app-content" ref={contentRef} tabIndex={-1}>
         {children}
       </main>
-    </>
+      <footer className="app-footer">
+        <p>Projeto acadêmico. Não avalia postura nem substitui orientação profissional.</p>
+      </footer>
+    </div>
   );
 }

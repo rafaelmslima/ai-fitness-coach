@@ -28,6 +28,12 @@ export function AnalysisPage() {
   const previews = useRef(createPreviewUrls());
   const busy = useRef(false);
   const retryPending = useRef(false);
+  // Ao remover o vídeo, o botão clicado some; o foco vai para o campo de arquivo.
+  const [focusPicker, setFocusPicker] = useState(false);
+  const clearSelection = () => {
+    setFocusPicker(true);
+    dispatch({ type: "clear" });
+  };
 
   const file = "file" in state ? state.file : null;
   const selectionId = "id" in state ? state.id : 0;
@@ -116,7 +122,11 @@ export function AnalysisPage() {
           ) : (
             <VideoDropzone
               disabled={processing}
-              onFile={(selected) => dispatch({ type: "select", file: selected })}
+              autoFocus={focusPicker}
+              onFile={(selected) => {
+                setFocusPicker(false);
+                dispatch({ type: "select", file: selected });
+              }}
               onReject={(error) => dispatch({ type: "reject", error })}
             />
           )}
@@ -155,7 +165,7 @@ export function AnalysisPage() {
                 size="icon-sm"
                 aria-label="Remover vídeo"
                 disabled={processing}
-                onClick={() => dispatch({ type: "clear" })}
+                onClick={clearSelection}
               >
                 <X aria-hidden="true" />
               </Button>
@@ -240,7 +250,7 @@ export function AnalysisPage() {
       {resultView && (
         <ResultPanel
           view={resultView}
-          onNewVideo={() => dispatch({ type: "clear" })}
+          onNewVideo={clearSelection}
           onRetry={() => {
             retryPending.current = true;
             dispatch({ type: "reset" });

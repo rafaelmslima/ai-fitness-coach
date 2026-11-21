@@ -1,4 +1,4 @@
-import { useId, useState, type DragEvent } from "react";
+import { useEffect, useId, useRef, useState, type DragEvent } from "react";
 import { Upload } from "lucide-react";
 import { MAX_VIDEO_MIB, MAX_VIDEO_SECONDS } from "@/hooks/analysisState";
 
@@ -6,13 +6,20 @@ interface VideoDropzoneProps {
   onFile: (file: File) => void;
   onReject: (message: string) => void;
   disabled?: boolean;
+  /** Foca o campo ao montar, usado quando o vídeo anterior acabou de ser removido. */
+  autoFocus?: boolean;
 }
 
 /** Área de soltar que também é um campo de arquivo comum, acessível por teclado. */
-export function VideoDropzone({ onFile, onReject, disabled = false }: VideoDropzoneProps) {
+export function VideoDropzone({ onFile, onReject, disabled = false, autoFocus = false }: VideoDropzoneProps) {
   const inputId = useId();
   const hintId = useId();
   const [dragging, setDragging] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (autoFocus) input.current?.focus();
+  }, [autoFocus]);
 
   function handleDrop(event: DragEvent<HTMLLabelElement>) {
     event.preventDefault();
@@ -38,6 +45,7 @@ export function VideoDropzone({ onFile, onReject, disabled = false }: VideoDropz
     >
       <input
         id={inputId}
+        ref={input}
         className="sr-only"
         type="file"
         accept="video/mp4,.mp4"

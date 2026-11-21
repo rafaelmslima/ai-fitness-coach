@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { CircleAlert, RotateCcw, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { POSES, PoseFigure } from "@/components/PoseFigure";
@@ -13,6 +14,13 @@ interface ResultPanelProps {
 /** Painel do resultado. Recebe o foco ao aparecer para que leitores de tela o anunciem. */
 export function ResultPanel({ view, onNewVideo, onRetry }: ResultPanelProps) {
   const heading = useRef<HTMLHeadingElement>(null);
+  const reduced = useReducedMotion();
+  // Única animação da tela: a chegada do resultado, em resposta ao pedido de análise.
+  const reveal = reduced ? {} : {
+    initial: { opacity: 0, y: 12 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.28, ease: [0.2, 0.7, 0.3, 1] as const },
+  };
 
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
@@ -27,7 +35,7 @@ export function ResultPanel({ view, onNewVideo, onRetry }: ResultPanelProps) {
 
   if (view.kind === "error") {
     return (
-      <section className="result result--error" aria-labelledby="result-title">
+      <motion.section className="result result--error" aria-labelledby="result-title" {...reveal}>
         {demoBand}
         <div className="result__error">
           <CircleAlert aria-hidden="true" className="result__error-icon" />
@@ -51,12 +59,12 @@ export function ResultPanel({ view, onNewVideo, onRetry }: ResultPanelProps) {
             <Upload aria-hidden="true" /> Escolher outro vídeo
           </Button>
         </div>
-      </section>
+      </motion.section>
     );
   }
 
   return (
-    <section className="result" aria-labelledby="result-title">
+    <motion.section className="result" aria-labelledby="result-title" {...reveal}>
       {demoBand}
       <div className="result__hero">
         <div className="result__exercise">
@@ -105,7 +113,7 @@ export function ResultPanel({ view, onNewVideo, onRetry }: ResultPanelProps) {
       <div className="result__actions">
         <Button type="button" onClick={onNewVideo}><Upload aria-hidden="true" /> Analisar outro vídeo</Button>
       </div>
-    </section>
+    </motion.section>
   );
 }
 

@@ -19,6 +19,13 @@ export function AppLayout({ links, contentRef, children }: AppLayoutProps) {
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#conteudo" onClick={(event) => {
+        // O roteador usa o hash; foca o conteúdo sem trocar de rota.
+        event.preventDefault();
+        document.getElementById("conteudo")?.focus();
+      }}>
+        Pular para o conteúdo
+      </a>
       <header className="app-header">
         <div className="app-header__inner">
           <a className="app-brand" href="#/">
@@ -52,7 +59,7 @@ export function AppLayout({ links, contentRef, children }: AppLayoutProps) {
           </Button>
         </div>
       </header>
-      <main className="app-content" ref={contentRef} tabIndex={-1}>
+      <main id="conteudo" className="app-content" ref={contentRef} tabIndex={-1}>
         {children}
       </main>
       <footer className="app-footer">

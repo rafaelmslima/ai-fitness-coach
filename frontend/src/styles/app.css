@@ -9,6 +9,22 @@
   min-height: 100dvh;
 }
 
+/* Link de pular: invisível até receber foco pelo teclado. */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 20;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 650;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus { transform: none; }
+
 /* Cabeçalho */
 
 .app-header {
@@ -239,6 +255,20 @@
 }
 
 .squat-loop__ticks span[data-done] { background: var(--accent-ink); }
+
+.squat-loop__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.squat-loop__toggle:hover { color: var(--text); background: var(--surface-raised); }
+.squat-loop__toggle svg { inline-size: 0.9rem; block-size: 0.9rem; }
 
 /* Início */
 
@@ -843,6 +873,11 @@
 }
 
 /* Responsivo */
+
+/* Em telas baixas (ou zoom alto) o cabeçalho fixo tomaria espaço demais. */
+@media (max-height: 34rem) {
+  .app-header { position: static; }
+}
 
 @media (max-width: 56rem) {
   .home-hero { grid-template-columns: minmax(0, 1fr); }

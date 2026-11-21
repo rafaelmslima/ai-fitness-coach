@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 
 /** Ilustrações de pose em estilo de landmarks. Não representam medidas do modelo. */
@@ -81,37 +82,51 @@ export function PoseFigure({ pose, className, joints = true }: PoseFigureProps) 
 const PERIOD_MS = 2400;
 const TICKS = 5;
 
-/** Agachamento em loop com marcas de repetição; estático com movimento reduzido. */
+/** Agachamento em loop com marcas de repetição. Pode ser pausado (WCAG 2.2.2) e fica
+ *  estático com movimento reduzido. */
 export function SquatLoop() {
   const reduced = useReducedMotion();
+  const [paused, setPaused] = useState(false);
   const [frame, setFrame] = useState({ t: 0.5, reps: 3 });
+  const elapsed = useRef(0);
 
   useEffect(() => {
-    if (reduced) {
-      setFrame({ t: 0.5, reps: 3 });
-      return;
-    }
+    if (reduced || paused) return;
     let raf = 0;
-    const start = performance.now();
+    let last = performance.now();
     const tick = (now: number) => {
-      const elapsed = now - start;
-      const phase = (elapsed % PERIOD_MS) / PERIOD_MS;
-      const cycles = Math.floor(elapsed / PERIOD_MS);
+      elapsed.current += now - last;
+      last = now;
+      const phase = (elapsed.current % PERIOD_MS) / PERIOD_MS;
+      const cycles = Math.floor(elapsed.current / PERIOD_MS);
       setFrame({ t: (1 - Math.cos(phase * Math.PI * 2)) / 2, reps: cycles % (TICKS + 1) });
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [reduced]);
+  }, [reduced, paused]);
+
+  const t = reduced ? 0.5 : frame.t;
+  const reps = reduced ? 3 : frame.reps;
 
   return (
     <div className="squat-loop">
-      <PoseFigure pose={mix(standing, squatting, frame.t)} className="squat-loop__figure" />
+      <PoseFigure pose={mix(standing, squatting, t)} className="squat-loop__figure" />
       <div className="squat-loop__ticks" aria-hidden="true">
         {Array.from({ length: TICKS }, (_, i) => (
-          <span key={i} data-done={i < frame.reps || undefined} />
+          <span key={i} data-done={i < reps || undefined} />
         ))}
       </div>
+      {!reduced && (
+        <button
+          type="button"
+          className="squat-loop__toggle"
+          onClick={() => setPaused((value) => !value)}
+        >
+          {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+          {paused ? "Continuar animação" : "Pausar animação"}
+        </button>
+      )}
     </div>
   );
 }

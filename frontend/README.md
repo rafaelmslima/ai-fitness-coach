@@ -1,34 +1,57 @@
-# Frontend web — preparação v2
+# Frontend web — AI Fitness Coach
 
-Responsável: Emersom. A arquitetura é React + TypeScript + Vite, Tailwind 4, shadcn/ui,
-Lucide, Recharts e Motion. Há contratos, serviço HTTP/mock, tokens e entrada estática
-provisória; ainda não há aplicação React, navegação, upload ou dashboard implementados.
-EM-06 a EM-11 continuam abertos. O protótipo Streamlit em `app/` é preservado.
+Responsável: Emersom. A base React + TypeScript + Vite permite navegar entre Início,
+Análise e Componentes. A estrutura organiza telas em `src/pages/`, o layout em `src/layouts/`
+e estilos e tokens em `src/styles/`. As pastas `src/components/`, `src/hooks/` e
+`src/assets/` estão reservadas para componentes, hooks e recursos das próximas telas.
 
 Node validado: 24.19.0; npm 11.17.0. Dependências diretas e lockfile fixam o conjunto
 resolvido. No PowerShell, use `npm.cmd` se a política bloquear npm.ps1; não altere a
-política global. Em um clone da branch de arquitetura:
+política global. Na raiz do repositório:
 
 ```powershell
 cd frontend
 npm.cmd ci
-Copy-Item .env.example .env.local
 npm.cmd run typecheck
 npm.cmd test
 npm.cmd run build
 npm.cmd run dev
 ```
 
-Não sobrescreva `.env.local` existente. A página provisória abre em
-`http://127.0.0.1:5173`; não faz análise. A API futura usará porta 8000 e Streamlit 8501.
-Modo demo é opt-in pela cópia de referência; ausência de variável usa real. Não há
-backend HTTP executável nesta preparação. RA-07/08 o entregarão.
+Abra `http://127.0.0.1:5173`. Use o menu para alternar entre Início e Análise.
+O endereço direto da análise é `http://127.0.0.1:5173/#/analise`. A navegação
+funciona sem API, modelo ou arquivo de ambiente. Upload e resultados fazem parte
+das etapas seguintes.
+
+Para configurar o cliente HTTP quando ele for usado nas telas, consulte
+`.env.example` e ajuste `.env.local` conforme seu ambiente. O endereço padrão
+da API é `http://127.0.0.1:8000/api/v1` (`VITE_API_BASE_URL`). O modo padrão é
+`real`. Defina `VITE_ANALYSIS_MODE=demo` para optar explicitamente pela demonstração.
+Variáveis `VITE_` são públicas e não devem conter credenciais.
 
 Contratos: `src/types/api.ts`, `src/services/api.ts`, `src/services/config.ts` e
 `src/mocks/analysis.ts`. UI futura consome `{result, mode, httpStatus}` e mostra banner
 DEMONSTRAÇÃO para toda origem demo. Erro de rede não gera resposta sintética.
 
+## Design system
+
+Abra `http://127.0.0.1:5173/#/componentes` para conferir a paleta, interagir com
+os controles e simular carregamento. Os tokens e seu mapeamento para Tailwind
+ficam em `src/styles/tokens.css`. A fonte Inter Variable é servida pelo próprio
+frontend, com fallback para fontes do sistema.
+
+- Importe os componentes de `@/components/ui/*`. Os arquivos são gerados com
+  `npx shadcn@4.23.0 add <componente>` na pasta `frontend/`, usando
+  `components.json`. Revise o diff e as dependências antes de aceitar uma nova geração.
+- Use `Button` para ações e `Button asChild` com um link para navegação. Dê nome
+  acessível a controles que só mostram um ícone Lucide.
+- Use `Card` para agrupar conteúdo e `Badge` para estados curtos com texto.
+  Mantenha avisos e erros legíveis com `AlertTitle` e `AlertDescription`.
+- Use `Tooltip` dentro de `TooltipProvider` para ajuda complementar, disponível
+  ao focar o controle. Deixe instruções essenciais visíveis na própria tela.
+- Combine `Skeleton` decorativo com texto de status anunciado. A animação
+  respeita a preferência por movimento reduzido.
+
 Leia `../docs/api_contract.md`, `../docs/frontend_guidelines.md` e
-`../docs/tasks/README.md`. EM-06 implementará a raiz React e navegação; EM-07 iniciará
-shadcn/ui com CLI fixada (4.23.0), revisando os componentes gerados. Mudar o contrato
-Python/TypeScript exige revisão de Rafael e Emersom.
+`../docs/tasks/README.md`. Mudar o contrato Python/TypeScript exige revisão de
+Rafael e Emersom.

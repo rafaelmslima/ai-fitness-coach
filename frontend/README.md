@@ -20,8 +20,25 @@ npm.cmd run dev
 
 Abra `http://127.0.0.1:5173`. Use o menu para alternar entre Início e Análise.
 O endereço direto da análise é `http://127.0.0.1:5173/#/analise`. A navegação
-funciona sem API, modelo ou arquivo de ambiente. Upload e resultados fazem parte
-das etapas seguintes.
+funciona sem API, modelo ou arquivo de ambiente.
+
+O tema escuro é o padrão. O botão de sol/lua no cabeçalho alterna para o claro;
+a escolha fica salva neste navegador (`localStorage`, chave `ai-fitness-coach:theme`).
+
+## Análise (EM-09)
+
+A tela aceita arrastar ou escolher um MP4 (campo de arquivo comum, acessível por
+teclado). A checagem local é superficial: extensão/MIME `.mp4`, arquivo não vazio,
+até 50 MiB e, quando o navegador lê os metadados, até 30 s. A API valida de novo.
+A prévia usa uma URL de objeto, revogada ao trocar, remover ou sair da tela.
+O botão fica desabilitado sem arquivo válido e durante a chamada, sem percentual
+de progresso. Falha de rede mostra erro com "Tentar de novo", sem cair em demo.
+
+Para testar sem API, rode com `VITE_ANALYSIS_MODE=demo` (por exemplo em `.env.local`):
+aparece o banner Demonstração e a escolha entre os cenários fixos. O resumo da
+resposta na tela é provisório; o painel completo de resultados é o EM-10.
+
+Lógica testável em `src/hooks/analysisState.ts`; testes em `tests/upload.test.ts`.
 
 Para configurar o cliente HTTP quando ele for usado nas telas, consulte
 `.env.example` e ajuste `.env.local` conforme seu ambiente. O endereço padrão

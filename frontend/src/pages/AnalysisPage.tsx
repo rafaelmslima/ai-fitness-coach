@@ -1,23 +1,18 @@
-import { useEffect, useReducer, useRef, useState } from "react";
-import { CircleAlert, Film, LoaderCircle, Play, RotateCcw, X } from "lucide-react";
+import { useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { CircleAlert, CircleCheck, Film, LoaderCircle, Play, RotateCcw, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ResultPanel } from "@/components/ResultPanel";
 import { VideoDropzone } from "@/components/VideoDropzone";
 import {
-  analysisReducer, canAnalyze, createPreviewUrls, describeApiError, formatBytes, formatSeconds,
+  analysisReducer, canAnalyze, createPreviewUrls, formatBytes, formatSeconds,
   initialAnalysisState, MAX_VIDEO_SECONDS,
 } from "@/hooks/analysisState";
+import { buildResultView } from "@/hooks/resultView";
 import type { DemoScenario } from "@/mocks/analysis";
 import { ApiTransportError } from "@/services/api";
 import { analysisClient } from "@/services/config";
-import type { AnalysisOutcome, Exercise } from "@/types/api";
 
 const isDemo = import.meta.env.VITE_ANALYSIS_MODE === "demo";
-
-const EXERCISE_NAMES: Record<Exercise, string> = {
-  squats: "Agachamento",
-  bicep_curls: "Rosca bíceps",
-  jumping_jacks: "Polichinelo",
-};
 
 const SCENARIOS: { id: DemoScenario; label: string }[] = [
   { id: "success", label: "Sucesso" },
@@ -32,6 +27,7 @@ export function AnalysisPage() {
   const [previewFailed, setPreviewFailed] = useState(false);
   const previews = useRef(createPreviewUrls());
   const busy = useRef(false);
+  const retryPending = useRef(false);
 
   const file = "file" in state ? state.file : null;
   const selectionId = "id" in state ? state.id : 0;
@@ -65,7 +61,18 @@ export function AnalysisPage() {
     }
   }
 
+  // "Tentar de novo" volta ao estado pronto e dispara a análise após a atualização.
+  useEffect(() => {
+    if (retryPending.current && state.phase === "ready") {
+      retryPending.current = false;
+      void analyze();
+    }
+  });
+
   const durationError = state.phase === "ready" ? state.error : null;
+  const outcome = state.phase === "done" ? state.outcome : null;
+  const resultView = useMemo(() => (outcome ? buildResultView(outcome) : null), [outcome]);
+  const showDemoBanner = isDemo || outcome?.mode === "demo";
 
   return (
     <div className="analysis">
@@ -77,7 +84,7 @@ export function AnalysisPage() {
         </p>
       </header>
 
-      {isDemo && (
+      {showDemoBanner && (
         <p className="demo-banner" role="note">
           <strong>Demonstração.</strong> Os resultados são fixos e o vídeo não é analisado.
         </p>
@@ -208,6 +215,13 @@ export function AnalysisPage() {
                 Analisando o vídeo. Isso pode levar até 2 minutos; mantenha esta página aberta.
               </p>
             )}
+            {resultView && (
+              <p className="panel-done" data-kind={resultView.kind}>
+                {resultView.kind === "success"
+                  ? <CircleCheck aria-hidden="true" /> : <CircleAlert aria-hidden="true" />}
+                {resultView.kind === "success" ? "Análise concluída. Resultado abaixo." : "A análise não foi concluída. Detalhes abaixo."}
+              </p>
+            )}
           </div>
 
           {state.phase === "failed" && (
@@ -220,57 +234,19 @@ export function AnalysisPage() {
             </div>
           )}
 
-          {state.phase === "done" && (
-            <>
-              <OutcomeSummary outcome={state.outcome} />
-              <Button type="button" variant="secondary" onClick={() => dispatch({ type: "clear" })}>
-                Analisar outro vídeo
-              </Button>
-            </>
-          )}
         </aside>
       </div>
+
+      {resultView && (
+        <ResultPanel
+          view={resultView}
+          onNewVideo={() => dispatch({ type: "clear" })}
+          onRetry={() => {
+            retryPending.current = true;
+            dispatch({ type: "reset" });
+          }}
+        />
+      )}
     </div>
-  );
-}
-
-/** Resumo enxuto da resposta; o painel completo de resultados vem na etapa seguinte. */
-function OutcomeSummary({ outcome }: { outcome: AnalysisOutcome }) {
-  const { result, mode } = outcome;
-  const demoTag = mode === "demo" && <span className="outcome__demo">Demonstração</span>;
-
-  if (result.status === "error") {
-    const error = describeApiError(result.message);
-    return (
-      <section className="outcome outcome--error" aria-labelledby="outcome-title" role="alert">
-        {demoTag}
-        <h2 id="outcome-title">{error.title}</h2>
-        <p>{error.text}</p>
-        <p className="outcome__hint">{error.hint}</p>
-        {error.code && <code className="outcome__code">{error.code}</code>}
-      </section>
-    );
-  }
-
-  return (
-    <section className="outcome" aria-labelledby="outcome-title">
-      {demoTag}
-      <p className="outcome__label">Exercício identificado</p>
-      <h2 id="outcome-title">{result.exercise ? EXERCISE_NAMES[result.exercise] : "Indisponível"}</h2>
-      {result.repetitions === null ? (
-        <p className="outcome__reps outcome__reps--missing">Contagem de repetições indisponível</p>
-      ) : (
-        <p className="outcome__reps">
-          <span className="outcome__reps-value">{result.repetitions}</span>
-          <span> {result.repetitions === 1 ? "repetição" : "repetições"}</span>
-        </p>
-      )}
-      {result.warnings.length > 0 && (
-        <ul className="outcome__warnings" aria-label="Avisos">
-          {result.warnings.map((warning) => <li key={warning}>{warning}</li>)}
-        </ul>
-      )}
-      <p className="outcome__message">{result.message}</p>
-    </section>
   );
 }

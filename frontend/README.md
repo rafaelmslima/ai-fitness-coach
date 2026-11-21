@@ -35,10 +35,24 @@ O botão fica desabilitado sem arquivo válido e durante a chamada, sem percentu
 de progresso. Falha de rede mostra erro com "Tentar de novo", sem cair em demo.
 
 Para testar sem API, rode com `VITE_ANALYSIS_MODE=demo` (por exemplo em `.env.local`):
-aparece o banner Demonstração e a escolha entre os cenários fixos. O resumo da
-resposta na tela é provisório; o painel completo de resultados é o EM-10.
+aparece o banner Demonstração e a escolha entre os cenários fixos.
 
 Lógica testável em `src/hooks/analysisState.ts`; testes em `tests/upload.test.ts`.
+
+## Resultados (EM-10)
+
+O painel aparece abaixo do vídeo e recebe o foco ao chegar. Mostra o exercício,
+o número de repetições em destaque, a confiança da classificação (com a nota de
+que não avalia a execução), a duração do vídeo, os quadros processados, os
+avisos e a mensagem. Campo `null` aparece como "Indisponível", nunca como zero.
+A procedência vem de `mode` da resposta: com `mode=demo` o banner Demonstração
+fica no topo da tela e dentro do painel. Erros da API mostram título, próximo
+passo e o código; "Tentar de novo" só aparece quando a falha é do servidor
+(`SERVICE_BUSY`, `MODEL_UNAVAILABLE`, `BACKEND_NOT_READY`, `INTERNAL_ERROR`).
+"Analisar outro vídeo" limpa arquivo, prévia e resultado. Não há gráficos:
+o contrato v1 não fornece séries temporais.
+
+Lógica em `src/hooks/resultView.ts`; testes em `tests/results.test.ts`.
 
 Para configurar o cliente HTTP quando ele for usado nas telas, consulte
 `.env.example` e ajuste `.env.local` conforme seu ambiente. O endereço padrão

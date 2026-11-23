@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "round_id": "mmfit-stage4_3_1-new-participants-v1",
+  "queue_manifest_sha256": "3d3f693a76f20148f5c04bb7fb4a9d32789785377f606e598de480d80e6cc887",
+  "decision_origin": "Revisão visual explicitamente relatada pelo usuário nesta conversa.",
+  "actual_viewing_time": null,
+  "decisions": [
+    {"segment_id": "w13-row028", "status": "aprovado_com_ressalvas", "selected_video_frames": {"start": 69431, "end": 69550}, "notes": "Movimento correto, mas as mãos cortam quando sobem, mas nada muito pesado."},
+    {"segment_id": "w13-row029", "status": "aprovado_com_ressalvas", "selected_video_frames": {"start": 71345, "end": 71464}, "notes": "Mesma coisa do anterior", "notes_reference_segment_id": "w13-row028"},
+    {"segment_id": "w13-row030", "status": "aprovado_com_ressalvas", "selected_video_frames": {"start": 72797, "end": 72916}, "notes": "Mesma coisa do anterior", "notes_reference_segment_id": "w13-row029"},
+    {"segment_id": "w13-row001", "status": "aprovado", "selected_video_frames": {"start": 5701, "end": 5820}, "notes": ""},
+    {"segment_id": "w13-row002", "status": "aprovado", "selected_video_frames": {"start": 7138, "end": 7257}, "notes": ""},
+    {"segment_id": "w13-row003", "status": "aprovado", "selected_video_frames": {"start": 9431, "end": 9550}, "notes": ""},
+    {"segment_id": "w13-row022", "status": "aprovado", "selected_video_frames": {"start": 55930, "end": 56049}, "notes": ""},
+    {"segment_id": "w13-row023", "status": "aprovado", "selected_video_frames": {"start": 57210, "end": 57329}, "notes": ""},
+    {"segment_id": "w13-row024", "status": "aprovado", "selected_video_frames": {"start": 59023, "end": 59142}, "notes": ""},
+    {"segment_id": "w12-row001", "status": "aprovado", "selected_video_frames": {"start": 6026, "end": 6145}, "notes": ""},
+    {"segment_id": "w12-row002", "status": "aprovado", "selected_video_frames": {"start": 7414, "end": 7533}, "notes": ""},
+    {"segment_id": "w12-row003", "status": "aprovado", "selected_video_frames": {"start": 9175, "end": 9294}, "notes": ""},
+    {"segment_id": "w12-row022", "status": "aprovado", "selected_video_frames": {"start": 70225, "end": 70344}, "notes": ""}
+  ]
+}

@@ -1,0 +1,13 @@
+# Preservar os hashes dos recibos e manifestos científicos incorporados na Etapa 5.7.
+docs/experiments/stage5_1_v1.json -text whitespace=cr-at-eol
+docs/manifests/counting_human_reference_v1.json -text whitespace=cr-at-eol
+docs/manifests/stage4_3_1/w12_selection*.json -text whitespace=cr-at-eol
+docs/manifests/stage4_3_1/w13_selection_v2.json -text whitespace=cr-at-eol
+docs/reports/stage4_3_1_human_review_*.json -text whitespace=cr-at-eol
+docs/reports/stage4_3_2_*.json -text whitespace=cr-at-eol
+docs/reports/stage5_*.json -text whitespace=cr-at-eol
+
+# O manifesto congelado também registra o hash destes três arquivos-fonte em LF.
+scripts/train_first_classifier.py text eol=lf
+src/models/first_experiment.py text eol=lf
+src/models/inference.py text eol=lf

@@ -25,10 +25,11 @@ continua sendo a fronteira do MVP.
 | GET `/api/v1/exercises` | 200 ExercisesResponse | IDs/nome das três classes do contrato. |
 | POST `/api/v1/analyze` | 200 AnalysisResponse ou erro abaixo | Um arquivo MP4 em multipart/form-data, campo `file`. |
 
-Health: `{"status":"ok","api_version":"v1","analysis_mode":"real","engine_available":false}`.
-`engine_available` só será verdadeiro após validar modelo, esquema e pipeline; importar
-FastAPI ou obter health 200 não comprova prontidão. Em demo, o motor real continua
-indisponível. Exercícios: squats → Agachamento, bicep_curls → Rosca bíceps,
+Health: `{"status":"ok","api_version":"v1","analysis_mode":"real","engine_available":true}`.
+`engine_available` indica a checagem do motor realizada na inicialização.
+Uma falha posterior de disponibilidade volta a marcar o motor indisponível
+até que o provisionamento seja corrigido e a API reiniciada. Em demo, o campo é
+`false`. Exercícios: squats → Agachamento, bicep_curls → Rosca bíceps,
 jumping_jacks → Polichinelo, em `{"exercises":[{"id":"squats","name":"Agachamento"}, ...]}`.
 
 Todos os retornos de análise têm **os mesmos oito campos**, inclusive quando nulos:
@@ -60,13 +61,15 @@ blocos. O parser aceita um arquivo. Nome e MIME são verificações iniciais.
 A API verifica o cabeçalho MP4 e a decodificação da trilha de vídeo em OpenCV/FFmpeg.
 Confere os frames reportados e os tempos observados, além da duração nominal
 frames/FPS. Arquivos com metadados ou timestamps insuficientes são recusados.
-Os 30 s se referem à trilha de vídeo. A cadência de 30 FPS CFR é uma condição
-do modelo que será aplicada pelo pipeline real na RA-08.
+Os 30 s se referem à trilha de vídeo. Em modo real, o pipeline exige **30 FPS
+constantes** e timestamps regulares. A resposta informa a incompatibilidade
+de FPS ou tempo como erro 422.
 
 A API cria `video.mp4` em um diretório temporário aleatório, fecha a escrita
 antes de abrir o decodificador e libera o VideoCapture antes da limpeza.
 O nome enviado só é usado para validar formato. O multipart e a cópia
-temporária são fechados após sucesso ou falha. A entrada é somente upload de
+temporária são fechados após sucesso ou falha. Se a espera do worker for
+cancelada, o arquivo e a vaga ficam com o worker até terminar. A entrada é somente upload de
 vídeo. A API não serve `data/` ou `models/`.
 
 | HTTP | Prefixo de mensagem | Situação |
@@ -75,9 +78,9 @@ vídeo. A API não serve `data/` ou `models/`.
 | 400 | EMPTY_UPLOAD | Arquivo vazio. |
 | 413 | FILE_TOO_LARGE | Limite de bytes excedido. |
 | 415 | UNSUPPORTED_FORMAT | Formato de upload não suportado. |
-| 422 | INVALID_REQUEST / INVALID_VIDEO / VIDEO_TOO_LONG / INSUFFICIENT_POSE | Campo ausente, arquivo indecodificável, duração excedida ou pose insuficiente. |
-| 503 | BACKEND_NOT_READY / MODEL_UNAVAILABLE / SERVICE_BUSY | Motor ausente/incompatível ou capacidade temporária indisponível. |
-| 500 | INTERNAL_ERROR | Falha inesperada; mensagem genérica ao cliente e diagnóstico local. |
+| 422 | INVALID_REQUEST / INVALID_VIDEO / VIDEO_TOO_LONG / UNSUPPORTED_FPS / UNSUPPORTED_TIMING / UNRELIABLE_TIMESTAMPS / INSUFFICIENT_POSE / outros casos inconclusivos | Entrada incompatível ou evidência insuficiente para classificar. |
+| 503 | MODEL_UNAVAILABLE / SERVICE_BUSY | Motor ausente ou incompatível, ou vaga ocupada. |
+| 500 | INTERNAL_ERROR / POSE_FAILURE | Falha de processamento. |
 
 A API normaliza erros de upload e `RequestValidationError` do FastAPI para
 `AnalysisResponse`. Falhas de rede,
@@ -86,8 +89,8 @@ para demo. Não retornar 200 para erro ou 202 como promessa de job inexistente.
 
 ## Modo real e demonstração
 
-`ANALYSIS_MODE=real` é o padrão. Um upload válido retorna `503 BACKEND_NOT_READY`
-até a integração RA-08. `ANALYSIS_MODE=demo` é uma escolha explícita para
+`ANALYSIS_MODE=real` é o padrão. Com o motor disponível, o upload válido é
+analisado pelo pipeline científico. `ANALYSIS_MODE=demo` é uma escolha explícita para
 desenvolvimento. Após validar o upload, devolve dados fixos com aviso DEMONSTRAÇÃO.
 As respostas da aplicação informam `X-Analysis-Mode: real|demo`.
 A rota `/health` também informa o modo. Em modo demo, a UI mantém banner visível.
@@ -124,11 +127,13 @@ sequenceDiagram
     participant A as FastAPI
     participant P as Pipeline Python
     U->>F: Seleciona MP4
-    F->>A: GET /api/v1/health
-    A-->>F: mode e engine_available
+    opt Checagem de prontidão
+        F->>A: GET /api/v1/health
+        A-->>F: mode e engine_available
+    end
     F->>A: POST /api/v1/analyze multipart
     A->>A: Validar e salvar temporário seguro
-    opt Conexão do motor real na RA-08
+    opt Modo real com o motor disponível
         A->>P: analyze_video(caminho)
         P-->>A: AnalysisResult
     end
@@ -142,11 +147,10 @@ desde o início da leitura até a limpeza. Se ocupado, uma nova análise retorna
 `503 SERVICE_BUSY`. Decodificação, cópia de arquivo e o ponto de chamada do
 motor rodam em threadpool. Saúde e exercícios continuam atendidos.
 
-O React usa 120 s como prazo do cliente. O prazo não interrompe por si só uma
-decodificação ou inferência já em execução no servidor. RA-08 deve medir latência,
-memória e concorrência com o motor real e decidir se é possível aproveitar a
-decodificação da validação. Os tempos do pipeline Python sem HTTP são evidência
-separada. A contagem v2 continua preliminar.
+O React usa 120 s como prazo do cliente. O prazo não interrompe por si só a
+decodificação ou inferência em execução. O decoder da validação roda antes do
+pipeline, que executa uma única passagem do MediaPipe.
+Veja as [medições da RA-08](ra08_integration.md). A contagem v2 continua preliminar.
 
 ## Exemplos e execução
 
@@ -164,7 +168,7 @@ curl.exe -i http://127.0.0.1:8000/api/v1/exercises
 curl.exe -i -F "file=@exercicio.mp4;type=video/mp4" http://127.0.0.1:8000/api/v1/analyze
 ```
 
-Exemplo real da RA-07 para um MP4 válido, com HTTP 503 e
+Exemplo para um MP4 válido com o motor indisponível, HTTP 503 e
 `X-Analysis-Mode: real`:
 
 ```json
@@ -176,12 +180,12 @@ Exemplo real da RA-07 para um MP4 válido, com HTTP 503 e
   "duration_seconds": null,
   "processed_frames": null,
   "warnings": [],
-  "message": "[BACKEND_NOT_READY] O motor real aguarda a integração da RA-08."
+  "message": "[MODEL_UNAVAILABLE] O motor científico local está indisponível."
 }
 ```
 
-Instalação científica original fica separada. Não criar de novo um ambiente existente.
-Compatibilidade observada e fontes: [compatibility.md](compatibility.md).
+O servidor real usa as dependências científicas e HTTP no mesmo ambiente.
+Compatibilidade da preparação e fontes: [compatibility.md](compatibility.md).
 
 
 ## Proposta futura 2.0 — não implementada

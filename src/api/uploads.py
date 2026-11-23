@@ -7,6 +7,7 @@ from pathlib import Path, PureWindowsPath
 from tempfile import TemporaryDirectory
 
 import cv2
+from anyio import CancelScope
 from python_multipart.multipart import parse_options_header
 from starlette.datastructures import UploadFile
 from starlette.formparsers import MultiPartException, MultiPartParser
@@ -75,7 +76,8 @@ async def uploaded_file(request: Request, max_bytes: int) -> AsyncIterator[Uploa
             raise invalid_request()
         yield file
     finally:
-        await form.close()
+        with CancelScope(shield=True):
+            await form.close()
 
 
 @contextmanager

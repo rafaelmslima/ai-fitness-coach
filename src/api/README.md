@@ -1,16 +1,23 @@
-# API FastAPI — RA-07
+# API FastAPI — RA-07 e RA-08
 
 Na raiz da worktree, use Python 3.14 e um ambiente separado:
 
 ```powershell
 py -3.14 -m venv .venv-api
-.\.venv-api\Scripts\python.exe -m pip install -r requirements-api.txt
+.\.venv-api\Scripts\python.exe -m pip install -r requirements-api.txt -r requirements.txt numpy==2.5.4
 .\.venv-api\Scripts\python.exe -m src.api.main
 ```
 
-O servidor inicia em `127.0.0.1:8000`. As rotas de saúde e exercícios,
-o upload multipart e o Swagger em `/docs` já funcionam. Um MP4 válido
-em modo real recebe `503 BACKEND_NOT_READY` até a ligação da RA-08.
+O servidor inicia em `127.0.0.1:8000`. Antes de iniciar, provisione o bundle
+RF congelado e o Pose Landmarker conforme [o relatório RA-08](../../docs/ra08_integration.md).
+`GET /api/v1/health` deve informar `engine_available: true` em modo real.
+Se a inicialização ou o carregamento posterior detectar um artefato ausente ou
+incompatível, a API mantém o health acessível e responde `503 MODEL_UNAVAILABLE`
+ao upload válido. Após corrigir o provisionamento, reinicie o servidor.
+
+Envie o arquivo por `POST /api/v1/analyze` ou pelo React. Use MP4 de **30 FPS
+constantes**, até **30 s** e **50 MiB**. A API valida decodificação, duração e
+proveniência do motor, e a RA-05 valida a cadência e os timestamps.
 
 Para testar o servidor demo em desenvolvimento, pare a instância real e
 defina `$env:ANALYSIS_MODE = "demo"` antes de iniciar. A API ainda valida o
@@ -23,8 +30,8 @@ teste futuro no celular, configure um IP privado específico da máquina
 e a origem exata do React. CORS controla o acesso do navegador e não oferece
 autenticação. O padrão de loopback mantém o servidor no computador local.
 
-Para testes e regeneração do OpenAPI. Instale Node 24 para executar também
-o validador TypeScript existente:
+Para testes e regeneração do OpenAPI, instale Node 24 para executar também
+o validador TypeScript existente. O recorte de referência da RA-08 é opcional.
 
 ```powershell
 .\.venv-api\Scripts\python.exe -m pip install -r requirements-api-dev.txt

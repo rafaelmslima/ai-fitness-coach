@@ -1,9 +1,13 @@
-"""API REST v1. A composição padrão tem validação de vídeo e motor real pendente."""
+"""API REST v1. O modo real usa a fachada científica da RA-05."""
 
+import asyncio
 from collections.abc import Callable
+from contextlib import asynccontextmanager
 import logging
 from threading import BoundedSemaphore
+from time import perf_counter
 
+from anyio import CancelScope
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from starlette.concurrency import run_in_threadpool
@@ -21,7 +25,9 @@ from src.api.contracts import (
     HealthResponse,
 )
 from src.api.settings import Settings
+from src.api.real_engine import check_real_engine
 from src.api.uploads import UploadError, check_video, temporary_mp4, uploaded_file
+from src.pipeline import analyze_video
 from src.pipeline.contract import AnalysisResult
 
 Engine = Callable[[str], AnalysisResult]
@@ -37,7 +43,7 @@ ANALYSIS_ERRORS = {
     400: "EMPTY_UPLOAD",
     413: "FILE_TOO_LARGE",
     415: "UNSUPPORTED_FORMAT",
-    422: "INVALID_REQUEST / INVALID_VIDEO / VIDEO_TOO_LONG / INSUFFICIENT_POSE",
+    422: "INVALID_REQUEST / INVALID_VIDEO / VIDEO_TOO_LONG / UNSUPPORTED_FPS / UNSUPPORTED_TIMING / UNRELIABLE_TIMESTAMPS / análise inconclusiva",
     500: "INTERNAL_ERROR",
     503: "BACKEND_NOT_READY / MODEL_UNAVAILABLE / SERVICE_BUSY",
 }
@@ -90,17 +96,44 @@ def analysis_http_status(result: AnalysisResponse) -> int:
     return 422
 
 
+async def process_in_worker(process: Callable[[UploadFile], AnalysisResponse], upload: UploadFile) -> AnalysisResponse:
+    """Mantenha o arquivo e o slot com o worker mesmo se a espera for cancelada."""
+    worker = asyncio.create_task(run_in_threadpool(process, upload))
+    try:
+        return await asyncio.shield(worker)
+    except asyncio.CancelledError:
+        with CancelScope(shield=True):
+            while not worker.done():
+                try:
+                    await asyncio.shield(worker)
+                except asyncio.CancelledError:
+                    continue
+                except Exception:
+                    break
+        if not worker.cancelled():
+            worker.exception()  # Consome erro do worker sem substituir o cancelamento original.
+        raise
+
+
 def build_api(settings: Settings, *, ready_engine: Engine | None = None) -> FastAPI:
-    """Injeção reservada ao motor validado de RA-08. O servidor padrão não o carrega."""
+    """Use a fachada real por padrão e permita injeção explícita nos testes HTTP."""
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        if settings.mode == "real" and ready_engine is None:
+            app.state.engine_available = await run_in_threadpool(check_real_engine)
+        yield
+
     api = FastAPI(
         title="AI Fitness Coach API",
         version="1.0.0",
-        description="Contrato REST v1. A ligação do motor real é responsabilidade da RA-08.",
+        description="Contrato REST v1. A análise real usa o pipeline científico local.",
         servers=[{"url": "http://127.0.0.1:8000"}],
+        lifespan=lifespan,
     )
     # Um slot cobre upload e processamento para limitar uso simultâneo de disco e CPU.
     slot = BoundedSemaphore()
-    engine = ready_engine
+    api.state.engine_available = settings.mode == "real" and ready_engine is not None
+    engine = analyze_video if ready_engine is None else ready_engine
     if settings.mode == "demo":
         from src.pipeline.demo import analyze_video_demo
 
@@ -129,7 +162,7 @@ def build_api(settings: Settings, *, ready_engine: Engine | None = None) -> Fast
     async def health() -> HealthResponse:
         return HealthResponse(
             status="ok", api_version="v1", analysis_mode=settings.mode,
-            engine_available=settings.mode == "real" and ready_engine is not None,
+            engine_available=api.state.engine_available,
         )
 
     @api.get(
@@ -142,9 +175,16 @@ def build_api(settings: Settings, *, ready_engine: Engine | None = None) -> Fast
     def process(upload: UploadFile) -> AnalysisResponse:
         with temporary_mp4(upload, settings.max_upload_bytes) as path:
             check_video(path, settings.max_video_seconds)
-            if engine is None:
-                raise UploadError(503, "BACKEND_NOT_READY", "O motor real aguarda a integração da RA-08.")
-            return AnalysisResponse.from_result(engine(str(path)))
+            if settings.mode == "real" and not api.state.engine_available:
+                raise UploadError(503, "MODEL_UNAVAILABLE", "O motor científico local está indisponível.")
+            started = perf_counter()
+            result = engine(str(path))
+            if settings.mode == "real":
+                elapsed_ms = (perf_counter() - started) * 1000
+                logger.info("pipeline_real_ms=%.2f status=%s", elapsed_ms, result.status)
+                if result.status == "error" and result.message.startswith("[MODEL_UNAVAILABLE]"):
+                    api.state.engine_available = False
+            return AnalysisResponse.from_result(result)
 
     @api.post(
         "/api/v1/analyze", operation_id="analyzeVideo", tags=["analysis"],
@@ -162,7 +202,7 @@ def build_api(settings: Settings, *, ready_engine: Engine | None = None) -> Fast
             raise UploadError(503, "SERVICE_BUSY", "Já existe uma análise em andamento. Tente novamente.")
         try:
             async with uploaded_file(request, settings.max_upload_bytes) as upload:
-                result = await run_in_threadpool(process, upload)
+                result = await process_in_worker(process, upload)
             return JSONResponse(result.model_dump(mode="json"), status_code=analysis_http_status(result))
         except (UploadError, HTTPException, RequestValidationError):
             raise
@@ -192,5 +232,6 @@ app = create_app()
 if __name__ == "__main__":
     import uvicorn
 
+    logging.basicConfig(level=logging.INFO)
     settings = Settings.from_env()
     uvicorn.run(app, host=settings.host, port=settings.port, access_log=False)

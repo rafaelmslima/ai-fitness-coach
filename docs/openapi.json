@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "AI Fitness Coach API",
-    "description": "Contrato REST v1. A ligação do motor real é responsabilidade da RA-08.",
+    "description": "Contrato REST v1. A análise real usa o pipeline científico local.",
     "version": "1.0.0"
   },
   "servers": [
@@ -200,7 +200,7 @@
             }
           },
           "422": {
-            "description": "INVALID_REQUEST / INVALID_VIDEO / VIDEO_TOO_LONG / INSUFFICIENT_POSE",
+            "description": "INVALID_REQUEST / INVALID_VIDEO / VIDEO_TOO_LONG / UNSUPPORTED_FPS / UNSUPPORTED_TIMING / UNRELIABLE_TIMESTAMPS / análise inconclusiva",
             "headers": {
               "X-Analysis-Mode": {
                 "description": "Modo do servidor. O valor demo exige exibição de DEMONSTRAÇÃO.",

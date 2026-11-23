@@ -1,0 +1,41 @@
+{
+  "branch": "docs/release-roadmap-1-2",
+  "base": "chore/architecture-v2",
+  "created": [
+    "docs/adr/0003-product-release-boundaries.md",
+    "docs/history/architecture_web_v2.md",
+    "docs/history/github_map_before_product_releases.json",
+    "docs/history/roadmap_before_product_releases.md",
+    "docs/history/tasks_index_before_product_releases.md",
+    "docs/releases/1.0.md",
+    "docs/releases/2.0.md",
+    "docs/releases/github_sync.md",
+    "docs/releases/github_sync_result.json",
+    "docs/releases/planning_audit.md",
+    "docs/releases/release_plan.json",
+    "docs/releases/validation_result.json",
+    "docs/tasks/EM-12.md",
+    "docs/tasks/RA-09.md",
+    "docs/tasks/RA-10.md",
+    "docs/tasks/RA-11.md",
+    "docs/tasks/RA-12.md",
+    "docs/releases/changed_files.json"
+  ],
+  "modified": [
+    "README.md",
+    "docs/api_contract.md",
+    "docs/architecture.md",
+    "docs/roadmap.md",
+    "docs/tasks/EM-05.md",
+    "docs/tasks/EM-10.md",
+    "docs/tasks/RA-02.md",
+    "docs/tasks/RA-03.md",
+    "docs/tasks/RA-04.md",
+    "docs/tasks/RA-05.md",
+    "docs/tasks/RA-06.md",
+    "docs/tasks/RA-08.md",
+    "docs/tasks/README.md",
+    "docs/tasks/github_map.json",
+    "docs/team_workflow.md"
+  ]
+}

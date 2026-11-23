@@ -1,117 +1,72 @@
-# Arquitetura planejada
+# Arquitetura do produto — MVP 1.0 e evolução 2.0
 
-## Alinhamento atual — arquitetura v1.0, 16/11/2026
+React/TypeScript/Tailwind e FastAPI/Python 3.14 continuam sendo a stack do MVP 1.0.
+A nomenclatura anterior “arquitetura v2.0” descrevia a revisão da stack, preservada em
+[architecture_web_v2.md](history/architecture_web_v2.md) e na ADR-0002. O produto 2.0
+é a evolução hierárquica posterior, conforme [ADR-0003](adr/0003-product-release-boundaries.md).
+O [contrato REST](api_contract.md) e o [pipeline Python](pipeline_analysis.md)
+descrevem o estado da integração.
 
-Fonte principal e hash registrados em [workspace_audit.md](workspace_audit.md).
-Um repositório Python, três componentes lógicos: Modelo ML, Backend e Frontend.
-Não é necessária API HTTP no MVP. Streamlit importa apenas a fachada pública.
+## Versão 1.0 — um classificador de exercícios
 
-| Componente | Responsável | Local e estado atual |
-| --- | --- | --- |
-| Frontend | Emersom | `app/main.py`: entrada provisória; produto EM-01 a EM-05 ainda planejado. |
-| Dados/pose/features | Rafael | `src/data/`, `src/pose/`, `src/features/`: módulos científicos existentes. |
-| ML | Rafael | `src/models/`: treinamento/inferência pendentes RA-02/03. |
-| Contagem | Rafael | `src/counting/`: contadores pendentes RA-04, distintos da classificação. |
-| Orquestração | Rafael | `src/pipeline/`: contrato/fachada preliminares; pipeline real pendente RA-05. |
-| Reporting | Rafael | `src/reporting/`: relatórios científicos existentes; resposta final via AnalysisResult. |
-| Contrato/testes/integração | Ambos | Revisão compartilhada, RA-06 e EM-04. |
-
-```text
-Online futuro:
-MP4 temporário -> src.pipeline.analyze_video -> validação/OpenCV
-  -> MediaPipe -> qualidade/máscaras -> features XY/janelas
-  -> Random Forest -> contador temporal -> AnalysisResult -> Streamlit
-
-Offline existente e futuro:
-MM-Fit -> seleção/revisão -> poses/features -> divisão por participante
-  -> [RA-01: congelar elegíveis] -> [RA-02: treinar/avaliar/salvar]
-  -> [RA-03: inferência sem retreinar]
-
-Preparação atual da UI:
-src.pipeline.demo.analyze_video_demo -> AnalysisResult sintético + DEMONSTRAÇÃO
-src.pipeline.analyze_video -> erro BACKEND_NOT_READY, sem fallback para demo
+```mermaid
+flowchart LR
+  User[MP4 no React] --> API[FastAPI /api/v1]
+  API --> Pending[503 em modo real até RA-08]
+  API -. integração RA-08 .-> Pose[MediaPipe e qualidade]
+  Pose --> Features[Features geométricas e temporais]
+  Features --> RF[RF original de três exercícios]
+  RF --> Count[Contagem por exercício]
+  Count --> Result[Resultado e avisos]
+  Result -. integração RA-08 .-> UI[Interface React]
+  Result --> Proto[Streamlit]
+  Pose -->|dados insuficientes| Unknown[Erro ou inconclusivo e avisos]
+  Unknown --> Proto
+  Proto -->|chamada Python| Pose
 ```
 
-Contrato e exemplos em [integration_contract.md](integration_contract.md).
-Features existentes têm nove atributos XY/frame e 36 agregados/janela. A camada
-após revisão parcial contém 236 completas, 10 candidatas adicionais com NaN e 30
-incertas, não métricas do classificador. RA-01 deve concluir ampliação/revisão antes
-do congelamento; a divisão histórica por participante não é alterada nesta preparação.
+O RF identifica squats, bicep_curls e jumping_jacks. Não tem classe de repouso;
+features válidas em repouso podem ser forçadas para uma classe conhecida. Scores de
+landmarks e concordância de votos não são métricas de atividade. O MVP não produz
+tempo em repouso/atividade nem é condicionado a treinar um segundo modelo.
 
-Modelo externo de pose em `models/pretrained/` não é o Random Forest. Código de ML
-fica em `src/models/`; binários/dados ficam locais e suas proveniências leves ficam
-versionadas. Novos componentes reutilizam os módulos científicos; a UI não importa
-internos de MediaPipe, modelos, geometria ou contagem. Veja os [tickets](tasks/README.md).
+Frentes: Rafael mantém src/, scripts/, modelos, contagem, pipeline e API; Emersom
+mantém frontend/, interface/testes e o protótipo app/. Contratos são revisados pelos
+dois. Caminhos científicos, dados e artefatos continuam nos locais existentes.
+Uploads, limites de 50 MiB/30 s, portas, CORS e os oito campos estão no
+[contrato v1](api_contract.md). Sem autenticação, banco, pagamentos ou nova infraestrutura.
 
-O plano v1.0 inclui contagem no fluxo de entrega, ampliando o MVP inicial abaixo.
-Os módulos de extração/features e processamento já existem, embora o texto inicial
-os descreva como futuros. Os registros anteriores são mantidos para rastrear decisões.
+## Versão 2.0 — dois estágios, após aceite do MVP
 
-## Histórico — plano inicial preservado
-
-### Visão geral
-
-A arquitetura organiza o AI Fitness Coach em três módulos lógicos. Esta descrição é um plano; os diretórios ainda não contêm implementações desses módulos.
-
-| Módulo | Diretórios | Responsabilidade |
-| --- | --- | --- |
-| Interface | `app/` | Receber entrada local, iniciar a análise e apresentar a resposta. Streamlit é uma opção planejada. |
-| IA | `src/data/`, `src/pose/`, `src/features/`, `src/models/` | Preparar entradas, estimar poses, gerar características e classificar o exercício. OpenCV, MediaPipe e scikit-learn são tecnologias planejadas. |
-| Resposta | `src/reporting/` | Converter a saída da IA e os avisos de qualidade em informações compreensíveis. |
-
-`src/counting/` fica reservado à futura contagem de repetições, fora do MVP inicial. A interface deverá chamar a lógica de IA, sem conter o algoritmo de classificação ou iniciar treinamento durante a análise.
-
-## Fluxo de inferência: analisar um vídeo novo
-
-```text
-Vídeo local recebido pela interface
-  -> validação e leitura de frames (data)
-  -> extração de pose e controle de pontos ausentes (pose)
-  -> características por trecho/janela temporal (features)
-  -> transformações e classificador já treinados (models)
-  -> classe prevista ou aviso de análise inviável
-  -> formatação da resposta (reporting)
-  -> apresentação pela interface (app)
+```mermaid
+flowchart LR
+  Video[Vídeo] --> MP[MediaPipe]
+  MP --> F[Features e máscaras]
+  F --> Quality{Qualidade elegível?}
+  Quality -->|não| I[Inconclusivo]
+  Quality -->|sim| AD[Activity Detector]
+  AD -->|repouso elegível| R[Repouso sem classe de exercício]
+  AD -->|atividade elegível| EC[Exercise Classifier RF original]
+  AD -->|ambíguo ou transição| I
+  EC --> RC[Contagem nos segmentos de atividade]
+  RC --> Report[Relatório temporal futuro]
+  R --> Report
+  I --> Report
 ```
 
-A seleção de frames, o tamanho das janelas, as características e a estratégia de agregação ainda serão definidos. O pipeline deverá preservar a ordem temporal. Falta de pose ou vídeo inválido deverá gerar um estado explícito; não se deve produzir uma classificação como se a entrada fosse válida.
+RA-09 prepara rótulos humanos nos vídeos já disponíveis; RA-10 compara referência
+matemática, Regressão Logística e RF para atividade/repouso; RA-11 integra a cascata
+preservando o modelo original; RA-12 mede efeitos e propagação de erros em vídeos
+independentes. EM-12 consome exclusivamente os dados reais do contrato futuro.
 
-## Fluxo de treinamento: produzir e avaliar o classificador
+Qualidade e atividade são eixos diferentes. Ausência de pose, cortes/visibilidade,
+movimento lento, preparação e transição não recebem rótulo de repouso automaticamente.
+Um detector binário não elimina a necessidade de estado inconclusivo fora de suas
+condições de validade. Preservar participantes, dados, modelos e teste original;
+nenhum ajuste é feito a partir do teste reservado.
 
-```text
-MM-Fit obtido em etapa futura -> data/raw/
-  -> inspeção das modalidades, rótulos, licença e participantes
-  -> definição de treino, validação e teste sem vazamento
-  -> extração/preparação de poses e características
-  -> dados derivados em data/processed/
-  -> ajuste de transformações e classificador apenas no treino
-  -> escolha de configuração usando validação
-  -> avaliação final em teste separado
-  -> artefatos reais em models/ e registro de métricas/metadados
-```
-
-Quando implementados, comandos em `scripts/` coordenarão essas etapas usando o código de `src/`. A exploração documental confirmou vídeos RGB e formatos declarados de poses, mas sua adequação e o alinhamento dos arquivos reais ainda precisam ser verificados. O carregamento será adaptado às modalidades realmente disponíveis; veja [dataset.md](dataset.md).
-
-Participantes ou sessões devem ser separados antes de formar janelas, conforme os metadados permitirem. Janelas sobrepostas ou frames de um mesmo vídeo não devem aparecer simultaneamente no treino e no teste. Normalização e outras transformações que aprendem parâmetros devem ser ajustadas somente com o conjunto de treino.
-
-## Separação entre treinamento e inferência
-
-| Aspecto | Treinamento | Inferência |
-| --- | --- | --- |
-| Entrada | Dados rotulados e divisão definida. | Vídeo novo, sem exigir rótulo. |
-| Ação | Ajustar e avaliar o classificador e as transformações. | Aplicar transformações e classificador salvos. |
-| Saída | Artefatos, métricas e metadados reais. | Resultado do vídeo e avisos de qualidade. |
-| Frequência | Quando dados ou configuração mudarem. | A cada solicitação de análise. |
-
-Ambos os fluxos deverão compartilhar a definição das características, sua ordem, normalização e mapeamento de classes. O artefato futuro deverá registrar as versões das dependências e a configuração utilizada. Na ausência de um artefato válido, a análise deverá indicar que é necessário treinar o classificador, sem gerar previsões fictícias.
-
-## Código, dados e artefatos
-
-- `src/models/` armazena código; `models/` armazena arquivos gerados pelo treinamento.
-- `src/data/` armazena código; `data/raw/` e `data/processed/` armazenam dados locais.
-- `tests/` verifica o ambiente e a inspeção com arquivos sintéticos temporários.
-- `docs/` registra requisitos e decisões; `scripts/inspect_dataset.py` inspeciona arquivos locais sem integrar o pipeline de treinamento ou inferência.
-
-Os dados originais são preservados, e os derivados ficam separados. O `.gitignore` mantém dados, vídeos e artefatos fora do Git. Há 21 CSVs e o vídeo w16 locais. A inspeção usa NumPy para consultar arrays e OpenCV em `scripts/inspect_video.py` para metadados/prévias de vídeo. Os exemplos internos das três classes foram revisados, mas o alinhamento temporal das fronteiras continua pendente; veja [dataset.md](dataset.md). Não há extração de pose, modelo, métricas de classificação, interface ou configuração de GPU.
-
-Na Etapa 2.4, `src/data/selection.py` passou a validar a seleção de trechos, enquanto `scripts/review_alignment.py` gera materiais de revisão locais. O manifesto leve em `docs/manifests/` preserva as anotações originais e separa candidatos de decisões humanas. Apenas entradas explicitamente aprovadas são devolvidas por `approved_segments`: três no manifesto v2, após revisão do usuário. Essa porta deverá ser consultada pela futura extração de poses, preservando a ressalva de mãos fora do enquadramento no polichinelo. Contagens de repetições não são atribuídas às seleções parciais.
+O contrato temporal será versionado em RA-11, mantendo os consumidores de /api/v1.
+Não incluir rest no enum atual de exercício, nem preencher métricas fictícias.
+Activity confidence e exercise confidence, se existirem, terão semânticas distintas.
+Aprendizado ativo/retreinamento periódico ficam como pesquisa opcional, não como
+componentes obrigatórios destas duas entregas. Veja [o roadmap](roadmap.md).

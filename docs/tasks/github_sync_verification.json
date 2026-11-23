@@ -1,0 +1,33 @@
+{
+  "repository": "rafaelmslima/ai-fitness-coach",
+  "existing_issues_verified": 11,
+  "existing_bodies_updated": 8,
+  "streamlit_bodies_preserved": [
+    7,
+    8,
+    9
+  ],
+  "new_issues": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "milestones": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "states_preserved": true,
+  "assignees_preserved": true,
+  "comments_preserved": true,
+  "labels_additive": true,
+  "no_duplicate_ids": true,
+  "projects_changed": false,
+  "project_limitation": "Token lacks read:project scope."
+}

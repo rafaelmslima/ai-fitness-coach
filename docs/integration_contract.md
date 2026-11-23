@@ -10,10 +10,10 @@ result: AnalysisResult = analyze_video(video_path="video-local.mp4")
 ```
 
 Definição: `src/pipeline/contract.py`. Fachada: `src/pipeline/__init__.py`.
-Implementação reservada: `src/pipeline/service.py`.
-**Hoje a fachada real retorna `[BACKEND_NOT_READY]`; ela não analisa o vídeo.**
-RA-05 implementará o pipeline, RA-06 estabilizará a entrega, EM-04 integrará a tela.
-O MVP usa chamada Python síncrona no mesmo processo; não exige API HTTP.
+Implementação: `src/pipeline/service.py` e `src/pipeline/real_analysis.py`.
+No workspace da RA-05, o Streamlit usa uma chamada Python síncrona. A interface
+React em outra branch precisa do adaptador REST de RA-07 e RA-08.
+Veja [a auditoria e o fluxo local](pipeline_analysis.md).
 
 ## Campos e convenções
 
@@ -35,37 +35,40 @@ Ausência usa `None`/`null`; não usar NaN, infinito, strings vazias ou números
 Floats devem ser passados como `float`, e inteiros como `int`; booleanos são recusados.
 Uma classe pode estar disponível e a contagem indisponível: sucesso com warning e
 `repetitions=None`. Se não houver classe confiável, retornar erro, sem inventar classe.
-Erros sempre têm classe, contagem e confiança `None`; duração/frames parciais podem
-ser conhecidos numa futura implementação. Nunca tratar confidence como nota de
+Erros sempre têm classe, contagem e confiança `None`. Duração e frames podem
+estar disponíveis quando houve processamento. Nunca tratar confidence como nota de
 postura. Se RA-03 definir uma medida, documentar método/calibração e limitações antes
 de preenchê-la. Mudanças no contrato exigem revisão de ambos.
 
 ## Erros e propriedade dos arquivos
 
 Erros esperados retornam `AnalysisResult(status='error', message='[CODE] mensagem')`.
-O código está no prefixo da mensagem para manter os nove campos acordados; a UI deve
+O código está no prefixo da mensagem para manter os oito campos acordados. A UI deve
 usar `status` e exibir a mensagem, sem depender do texto traduzido para decisões.
 
 | Código | Situação | Implementado hoje? |
 | --- | --- | --- |
-| `INVALID_PATH` | Caminho vazio. | Sim, sem ler disco. |
-| `BACKEND_NOT_READY` | Pipeline/modelo ainda não implementados. | Sim, para qualquer caminho não vazio. |
-| `INVALID_VIDEO` | MP4 ausente, indecodificável ou inválido. | Somente cenário demo; real em RA-05. |
-| `VIDEO_LIMIT_EXCEEDED` | Excede limites acordados de duração/tamanho. | Planejado em RA-05/EM-02. |
-| `INSUFFICIENT_POSE` | Sem pose/cobertura suficiente para classificar. | Planejado em RA-05. |
-| `MODEL_UNAVAILABLE` | Artefato ausente/incompatível na implementação real. | Planejado em RA-03/05. |
+| `INVALID_PATH` | Caminho vazio ou URL. | Sim. |
+| `INVALID_VIDEO` | MP4 ausente, inacessível, indecodificável ou inválido. | Sim. |
+| `UNSUPPORTED_FPS`, `UNSUPPORTED_TIMING`, `UNRELIABLE_TIMESTAMPS` | Entrada incompatível com 30 FPS CFR e timestamps regulares. | Sim. |
+| `INSUFFICIENT_POSE` | Nenhuma pose detectada. | Sim. |
+| `NO_ELIGIBLE_WINDOWS` | Houve pose, mas nenhuma janela elegível. | Sim. |
+| `TIED_VOTES`, `NO_STRICT_MAJORITY` | A votação não definiu uma classe. | Sim. |
+| `POSE_FAILURE`, `MODEL_UNAVAILABLE` | SDK falhou ou dependências/artefatos estão ausentes ou incompatíveis. | Sim. |
+| `INTERNAL_ERROR` | Falha inesperada. O detalhe fica no log local. | Sim. |
 
 `video_path` deve ser `str`: tipo incorreto gera `TypeError`, um erro de programação.
 Construção inválida de resultado ou cenário demo desconhecido gera `ValueError`.
-Exceções inesperadas não devem virar sucesso ou acionar demonstração; a futura UI
-as trata com mensagem genérica e diagnóstico local, liberando recursos em `finally`.
+Exceções inesperadas retornam erro genérico na fachada. O modo demo tem um ponto de
+entrada separado, acionado explicitamente pela interface.
 
 O frontend é dono do upload temporário: cria caminho seguro, fecha o handle antes da
 chamada no Windows, mantém o arquivo até o retorno e limpa em sucesso/erro. O backend
 recebe caminho de arquivo local confiável, faz validação técnica, libera leitores antes
 de retornar e não apaga/modifica a entrada. Não aceitar URL como entrada. MVP: MP4
-curto (~30 s), uma pessoa, um exercício; limite exato de bytes/duração será acordado
-entre EM-02/RA-05. A entrada provisória não implementa essas validações.
+curto (~30 s), uma pessoa e um exercício. O Streamlit limita o upload a 50 MiB.
+A fachada Python recebe um caminho confiável. Os limites de upload HTTP de 50 MiB
+e 30 s pertencem à fronteira REST, ainda pendente nesta etapa.
 
 ## Demonstração separada e exemplos
 
@@ -94,9 +97,9 @@ Nos três cenários duração e frames são `None`, pois nenhum vídeo foi proce
 Os [JSONs versionados](examples/) contêm exatamente essas saídas. O banner da UI
 deve permanecer visível em todas as telas/estados de demonstração.
 
-## Substituir mock pela implementação real
+## Chamadas de demonstração e análise real
 
-Durante EM-03, mantenha o import explícito no ponto de integração da interface:
+A demonstração usa um import explícito:
 
 ```python
 from src.pipeline.demo import analyze_video_demo
@@ -104,7 +107,7 @@ from src.pipeline.demo import analyze_video_demo
 result = analyze_video_demo(video_path, scenario="success")
 ```
 
-Após RA-05 e RA-06, em EM-04, altere somente esse ponto e remova escolhas de cenário:
+O modo real do Streamlit usa:
 
 ```python
 from src.pipeline import analyze_video

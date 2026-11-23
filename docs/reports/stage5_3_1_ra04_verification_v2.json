@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "verified_at_utc": "2026-11-17T11:37:25.984451+00:00",
+  "stage": "5.3.1 / RA-04",
+  "round_count": 1,
+  "protected_historical_files_unchanged": 2486,
+  "v1_code_and_results_unchanged": true,
+  "v2_config_and_code_match_predeclared_policy": true,
+  "train_completed_before_validation": true,
+  "human_references_preserved": 9,
+  "human_reference_manifest_sha256": "1115286a5635cfa02cdf65f895fb8cca39a6e5264b4694e8fdb1d150fae5a83b",
+  "test_participants_loaded": [],
+  "validation_is_blind": false,
+  "external_evaluation": false,
+  "comparisons_verified": {
+    "train": {
+      "v1": {
+        "reference_clips": 6,
+        "numeric_outputs": 4,
+        "inconclusive_outputs": 2,
+        "numeric_coverage": 0.6666666666666666,
+        "mae_on_numeric": 1.5,
+        "exact_percent_on_numeric": 0.0,
+        "exact_percent_over_all_references": 0.0
+      },
+      "v2": {
+        "reference_clips": 6,
+        "numeric_outputs": 6,
+        "inconclusive_outputs": 0,
+        "numeric_coverage": 1.0,
+        "mae_on_numeric": 0.5,
+        "exact_percent_on_numeric": 50.0,
+        "exact_percent_over_all_references": 50.0
+      },
+      "same_numeric_clips_v1": {
+        "reference_clips": 4,
+        "numeric_outputs": 4,
+        "inconclusive_outputs": 0,
+        "numeric_coverage": 1.0,
+        "mae_on_numeric": 1.5,
+        "exact_percent_on_numeric": 0.0,
+        "exact_percent_over_all_references": 0.0
+      },
+      "same_numeric_clips_v2": {
+        "reference_clips": 4,
+        "numeric_outputs": 4,
+        "inconclusive_outputs": 0,
+        "numeric_coverage": 1.0,
+        "mae_on_numeric": 0.75,
+        "exact_percent_on_numeric": 25.0,
+        "exact_percent_over_all_references": 25.0
+      }
+    },
+    "validation_observed": {
+      "v1": {
+        "reference_clips": 3,
+        "numeric_outputs": 2,
+        "inconclusive_outputs": 1,
+        "numeric_coverage": 0.6666666666666666,
+        "mae_on_numeric": 1.5,
+        "exact_percent_on_numeric": 0.0,
+        "exact_percent_over_all_references": 0.0
+      },
+      "v2": {
+        "reference_clips": 3,
+        "numeric_outputs": 3,
+        "inconclusive_outputs": 0,
+        "numeric_coverage": 1.0,
+        "mae_on_numeric": 0.6666666666666666,
+        "exact_percent_on_numeric": 33.333333333333336,
+        "exact_percent_over_all_references": 33.333333333333336
+      },
+      "same_numeric_clips_v1": {
+        "reference_clips": 2,
+        "numeric_outputs": 2,
+        "inconclusive_outputs": 0,
+        "numeric_coverage": 1.0,
+        "mae_on_numeric": 1.5,
+        "exact_percent_on_numeric": 0.0,
+        "exact_percent_over_all_references": 0.0
+      },
+      "same_numeric_clips_v2": {
+        "reference_clips": 2,
+        "numeric_outputs": 2,
+        "inconclusive_outputs": 0,
+        "numeric_coverage": 1.0,
+        "mae_on_numeric": 0.5,
+        "exact_percent_on_numeric": 50.0,
+        "exact_percent_over_all_references": 50.0
+      }
+    },
+    "all_descriptive": {
+      "v1": {
+        "reference_clips": 9,
+        "numeric_outputs": 6,
+        "inconclusive_outputs": 3,
+        "numeric_coverage": 0.6666666666666666,
+        "mae_on_numeric": 1.5,
+        "exact_percent_on_numeric": 0.0,
+        "exact_percent_over_all_references": 0.0
+      },
+      "v2": {
+        "reference_clips": 9,
+        "numeric_outputs": 9,
+        "inconclusive_outputs": 0,
+        "numeric_coverage": 1.0,
+        "mae_on_numeric": 0.5555555555555556,
+        "exact_percent_on_numeric": 44.44444444444444,
+        "exact_percent_over_all_references": 44.44444444444444
+      },
+      "same_numeric_clips_v1": {
+        "reference_clips": 6,
+        "numeric_outputs": 6,
+        "inconclusive_outputs": 0,
+        "numeric_coverage": 1.0,
+        "mae_on_numeric": 1.5,
+        "exact_percent_on_numeric": 0.0,
+        "exact_percent_over_all_references": 0.0
+      },
+      "same_numeric_clips_v2": {
+        "reference_clips": 6,
+        "numeric_outputs": 6,
+        "inconclusive_outputs": 0,
+        "numeric_coverage": 1.0,
+        "mae_on_numeric": 0.6666666666666666,
+        "exact_percent_on_numeric": 33.333333333333336,
+        "exact_percent_over_all_references": 33.333333333333336
+      }
+    }
+  },
+  "results_reproduced_from_existing_features": 57,
+  "all_events_within_source_frames_and_no_reset_crossed": true,
+  "html_local_links_verified": 21,
+  "v2_operational_availability": {
+    "ok": 44,
+    "inconclusive": 13
+  },
+  "trained_rf_sha256": "fe74bece36c79d29e397fe7344f0977b40aa88d27f283a41c6991fabfc35e359",
+  "frozen_ml_experiment_sha256": "40079661ac14ff48fca69a3aa8883e06d59f7618fc46042109d65517eb44a899",
+  "retrained_models": 0,
+  "mediapipe_calls": 0,
+  "new_download_bytes": 0,
+  "pytest": {
+    "passed": 406,
+    "exit_code": 0,
+    "elapsed_seconds": 14.99,
+    "new_tests": 25
+  },
+  "pip_check": {
+    "exit_code": 0,
+    "stdout": "No broken requirements found."
+  },
+  "output_manifest_sha256": "0271399c6cd7c9a0757524f675ff2642a60700a1dd44a64152a4375ce3cc659f",
+  "source_code_sha256": {
+    "src/counting/counter_v2.py": "e4f8019414c5767708acaf6e86b1f762181e3f632e5fb14d5f36849c5ecfc8a5",
+    "src/counting/refinement.py": "cfdf4749b36b069d7051eaa2d9a40da516bdd78f15274c44ff4670fa4616d554",
+    "src/counting/refinement_report.py": "238a77a1247c2e89e877b8faeeb2424276605c2662f4d265eeda6d3760094545",
+    "scripts/refine_counter.py": "d0faf7de663025fc307abe9da4a67f16839c37f4290b36597b5494820fe26049",
+    "tests/test_counting_v2.py": "f270ebd617acc44ad2cdc6454ca4d5928fb9e9437bc1bb622957e0a1ab9efb1c"
+  },
+  "documentation_sha256": "fb4189db9fdeb41a8db0d525b15ef88005a590bc43eee3797790b3740bbb6da1",
+  "ra04_issue": {
+    "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/4",
+    "progress_comment": "https://github.com/rafaelmslima/ai-fitness-coach/issues/4#issuecomment-6946973226",
+    "state": "left open; no code push or acceptance of product counting precision"
+  },
+  "counting_accuracy_accepted_for_product": false,
+  "integration_status": "v2 API available for explicit preliminary RA-05 integration; five reference disagreements remain",
+  "final_verified_at_utc": "2026-11-17T11:40:20.620194+00:00",
+  "task_document_sha256": "be91e4c9543106542095e021f0f0cb7dd2177be62046805bdccc4df2129f84b0"
+}

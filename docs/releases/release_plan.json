@@ -1,0 +1,458 @@
+{
+  "schema_version": 1,
+  "release_1": {
+    "name": "AI Fitness Coach 1.0 — MVP funcional",
+    "priority": "maximum",
+    "activity_detector_required": false,
+    "exercise_labels": [
+      "squats",
+      "bicep_curls",
+      "jumping_jacks"
+    ]
+  },
+  "release_2": {
+    "name": "AI Fitness Coach 2.0 — Atividade e repouso",
+    "start_gate": "mvp-1.0-accepted"
+  },
+  "optional_research_not_required": [
+    "active_learning",
+    "periodic_retraining"
+  ],
+  "tickets": [
+    {
+      "id": "RA-01",
+      "requested_id": "RA-01",
+      "title": "Finalizar dataset e divisão por participante",
+      "owner": "Rafael",
+      "release": "1.0",
+      "depends_on": [],
+      "release_gate": null,
+      "github_assignee": null,
+      "labels": [
+        "machine-learning",
+        "priority-high"
+      ]
+    },
+    {
+      "id": "RA-02",
+      "requested_id": "RA-02",
+      "title": "Treinar e avaliar Random Forest",
+      "owner": "Rafael",
+      "release": "1.0",
+      "depends_on": [
+        "RA-01"
+      ],
+      "release_gate": null,
+      "github_assignee": null,
+      "labels": [
+        "machine-learning",
+        "testing",
+        "priority-high"
+      ]
+    },
+    {
+      "id": "RA-03",
+      "requested_id": "RA-03",
+      "title": "Implementar motor de inferência",
+      "owner": "Rafael",
+      "release": "1.0",
+      "depends_on": [
+        "RA-02"
+      ],
+      "release_gate": null,
+      "github_assignee": null,
+      "labels": [
+        "backend",
+        "machine-learning",
+        "priority-high"
+      ]
+    },
+    {
+      "id": "RA-04",
+      "requested_id": "RA-04",
+      "title": "Implementar contador de repetições",
+      "owner": "Rafael",
+      "release": "1.0",
+      "depends_on": [],
+      "release_gate": null,
+      "github_assignee": null,
+      "labels": [
+        "backend",
+        "testing",
+        "priority-medium"
+      ]
+    },
+    {
+      "id": "RA-05",
+      "requested_id": "RA-05",
+      "title": "Integrar pipeline de análise",
+      "owner": "Rafael",
+      "release": "1.0",
+      "depends_on": [
+        "RA-03",
+        "RA-04"
+      ],
+      "release_gate": null,
+      "github_assignee": null,
+      "labels": [
+        "backend",
+        "architecture",
+        "priority-high"
+      ]
+    },
+    {
+      "id": "RA-06",
+      "requested_id": "RA-06",
+      "title": "Testes e validação do backend",
+      "owner": "Rafael",
+      "release": "1.0",
+      "depends_on": [
+        "RA-05"
+      ],
+      "release_gate": null,
+      "github_assignee": null,
+      "labels": [
+        "backend",
+        "testing",
+        "documentation",
+        "priority-high"
+      ]
+    },
+    {
+      "id": "RA-07",
+      "requested_id": "RA-07",
+      "title": "Implementar camada FastAPI e contrato REST",
+      "owner": "Rafael",
+      "release": "1.0",
+      "depends_on": [],
+      "release_gate": null,
+      "github_assignee": null,
+      "labels": [
+        "backend",
+        "api",
+        "architecture",
+        "priority-high"
+      ]
+    },
+    {
+      "id": "RA-08",
+      "requested_id": "RA-08",
+      "title": "Integrar API ao pipeline real",
+      "owner": "Rafael",
+      "release": "1.0",
+      "depends_on": [
+        "RA-05",
+        "RA-06",
+        "RA-07"
+      ],
+      "release_gate": null,
+      "github_assignee": null,
+      "labels": [
+        "backend",
+        "api",
+        "testing",
+        "priority-high",
+        "blocked"
+      ]
+    },
+    {
+      "id": "EM-01",
+      "requested_id": "EM-01",
+      "title": "Estrutura inicial Streamlit",
+      "owner": "Emersom",
+      "release": "prototype-history",
+      "depends_on": [],
+      "release_gate": null,
+      "github_assignee": null,
+      "labels": [
+        "frontend"
+      ]
+    },
+    {
+      "id": "EM-02",
+      "requested_id": "EM-02",
+      "title": "Upload de MP4",
+      "owner": "Emersom",
+      "release": "prototype-history",
+      "depends_on": [
+        "EM-01"
+      ],
+      "release_gate": null,
+      "github_assignee": null,
+      "labels": [
+        "frontend"
+      ]
+    },
+    {
+      "id": "EM-03",
+      "requested_id": "EM-03",
+      "title": "Tela de processamento e resultados",
+      "owner": "Emersom",
+      "release": "prototype-history",
+      "depends_on": [
+        "EM-02"
+      ],
+      "release_gate": null,
+      "github_assignee": null,
+      "labels": [
+        "frontend"
+      ]
+    },
+    {
+      "id": "EM-04",
+      "requested_id": "EM-04",
+      "title": "Integrar frontend web à API REST",
+      "owner": "Emersom",
+      "release": "1.0",
+      "depends_on": [
+        "EM-09",
+        "EM-10",
+        "RA-08"
+      ],
+      "release_gate": null,
+      "github_assignee": null,
+      "labels": [
+        "frontend",
+        "api",
+        "testing",
+        "priority-high",
+        "blocked"
+      ]
+    },
+    {
+      "id": "EM-05",
+      "requested_id": "EM-05",
+      "title": "Polimento e documentação do frontend web",
+      "owner": "Emersom",
+      "release": "1.0",
+      "depends_on": [
+        "EM-04",
+        "EM-11"
+      ],
+      "release_gate": null,
+      "github_assignee": null,
+      "labels": [
+        "frontend",
+        "documentation",
+        "priority-medium"
+      ]
+    },
+    {
+      "id": "EM-06",
+      "requested_id": "EM-06",
+      "title": "Estrutura React + TypeScript",
+      "owner": "Emersom",
+      "release": "1.0",
+      "depends_on": [],
+      "release_gate": null,
+      "github_assignee": null,
+      "labels": [
+        "frontend",
+        "priority-high"
+      ]
+    },
+    {
+      "id": "EM-07",
+      "requested_id": "EM-07",
+      "title": "Design System",
+      "owner": "Emersom",
+      "release": "1.0",
+      "depends_on": [
+        "EM-06"
+      ],
+      "release_gate": null,
+      "github_assignee": null,
+      "labels": [
+        "frontend",
+        "ui-ux",
+        "priority-high"
+      ]
+    },
+    {
+      "id": "EM-08",
+      "requested_id": "EM-08",
+      "title": "Página inicial e dashboard",
+      "owner": "Emersom",
+      "release": "1.0",
+      "depends_on": [
+        "EM-06",
+        "EM-07"
+      ],
+      "release_gate": null,
+      "github_assignee": null,
+      "labels": [
+        "frontend",
+        "ui-ux",
+        "priority-medium"
+      ]
+    },
+    {
+      "id": "EM-09",
+      "requested_id": "EM-09",
+      "title": "Upload e pré-visualização",
+      "owner": "Emersom",
+      "release": "1.0",
+      "depends_on": [
+        "EM-06",
+        "EM-07"
+      ],
+      "release_gate": null,
+      "github_assignee": null,
+      "labels": [
+        "frontend",
+        "priority-high"
+      ]
+    },
+    {
+      "id": "EM-10",
+      "requested_id": "EM-10",
+      "title": "Dashboard de resultados",
+      "owner": "Emersom",
+      "release": "1.0",
+      "depends_on": [
+        "EM-07",
+        "EM-09"
+      ],
+      "release_gate": null,
+      "github_assignee": null,
+      "labels": [
+        "frontend",
+        "ui-ux",
+        "priority-high"
+      ]
+    },
+    {
+      "id": "EM-11",
+      "requested_id": "EM-11",
+      "title": "Responsividade e experiência do usuário",
+      "owner": "Emersom",
+      "release": "1.0",
+      "depends_on": [
+        "EM-08",
+        "EM-09",
+        "EM-10"
+      ],
+      "release_gate": null,
+      "github_assignee": null,
+      "labels": [
+        "frontend",
+        "ui-ux",
+        "testing",
+        "priority-medium"
+      ]
+    },
+    {
+      "id": "RA-09",
+      "requested_id": "RA-09",
+      "title": "Dataset de atividade e repouso",
+      "owner": "Rafael",
+      "release": "2.0",
+      "depends_on": [
+        "RA-06",
+        "RA-08",
+        "EM-05"
+      ],
+      "release_gate": "mvp-1.0-accepted",
+      "github_assignee": "rafaelmslima",
+      "labels": [
+        "enhancement",
+        "future-release",
+        "priority-low",
+        "machine-learning",
+        "backend"
+      ]
+    },
+    {
+      "id": "RA-10",
+      "requested_id": "RA-10",
+      "title": "Treinamento do Activity Detector",
+      "owner": "Rafael",
+      "release": "2.0",
+      "depends_on": [
+        "RA-09"
+      ],
+      "release_gate": "mvp-1.0-accepted",
+      "github_assignee": "rafaelmslima",
+      "labels": [
+        "enhancement",
+        "future-release",
+        "priority-low",
+        "machine-learning",
+        "backend"
+      ]
+    },
+    {
+      "id": "RA-11",
+      "requested_id": "RA-11",
+      "title": "Integração da classificação hierárquica",
+      "owner": "Rafael",
+      "release": "2.0",
+      "depends_on": [
+        "RA-10",
+        "RA-03",
+        "RA-04",
+        "RA-05",
+        "RA-08"
+      ],
+      "release_gate": "mvp-1.0-accepted",
+      "github_assignee": "rafaelmslima",
+      "labels": [
+        "enhancement",
+        "future-release",
+        "priority-low",
+        "machine-learning",
+        "backend"
+      ]
+    },
+    {
+      "id": "RA-12",
+      "requested_id": "RA-12",
+      "title": "Avaliação da arquitetura com dois modelos",
+      "owner": "Rafael",
+      "release": "2.0",
+      "depends_on": [
+        "RA-11"
+      ],
+      "release_gate": "mvp-1.0-accepted",
+      "github_assignee": "rafaelmslima",
+      "labels": [
+        "enhancement",
+        "future-release",
+        "priority-low",
+        "machine-learning",
+        "backend"
+      ]
+    },
+    {
+      "id": "EM-12",
+      "requested_id": "EM-12",
+      "title": "Dashboard de atividade e repouso",
+      "owner": "Emersom",
+      "release": "2.0",
+      "depends_on": [
+        "RA-11",
+        "EM-05"
+      ],
+      "release_gate": "mvp-1.0-accepted",
+      "github_assignee": null,
+      "labels": [
+        "enhancement",
+        "future-release",
+        "priority-low",
+        "frontend"
+      ]
+    }
+  ],
+  "milestones": {
+    "1.0": {
+      "number": 5,
+      "title": "AI Fitness Coach 1.0 — MVP funcional",
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/milestone/5"
+    },
+    "2.0": {
+      "number": 6,
+      "title": "AI Fitness Coach 2.0 — Atividade e repouso",
+      "url": "https://github.com/rafaelmslima/ai-fitness-coach/milestone/6"
+    }
+  }
+}

@@ -1,0 +1,495 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AI Fitness Coach API",
+    "description": "Contrato REST v1. A ligação do motor real é responsabilidade da RA-08.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000"
+    }
+  ],
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Health",
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "headers": {
+              "X-Analysis-Mode": {
+                "description": "Modo do servidor. O valor demo exige exibição de DEMONSTRAÇÃO.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "real",
+                    "demo"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exercises": {
+      "get": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Exercises",
+        "operationId": "listExercises",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "headers": {
+              "X-Analysis-Mode": {
+                "description": "Modo do servidor. O valor demo exige exibição de DEMONSTRAÇÃO.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "real",
+                    "demo"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExercisesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyze": {
+      "post": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Analyze",
+        "description": "Valida um MP4 de até 50 MiB e 30 s em uma solicitação síncrona para o cliente.",
+        "operationId": "analyzeVideo",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "file"
+                ]
+              },
+              "encoding": {
+                "file": {
+                  "contentType": "video/mp4"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "headers": {
+              "X-Analysis-Mode": {
+                "description": "Modo do servidor. O valor demo exige exibição de DEMONSTRAÇÃO.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "real",
+                    "demo"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "EMPTY_UPLOAD",
+            "headers": {
+              "X-Analysis-Mode": {
+                "description": "Modo do servidor. O valor demo exige exibição de DEMONSTRAÇÃO.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "real",
+                    "demo"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "FILE_TOO_LARGE",
+            "headers": {
+              "X-Analysis-Mode": {
+                "description": "Modo do servidor. O valor demo exige exibição de DEMONSTRAÇÃO.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "real",
+                    "demo"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "UNSUPPORTED_FORMAT",
+            "headers": {
+              "X-Analysis-Mode": {
+                "description": "Modo do servidor. O valor demo exige exibição de DEMONSTRAÇÃO.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "real",
+                    "demo"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "INVALID_REQUEST / INVALID_VIDEO / VIDEO_TOO_LONG / INSUFFICIENT_POSE",
+            "headers": {
+              "X-Analysis-Mode": {
+                "description": "Modo do servidor. O valor demo exige exibição de DEMONSTRAÇÃO.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "real",
+                    "demo"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "headers": {
+              "X-Analysis-Mode": {
+                "description": "Modo do servidor. O valor demo exige exibição de DEMONSTRAÇÃO.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "real",
+                    "demo"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "BACKEND_NOT_READY / MODEL_UNAVAILABLE / SERVICE_BUSY",
+            "headers": {
+              "X-Analysis-Mode": {
+                "description": "Modo do servidor. O valor demo exige exibição de DEMONSTRAÇÃO.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "real",
+                    "demo"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalysisResponse": {
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "success"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "exercise": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "error"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "exercise": {
+                  "type": "null"
+                },
+                "repetitions": {
+                  "type": "null"
+                },
+                "confidence": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "success",
+              "error"
+            ],
+            "title": "Status"
+          },
+          "exercise": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "squats",
+                  "bicep_curls",
+                  "jumping_jacks"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exercise"
+          },
+          "repetitions": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repetitions"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "duration_seconds": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Seconds"
+          },
+          "processed_frames": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Processed Frames"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "exercise",
+          "repetitions",
+          "confidence",
+          "duration_seconds",
+          "processed_frames",
+          "warnings",
+          "message"
+        ],
+        "title": "AnalysisResponse"
+      },
+      "ExerciseItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "squats",
+              "bicep_curls",
+              "jumping_jacks"
+            ],
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Name"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "ExerciseItem"
+      },
+      "ExercisesResponse": {
+        "properties": {
+          "exercises": {
+            "items": {
+              "$ref": "#/components/schemas/ExerciseItem"
+            },
+            "type": "array",
+            "title": "Exercises"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "exercises"
+        ],
+        "title": "ExercisesResponse"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "api_version": {
+            "type": "string",
+            "const": "v1",
+            "title": "Api Version"
+          },
+          "analysis_mode": {
+            "type": "string",
+            "enum": [
+              "real",
+              "demo"
+            ],
+            "title": "Analysis Mode"
+          },
+          "engine_available": {
+            "type": "boolean",
+            "title": "Engine Available"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "api_version",
+          "analysis_mode",
+          "engine_available"
+        ],
+        "title": "HealthResponse"
+      }
+    }
+  }
+}

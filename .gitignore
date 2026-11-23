@@ -111,3 +111,12 @@ service-account*.json
 *.key
 *.p12
 *.pfx
+
+# Frontend web: dependências e artefatos locais; manter package-lock.json.
+node_modules/
+/frontend/dist/
+/frontend/.vite/
+*.tsbuildinfo
+# A regra histórica para vídeo MPEG-TS não deve ocultar código TypeScript.
+!/frontend/**/*.ts
+!/frontend/**/*.tsx

@@ -1,5 +1,9 @@
 # Desenvolvimento — Python 3.14
 
+Para a arquitetura v2, consulte frontend/README.md, docs/api_contract.md e
+docs/compatibility.md. Os comandos Streamlit abaixo continuam como histórico/protótipo;
+não são a nova aplicação React. Não modificar o ambiente científico durante treino.
+
 Execute na raiz do repositório. Use Python **3.14**; o backend existente foi validado
 em 3.14.7. Não recrie nem atualize automaticamente o `.venv` científico existente.
 Os dados locais não acompanham o clone. Contrato e mock não exigem dados nem modelo.

@@ -3,7 +3,53 @@
 Repositório privado: [rafaelmslima/ai-fitness-coach](https://github.com/rafaelmslima/ai-fitness-coach).
 Veja o [estado da publicação e acesso do time](docs/github.md).
 
-## Desenvolvimento colaborativo — estado atual em 16/11/2026
+## Entregas do produto — prioridade MVP 1.0
+
+**1.0:** inferência dos três exercícios, contagem, pipeline, FastAPI, React, avaliação
+externa e entrega acadêmica. O RF já treinado não tem classe de repouso. Os resultados
+originais de teste (96,34%/macro-F1 0,9596) não são métricas de atividade/repouso.
+
+**2.0, futura:** detector atividade/repouso, classificação hierárquica preservando o
+RF original, avaliação da cascata e dashboard temporal. Só começa após o MVP entregue;
+RA-09..12 e EM-12 não bloqueiam a versão 1.0. Baixa qualidade continua inconclusiva.
+
+- [Roadmap por versão](docs/roadmap.md), [gate 1.0](docs/releases/1.0.md) e [plano 2.0](docs/releases/2.0.md).
+- [Backlog/URLs](docs/tasks/README.md), [dependências estruturadas](docs/releases/release_plan.json) e [registro da decisão](docs/adr/0003-product-release-boundaries.md).
+
+A numeração “arquitetura v2.0” nas seções históricas abaixo descreve a revisão da
+stack React/FastAPI, que integra o produto 1.0. Não confundir com a evolução de dois
+modelos do produto 2.0. Esta tarefa não implementa nem treina esse segundo modelo.
+
+## Estado da integração do MVP 1.0
+
+Evolução adotada: **React + TypeScript + Vite** em frontend/ e **FastAPI + Python 3.14**
+em src/api/, preservando o pipeline científico e o protótipo Streamlit em app/.
+O React tem upload, prévia e resultados. A RA-07 valida o upload e responde
+`503 BACKEND_NOT_READY` em modo real até a RA-08 conectar o motor.
+O Streamlit já chama a classificação e o contador pela fachada Python.
+
+- [Arquitetura e diagramas](docs/architecture.md) e [decisão ADR](docs/adr/0002-react-fastapi.md).
+- [Contrato REST / OpenAPI](docs/api_contract.md), [guia web](frontend/README.md) e [UI/UX](docs/frontend_guidelines.md).
+- [Roadmap e milestones](docs/roadmap.md), [19 tickets](docs/tasks/README.md) e [fluxo do time](docs/team_workflow.md).
+- [Diagnóstico e verificações v2](docs/architecture_v2_audit.md), [compatibilidade](docs/compatibility.md).
+
+Veja os guias da [API](src/api/README.md), do [Streamlit](app/README.md) e da
+[inferência de vídeo](docs/video_inference.md). O modo DEMONSTRAÇÃO é explícito.
+Os dados e binários dos modelos ficam no ambiente científico local.
+
+```powershell
+cd frontend
+npm.cmd ci
+npm.cmd run typecheck
+npm.cmd test
+npm.cmd run build
+npm.cmd run dev
+```
+
+A porta 5173 serve o React, 8000 serve a API e 8501 serve o protótipo Streamlit.
+As seções seguintes preservam o registro histórico da preparação e ciência v1.
+
+## Histórico da preparação colaborativa — 16/11/2026
 
 Workspace preparado para Rafael (ML + Backend) e Emersom (Frontend Streamlit), conforme
 a arquitetura v1.0. **O Random Forest ainda não foi treinado e o pipeline online ainda

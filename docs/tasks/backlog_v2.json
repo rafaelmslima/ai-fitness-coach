@@ -1,0 +1,286 @@
+[
+  {
+    "id": "RA-01",
+    "title": "Finalizar dataset e divisão por participante",
+    "owner": "Rafael",
+    "depends": [],
+    "milestone": "Milestone 1 — Machine Learning",
+    "labels": [
+      "machine-learning",
+      "priority-high"
+    ],
+    "historical": false
+  },
+  {
+    "id": "RA-02",
+    "title": "Treinar e avaliar Random Forest",
+    "owner": "Rafael",
+    "depends": [
+      "RA-01"
+    ],
+    "milestone": "Milestone 1 — Machine Learning",
+    "labels": [
+      "machine-learning",
+      "testing",
+      "priority-high"
+    ],
+    "historical": false
+  },
+  {
+    "id": "RA-03",
+    "title": "Implementar motor de inferência",
+    "owner": "Rafael",
+    "depends": [
+      "RA-02"
+    ],
+    "milestone": "Milestone 1 — Machine Learning",
+    "labels": [
+      "backend",
+      "machine-learning",
+      "priority-high"
+    ],
+    "historical": false
+  },
+  {
+    "id": "RA-04",
+    "title": "Implementar contador de repetições",
+    "owner": "Rafael",
+    "depends": [],
+    "milestone": "Milestone 2 — Backend e API",
+    "labels": [
+      "backend",
+      "testing",
+      "priority-medium"
+    ],
+    "historical": false
+  },
+  {
+    "id": "RA-05",
+    "title": "Integrar pipeline de análise",
+    "owner": "Rafael",
+    "depends": [
+      "RA-03",
+      "RA-04"
+    ],
+    "milestone": "Milestone 2 — Backend e API",
+    "labels": [
+      "backend",
+      "architecture",
+      "priority-high"
+    ],
+    "historical": false
+  },
+  {
+    "id": "RA-06",
+    "title": "Testes e validação do backend",
+    "owner": "Rafael",
+    "depends": [
+      "RA-05"
+    ],
+    "milestone": "Milestone 2 — Backend e API",
+    "labels": [
+      "backend",
+      "testing",
+      "documentation",
+      "priority-high"
+    ],
+    "historical": false
+  },
+  {
+    "id": "RA-07",
+    "title": "Implementar camada FastAPI e contrato REST",
+    "owner": "Rafael",
+    "depends": [],
+    "milestone": "Milestone 2 — Backend e API",
+    "labels": [
+      "backend",
+      "api",
+      "architecture",
+      "priority-high"
+    ],
+    "historical": false
+  },
+  {
+    "id": "RA-08",
+    "title": "Integrar API ao pipeline real",
+    "owner": "Rafael",
+    "depends": [
+      "RA-05",
+      "RA-06",
+      "RA-07"
+    ],
+    "milestone": "Milestone 4 — Integração e entrega",
+    "labels": [
+      "backend",
+      "api",
+      "testing",
+      "priority-high",
+      "blocked"
+    ],
+    "historical": false
+  },
+  {
+    "id": "EM-01",
+    "title": "Estrutura inicial Streamlit",
+    "owner": "Emersom",
+    "depends": [],
+    "milestone": null,
+    "labels": [
+      "frontend"
+    ],
+    "historical": true
+  },
+  {
+    "id": "EM-02",
+    "title": "Upload de MP4",
+    "owner": "Emersom",
+    "depends": [
+      "EM-01"
+    ],
+    "milestone": null,
+    "labels": [
+      "frontend"
+    ],
+    "historical": true
+  },
+  {
+    "id": "EM-03",
+    "title": "Tela de processamento e resultados",
+    "owner": "Emersom",
+    "depends": [
+      "EM-02"
+    ],
+    "milestone": null,
+    "labels": [
+      "frontend"
+    ],
+    "historical": true
+  },
+  {
+    "id": "EM-04",
+    "title": "Integrar frontend web à API REST",
+    "owner": "Emersom",
+    "depends": [
+      "EM-09",
+      "EM-10",
+      "RA-08"
+    ],
+    "milestone": "Milestone 4 — Integração e entrega",
+    "labels": [
+      "frontend",
+      "api",
+      "testing",
+      "priority-high",
+      "blocked"
+    ],
+    "historical": false
+  },
+  {
+    "id": "EM-05",
+    "title": "Polimento e documentação do frontend web",
+    "owner": "Emersom",
+    "depends": [
+      "EM-04",
+      "EM-11"
+    ],
+    "milestone": "Milestone 4 — Integração e entrega",
+    "labels": [
+      "frontend",
+      "documentation",
+      "priority-medium"
+    ],
+    "historical": false
+  },
+  {
+    "id": "EM-06",
+    "title": "Estrutura React + TypeScript",
+    "owner": "Emersom",
+    "depends": [],
+    "milestone": "Milestone 3 — Frontend Web",
+    "labels": [
+      "frontend",
+      "priority-high"
+    ],
+    "historical": false
+  },
+  {
+    "id": "EM-07",
+    "title": "Design System",
+    "owner": "Emersom",
+    "depends": [
+      "EM-06"
+    ],
+    "milestone": "Milestone 3 — Frontend Web",
+    "labels": [
+      "frontend",
+      "ui-ux",
+      "priority-high"
+    ],
+    "historical": false
+  },
+  {
+    "id": "EM-08",
+    "title": "Página inicial e dashboard",
+    "owner": "Emersom",
+    "depends": [
+      "EM-06",
+      "EM-07"
+    ],
+    "milestone": "Milestone 3 — Frontend Web",
+    "labels": [
+      "frontend",
+      "ui-ux",
+      "priority-medium"
+    ],
+    "historical": false
+  },
+  {
+    "id": "EM-09",
+    "title": "Upload e pré-visualização",
+    "owner": "Emersom",
+    "depends": [
+      "EM-06",
+      "EM-07"
+    ],
+    "milestone": "Milestone 3 — Frontend Web",
+    "labels": [
+      "frontend",
+      "priority-high"
+    ],
+    "historical": false
+  },
+  {
+    "id": "EM-10",
+    "title": "Dashboard de resultados",
+    "owner": "Emersom",
+    "depends": [
+      "EM-07",
+      "EM-09"
+    ],
+    "milestone": "Milestone 3 — Frontend Web",
+    "labels": [
+      "frontend",
+      "ui-ux",
+      "priority-high"
+    ],
+    "historical": false
+  },
+  {
+    "id": "EM-11",
+    "title": "Responsividade e experiência do usuário",
+    "owner": "Emersom",
+    "depends": [
+      "EM-08",
+      "EM-09",
+      "EM-10"
+    ],
+    "milestone": "Milestone 3 — Frontend Web",
+    "labels": [
+      "frontend",
+      "ui-ux",
+      "testing",
+      "priority-medium"
+    ],
+    "historical": false
+  }
+]

@@ -1,11 +1,30 @@
-# Colaboração, branches e Pull Requests
+# Colaboração v2.0 — Rafael e Emersom
 
-Rafael cuida principalmente de `src/`, `scripts/` e testes de processamento.
-Emersom cuida de `app/`, testes de interface e sua documentação. Contrato público,
-requirements, README e arquivos compartilhados exigem revisão dos dois.
-Não criar lógica paralela de features/contagem no frontend.
+Rafael: src/, scripts/, ML, backend/API e respectivos testes. Emersom: frontend/,
+testes web e documentação; app/ permanece o protótipo Streamlit. Contratos Python/TS/
+OpenAPI, requirements e arquivos compartilhados são revisados pelos dois. Não editar
+arquivos da outra frente sem combinar. O [fluxo v1](history/team_workflow_v1.md) é histórico.
 
-## Antes de qualquer tarefa
+
+## Prioridade por entrega do produto
+
+O MVP 1.0 é a prioridade absoluta. Os atuais tickets de inferência/contagem/API/React
+seguem em paralelo conforme dependências; RA-09..12 e EM-12 só começam depois da
+entrega comprovada 1.0. Nenhum requisito de 1.0 depende da evolução hierárquica.
+Baixa qualidade não é rótulo de repouso. Aprendizado ativo/retreinamento periódico
+não são requisitos de nenhuma dessas entregas.
+
+O plano atual é docs/releases/release_plan.json. Os quatro milestones anteriores eram
+recortes por área e ficam como histórico; a execução agora é agrupada por release.
+Os utilitários antigos scripts/sync_backlog_v2.py e scripts/publish_issues.py refletem
+o backlog anterior: **não reaplicá-los para esta reorganização**, pois restaurariam
+milestones/corpos antigos. Use docs/releases/github_sync.md para o procedimento atual.
+
+Responsáveis por função não mudam. Contas precisam ser confirmadas antes de atribuir;
+assignees/comentários/estados existentes são preservados. Publicação de código científico
+e revisão de aceite não são substituídas por uma atualização de planejamento.
+
+## Regra obrigatória antes de qualquer tarefa
 
 ```powershell
 git status --short --branch
@@ -15,67 +34,62 @@ git log --oneline --left-right HEAD...origin/main
 git rev-list --left-right --count HEAD...origin/main
 ```
 
-Identifique o remoto correto antes do fetch. Os dois números são commits exclusivos
-de HEAD e de origin/main. Se fetch falhar, a main não foi verificada: não afirmar
-que está atualizada. Se estiver atrasado/divergente, não diagnosticar/implementar na
-base antiga. Preserve a pasta atual e use uma worktree nova da referência atualizada:
+Identifique o remoto correto. Se fetch falhar, declare a main não verificada. Não
+analisar/implementar em base atrasada. Preserve alterações e use worktree nova:
 
 ```powershell
-# Caminho novo dentro do workspace; worktrees/ fica ignorado.
 New-Item -ItemType Directory -Force .local/worktrees | Out-Null
-git worktree add -b feature/em-01-streamlit .local/worktrees/em-01 origin/main
-Set-Location .local/worktrees/em-01
+git worktree add -b feature/em-06-react-foundation .local/worktrees/em-06 origin/main
 ```
 
-Não recriar a branch se já existir. Escolha nome/diretório novos ou concilie a branch
-exigida pela tarefa. Não use reset/clean para sincronizar; não sobrescreva alterações.
-Para iniciar de base já atualizada e workspace limpo:
+Escolha nome/diretório novos se existirem. Nunca usar reset --hard, clean, git rm ou
+force push automaticamente. Se a tarefa exigir branch específica, confira e concilie
+sua divergência. A worktree desta preparação é chore/architecture-v2; não agrega o
+treinamento local nem a branch feature/em-01-streamlit por merge automático.
 
-```powershell
-git switch -c feature/em-02-upload origin/main
-```
+## Trabalhar por ticket
 
-Outros nomes: `feature/ra-02-random-forest`, `feature/em-01-streamlit`.
-Consulte [o índice](tasks/README.md) e cite o ID do ticket nos commits/PRs.
+1. Leia docs/tasks/README.md e o ticket; confirme dependências/estado real.
+2. Crie branch de origin/main atualizada, com workspace limpo ou worktree isolada.
+3. Faça só o escopo e teste os estados reais/demo/erro; não duplicar ciência na UI.
+4. Confira diff --check e auditoria de arquivos; adicione caminhos explícitos.
+5. Commit claro com ID; publique branch quando autorizado e abra PR para main.
+6. Outro integrante revisa; ambos revisam contratos/dependências. Nenhuma Issue é
+   concluída apenas pela presença de código ou pela migração.
 
-## Desenvolver, revisar e publicar uma branch
+Branches sugeridas: feature/ra-07-fastapi, feature/ra-08-api-integration,
+feature/em-06-react-foundation, feature/em-07-design-system,
+feature/em-09-video-upload e feature/em-10-results-dashboard.
 
-1. Implemente somente o ticket e seus testes pertinentes; combine alterações compartilhadas.
-2. Execute testes e `pip check` conforme [development.md](development.md).
-3. Execute `python scripts/audit_repository.py`, confira `git diff --check` e revise o diff.
-4. Adicione arquivos específicos e confira o índice, inclusive tamanhos/segredos.
-5. Faça commit claro; exemplos: `feat: EM-01 cria estrutura Streamlit`,
-   `test: RA-06 cobre vídeo sem pose`, `docs: esclarece confiança do contrato`.
-6. Publique a branch quando autorizado e abra PR para `main`, usando o template.
-7. O outro integrante revisa comportamento, diff, execução e limites; ambos revisam
-   contrato/dependências. Após aprovação e verificações, o responsável integra.
+Antes de merge, migration, deploy ou OTA, repita fetch/comparação; confira migrations
+contra main e banco de destino se vierem a existir. Esta preparação não cria banco,
+migrations ou deploy. Não publicar código na main sem autorização.
 
-```powershell
-# Exemplo para EM-01; revise a lista antes de executar:
-git add -- app/main.py
-git diff --cached --check
-git diff --cached
-git commit -m 'feat: EM-01 cria estrutura Streamlit'
-git push -u origin feature/em-01-streamlit
-gh pr create --base main --head feature/em-01-streamlit --fill
-```
+## Ambientes e verificação
 
-Antes de merge, migration, deploy ou publicação OTA, repita fetch e comparação contra
-a main atual. Se surgirem migrations, confira numeração/dependências também contra o
-banco de destino. Esta preparação não inclui migrations, banco, deploy ou OTA.
+- Web: frontend/README.md, npm.cmd ci, typecheck, test e build. Node 24.19.0 validado.
+- Contratos API: requirements-api.txt em .venv-api separado; Pydantic v2, Python 3.14.
+- Ciência: requirements.txt e ambiente existentes; não instalar/atualizar dependências
+  sobre um treino ativo. Novas dependências/artefatos científicos seguem revisão própria.
+- Streamlit: requirements-frontend.txt e app/ preservados. A branch de Emersom contém
+  a implementação mais recente auditada; não presumir que ela está integrada na main.
 
-Não versionar vídeos, datasets, modelos volumosos, `.env`, credenciais ou caminhos
-pessoais. `.gitignore` não protege arquivos já rastreados nem remove o histórico.
-Se encontrar segredo rastreado, interrompa publicação e informe; não reescreva histórico
-automaticamente. Relatórios, manifestos pequenos e decisões humanas devem permanecer.
+Não publicar vídeos, dados, modelos binários, .env ou credenciais. .env.example contém
+apenas configuração pública. A exceção para frontend/**/*.ts mantém TypeScript
+versionável sem remover a proteção histórica de vídeos MPEG-TS.
 
-## Checkpoints do time
+## Backlog GitHub e revisão
 
-- Agora: Rafael inicia RA-01; Emersom inicia EM-01/02 com contrato/mock.
-- Depois: RA-02/03 e RA-04 em paralelo; EM-03 exercita os três cenários.
-- Integração: RA-05/06 + EM-04, com MP4 real autorizado e temporários verificados.
-- Entrega: avaliação real/limitações de Rafael e EM-05, demonstração conjunta.
+IDs RA/EM preservados, Issues abertas e fechadas consultadas antes de criar novas.
+EM-01/02/03 mantêm corpo/histórico de Streamlit; EM-04/05 evoluem para web/REST.
+Não alterar responsáveis sem contas confirmadas. Comentários e estados existentes
+não são modificados pelo script de sincronização. Confira o mapa em docs/tasks/.
 
-A URL oficial, convite/aceite de Emersom e permissão adequada ainda precisam ser
-definidos pelos responsáveis. Não foram alteradas configurações de branches, permissões
-ou colaboradores. O primeiro push tem instruções em [publication.md](publication.md).
+O procedimento atual é docs/releases/github_sync.md, com plano por entrega em
+docs/releases/release_plan.json. scripts/sync_backlog_v2.py e scripts/publish_issues.py
+ficam como utilitários históricos da organização anterior; não reaplicar suas mutações
+sobre o plano atual. Toda atualização posterior exige snapshot remoto, verificação de
+IDs abertos/encerrados e autorização própria, sem exclusão de histórico.
+
+Projects só será alterado quando houver acesso/capacidade: o token auditado não tem
+read:project. Não ampliar escopos ou permissões de colaboradores automaticamente.

@@ -1,0 +1,245 @@
+"""RA-03: vídeos pequenos, detectores explícitos de teste e artefatos preservados."""
+
+from contextlib import contextmanager
+from dataclasses import asdict
+from pathlib import Path
+from types import SimpleNamespace
+import json
+
+import cv2
+import numpy as np
+import pytest
+
+from src.data.acquisition import digest
+from src.models import video_engine as engine
+from src.models.inference import make_schema
+
+
+def small_video(tmp_path, *, frames=60, fps=30):
+    path = tmp_path / f"small-{frames}-{fps}.mp4"
+    writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), fps, (320, 240))
+    assert writer.isOpened()
+    for _ in range(frames):
+        writer.write(np.full((240, 320, 3), [30, 80, 150], dtype=np.uint8))
+    writer.release()
+    return path
+
+
+def pose_result(index, *, no_pose=False, missing_wrist=False):
+    if no_pose:
+        return SimpleNamespace(pose_landmarks=[], pose_world_landmarks=[])
+    lm = np.full((33, 5), .5)
+    lm[:, 2] = 0
+    lm[:, 3:] = .99
+    xy = {11: (.4, .3), 12: (.6, .3), 23: (.4, .6), 24: (.6, .6),
+          25: (.4, .75), 26: (.6, .75), 27: (.4, .9), 28: (.6, .9),
+          13: (.3, .3), 14: (.7, .3), 15: (.3, .5), 16: (.7, .5)}
+    for j, point in xy.items():
+        lm[j, :2] = point
+    lm[:, 0] += .03 * np.sin(index * .3)
+    if missing_wrist and index < 30:
+        lm[15, 1] = -.05
+    landmarks = [SimpleNamespace(**dict(zip(("x", "y", "z", "visibility", "presence"), row))) for row in lm]
+    return SimpleNamespace(pose_landmarks=[landmarks], pose_world_landmarks=[landmarks])
+
+
+@pytest.fixture
+def fake_runtime(tmp_path, monkeypatch):
+    """Substitutos somente para testes; não criam um modelo científico fictício."""
+    folder = tmp_path / "server_model"
+    folder.mkdir()
+    (folder / "random_forest.joblib").write_bytes(b"unit test stub, never deserialized")
+    (folder / "feature_schema.json").write_text(json.dumps(make_schema()))
+    calls, submitted = [], []
+    predictor = SimpleNamespace()
+    def predict(X, *, feature_names):
+        assert np.isfinite(X).all() and X.shape[1] == 36
+        assert list(feature_names) == [c["name"] for c in make_schema()["columns"]]
+        calls.append(X.copy())
+        return np.full(len(X), "squats")
+    predictor.predict = predict
+    monkeypatch.setattr(engine, "load_assets", lambda p: (predictor, {"sha256": "a" * 64}, Path("unused-test-model.task")))
+    def install_detector(**options):
+        @contextmanager
+        def factory(path):
+            index = 0
+            def detect(rgb, timestamp):
+                nonlocal index
+                assert rgb.flags.c_contiguous and rgb.dtype == np.uint8
+                assert rgb[100, 100, 0] > rgb[100, 100, 2]  # BGR -> RGB, após codec.
+                submitted.append(timestamp)
+                result = pose_result(index, **options)
+                index += 1
+                return result
+            yield detect
+        original = engine.read_poses
+        # Não encadear wrappers quando o teste muda o detector.
+        if hasattr(original, "unwrapped"):
+            original = original.unwrapped
+        def reader(path, metadata, model):
+            return original(path, metadata, model, detector_factory=factory)
+        reader.unwrapped = original
+        monkeypatch.setattr(engine, "read_poses", reader)
+    install_detector()
+    return folder, calls, submitted, install_detector
+
+
+@pytest.mark.parametrize("votes,winner,reason", [
+    ([], None, "NO_ELIGIBLE_WINDOWS"),
+    (["squats"], "squats", None),
+    (["squats", "bicep_curls"], None, "TIED_VOTES"),
+    (["squats", "squats", "bicep_curls", "jumping_jacks"], None, "NO_STRICT_MAJORITY"),
+    (["squats", "squats", "bicep_curls"], "squats", None),
+])
+def test_vote_never_breaks_ties_arbitrarily_or_invents_a_confidence(votes, winner, reason):
+    result = engine.majority_vote(votes)
+    assert result["exercise"] == winner and result["reason"] == reason
+    assert result["agreement"] == (max(result["votes"].values()) / len(votes) if votes else None)
+
+
+def test_vote_rejects_unknown_class():
+    with pytest.raises(ValueError):
+        engine.majority_vote(["rest"])
+
+
+@pytest.mark.parametrize("raw,previous", [(float("nan"), 0), (0, 0), (20, 33), (-1, None), (100, 33)])
+def test_repeated_regressive_missing_or_vfr_timestamps_are_rejected(raw, previous):
+    with pytest.raises(engine.VideoInputError):
+        engine.check_timestamp(2, raw, 0, previous, 30)
+
+
+def test_timestamp_origin_shift_preserves_real_elapsed_time():
+    first = engine.check_timestamp(0, 1000, None, None, 30)
+    assert first == 1000
+    assert engine.check_timestamp(1, 1000 + 1000 / 30, first, 1000, 30) == 1000
+
+
+@pytest.mark.parametrize("value,code", [("", "INVALID_PATH"), ("https://example.com/a.mp4", "INVALID_PATH"),
+                                        ("missing.mp4", "INVALID_VIDEO"), ("a.avi", "INVALID_VIDEO")])
+def test_invalid_paths_do_not_produce_predictions(value, code):
+    out = engine.classify_video(value)
+    assert out.result.status == "error" and f"[{code}]" in out.result.message
+    assert out.result.exercise is out.result.confidence is out.result.repetitions is None
+
+
+def test_invalid_type_and_broken_mp4(tmp_path):
+    with pytest.raises(TypeError):
+        engine.classify_video(None)
+    p = tmp_path / "broken.mp4"
+    p.write_bytes(b"broken video")
+    before = digest(p)
+    assert "[INVALID_VIDEO]" in engine.classify_video(str(p)).result.message
+    assert digest(p) == before
+
+
+@pytest.mark.parametrize("fps", [25, 29.97, 60])
+def test_non_training_fps_is_rejected_without_silent_resampling(tmp_path, fps):
+    out = engine.classify_video(str(small_video(tmp_path, fps=fps)))
+    assert "[UNSUPPORTED_FPS]" in out.result.message
+    assert out.result.processed_frames == 0
+
+
+def test_missing_model_reports_error_without_changing_input(tmp_path):
+    p = small_video(tmp_path)
+    before = digest(p)
+    out = engine.classify_video(str(p), model_dir=tmp_path / "absent")
+    assert "[MODEL_UNAVAILABLE]" in out.result.message
+    assert digest(p) == before
+
+
+def test_pipeline_reuses_geometry_windows_rgb_and_preserves_artifacts(tmp_path, fake_runtime):
+    folder, calls, submitted, _ = fake_runtime
+    p = small_video(tmp_path)
+    before = {path: digest(path) for path in [p, *folder.iterdir()]}
+    out = engine.classify_video(str(p), model_dir=folder)
+    assert out.result.status == "success" and out.result.exercise == "squats"
+    assert out.result.processed_frames == 60 and out.result.duration_seconds == pytest.approx(2)
+    assert len(out.windows) == 2 and all(w["eligible"] for w in out.windows)
+    assert calls[0].shape == (2, 36)
+    assert np.all(np.diff(submitted) > 0)
+    assert out.windows[0]["observed_span_seconds"] == pytest.approx(29 / 30)
+    assert out.windows[0]["nominal_duration_seconds"] == 1
+    assert out.result.confidence is out.result.repetitions is None
+    assert out.agreement == 1
+    assert json.loads(json.dumps(out.to_dict(), allow_nan=False))["result"]["exercise"] == "squats"
+    assert len(asdict(out.result)) == 8
+    assert all(digest(path) == sha for path, sha in before.items())
+
+
+def test_absent_pose_is_inconclusive_and_raw_nan_is_retained(tmp_path, fake_runtime):
+    folder, calls, _, install = fake_runtime
+    install(no_pose=True)
+    out = engine.classify_video(str(small_video(tmp_path)), model_dir=folder)
+    assert out.result.status == "error" and "[NO_ELIGIBLE_WINDOWS]" in out.result.message
+    assert not calls and out.metadata["frames_with_pose"] == 0
+    assert len(out.windows) == 2 and all(w["prediction"] is None for w in out.windows)
+    assert np.isnan(out.arrays["landmarks"]).all()
+    assert np.isnan(out.arrays["window_features"]).all()
+    json.dumps(out.to_dict(), allow_nan=False)
+
+
+def test_one_bad_window_does_not_discard_the_whole_video(tmp_path, fake_runtime):
+    folder, calls, _, install = fake_runtime
+    install(missing_wrist=True)
+    out = engine.classify_video(str(small_video(tmp_path)), model_dir=folder)
+    assert not out.windows[0]["eligible"] and out.windows[0]["prediction"] is None
+    assert "incomplete_features" in out.windows[0]["reasons"]
+    assert out.windows[1]["eligible"] and out.result.status == "success"
+    assert calls[0].shape == (1, 36)
+    assert np.isnan(out.arrays["frame_features"][:30, 2]).all()
+    assert np.all(out.arrays["landmarks"][:30, 15, 1] < 0)
+    assert out.windows[0]["features"][8] is None
+
+
+def test_partial_tail_and_single_window_are_explicit(tmp_path, fake_runtime):
+    folder, calls, _, _ = fake_runtime
+    out = engine.classify_video(str(small_video(tmp_path, frames=35)), model_dir=folder)
+    assert out.result.status == "success" and len(out.windows) == 1
+    assert out.metadata["uncovered_frames"] == list(range(30, 35))
+    assert any("SINGLE_WINDOW" in w for w in out.result.warnings)
+    assert any("PARTIAL_TAIL" in w for w in out.result.warnings)
+
+
+def test_less_than_one_window_is_inconclusive(tmp_path, fake_runtime):
+    folder, calls, _, _ = fake_runtime
+    out = engine.classify_video(str(small_video(tmp_path, frames=29)), model_dir=folder)
+    assert out.result.status == "error" and out.result.exercise is None
+    assert out.windows == [] and not calls
+
+
+def test_tied_video_votes_are_inconclusive_in_public_contract(tmp_path, fake_runtime, monkeypatch):
+    folder, calls, _, _ = fake_runtime
+    original = engine.load_assets
+    def assets(path):
+        predictor, receipt, model = original(path)
+        predictor.predict = lambda X, feature_names: np.array(["squats", "bicep_curls"])
+        return predictor, receipt, model
+    monkeypatch.setattr(engine, "load_assets", assets)
+    out = engine.classify_video(str(small_video(tmp_path)), model_dir=folder)
+    assert out.result.status == "error" and out.result.exercise is None
+    assert "[TIED_VOTES]" in out.result.message and out.agreement == .5
+    assert [w["prediction"] for w in out.windows] == ["squats", "bicep_curls"]
+    assert any("DIVERGENT_VOTES" in w for w in out.result.warnings)
+
+
+def test_video_features_equal_existing_training_formulas_without_label_inputs(tmp_path, fake_runtime):
+    from src.data.supervised_processing import derive_features
+    folder, _, _, _ = fake_runtime
+    out = engine.classify_video(str(small_video(tmp_path)), model_dir=folder)
+    # Somente teste de paridade: o adaptador histórico exige IDs; o motor não os recebe.
+    plan = {"segment": {"id": "parity", "session": "test", "exercise": "squats"},
+            "participant_id": 0, "source_csv_record": 1}
+    old = derive_features(out.arrays, 320, 240, plan)
+    assert np.array_equal(out.arrays["frame_features"], old["frames"]["values"], equal_nan=True)
+    assert np.array_equal(out.arrays["window_features"], old["windows"]["values"], equal_nan=True)
+    assert np.array_equal(out.arrays["window_features_valid"], old["windows"]["valid"])
+
+
+def test_actual_classifier_and_pose_assets_load_without_mutation():
+    if not (engine.DEFAULT_MODEL / "random_forest.joblib").exists():
+        pytest.skip("Requer bundle científico local; não usa dados do teste reservado.")
+    before = {p: digest(p) for p in engine.DEFAULT_MODEL.iterdir() if p.is_file()}
+    predictor, receipt, path = engine.load_assets(engine.DEFAULT_MODEL)
+    assert predictor.schema == make_schema()
+    assert digest(path) == receipt["sha256"]
+    assert all(digest(p) == sha for p, sha in before.items())

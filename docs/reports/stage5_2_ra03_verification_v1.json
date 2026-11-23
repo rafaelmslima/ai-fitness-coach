@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "verified_at_utc": "2026-11-17T10:08:04.792135+00:00",
+  "stage": "5.2 / RA-03",
+  "protected_files_unchanged": 84,
+  "source_video_original_preserved": true,
+  "trained_bundle_hashes": {
+    "artifact_receipt.json": "e0e5c124cb449ad0ff37f500c941ed2a5fb4c601b661f53e55f71ff12a9bac44",
+    "bundle_manifest.json": "079a894a4003d269655bb7f443e3dff3273be86e7d78efbe0c63c2ea0012b4f8",
+    "dummy.joblib": "556742571f575d629c83a2dd8935500877df29b8f3c7cff3ff0d462cf380a084",
+    "environment.json": "540f3db676334bc88317eabedf497f36d14f951094b17593f03bd37d17e34b1b",
+    "feature_schema.json": "c36e522bd39c5e83683c20e8e7fe7f23e4e9696389731ba187cd414b231be321",
+    "random_forest.joblib": "fe74bece36c79d29e397fe7344f0977b40aa88d27f283a41c6991fabfc35e359"
+  },
+  "pose_model_sha256": "4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad",
+  "frozen_manifest_sha256": "40079661ac14ff48fca69a3aa8883e06d59f7618fc46042109d65517eb44a899",
+  "frozen_test_metrics_sha256": "d7c193279bbedd80cba28abcd4e5483d468e3d05bbb214e05b61df2ddc5fc839",
+  "model_and_experiment_unchanged": true,
+  "retraining_performed": false,
+  "test_partition_used_to_tune_engine": false,
+  "new_data_model_package_download_bytes": 0,
+  "requirements_changed_in_this_stage": false,
+  "functional_real_video": {
+    "source_group": "validation participant 3",
+    "source_frames": [
+      6026,
+      6145
+    ],
+    "frames": 120,
+    "windows": 4,
+    "eligible_windows": 4,
+    "predicted_class": "squats",
+    "votes": {
+      "squats": 4,
+      "bicep_curls": 0,
+      "jumping_jacks": 0
+    },
+    "agreement": 1.0,
+    "confidence": null,
+    "json_identical_on_repeat": true,
+    "raw_arrays_identical_on_repeat": true,
+    "independent_performance_evaluation": false
+  },
+  "functional_black_video": {
+    "frames": 60,
+    "detected_poses": 0,
+    "eligible_windows": 0,
+    "status": "inconclusive/error",
+    "predicted_class": null,
+    "nan_preserved": true
+  },
+  "pytest": {
+    "passed": 348,
+    "exit_code": 0,
+    "elapsed_seconds": 13.75,
+    "new_engine_tests": 29
+  },
+  "pip_check": {
+    "exit_code": 0,
+    "stdout": "No broken requirements found."
+  },
+  "packages": {
+    "mediapipe": "1.2.3",
+    "numpy": "2.5.4",
+    "opencv-contrib-python": "5.0.0.93",
+    "scikit-learn": "1.9.0",
+    "joblib": "1.6.0"
+  },
+  "local_outputs": {
+    ".local\\ra03_functional\\v1\\input_provenance.json": "901ab2a5344827a062935d73edcedbb396357f4c1b6540cde46ee21372997a88",
+    ".local\\ra03_functional\\v1\\real_result\\result.json": "26a8775c191bf0673b7a50dfad683bba1731137352a13853398742994b55d4a3",
+    ".local\\ra03_functional\\v1\\real_repeat\\result.json": "26a8775c191bf0673b7a50dfad683bba1731137352a13853398742994b55d4a3",
+    ".local\\ra03_functional\\v1\\black_result\\result.json": "154050cdb788ed0251cc012c207080016a706b3d93711b981537360545a4fe99"
+  },
+  "implementation_sha256": {
+    "src/models/video_engine.py": "8cea56df6c937793568b3571ae2c534da95b7dc02c8712f298832135bf05952e",
+    "scripts/classify_video.py": "1a76fd21e608536196e607c3b70e18f50c9218e95ba877fdd5cb1fa905d8dfba",
+    "tests/test_video_engine.py": "adf057270df940284447cf1fa27930f23f2647e51cebc3ddce2a5d444f203bca"
+  },
+  "public_contract_sha256": {
+    "src/pipeline/contract.py": "041e15f0c01dea1e2bcab641da19147a21b0a019f76e511fb18c216a7cc4ff8e",
+    "src/pipeline/__init__.py": "22a144c4c736408ad499e9814d221b63f751fa7e72d54788c1d6577d7bb67f31",
+    "src/pipeline/service.py": "8b08b2615c09b377af3815a54758ec0eef11dcd91308aac328c9d491e2f4e5d0"
+  },
+  "documentation_sha256": "3316b2ae66e6aa10343f02a9f966dbe4ba0403e305ba6e9fa254574215eabf0b",
+  "ra03_issue": {
+    "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/3",
+    "progress_comment": "https://github.com/rafaelmslima/ai-fitness-coach/issues/3#issuecomment-6944970347",
+    "status": "progress comment published; no code push or issue closure performed"
+  },
+  "final_verified_at_utc": "2026-11-17T10:08:50.490277+00:00",
+  "task_documents_sha256": {
+    "docs\\tasks\\RA-03.md": "e2fbecab6b56daad6960ba56c9f9bb834cb8614766103887c80da811c53b5613",
+    "docs\\tasks\\README.md": "2a1dff152d575e99007f2d8581fd8b9622af14e829c830a875d9a250f63bde44"
+  }
+}

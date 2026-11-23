@@ -1,9 +1,9 @@
 # Contrato REST v1 — arquitetura v2.0
 
-Esta é uma especificação versionada, não um serviço já implementado. Os modelos
-Pydantic estão em `src/api/contracts.py`; o OpenAPI 3.1 está em [openapi.json](openapi.json).
-RA-07 entregará as rotas e RA-08 a integração real. A fachada Python permanece
-`src.pipeline.analyze_video(video_path: str) -> AnalysisResult`, sem alteração.
+RA-07 implementa a fronteira HTTP em `src/api/main.py`. Os modelos Pydantic
+estão em `src/api/contracts.py`. O [OpenAPI 3.1](openapi.json) é exportado
+diretamente das rotas e servido em `/openapi.json`. A RA-08 liga o motor
+real pela fachada `src.pipeline.analyze_video(video_path: str) -> AnalysisResult`.
 
 ## Rotas
 
@@ -19,7 +19,7 @@ FastAPI ou obter health 200 não comprova prontidão. Em demo, o motor real cont
 indisponível. Exercícios: squats → Agachamento, bicep_curls → Rosca bíceps,
 jumping_jacks → Polichinelo, em `{"exercises":[{"id":"squats","name":"Agachamento"}, ...]}`.
 
-Todos os retornos de análise têm **os mesmos nove campos**, inclusive quando null:
+Todos os retornos de análise têm **os mesmos oito campos**, inclusive quando nulos:
 
 | Campo | JSON / TypeScript | Regra |
 | --- | --- | --- |
@@ -42,17 +42,20 @@ este contrato; uma extensão futura precisa de acordo/versionamento, sem inventa
 MP4 curto: **até 50 MiB de arquivo (52.428.800 bytes) e 30 segundos**, uma pessoa e
 um exercício. O limite de bytes coincide com o protótipo de Emersom. Overhead multipart
 não conta como tamanho do arquivo; deve existir também teto de requisição que o comporte.
-Ler em chunks com teto, sem confiar somente em Content-Length/MIME/extensão. Recusar
-arquivo vazio e tipo não suportado, decodificar com OpenCV, conferir duração finita,
-frames e integridade. Se metadados forem insuficientes, validar por leitura limitada
-ou recusar claramente; não aceitar duração desconhecida para contornar o limite.
+O corpo recebido em blocos tem teto de 50 MiB + 64 KiB para o envelope multipart.
+O campo `file` tem teto próprio de 50 MiB, verificado também durante a cópia em
+blocos. O parser aceita um arquivo. Nome e MIME são verificações iniciais.
+A API verifica o cabeçalho MP4 e a decodificação da trilha de vídeo em OpenCV/FFmpeg.
+Confere os frames reportados e os tempos observados, além da duração nominal
+frames/FPS. Arquivos com metadados ou timestamps insuficientes são recusados.
+Os 30 s se referem à trilha de vídeo. A cadência de 30 FPS CFR é uma condição
+do modelo que será aplicada pelo pipeline real na RA-08.
 
-A API cria seu próprio nome aleatório `.mp4`; não usa caminho/nome do cliente para
-abrir arquivo interno. Fechar o handle antes do pipeline no Windows. A API é dona
-do temporário e limpa em `finally`, inclusive na exceção; o pipeline não apaga a
-entrada. Liberar VideoCapture antes da limpeza. Não aceitar URL, caminho de servidor,
-arquivo de treino ou artefato de modelo do cliente. Não persistir vídeo nem fornecer
-acesso HTTP a `data/` ou `models/`.
+A API cria `video.mp4` em um diretório temporário aleatório, fecha a escrita
+antes de abrir o decodificador e libera o VideoCapture antes da limpeza.
+O nome enviado só é usado para validar formato. O multipart e a cópia
+temporária são fechados após sucesso ou falha. A entrada é somente upload de
+vídeo. A API não serve `data/` ou `models/`.
 
 | HTTP | Prefixo de mensagem | Situação |
 | --- | --- | --- |
@@ -64,17 +67,18 @@ acesso HTTP a `data/` ou `models/`.
 | 503 | BACKEND_NOT_READY / MODEL_UNAVAILABLE / SERVICE_BUSY | Motor ausente/incompatível ou capacidade temporária indisponível. |
 | 500 | INTERNAL_ERROR | Falha inesperada; mensagem genérica ao cliente e diagnóstico local. |
 
-RA-07 deve normalizar RequestValidationError do FastAPI e exceções conhecidas para
-AnalysisResponse, sem devolver somente o formato padrão `detail`. Falhas de rede,
+A API normaliza erros de upload e `RequestValidationError` do FastAPI para
+`AnalysisResponse`. Falhas de rede,
 HTML de proxy ou JSON incompatível são erros de transporte no frontend, sem fallback
 para demo. Não retornar 200 para erro ou 202 como promessa de job inexistente.
 
 ## Modo real e demonstração
 
-`ANALYSIS_MODE=real` é o padrão do futuro servidor. Sem pipeline válido, análise retorna
-503. `ANALYSIS_MODE=demo` será opt-in em processo de desenvolvimento, com dados fixos
-e avisos DEMONSTRAÇÃO. **Todas as respostas** informam `X-Analysis-Mode: real|demo`;
-health também informa o modo. Em qualquer resposta demo, a UI mantém banner visível.
+`ANALYSIS_MODE=real` é o padrão. Um upload válido retorna `503 BACKEND_NOT_READY`
+até a integração RA-08. `ANALYSIS_MODE=demo` é uma escolha explícita para
+desenvolvimento. Após validar o upload, devolve dados fixos com aviso DEMONSTRAÇÃO.
+As respostas da aplicação informam `X-Analysis-Mode: real|demo`.
+A rota `/health` também informa o modo. Em modo demo, a UI mantém banner visível.
 Não ativar demo após exceção real. Nunca preencher confiança fictícia.
 
 O frontend já tem mock local explícito: `frontend/src/mocks/analysis.ts`, sem enviar
@@ -91,8 +95,9 @@ resultados do classificador. No cenário de baixa qualidade, classe existe e con
 - Streamlit permanece separado na porta 8501; não precisa de CORS para chamada Python.
 - Cópias de referência: `frontend/.env.example`, `src/api/.env.example`.
 - Variáveis VITE são públicas; não colocar credenciais nelas.
-- RA-07 permite somente as duas origens locais configuradas, métodos GET/POST/OPTIONS,
-  header Content-Type, expõe X-Analysis-Mode, `allow_credentials=False`.
+- Por padrão, CORS permite as duas origens locais listadas. A API permite métodos
+  GET/POST/OPTIONS e cabeçalho Content-Type, expõe X-Analysis-Mode e desabilita
+  credenciais. Configuração de rede local exige endereço e origem específicos.
 - CORS é política do navegador, não autenticação. Escutar loopback no desenvolvimento;
   não publicar esta API sem avaliar acesso. Autenticação não faz parte desta entrega.
 - `frontend/src/services/api.ts` centraliza multipart, timeout de 120 s e validação da
@@ -111,40 +116,56 @@ sequenceDiagram
     A-->>F: mode e engine_available
     F->>A: POST /api/v1/analyze multipart
     A->>A: Validar e salvar temporário seguro
-    A->>P: analyze_video(caminho)
-    P-->>A: AnalysisResult
+    opt Conexão do motor real na RA-08
+        A->>P: analyze_video(caminho)
+        P-->>A: AnalysisResult
+    end
     A->>A: Liberar recursos e remover temporário
     A-->>F: HTTP + JSON + X-Analysis-Mode
     F-->>U: Resultado ou erro; banner se demo
 ```
 
-Uma solicitação síncrona é a opção inicial para MP4 de até 30 s. Não há evidência de
-necessidade de fila/jobs/polling nesta preparação. Os tempos científicos históricos
-não equivalem a benchmark da requisição completa. RA-08 deve medir latência/memória
-e concorrência em hardware real; 120 s é orçamento inicial do cliente, não SLA.
-Execução CPU deve ficar fora do event loop (rota síncrona ou threadpool controlado),
-com capacidade limitada; busy retorna 503. Se medições excederem o orçamento ou houver
-necessidade de concorrência prolongada, registrar nova ADR antes de introduzir jobs.
+A resposta chega ao fim da mesma requisição. O upload usa um slot por processo
+desde o início da leitura até a limpeza. Se ocupado, uma nova análise retorna
+`503 SERVICE_BUSY`. Decodificação, cópia de arquivo e o ponto de chamada do
+motor rodam em threadpool. Saúde e exercícios continuam atendidos.
+
+O React usa 120 s como prazo do cliente. O prazo não interrompe por si só uma
+decodificação ou inferência já em execução no servidor. RA-08 deve medir latência,
+memória e concorrência com o motor real e decidir se é possível aproveitar a
+decodificação da validação. Os tempos do pipeline Python sem HTTP são evidência
+separada. A contagem v2 continua preliminar.
 
 ## Exemplos e execução
 
-Após RA-07 existir (o comando ainda não é executável nesta preparação):
+Com o ambiente da [API](../src/api/README.md) instalado:
 
 ```powershell
-# Futuro módulo de RA-07; não existe src/api/main.py nesta entrega.
-python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
-curl.exe http://127.0.0.1:8000/api/v1/health
-curl.exe http://127.0.0.1:8000/api/v1/exercises
-curl.exe -F "file=@exercicio.mp4;type=video/mp4" http://127.0.0.1:8000/api/v1/analyze
+.\.venv-api\Scripts\python.exe -m src.api.main
 ```
 
-Hoje é possível instalar/validar o contrato, sem servidor:
+Em outro terminal:
 
 ```powershell
-py -3.14 -m venv .venv-api
-.\.venv-api\Scripts\python.exe -m pip install -r requirements-api.txt pytest openapi-spec-validator
-.\.venv-api\Scripts\python.exe scripts/export_openapi.py
-.\.venv-api\Scripts\python.exe -m pytest tests/test_api_contract.py tests/test_integration_contract.py -q -p no:cacheprovider
+curl.exe -i http://127.0.0.1:8000/api/v1/health
+curl.exe -i http://127.0.0.1:8000/api/v1/exercises
+curl.exe -i -F "file=@exercicio.mp4;type=video/mp4" http://127.0.0.1:8000/api/v1/analyze
+```
+
+Exemplo real da RA-07 para um MP4 válido, com HTTP 503 e
+`X-Analysis-Mode: real`:
+
+```json
+{
+  "status": "error",
+  "exercise": null,
+  "repetitions": null,
+  "confidence": null,
+  "duration_seconds": null,
+  "processed_frames": null,
+  "warnings": [],
+  "message": "[BACKEND_NOT_READY] O motor real aguarda a integração da RA-08."
+}
 ```
 
 Instalação científica original fica separada. Não criar de novo um ambiente existente.

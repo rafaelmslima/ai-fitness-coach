@@ -11,7 +11,17 @@ AnalysisMode = Literal["real", "demo"]
 
 
 class AnalysisResponse(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
+    model_config = ConfigDict(
+        extra="forbid", strict=True, allow_inf_nan=False,
+        json_schema_extra={"allOf": [
+            {"if": {"properties": {"status": {"const": "success"}}},
+             "then": {"properties": {"exercise": {"type": "string"}}}},
+            {"if": {"properties": {"status": {"const": "error"}}},
+             "then": {"properties": {
+                 key: {"type": "null"} for key in ("exercise", "repetitions", "confidence")
+             }}},
+        ]},
+    )
 
     status: Status
     exercise: Exercise | None

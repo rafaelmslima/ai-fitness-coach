@@ -1,4 +1,4 @@
-"""Testes HTTP com MP4 pequeno e sem carregar modelos científicos."""
+"""Regressões HTTP com MP4s pequenos e verificações reais opt-in."""
 
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
@@ -7,7 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
-from shutil import which
+from shutil import copyfile, which
 import subprocess
 import tempfile
 from threading import Event
@@ -31,12 +31,12 @@ HEADER = "X-Analysis-Mode"
 FIELDS = {field.name for field in fields(AnalysisResult)}
 
 
-def mp4(path: Path, *, frame_count: int = 30, fps: int = 30) -> bytes:
+def mp4(path: Path, *, frame_count: int = 30, fps: int = 30, solid_black: bool = False) -> bytes:
     writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), fps, (96, 64))
     try:
         assert writer.isOpened()
         for index in range(frame_count):
-            writer.write(np.full((64, 96, 3), index % 256, dtype=np.uint8))
+            writer.write(np.full((64, 96, 3), 0 if solid_black else index % 256, dtype=np.uint8))
     finally:
         writer.release()
     return path.read_bytes()
@@ -132,21 +132,69 @@ def test_default_real_composition_calls_facade_after_successful_startup(video, t
     assert not events[1].exists()
 
 
-def test_local_reference_clip_runs_real_pipeline(temp_files):
+@pytest.fixture
+def real_reference_clip():
     clip = os.environ.get("RA08_W12_REFERENCE_CLIP")
     if clip is None:
         pytest.skip("Requer o recorte local autorizado de w12 e o bundle científico.")
     data = Path(clip).read_bytes()
     assert hashlib.sha256(data).hexdigest() == "86774536a06ddd83390a374a0520497f8954b482a1049495dd9e000eac7ce75c"
+    return data
+
+
+def test_local_reference_clip_runs_real_pipeline(temp_files, real_reference_clip):
     with TestClient(create_app(Settings())) as client:
         assert client.get("/api/v1/health").json()["engine_available"] is True
-        response = post(client, data)
+        spec = client.get("/openapi.json").json()
+        response = post(client, real_reference_clip)
     assert response.status_code == 200 and response.headers[HEADER] == "real"
     body = response.json()
     assert set(body) == FIELDS
     assert (body["exercise"], body["repetitions"], body["processed_frames"]) == ("squats", 2, 120)
     assert body["confidence"] is None and body["duration_seconds"] == 4
     assert any(w.startswith("[COUNTING_PRELIMINARY]") for w in body["warnings"])
+    assert_wire_contract(spec, [response])
+
+
+def test_local_real_pipeline_reports_no_pose(tmp_path, temp_files, real_reference_clip):
+    black = mp4(tmp_path / "black.mp4", frame_count=60, solid_black=True)
+    with TestClient(create_app(Settings())) as client:
+        assert client.get("/api/v1/health").json()["engine_available"] is True
+        response = post(client, black)
+        spec = client.get("/openapi.json").json()
+    body = error(response, 422, "INSUFFICIENT_POSE")
+    assert body["processed_frames"] == 60 and body["duration_seconds"] == 2
+    assert_wire_contract(spec, [response])
+
+
+@pytest.mark.parametrize("problem", ["missing_bundle", "schema_hash_mismatch"])
+def test_real_startup_rejects_unavailable_assets(video, temp_files, tmp_path, monkeypatch, problem):
+    pytest.importorskip("mediapipe", reason="Requer dependências científicas para testar o carregador real.")
+    pytest.importorskip("sklearn")
+    from src.models import video_engine
+
+    source = video_engine.DEFAULT_MODEL
+    broken = tmp_path / "bundle"
+    if problem == "schema_hash_mismatch":
+        names = ("artifact_receipt.json", "feature_schema.json", "random_forest.joblib")
+        if not all((source / name).is_file() for name in names):
+            pytest.skip("Requer o bundle local para simular divergência somente em uma cópia.")
+        # O controle garante que o erro vem da alteração deliberada na cópia.
+        video_engine.load_assets(source)
+        broken.mkdir()
+        for name in names:
+            copyfile(source / name, broken / name)
+        with (broken / "feature_schema.json").open("ab") as schema:
+            schema.write(b"\n")
+        with pytest.raises(ValueError, match="Integridade do bundle divergente"):
+            video_engine.load_assets(broken)
+
+    monkeypatch.setattr(video_engine, "DEFAULT_MODEL", broken)
+    with TestClient(create_app(Settings())) as client:
+        assert client.get("/api/v1/health").json()["engine_available"] is False
+        response = post(client, video)
+    body = error(response, 503, "MODEL_UNAVAILABLE")
+    assert str(broken) not in body["message"]
 
 
 def test_opt_in_demo_is_labelled_and_real_engine_stays_unavailable(video, temp_files):
@@ -163,28 +211,45 @@ def test_opt_in_demo_is_labelled_and_real_engine_stays_unavailable(video, temp_f
     error(post(client, b""), 400, "EMPTY_UPLOAD", mode="demo")
 
 
-def test_responses_pass_existing_typescript_validator(video, temp_files):
+def assert_wire_contract(spec, responses):
+    from jsonschema import Draft202012Validator
+
+    post_responses = spec["paths"][ROUTE]["post"]["responses"]
+    payloads = []
+    for response in responses:
+        schema = post_responses[str(response.status_code)]["content"]["application/json"]["schema"]
+        payload = response.json()
+        Draft202012Validator({**schema, "components": spec["components"]}).validate(payload)
+        payloads.append(payload)
+
     node = which("node")
-    if node is None:
-        pytest.skip("Node 24 é necessário para executar o validador TypeScript.")
-    responses = [
-        post(TestClient(create_app(Settings(mode=mode))), video).json()
-        for mode in ("real", "demo")
-    ]
+    assert node is not None, "Use Node 24 para verificar o validador TypeScript."
     contract_path = Path(__file__).resolve().parents[1] / "frontend/src/types/api.ts"
     script = """
         import { readFileSync } from "node:fs";
         import assert from "node:assert/strict";
         const { isAnalysisResult } = await import(process.argv[1]);
         const payloads = JSON.parse(readFileSync(0, "utf8"));
-        assert.deepEqual(payloads.map(x => x.status), ["error", "success"]);
         assert(payloads.every(isAnalysisResult));
     """
     check = subprocess.run(
         [node, "--input-type=module", "--experimental-strip-types", "-e", script, contract_path.as_uri()],
-        input=json.dumps(responses), capture_output=True, text=True, encoding="utf-8", timeout=15,
+        input=json.dumps(payloads), capture_output=True, text=True, encoding="utf-8", timeout=15,
     )
     assert check.returncode == 0, check.stderr
+
+
+def test_http_demo_and_unavailable_pass_openapi_and_typescript(video, temp_files):
+    pytest.importorskip("jsonschema", reason="Instale requirements-api-dev.txt.")
+    if which("node") is None:
+        pytest.skip("Node 24 é necessário para executar o validador TypeScript.")
+    real = TestClient(create_app(Settings()))
+    demo = TestClient(create_app(Settings(mode="demo")))
+    spec = real.get("/openapi.json").json()
+    unavailable, simulated = post(real, video), post(demo, video)
+    error(unavailable, 503, "MODEL_UNAVAILABLE")
+    assert simulated.status_code == 200 and simulated.headers[HEADER] == "demo"
+    assert_wire_contract(spec, [unavailable, simulated])
 
 
 @pytest.mark.parametrize(("data", "name", "mime", "status", "code"), [
@@ -268,6 +333,55 @@ def test_rejects_missing_boundary_and_truncated_multipart(temp_files):
     error(client.post(ROUTE, content=b"--x\r\nContent-", headers={
         "Content-Type": "multipart/form-data; boundary=x",
     }), 422, "INVALID_REQUEST")
+
+
+def test_disconnect_during_multipart_closes_partial_spool_and_releases_slot(video, temp_files, monkeypatch):
+    import httpx2
+    from starlette import formparsers
+
+    staged = []
+    make_spool = formparsers.SpooledTemporaryFile
+
+    def track_spool(*args, **kwargs):
+        spool = make_spool(*args, **kwargs)
+        staged.append(spool)
+        return spool
+
+    monkeypatch.setattr(formparsers, "SpooledTemporaryFile", track_spool)
+    monkeypatch.setattr(formparsers.MultiPartParser, "spool_max_size", 128)
+    app = create_app(Settings(), ready_engine=lambda _path: AnalysisResult(
+        status="success", exercise="squats", message="Teste do transporte.",
+    ))
+    first_chunk = (
+        b'--boundary\r\nContent-Disposition: form-data; name="file"; filename="clip.mp4"\r\n'
+        b'Content-Type: video/mp4\r\n\r\n' + video
+    )
+
+    async def simulate_disconnect(scope, _receive, send):
+        messages = iter([
+            {"type": "http.request", "body": first_chunk, "more_body": True},
+            {"type": "http.disconnect"},
+        ])
+
+        async def receive():
+            return next(messages)
+
+        await app(scope, receive, send)
+
+    async def scenario():
+        async with httpx2.AsyncClient(
+            transport=httpx2.ASGITransport(app=simulate_disconnect), base_url="http://test",
+        ) as client:
+            failure = await client.post(ROUTE, headers={"Content-Type": "multipart/form-data; boundary=boundary"})
+        error(failure, 422, "INVALID_REQUEST")
+        assert len(staged) == 1 and staged[0].closed
+        async with httpx2.AsyncClient(
+            transport=httpx2.ASGITransport(app=app), base_url="http://test",
+        ) as client:
+            recovered = await client.post(ROUTE, files={"file": ("clip.mp4", video, "video/mp4")})
+        assert recovered.status_code == 200
+
+    asyncio.run(scenario())
 
 
 def test_fastapi_validation_errors_also_use_the_public_shape():

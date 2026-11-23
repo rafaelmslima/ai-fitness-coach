@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "scope": "complete_cycles_wholly_inside_exact_clip",
+  "origin": "explicit_user_feedback_and_followup_confirmation_in_this_conversation",
+  "actual_viewing_time": null,
+  "clarifications": {
+    "squats_and_jacks": "Sim: ciclos completos; w16-row031 = 4 no total",
+    "curls": "Sim: contagens completas e alternadas nos três"
+  },
+  "reference_unit": "body cycle for squats/jacks; individual completed arm cycle for alternating curls; bilateral synchronized pair counts once",
+  "entries": [
+    {"segment_id": "w05-row001", "exercise": "squats", "participant_id": 2, "split": "train", "complete_cycles": 3},
+    {"segment_id": "w05-row022", "exercise": "bicep_curls", "participant_id": 2, "split": "train", "motion_mode": "alternating", "left_complete_cycles": 1, "right_complete_cycles": 1, "complete_cycles": 2, "partial_left_suffix_excluded": true},
+    {"segment_id": "w05-row028", "exercise": "jumping_jacks", "participant_id": 2, "split": "train", "complete_cycles": 5},
+    {"segment_id": "w16-row001", "exercise": "squats", "participant_id": 5, "split": "train", "complete_cycles": 2},
+    {"segment_id": "w16-row024", "exercise": "bicep_curls", "participant_id": 5, "split": "train", "motion_mode": "alternating", "left_complete_cycles": 1, "right_complete_cycles": 1, "complete_cycles": 2},
+    {"segment_id": "w16-row031", "exercise": "jumping_jacks", "participant_id": 5, "split": "train", "complete_cycles": 4, "clarification": "four total, not eight"},
+    {"segment_id": "w17-row033", "exercise": "jumping_jacks", "participant_id": 6, "split": "validation", "complete_cycles": 4},
+    {"segment_id": "w12-row001", "exercise": "squats", "participant_id": 3, "split": "validation", "complete_cycles": 2},
+    {"segment_id": "w12-row022", "exercise": "bicep_curls", "participant_id": 3, "split": "validation", "motion_mode": "alternating", "left_complete_cycles": 2, "right_complete_cycles": 2, "complete_cycles": 4}
+  ],
+  "limitations": [
+    "Human reported visual reference; not independent biomechanical annotation.",
+    "Validation feedback already observed; not a blind or external evaluation.",
+    "Frame intervals and source hashes are bound in the acquisition receipt created for this manifest.",
+    "Potential disagreement between visible extrema/boundary phases and the human totals must be reported, not silently repaired."
+  ]
+}

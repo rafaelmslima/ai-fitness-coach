@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decision_origin": "Contagens e observações visuais explicitamente relatadas pelo usuário nesta conversa.",
+  "scope": "Relato original preservado; normalização de ciclos completos e modalidades aguarda confirmação.",
+  "actual_viewing_time": null,
+  "feedback": [
+    {"segment_id": "w05-row001", "exercise": "squats", "notes_verbatim": "Erro são 3 agachamentos aqui"},
+    {"segment_id": "w05-row022", "exercise": "bicep_curls", "notes_verbatim": "Nesse caso ele está fazendo biceps alternado, só fez 1 de cada lado e começou a subir o lado esquerdo antes de acabar o video"},
+    {"segment_id": "w05-row028", "exercise": "jumping_jacks", "notes_verbatim": "Erro, ele faz 5 movimentos."},
+    {"segment_id": "w16-row001", "exercise": "squats", "notes_verbatim": "Erro são 2 movimentos"},
+    {"segment_id": "w16-row024", "exercise": "bicep_curls", "notes_verbatim": "Erro, faz 1 de cada lado"},
+    {"segment_id": "w16-row031", "exercise": "jumping_jacks", "notes_verbatim": "Erro, faz 4 de cada lado"},
+    {"segment_id": "w17-row033", "exercise": "jumping_jacks", "notes_verbatim": "Erro, faz 4 movimentos"},
+    {"segment_id": "w12-row001", "exercise": "squats", "notes_verbatim": "erro, faz 2 movimentos"},
+    {"segment_id": "w12-row022", "exercise": "bicep_curls", "notes_verbatim": "Erro, faz 2 movimentos em cada mão."}
+  ],
+  "clarification_required": [
+    "Confirmar se os totais de agachamento/polichinelo incluem apenas ciclos completos dentro do recorte e se w16-row031 significa quatro polichinelos totais.",
+    "Confirmar ciclos completos por braço e modalidade nas três roscas, sem incluir o início parcial à esquerda em w05-row022."
+  ],
+  "automatic_counter_changes_authorized_by_this_record": false,
+  "confirmed_reference_complete_cycles": null
+}

@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-fitness-coach:live-pose:1",
+  "title": "Live Pose v1 — registro offline",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "header",
+    "samples"
+  ],
+  "properties": {
+    "header": {
+      "$ref": "#/$defs/header"
+    },
+    "samples": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 900,
+      "items": {
+        "$ref": "#/$defs/sample"
+      }
+    }
+  },
+  "$defs": {
+    "header": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "width",
+        "height",
+        "pose_model_sha256",
+        "runtime",
+        "source_sha256"
+      ],
+      "properties": {
+        "protocol": {
+          "const": "live-pose/1"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8192
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8192
+        },
+        "pose_model_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "source_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "runtime": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "sdk_version",
+            "delegate"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "python",
+                "web"
+              ]
+            },
+            "sdk_version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "delegate": {
+              "enum": [
+                "CPU",
+                "GPU"
+              ]
+            },
+            "environment": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        }
+      }
+    },
+    "sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frame_index",
+        "timestamp_ms",
+        "state",
+        "landmarks"
+      ],
+      "properties": {
+        "frame_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "timestamp_ms": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 30000
+        },
+        "state": {
+          "enum": [
+            "pose",
+            "no_pose",
+            "frame_lost"
+          ]
+        },
+        "landmarks": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/pose"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rgb_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "pose"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "landmarks": {
+                "$ref": "#/$defs/pose"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "landmarks": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "frame_lost"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "rgb_sha256"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "pose": {
+      "type": "array",
+      "minItems": 33,
+      "maxItems": 33,
+      "items": {
+        "$ref": "#/$defs/landmark"
+      }
+    },
+    "landmark": {
+      "description": "[X, Y, Z, visibility, presence] em ordem MediaPipe. null significa campo indisponível.",
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "status": {
+      "description": "Estado diagnóstico associado ao bloco, separado da sequência de samples.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "PROTOCOL_MISMATCH",
+            "INVALID_SAMPLE",
+            "SESSION_ORIGIN",
+            "FRAME_ORDER",
+            "TIMESTAMP_ORDER",
+            "FRAME_GAP",
+            "UNSUPPORTED_CADENCE",
+            "INSUFFICIENT_OBSERVABILITY",
+            "SESSION_LIMIT",
+            "SOURCE_CHANGED",
+            "CAPTURE_UNAVAILABLE"
+          ]
+        },
+        "frame_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    }
+  }
+}

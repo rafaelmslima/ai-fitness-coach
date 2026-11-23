@@ -1,0 +1,13 @@
+{
+  "session": "w12",
+  "segment": "w12-row001",
+  "participant": 3,
+  "group": "validation",
+  "exercise": "squats",
+  "source_frames": [
+    6026,
+    6145
+  ],
+  "video_sha256": "86774536a06ddd83390a374a0520497f8954b482a1049495dd9e000eac7ce75c",
+  "provenance": "Previously authorized RA-03 development clip (.local/ra03_functional/v1/w12_reviewed_squat.mp4); reference in docs/reports/stage5_2_ra03_verification_v1.json."
+}

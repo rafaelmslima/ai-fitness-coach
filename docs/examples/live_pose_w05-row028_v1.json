@@ -1,0 +1,13 @@
+{
+  "session": "w05",
+  "segment": "w05-row028",
+  "participant": 2,
+  "group": "train",
+  "exercise": "jumping_jacks",
+  "source_frames": [
+    56703,
+    56822
+  ],
+  "video_sha256": "97efb164f13add617e6f9ba6165f4d5707b83179976f2b143b2d84d992628b0b",
+  "provenance": "Local priority review clip; clips_manifest.json in data/processed/training_preparation/stage4_1/review/w05/priority_clips. Approval in docs/reports/stage4_1_human_review_v1.json and reference in docs/manifests/counting_human_reference_v1.json."
+}

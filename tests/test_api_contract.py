@@ -25,11 +25,11 @@ def test_python_demo_json_and_rest_are_equivalent(scenario):
     assert wire == json.loads((ROOT / f"docs/examples/analysis_{scenario}.json").read_text(encoding="utf-8"))
 
 
-def test_real_backend_unavailable_remains_an_error_without_fake_metrics():
-    wire = AnalysisResponse.from_result(analyze_video("not-read.mp4"))
+def test_python_invalid_input_remains_an_error_without_fake_metrics(tmp_path):
+    wire = AnalysisResponse.from_result(analyze_video(str(tmp_path / "missing.mp4")))
     assert wire.status == "error"
     assert wire.exercise is wire.confidence is wire.repetitions is None
-    assert "BACKEND_NOT_READY" in wire.message
+    assert wire.message.startswith("[INVALID_VIDEO]")
 
 
 @pytest.mark.parametrize("changes", [{"confidence": float("nan")}, {"repetitions": True},

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EN-01 — Protótipo Isolado MediaPipe Pose & Diagnóstico</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 1.25rem;
+      background: #0e1117;
+      color: #e8edf7;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    h1 { font-size: 1.35rem; margin-bottom: 0.2rem; }
+    p.subtitle { color: #8a99ad; margin-bottom: 1rem; font-size: 0.9rem; }
+    .container { max-width: 950px; margin: 0 auto; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    button, select { font: inherit; min-height: 2.5rem; border-radius: .4rem; border: 1px solid #5278bd; background: #27477a; color: white; padding: .4rem 0.8rem; cursor: pointer; font-weight: 600; }
+    button:disabled { opacity: .55; cursor: not-allowed; background: #1a2638; }
+    button:hover:not(:disabled) { background: #325996; }
+    select { background: #101827; color: white; border-color: #75839b; }
+    #status { margin-bottom: 0.75rem; padding: 0.6rem 0.8rem; border-radius: 0.4rem; background: #172033; font-size: 0.85rem; border: 1px solid #22304a; }
+    #status[data-kind="error"] { background: #3b1d25; color: #ffd8dc; border-color: #7a2d3b; }
+    #status[data-kind="success"] { background: #17372b; color: #d5f5e6; border-color: #235c46; }
+    .stage { position: relative; border-radius: 0.4rem; overflow: hidden; background: #000; box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+    video { display: block; width: 100%; max-height: 48vh; object-fit: contain; }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.5rem; margin-top: 0.75rem; }
+    .metrics output { display: block; padding: 0.6rem; border-radius: 0.4rem; background: #172033; border: 1px solid #22304a; }
+    .metrics strong { display: block; color: #a9c2ef; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 0.1rem; }
+    .metrics span { font-size: 1.05rem; font-weight: 600; }
+    .presence-report { margin-top: 0.75rem; padding: 0.75rem; background: #111827; border: 1px solid #1f2937; border-radius: 0.4rem; font-family: monospace; font-size: 0.8rem; max-height: 8rem; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>EN-01 — Captura e Diagnóstico Live-Pose</h1>
+    <p class="subtitle">Conformidade com escopo RA-13: Extração rigorosa de scores, presence/visibility e controle de ciclo de vida.</p>
+
+    <div class="controls">
+      <button id="btn-start" type="button">Iniciar Câmera e IA</button>
+      <button id="btn-stop" type="button" disabled>Encerrar</button>
+      <button id="btn-export" type="button" disabled>Exportar JSON (Schema EN-01)</button>
+      <select id="camera-select" aria-label="Selecionar dispositivo de câmera">
+        <option value="">Câmera Padrão</option>
+      </select>
+    </div>
+
+    <div id="status" data-kind="info">Status: Aguardando permissão de câmera e carregamento do modelo...</div>
+
+    <div class="stage">
+      <video id="video-preview" autoplay playsinline muted></video>
+      <canvas id="canvas-overlay"></canvas>
+    </div>
+
+    <div class="metrics">
+      <output><strong>FPS Efetivo</strong><span id="m-fps">—</span></output>
+      <output><strong>Latência Média</strong><span id="m-latency">—</span></output>
+      <output><strong>Amostras Gravadas</strong><span id="m-samples">0</span></output>
+      <output><strong>Frames Perdidos (Est.)</strong><span id="m-dropped">0</span></output>
+    </div>
+
+    <div class="presence-report" id="presence-summary">
+      <strong>Diagnóstico de Scores (Presence/Visibility):</strong> Aguardando primeiro frame processado...
+    </div>
+  </div>
+
+  <script type="module">
+    import { PoseLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/vision_bundle.mjs";
+
+    const btnStart = document.getElementById("btn-start");
+    const btnStop = document.getElementById("btn-stop");
+    const btnExport = document.getElementById("btn-export");
+    const cameraSelect = document.getElementById("camera-select");
+    const statusEl = document.getElementById("status");
+    const video = document.getElementById("video-preview");
+    const canvas = document.getElementById("canvas-overlay");
+    const ctx = canvas.getContext("2d");
+    const presenceSummary = document.getElementById("presence-summary");
+
+    let stream = null;
+    let landmarker = null;
+    let processing = false;
+    let callbackHandle = null;
+    let animFrame = null;
+    let sampleBuffer = [];
+    
+    // Métricas e Estado
+    let startTimestampMs = null;
+    let lastPresentedMs = null;
+    let frameCount = 0;
+    let droppedCount = 0;
+    let latencyTotal = 0;
+    let metricsWindowStart = performance.now();
+    let sdkVersion = "0.10.x (latest bundle)";
+    let modelName = "pose_landmarker_lite";
+    let activeDelegate = "GPU";
+
+    function setStatus(msg, kind = "info") {
+      statusEl.textContent = msg;
+      statusEl.dataset.kind = kind;
+    }
+
+    async function enumerateCameras() {
+      if (!navigator.mediaDevices?.enumerateDevices) return;
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const videoDevices = devices.filter(d => d.kind === "videoinput");
+        const currentVal = cameraSelect.value;
+        cameraSelect.innerHTML = '<option value="">Câmera Padrão</option>';
+        videoDevices.forEach((dev, idx) => {
+          const opt = document.createElement("option");
+          opt.value = dev.deviceId;
+          opt.textContent = dev.label || `Câmera ${idx + 1}`;
+          cameraSelect.appendChild(opt);
+        });
+        if (videoDevices.some(d => d.deviceId === currentVal)) {
+          cameraSelect.value = currentVal;
+        }
+      } catch (e) {
+        console.warn("Erro ao enumerar dispositivos:", e);
+      }
+    }
+
+    function resizeCanvas() {
+      const rect = video.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.round(rect.width * dpr));
+      canvas.height = Math.max(1, Math.round(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawLandmarks(landmarks) {
+      resizeCanvas();
+      ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+      if (!landmarks) return;
+      const rect = video.getBoundingClientRect();
+      ctx.fillStyle = "#65d6a6";
+      ctx.strokeStyle = "rgba(101,214,166,0.6)";
+      ctx.lineWidth = 2;
+      for (const pt of landmarks) {
+        const x = pt.x * rect.width;
+        const y = pt.y * rect.height;
+        ctx.beginPath();
+        ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    async function initLandmarker() {
+      setStatus("Carregando motor MediaPipe Pose Landmarker...");
+      const vision = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/wasm");
+      
+      try {
+        landmarker = await PoseLandmarker.createFromOptions(vision, {
+          baseOptions: {
+              modelAssetPath: `https://storage.googleapis.com/mediapipe-models/pose_landmarker/${modelName}/float16/latest/${modelName}.task`,
+            delegate: "GPU"
+          },
+          runningMode: "VIDEO",
+          numPoses: 1,
+          minPoseDetectionConfidence: 0.5,
+          minTrackingConfidence: 0.5
+        });
+        activeDelegate = "GPU";
+      } catch (e) {
+        console.warn("Falha no delegate GPU, tentando CPU...", e);
+        landmarker = await PoseLandmarker.createFromOptions(vision, {
+          baseOptions: {
+              modelAssetPath: `https://storage.googleapis.com/mediapipe-models/pose_landmarker/${modelName}/float16/latest/${modelName}.task`,
+            delegate: "CPU"
+          },
+          runningMode: "VIDEO",
+          numPoses: 1
+        });
+        activeDelegate = "CPU";
+      }
+      setStatus(`Modelo carregado com sucesso (${activeDelegate}). Pronto para iniciar.`, "success");
+    }
+
+    function updateMetricsDisplay() {
+      const elapsed = performance.now() - metricsWindowStart;
+      const fps = elapsed > 0 ? (frameCount * 1000) / elapsed : 0;
+      const meanLatency = frameCount > 0 ? latencyTotal / frameCount : 0;
+      document.getElementById("m-fps").textContent = `${fps.toFixed(1)} fps`;
+      document.getElementById("m-latency").textContent = `${meanLatency.toFixed(1)} ms`;
+      document.getElementById("m-samples").textContent = sampleBuffer.length;
+      document.getElementById("m-dropped").textContent = droppedCount;
+    }
+
+    function processFrame(presentedTimestampMs) {
+      if (!stream || processing || video.readyState < 2) {
+        scheduleNextFrame();
+        return;
+      }
+      
+      // Validação de aba inativa / documento oculto
+      if (document.hidden) {
+        scheduleNextFrame();
+        return;
+      }
+
+      processing = true;
+      const poseTimestampMs = startTimestampMs === null ? 0 : Math.max(0, performance.now() - startTimestampMs);
+
+      if (lastPresentedMs !== null) {
+        const gap = presentedTimestampMs - lastPresentedMs;
+        if (gap > 66) droppedCount += Math.max(1, Math.floor(gap / 33.33) - 1);
+      }
+      lastPresentedMs = presentedTimestampMs;
+
+      let normalizedLandmarks = null;
+      let worldLandmarks = null;
+      let inferenceLatency = 0;
+
+      if (landmarker) {
+        const t0 = performance.now();
+        const result = landmarker.detectForVideo(video, poseTimestampMs);
+        inferenceLatency = performance.now() - t0;
+        latencyTotal += inferenceLatency;
+        frameCount++;
+
+        normalizedLandmarks = result.landmarks?.[0] ?? null;
+        worldLandmarks = result.worldLandmarks?.[0] ?? null;
+        drawLandmarks(normalizedLandmarks);
+
+        if (normalizedLandmarks) {
+          // Auditoria de presence e visibility exigida pela issue
+          let presencePresentCount = 0;
+          let visibilityPresentCount = 0;
+
+          const serializedLandmarks = normalizedLandmarks.map((pt, idx) => {
+            const hasPresence = Object.prototype.hasOwnProperty.call(pt, 'presence') && typeof pt.presence === 'number' && Number.isFinite(pt.presence);
+            const hasVisibility = Object.prototype.hasOwnProperty.call(pt, 'visibility') && typeof pt.visibility === 'number' && Number.isFinite(pt.visibility);
+            
+            if (hasPresence) presencePresentCount++;
+            if (hasVisibility) visibilityPresentCount++;
+
+            return {
+              index: idx,
+              x: pt.x,
+              y: pt.y,
+              z: pt.z,
+              visibility: hasVisibility ? pt.visibility : (pt.visibility ?? null),
+              presence: hasPresence ? pt.presence : (pt.presence ?? null)
+            };
+          });
+
+          presenceSummary.innerHTML = `<strong>Frame Analisado (${sampleBuffer.length + 1}):</strong> Landmarks detetados: 33/33<br>` +
+            `• Visibility finito: ${visibilityPresentCount}/33 | Presence finito: ${presencePresentCount}/33<br>` +
+            `• Latência de inferência: ${inferenceLatency.toFixed(1)} ms | Delegate: ${activeDelegate}`;
+
+          sampleBuffer.push({
+            sampleIndex: sampleBuffer.length,
+            captureTimestampMs: Math.round(poseTimestampMs * 1000) / 1000,
+            poseTimestampMs: Math.round(poseTimestampMs * 1000) / 1000,
+            frameWidth: video.videoWidth,
+            frameHeight: video.videoHeight,
+            inferenceLatencyMs: Math.round(inferenceLatency * 100) / 100,
+            landmarks: serializedLandmarks,
+            worldLandmarks: worldLandmarks ? worldLandmarks.map(pt => ({ x: pt.x, y: pt.y, z: pt.z })) : null
+          });
+
+          if (sampleBuffer.length > 15000) sampleBuffer.shift();
+          btnExport.disabled = false;
+        }
+      }
+
+      processing = false;
+      updateMetricsDisplay();
+      scheduleNextFrame();
+    }
+
+    function scheduleNextFrame() {
+      if (!stream) return;
+      if (video.requestVideoFrameCallback) {
+        callbackHandle = video.requestVideoFrameCallback((now, metadata) => {
+          processFrame(metadata.mediaTime * 1000);
+        });
+      } else {
+        animFrame = requestAnimationFrame(() => processFrame(performance.now()));
+      }
+    }
+
+    function cancelProcessing() {
+      if (callbackHandle !== null && video.cancelVideoFrameCallback) {
+        video.cancelVideoFrameCallback(callbackHandle);
+      }
+      if (animFrame !== null) cancelAnimationFrame(animFrame);
+      callbackHandle = null;
+      animFrame = null;
+      processing = false;
+    }
+
+    function stopCamera(msg = "Câmera encerrada pelo usuário.") {
+      cancelProcessing();
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+      }
+      stream = null;
+      video.srcObject = null;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      btnStart.disabled = false;
+      btnStop.disabled = true;
+      setStatus(msg, "info");
+      updateMetricsDisplay();
+    }
+
+    async function startCamera() {
+      btnStart.disabled = true;
+      setStatus("Solicitando acesso à câmera e validando origem segura...");
+
+      const constraints = {
+        video: {
+          width: { ideal: 1280 },
+          height: { ideal: 720 },
+          ...(cameraSelect.value ? { deviceId: { exact: cameraSelect.value } } : {})
+        },
+        audio: false
+      };
+
+      try {
+        stream = await navigator.mediaDevices.getUserMedia(constraints);
+        video.srcObject = stream;
+        await video.play();
+
+        if (!landmarker) {
+          await initLandmarker();
+        }
+
+        startTimestampMs = performance.now();
+        metricsWindowStart = performance.now();
+        frameCount = 0;
+        droppedCount = 0;
+        latencyTotal = 0;
+        sampleBuffer = [];
+
+        btnStop.disabled = false;
+        await enumerateCameras();
+        scheduleNextFrame();
+
+        // Tratamento de término abrupto de stream (ex: desconexão de cabo, permissão revogada)
+        stream.getTracks().forEach(track => {
+          track.addEventListener("ended", () => {
+            stopCamera("Aviso: O stream de vídeo foi encerrado externamente.");
+          }, { once: true });
+        });
+
+        setStatus("Câmera ativa com MediaPipe Pose Landmarker.", "success");
+      } catch (err) {
+        console.error("Erro ao iniciar câmera:", err);
+        let errorMsg = `Erro (${err.name}): ${err.message}`;
+        if (err.name === "NotAllowedError" || err.name === "PermissionDeniedError") {
+          errorMsg = "Permissão de câmera negada pelo usuário ou bloqueada pelo navegador.";
+        } else if (err.name === "NotFoundError" || err.name === "DevicesNotFoundError") {
+          errorMsg = "Nenhuma câmera compatível foi encontrada no dispositivo.";
+        }
+        setStatus(errorMsg, "error");
+        btnStart.disabled = false;
+      }
+    }
+
+    function exportJson() {
+      if (!sampleBuffer.length) return;
+      const exportPayload = {
+        protocol: "live-pose/1",
+        schemaVersion: "ra-13-en-01-v1",
+        createdAt: document.timeline ? document.timeline.currentTime : new Date().toISOString(),
+        metadata: {
+          sdkVersion: sdkVersion,
+          modelName: modelName,
+          delegate: activeDelegate,
+          userAgent: navigator.userAgent,
+          effectiveFps: frameCount > 0 ? (frameCount * 1000) / Math.max(1, performance.now() - metricsWindowStart) : 0,
+          meanLatencyMs: frameCount > 0 ? latencyTotal / frameCount : 0,
+          approximateDroppedFrames: droppedCount
+        },
+        samples: sampleBuffer
+      };
+
+      const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `en01-diagnostic-export-${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setStatus(`Exportado com sucesso: ${sampleBuffer.length} amostras para análise em RA-13.`, "success");
+    }
+
+    // Event listeners para ciclo de vida e redimensionamento
+    window.addEventListener("resize", () => {
+      if (stream) resizeCanvas();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && stream) {
+        setStatus("Aba em segundo plano detectada. Processamento pausado temporariamente.", "info");
+      } else if (!document.hidden && stream) {
+        setStatus("Retornando à aba ativa. Captura retomada.", "success");
+      }
+    });
+
+    btnStart.addEventListener("click", startCamera);
+    btnStop.addEventListener("click", () => stopCamera("Câmera encerrada manualmente."));
+    btnExport.addEventListener("click", exportJson);
+    
+    enumerateCameras();
+  </script>
+</body>
+</html>

@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 pytest.importorskip("pydantic", reason="Instale requirements-api.txt no ambiente isolado de contratos REST.")
+pytest.importorskip("fastapi", reason="A exportação do OpenAPI usa a aplicação FastAPI.")
 from pydantic import ValidationError
 from src.api.contracts import AnalysisResponse, HealthResponse
 from src.pipeline import analyze_video
@@ -40,7 +41,7 @@ def test_rest_rejects_invalid_payloads(changes):
         AnalysisResponse.model_validate(values | changes)
 
 
-def test_all_nine_fields_are_required_and_health_does_not_imply_engine_readiness():
+def test_all_eight_fields_are_required_and_health_does_not_imply_engine_readiness():
     values = asdict(analyze_video_demo("x.mp4"))
     del values["confidence"]
     with pytest.raises(ValidationError):

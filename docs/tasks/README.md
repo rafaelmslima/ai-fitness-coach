@@ -46,11 +46,17 @@ Os quatro milestones anteriores por área continuam como histórico, sem exclus�
 
 Rafael: ML/backend/API; conta autenticada confirmada @rafaelmslima. As quatro novas Issues RA estão atribuídas a essa conta. Emersom: frontend e EM-12; sua atribuição GitHub depende de conta confirmada. Os assignees dos 19 tickets anteriores foram mantidos.
 
-O primeiro RF já foi treinado, e RA-03 tem verificação local da Etapa 5.2; revisão/publicação continuam separadas. Não repetir essas etapas só por causa do planejamento. Nenhuma Issue foi encerrada sem revisão de aceite.
+O RF congelado e as implementações RA-03/04/05 foram verificados localmente.
+O contador v2 segue preliminar, com cinco divergências nas nove referências
+humanas. A RA-07 valida uploads e tem modo demo explícito. As Issues permanecem
+com seus estados no GitHub.
 
 ## Próximos tickets
 
-Rafael: concluir revisão/publicação de RA-03 e as referências humanas/avaliação de RA-04, já preliminarmente implementado localmente; depois RA-05. RA-07 pode avançar em paralelo. Emersom: EM-06 e EM-07, seguidos das telas e integração 1.0. Não iniciar as cinco melhorias futuras antes do gate 1.0.
+Rafael e Emersom revisam a consolidação e os contratos compartilhados.
+RA-06 cobre a validação em vídeos próprios. RA-08 liga o motor à API e mede
+o fluxo HTTP real. Emersom verifica essa jornada no React em EM-04.
+As melhorias 2.0 continuam condicionadas ao gate 1.0.
 
 ## Histórico e limites
 

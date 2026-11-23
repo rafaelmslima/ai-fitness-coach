@@ -4,22 +4,25 @@ React/TypeScript/Tailwind e FastAPI/Python 3.14 continuam sendo a stack do MVP 1
 A nomenclatura anterior “arquitetura v2.0” descrevia a revisão da stack, preservada em
 [architecture_web_v2.md](history/architecture_web_v2.md) e na ADR-0002. O produto 2.0
 é a evolução hierárquica posterior, conforme [ADR-0003](adr/0003-product-release-boundaries.md).
-Esta alteração é somente planejamento/documentação; modelos, schemas e runtime não mudam.
+O [contrato REST](api_contract.md) e o [pipeline Python](pipeline_analysis.md)
+descrevem o estado da integração.
 
 ## Versão 1.0 — um classificador de exercícios
 
 ```mermaid
 flowchart LR
   User[MP4 no React] --> API[FastAPI /api/v1]
-  API --> Pose[MediaPipe e qualidade]
+  API --> Pending[503 em modo real até RA-08]
+  API -. integração RA-08 .-> Pose[MediaPipe e qualidade]
   Pose --> Features[Features geométricas e temporais]
   Features --> RF[RF original de três exercícios]
   RF --> Count[Contagem por exercício]
   Count --> Result[Resultado e avisos]
-  Result --> UI[Interface React]
+  Result -. integração RA-08 .-> UI[Interface React]
+  Result --> Proto[Streamlit]
   Pose -->|dados insuficientes| Unknown[Erro ou inconclusivo e avisos]
-  Unknown --> UI
-  Proto[Streamlit preservado] -. chamada Python .-> Pose
+  Unknown --> Proto
+  Proto -->|chamada Python| Pose
 ```
 
 O RF identifica squats, bicep_curls e jumping_jacks. Não tem classe de repouso;
@@ -30,7 +33,7 @@ tempo em repouso/atividade nem é condicionado a treinar um segundo modelo.
 Frentes: Rafael mantém src/, scripts/, modelos, contagem, pipeline e API; Emersom
 mantém frontend/, interface/testes e o protótipo app/. Contratos são revisados pelos
 dois. Caminhos científicos, dados e artefatos continuam nos locais existentes.
-Uploads, limites de 50 MiB/30 s, portas, CORS e nove campos permanecem no
+Uploads, limites de 50 MiB/30 s, portas, CORS e os oito campos estão no
 [contrato v1](api_contract.md). Sem autenticação, banco, pagamentos ou nova infraestrutura.
 
 ## Versão 2.0 — dois estágios, após aceite do MVP

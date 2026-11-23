@@ -20,21 +20,22 @@ A numeração “arquitetura v2.0” nas seções históricas abaixo descreve a 
 stack React/FastAPI, que integra o produto 1.0. Não confundir com a evolução de dois
 modelos do produto 2.0. Esta tarefa não implementa nem treina esse segundo modelo.
 
-## Arquitetura v2.0 — preparação para frontend web
+## Estado da integração do MVP 1.0
 
 Evolução adotada: **React + TypeScript + Vite** em frontend/ e **FastAPI + Python 3.14**
 em src/api/, preservando o pipeline científico e o protótipo Streamlit em app/.
-Esta branch prepara contratos, scaffold e backlog; não conclui as telas ou a API real.
+O React tem upload, prévia e resultados. A RA-07 valida o upload e responde
+`503 BACKEND_NOT_READY` em modo real até a RA-08 conectar o motor.
+O Streamlit já chama a classificação e o contador pela fachada Python.
 
 - [Arquitetura e diagramas](docs/architecture.md) e [decisão ADR](docs/adr/0002-react-fastapi.md).
 - [Contrato REST / OpenAPI](docs/api_contract.md), [guia web](frontend/README.md) e [UI/UX](docs/frontend_guidelines.md).
 - [Roadmap e milestones](docs/roadmap.md), [19 tickets](docs/tasks/README.md) e [fluxo do time](docs/team_workflow.md).
 - [Diagnóstico e verificações v2](docs/architecture_v2_audit.md), [compatibilidade](docs/compatibility.md).
 
-Emersom começa por EM-06; Rafael continua o experimento científico em sua frente e
-pode iniciar RA-07 em paralelo. O frontend usa mock explícito até RA-08/EM-04, sempre
-com DEMONSTRAÇÃO. Dados/modelos binários não acompanham o clone. Não há autenticação,
-pagamentos, banco ou histórico persistente nesta versão.
+Veja os guias da [API](src/api/README.md), do [Streamlit](app/README.md) e da
+[inferência de vídeo](docs/video_inference.md). O modo DEMONSTRAÇÃO é explícito.
+Os dados e binários dos modelos ficam no ambiente científico local.
 
 ```powershell
 cd frontend
@@ -45,12 +46,10 @@ npm.cmd run build
 npm.cmd run dev
 ```
 
-A porta 5173 mostra somente a entrada provisória; API 8000 será entregue em RA-07/08.
-O protótipo Streamlit completo auditado está na branch feature/em-01-streamlit,
-commit 4d7d0c0, ainda sem PR no início desta tarefa. app/ não foi alterado nesta migração.
-As seções seguintes preservam o registro da preparação e ciência v1.
+A porta 5173 serve o React, 8000 serve a API e 8501 serve o protótipo Streamlit.
+As seções seguintes preservam o registro histórico da preparação e ciência v1.
 
-## Desenvolvimento colaborativo — estado atual em 16/11/2026
+## Histórico da preparação colaborativa — 16/11/2026
 
 Workspace preparado para Rafael (ML + Backend) e Emersom (Frontend Streamlit), conforme
 a arquitetura v1.0. **O Random Forest ainda não foi treinado e o pipeline online ainda

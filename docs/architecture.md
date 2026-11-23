@@ -12,15 +12,16 @@ descrevem o estado da integração.
 ```mermaid
 flowchart LR
   User[MP4 no React] --> API[FastAPI /api/v1]
-  API --> Pending[503 em modo real até RA-08]
-  API -. integração RA-08 .-> Pose[MediaPipe e qualidade]
+  API -->|motor indisponível| Pending[503 MODEL_UNAVAILABLE]
+  API -->|worker chama RA-05| Pose[MediaPipe e qualidade]
   Pose --> Features[Features geométricas e temporais]
   Features --> RF[RF original de três exercícios]
   RF --> Count[Contagem por exercício]
   Count --> Result[Resultado e avisos]
-  Result -. integração RA-08 .-> UI[Interface React]
+  Result --> UI[Interface React]
   Result --> Proto[Streamlit]
   Pose -->|dados insuficientes| Unknown[Erro ou inconclusivo e avisos]
+  Unknown --> UI
   Unknown --> Proto
   Proto -->|chamada Python| Pose
 ```

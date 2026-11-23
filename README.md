@@ -24,9 +24,9 @@ modelos do produto 2.0. Esta tarefa não implementa nem treina esse segundo mode
 
 Evolução adotada: **React + TypeScript + Vite** em frontend/ e **FastAPI + Python 3.14**
 em src/api/, preservando o pipeline científico e o protótipo Streamlit em app/.
-O React tem upload, prévia e resultados. A RA-07 valida o upload e responde
-`503 BACKEND_NOT_READY` em modo real até a RA-08 conectar o motor.
-O Streamlit já chama a classificação e o contador pela fachada Python.
+O React tem upload, prévia e resultados. A FastAPI valida o upload e,
+com o bundle local disponível, chama o mesmo motor que o Streamlit usa
+pela fachada Python. Veja a [verificação da RA-08](docs/ra08_integration.md).
 
 - [Arquitetura e diagramas](docs/architecture.md) e [decisão ADR](docs/adr/0002-react-fastapi.md).
 - [Contrato REST / OpenAPI](docs/api_contract.md), [guia web](frontend/README.md) e [UI/UX](docs/frontend_guidelines.md).

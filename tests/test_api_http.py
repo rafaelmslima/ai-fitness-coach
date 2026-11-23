@@ -1,8 +1,11 @@
 """Testes HTTP com MP4 pequeno e sem carregar modelos científicos."""
 
+import asyncio
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import fields
+import hashlib
 import json
+import os
 from pathlib import Path
 from shutil import which
 import subprocess
@@ -17,6 +20,7 @@ pytest.importorskip("fastapi", reason="Instale requirements-api-dev.txt.")
 pytest.importorskip("httpx2", reason="Instale requirements-api-dev.txt.")
 from fastapi.testclient import TestClient
 
+from src.api import main as api_main
 from src.api.main import build_api, create_app
 from src.api.settings import LOCAL_ORIGINS, Settings
 from src.api.uploads import MULTIPART_OVERHEAD_BYTES
@@ -88,15 +92,61 @@ def test_health_exercises_and_live_openapi():
     assert client.get("/docs").status_code == 200
 
 
-def test_real_mode_validates_upload_and_stays_unavailable_without_fallback(video, temp_files, monkeypatch):
+def test_unavailable_at_startup_never_uses_scientific_engine_or_demo(video, temp_files, monkeypatch):
     from src.pipeline import demo
 
     def forbidden(*args, **kwargs):
-        pytest.fail("A demonstração não pode ser fallback.")
+        pytest.fail("Um motor indisponível não pode produzir resultado real ou demo.")
 
     monkeypatch.setattr(demo, "analyze_video_demo", forbidden)
-    client = TestClient(create_app(Settings()))
-    error(post(client, video), 503, "BACKEND_NOT_READY")
+    monkeypatch.setattr(api_main, "analyze_video", forbidden)
+    monkeypatch.setattr(api_main, "check_real_engine", lambda: False)
+    with TestClient(create_app(Settings())) as client:
+        assert client.get("/api/v1/health").json()["engine_available"] is False
+        error(post(client, video), 503, "MODEL_UNAVAILABLE")
+
+
+def test_default_real_composition_calls_facade_after_successful_startup(video, temp_files, monkeypatch):
+    events = []
+
+    def check():
+        events.append("check")
+        return True
+
+    def analyze(path):
+        events.append(Path(path))
+        assert Path(path).read_bytes() == video
+        return AnalysisResult(
+            status="success", exercise="squats", repetitions=2,
+            duration_seconds=1.0, processed_frames=30, message="Resultado da fachada de teste.",
+        )
+
+    monkeypatch.setattr(api_main, "check_real_engine", check)
+    monkeypatch.setattr(api_main, "analyze_video", analyze)
+    with TestClient(create_app(Settings())) as client:
+        assert client.get("/api/v1/health").json()["engine_available"] is True
+        response = post(client, video)
+    assert response.status_code == 200 and response.headers[HEADER] == "real"
+    assert set(response.json()) == FIELDS and response.json()["confidence"] is None
+    assert events[0] == "check" and len(events) == 2
+    assert not events[1].exists()
+
+
+def test_local_reference_clip_runs_real_pipeline(temp_files):
+    clip = os.environ.get("RA08_W12_REFERENCE_CLIP")
+    if clip is None:
+        pytest.skip("Requer o recorte local autorizado de w12 e o bundle científico.")
+    data = Path(clip).read_bytes()
+    assert hashlib.sha256(data).hexdigest() == "86774536a06ddd83390a374a0520497f8954b482a1049495dd9e000eac7ce75c"
+    with TestClient(create_app(Settings())) as client:
+        assert client.get("/api/v1/health").json()["engine_available"] is True
+        response = post(client, data)
+    assert response.status_code == 200 and response.headers[HEADER] == "real"
+    body = response.json()
+    assert set(body) == FIELDS
+    assert (body["exercise"], body["repetitions"], body["processed_frames"]) == ("squats", 2, 120)
+    assert body["confidence"] is None and body["duration_seconds"] == 4
+    assert any(w.startswith("[COUNTING_PRELIMINARY]") for w in body["warnings"])
 
 
 def test_opt_in_demo_is_labelled_and_real_engine_stays_unavailable(video, temp_files):
@@ -151,7 +201,7 @@ def test_invalid_uploads_are_classified_before_readiness(data, name, mime, statu
 
 def test_exact_file_size_and_oversized_file_have_distinct_responses(video, temp_files):
     client = TestClient(create_app(Settings(max_upload_bytes=len(video))))
-    error(post(client, video), 503, "BACKEND_NOT_READY")
+    error(post(client, video), 503, "MODEL_UNAVAILABLE")
     error(post(client, video + b"x"), 413, "FILE_TOO_LARGE")
 
 
@@ -181,7 +231,6 @@ def test_length_header_and_stream_each_limit_multipart(video, temp_files, monkey
         pytest.fail("O corpo deve ser interrompido assim que ultrapassar o teto.")
 
     # A chamada ASGI envia eventos separados e não usa o buffer do TestClient.
-    import asyncio
     import httpx2
 
     async def stream():
@@ -238,7 +287,7 @@ def test_excludes_video_above_30_seconds_and_accepts_the_boundary(tmp_path, temp
     client = TestClient(create_app(Settings()))
     short_enough = mp4(tmp_path / "30-seconds.mp4", frame_count=900)
     too_long = mp4(tmp_path / "too-long.mp4", frame_count=901)
-    error(post(client, short_enough), 503, "BACKEND_NOT_READY")
+    error(post(client, short_enough), 503, "MODEL_UNAVAILABLE")
     error(post(client, too_long), 422, "VIDEO_TOO_LONG")
 
 
@@ -282,6 +331,22 @@ def test_engine_failure_status_is_preserved_without_demo(video, temp_files):
 
     client = TestClient(create_app(Settings(), ready_engine=unavailable))
     error(post(client, video), 503, "MODEL_UNAVAILABLE")
+    assert client.get("/api/v1/health").json()["engine_available"] is False
+
+
+@pytest.mark.parametrize(("code", "status"), [
+    ("UNSUPPORTED_FPS", 422),
+    ("INSUFFICIENT_POSE", 422),
+    ("NO_STRICT_MAJORITY", 422),
+    ("POSE_FAILURE", 500),
+])
+def test_scientific_errors_keep_their_meaning(video, temp_files, code, status):
+    def engine(_path):
+        return AnalysisResult(status="error", message=f"[{code}] Diagnóstico da fachada de teste.")
+
+    client = TestClient(create_app(Settings(), ready_engine=engine))
+    error(post(client, video), status, code)
+    assert client.get("/api/v1/health").json()["engine_available"] is True
 
 
 def test_one_process_slot_rejects_second_request_and_health_stays_available(video, temp_files):
@@ -302,6 +367,40 @@ def test_one_process_slot_rejects_second_request_and_health_stays_available(vide
         finally:
             release.set()
         assert first.result(timeout=10).status_code == 200
+
+
+def test_cancelled_request_keeps_slot_and_temp_until_worker_finishes(video, temp_files):
+    import httpx2
+
+    started = Event()
+    release = Event()
+    paths = []
+
+    def engine(video_path):
+        paths.append(Path(video_path))
+        started.set()
+        assert release.wait(timeout=10)
+        assert paths[-1].read_bytes() == video
+        return AnalysisResult(status="success", exercise="squats", message="Teste de cancelamento.")
+
+    async def scenario():
+        transport = httpx2.ASGITransport(app=create_app(Settings(), ready_engine=engine))
+        async with httpx2.AsyncClient(transport=transport, base_url="http://test") as client:
+            files = {"file": ("clip.mp4", video, "video/mp4")}
+            first = asyncio.create_task(client.post(ROUTE, files=files))
+            try:
+                assert await asyncio.to_thread(started.wait, 10)
+                first.cancel()
+                error(await client.post(ROUTE, files=files), 503, "SERVICE_BUSY")
+                assert paths[0].is_file()
+            finally:
+                release.set()
+            with pytest.raises(asyncio.CancelledError):
+                await asyncio.wait_for(first, timeout=10)
+            assert not paths[0].exists()
+            assert (await client.post(ROUTE, files=files)).status_code == 200
+
+    asyncio.run(scenario())
 
 
 def test_cors_only_explicit_local_origins_and_exposes_mode():

@@ -31,7 +31,8 @@ e a origem exata do React. CORS controla o acesso do navegador e não oferece
 autenticação. O padrão de loopback mantém o servidor no computador local.
 
 Para testes e regeneração do OpenAPI, instale Node 24 para executar também
-o validador TypeScript existente. O recorte de referência da RA-08 é opcional.
+o validador TypeScript existente. O [verificador da RA-06](../../docs/ra06_backend_validation.md)
+separa a regressão, o smoke com o recorte real e a demonstração.
 
 ```powershell
 .\.venv-api\Scripts\python.exe -m pip install -r requirements-api-dev.txt

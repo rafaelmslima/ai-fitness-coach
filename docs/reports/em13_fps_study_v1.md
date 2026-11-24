@@ -120,9 +120,45 @@ gerar a variante; isso é efeito da preparação, não das estratégias.
    features), maior lacuna ≤ 0,2 s (mesmo limite do contador), erro máximo ≤ meio
    período (16,7 ms), e o relatório de cadência anexado ao resultado para auditoria.
 
+## Caso real: vídeo de celular enviado pelo WhatsApp
+
+Primeira gravação nativa medida (24/11/2026). Só metadados; o vídeo não entra no
+Git. Mesmo arquivo salvo com dois nomes (`WhatsApp Video 2026-11-17 at
+09.11.01.mp4` e `1000214629.mp4`), SHA-256 `604a35c5…d391d7e542`.
+
+| Medida | Valor |
+| --- | --- |
+| Codec e resolução | H.264, 478×850 (recomprimido pelo WhatsApp) |
+| Declarado | `r_frame_rate` 30/1; `avg_frame_rate` 30,006 |
+| Quadros e duração | 217 quadros, 7,23 s |
+| Intervalo entre quadros | mediana 33,323 ms; mín. 33,244; máx. 33,411 |
+| Cadência (`diagnose_cadence`) | VFR |
+| Regra do motor (±0,5 ms) | **recusa**: 58 de 217 quadros fora; desvio máximo 1,445 ms |
+| Estratégia B | 217 de 217 vagas genuínas, 0 lacunas, 0 duplicatas; erro máx. 1,445 ms, médio 0,462 ms |
+
+Um vídeo comum "30 FPS" de celular, depois do WhatsApp, já não passa na regra
+atual: a recusa vem de variação de ~1 ms, não de outra taxa de quadros. Na API
+real a resposta esperada é `UNSUPPORTED_TIMING`; não foi confirmado no motor,
+porque o bundle do modelo não estava disponível (ver abaixo). Para a RA-17: a
+tolerância de 0,5 ms parece mais estrita do que a variação típica de celular, e
+a estratégia B absorve esse caso sem perder ou duplicar quadros.
+
+## Bloqueio para testar a análise real
+
+Nesta máquina a API só roda em modo demo. Faltam, em `models/` (ignorado pelo Git):
+
+- `models/stage5_1/rf_v1/random_forest.joblib`, `feature_schema.json` e
+  `artifact_receipt.json` — bundle congelado do RF, a ser fornecido por Rafael
+  (ver [ra08_integration.md](../ra08_integration.md#provisionamento)).
+- `models/pretrained/pose_landmarker_full_float16_official.task` — público, pode
+  ser baixado da fonte oficial e conferido pelo SHA-256.
+
+Sem o bundle, o modo real responde `503 MODEL_UNAVAILABLE` e não foi possível
+confirmar o comportamento do motor nos vídeos deste estudo.
+
 ## Próximos passos
 
-1. **Rafael:** indicar os 6 recortes (2 por exercício, só treino/validação, sem os
+1. **Rafael:** enviar o bundle do RF (`models/stage5_1/rf_v1/` com o recibo) para testar a análise real; indicar os 6 recortes (2 por exercício, só treino/validação, sem os
    participantes 4, 7 e 9) e transferi-los por meio privado; revisar este relatório.
 2. **Emersom:** preencher o manifesto e rodar `--clip` nos recortes; gravar vídeos
    nativos de celular a 24/25/60 FPS e VFR para separar de variantes artificiais.

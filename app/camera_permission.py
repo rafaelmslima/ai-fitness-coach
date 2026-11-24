@@ -1,24 +1,31 @@
-"""Streamlit app: Carrega o protótipo do MediaPipe Pose Landmarker Web."""
+"""Renderiza o protótipo EN-01 sem publicar arquivos de entrada locais."""
 
+from base64 import b64encode
 from pathlib import Path
+
 import streamlit as st
-import streamlit.components.v1 as components
 
-# Configuração da página do Streamlit
-st.set_page_config(
-    page_title="Streamlit + MediaPipe Pose",
-    layout="wide"
-)
+APP_DIR = Path(__file__).resolve().parent
 
-st.title("Protótipo — MediaPipe Pose Landmarker Web no Streamlit")
-st.caption("A IA e o rastreamento rodam 100% no navegador do usuário. Nenhum vídeo é persistido no servidor.")
 
-# Caminho para o arquivo HTML local
-html_path = Path(__file__).parent / "camera_permission.html"
+def camera_permission_html():
+    html = (APP_DIR / "camera_permission.html").read_text(encoding="utf-8")
+    module = (APP_DIR / "camera_session.mjs").read_text(encoding="utf-8")
+    protocol = (APP_DIR / "camera_protocol.mjs").read_bytes()
+    inline_protocol = "data:text/javascript;base64," + b64encode(protocol).decode("ascii")
+    module = module.replace('"./camera_protocol.mjs"', f'"{inline_protocol}"')
+    return html.replace(
+        '<script type="module" src="./camera_session.mjs"></script>',
+        f'<script type="module">\n{module}\n</script>',
+    )
 
-if html_path.exists():
-    html_content = html_path.read_text(encoding="utf-8")
-    # Renderiza o componente HTML/JS com altura ajustada e permissão de câmera ativada
-    components.html(html_content, height=680, scrolling=False)
-else:
-    st.error("O arquivo `index.html` não foi encontrado na mesma pasta do `app.py`.")
+
+def main():
+    st.set_page_config(page_title="EN-01 — Câmera e pose", layout="wide")
+    st.title("Protótipo isolado — câmera e landmarks")
+    st.caption("O navegador processa os frames e salva as exportações localmente.")
+    st.iframe(camera_permission_html(), height=800, alt="Controles de câmera e ensaio offline EN-01")
+
+
+if __name__ == "__main__":
+    main()

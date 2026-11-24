@@ -192,3 +192,39 @@ def test_frozen_bundle_hash_rejected_before_joblib(tmp_path, monkeypatch):
     monkeypatch.setattr(live_pose, "load_classifier", lambda path: pytest.fail("Joblib não deve ser chamado."))
     with pytest.raises(ValueError, match="SHA-256 congelado"):
         frozen_predictor(tmp_path)
+
+
+
+def test_contexts_report_restart_boundary_without_calling_it_future_dependence(record):
+    from src.live_pose_causality import analyze_contexts
+
+    class SchemaClassifier(CheckedClassifier):
+        schema = make_schema()
+
+    arrays, _ = validate_record(record)
+    report = analyze_contexts(arrays, 1280, 720, SchemaClassifier())
+    prefix, closed_30, closed_60 = (report["modes"][mode] for mode in ("growing_prefix", "closed_30", "closed_60"))
+    assert prefix["windows_with_feature_changes"] == closed_60["windows_with_feature_changes"] == 0
+    assert closed_30["windows_with_static_mask_change"] == 0
+    assert closed_30["details"][1]["landmark_mask_disagreements"]["valid_temporal_pair_xy"] == 33
+    assert closed_30["details"][1]["valid_count_changes"]["hip_vertical_velocity_body_per_s"] == {"offline": 30, "limited": 29}
+    assert closed_30["details"][1]["context_anchor"]["reference_frame"] == 30
+    assert closed_30["windows_with_prediction_change"] == 0
+    assert json.loads(json.dumps(report, allow_nan=False))["offline_anchor"]["reference_landmarks"] == [11, 12, 23, 24]
+
+
+def test_contexts_separate_feature_variation_from_an_eligibility_change(record):
+    from src.live_pose_causality import analyze_contexts
+
+    class SchemaClassifier(CheckedClassifier):
+        schema = make_schema()
+
+    for sample in record["samples"][30:36]:
+        sample.update(state="no_pose", landmarks=None)
+    arrays, _ = validate_record(record)
+    report = analyze_contexts(arrays, 1280, 720, SchemaClassifier())
+    second = report["modes"]["closed_30"]["details"][1]
+    # Both contexts need two adjacent valid samples before the first speed.
+    assert second["valid_count_changes"] == {}
+    assert "incomplete_features" in second["reasons"]["offline"]
+    assert not second["eligible_changed"] and not second["prediction_changed"]

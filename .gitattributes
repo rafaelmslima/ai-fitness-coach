@@ -11,3 +11,8 @@ docs/reports/stage5_*.json -text whitespace=cr-at-eol
 scripts/train_first_classifier.py text eol=lf
 src/models/first_experiment.py text eol=lf
 src/models/inference.py text eol=lf
+
+# SHA-256 reprodutível para o protocolo e os módulos experimentais de pré-treino.
+docs/experiments/temporal_fps/protocol.md text eol=lf
+src/experiments/temporal_fps/*.py text eol=lf
+scripts/experiments/temporal_fps/run.py text eol=lf

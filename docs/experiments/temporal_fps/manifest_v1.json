@@ -1,0 +1,234 @@
+{
+  "experiment": "rf_temporal_v1",
+  "phase": "A",
+  "protocol_commit": "dd43cdfad457be7bf0a3237b8743d32ad56c37bc",
+  "pre_fit": {
+    "protocol_sha256": "b50adb645faf4e32530e4ea439038ecd8fd9126ed17802ac33b47f060670eee0",
+    "seed": 42,
+    "rf_parameters": {
+      "n_estimators": 200,
+      "max_depth": 5,
+      "min_samples_split": 6,
+      "min_samples_leaf": 3,
+      "max_features": "sqrt",
+      "class_weight": "balanced",
+      "bootstrap": true,
+      "random_state": 42,
+      "n_jobs": 1,
+      "criterion": "gini"
+    },
+    "train_people": [
+      0,
+      1,
+      2,
+      5,
+      8
+    ],
+    "validation_people": [
+      3,
+      6
+    ],
+    "variants": [
+      "primary",
+      "raw",
+      "accumulated",
+      "observation_weights",
+      "batch_filter",
+      "history_filter",
+      "fixed_filter",
+      "long_1_5",
+      "long_2"
+    ],
+    "test_tensors_loaded": false,
+    "python": "3.14.7",
+    "packages": {
+      "numpy": "2.5.4",
+      "opencv-contrib-python": "5.0.0.93",
+      "scikit-learn": "1.9.0",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2"
+    },
+    "code_sha256": {
+      "src/experiments/temporal_fps/data.py": "53817c47b2a04e6f3e2fef93dacb969e9c0e53de22c49a56277f15d2a2ecca35",
+      "src/experiments/temporal_fps/representation.py": "553b0f6f0d8a84dcfab1293f8e1e77a1d9c17ecaba0b8b1b33430f5a48a5fc3f",
+      "src/experiments/temporal_fps/study.py": "edb2f0fdec567e7192c4a65cb0a941b5fc27f0059c63dd1a5af894d7e87fca11",
+      "scripts/experiments/temporal_fps/run.py": "bac9dd65f3622bfd668b4f1d9b7206696098b3c7146cd3afb034a6a0f68af360"
+    }
+  },
+  "protected": {
+    "random_forest.joblib": "fe74bece36c79d29e397fe7344f0977b40aa88d27f283a41c6991fabfc35e359",
+    "feature_schema.json": "c36e522bd39c5e83683c20e8e7fe7f23e4e9696389731ba187cd414b231be321",
+    "artifact_receipt.json": "e0e5c124cb449ad0ff37f500c941ed2a5fb4c601b661f53e55f71ff12a9bac44",
+    "stage5_1_manifest": "40079661ac14ff48fca69a3aa8883e06d59f7618fc46042109d65517eb44a899",
+    "counter_v2_code": "5c5c0e795aa0990881f45235c1e26812dbe80293059803d2a6a0602d990ba12b"
+  },
+  "source_summary": {
+    "videos_on_disk": 10,
+    "csv_on_disk": 21,
+    "development_frames": 6780,
+    "development_segments_by_group": {
+      "train": 43,
+      "validation": 14
+    }
+  },
+  "approved_original_windows": {
+    "train": 155,
+    "validation": 45
+  },
+  "fixed_filter_train_only_in_pose_index_order": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.5407145574508871,
+    1.5492808724588671,
+    1.833224391223527,
+    1.854262587421352,
+    1.8630936060786858,
+    1.8731605614079352,
+    1.7555604816474144,
+    1.7614602872330782,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "experimental_models": {
+    "C": {
+      "sha256": "e0867a08443383f96f5a0bd2e565b544bcbf035e8f324d337a45d73ca09c2eac",
+      "train_rows": 155,
+      "train_unique_windows": 155
+    },
+    "D": {
+      "sha256": "31d13c92b1b9bc8f011c12a7ee8a0dfa4958373faba87416a8f53f1aa9b68d53",
+      "train_rows": 1490,
+      "train_unique_windows": 155
+    },
+    "D_raw": {
+      "sha256": "8f8a91dc3a5f41ce1cf5da8c07565705425e51ca5113ff992eba5e263c2112b3",
+      "train_rows": 1490,
+      "train_unique_windows": 155
+    },
+    "D_accumulated": {
+      "sha256": "cee477164f2cd62319cd48de63eb325cccd74ba0cfe106aff9ab1303d21022ff",
+      "train_rows": 1490,
+      "train_unique_windows": 155
+    },
+    "D_observation_weights": {
+      "sha256": "716ecf0613de0b472fb43a4c06eae0a5950cffb89e08e661fae78d7bae2fbbaf",
+      "train_rows": 1490,
+      "train_unique_windows": 155
+    },
+    "D_batch_filter": {
+      "sha256": "cb4bb8dc93ee08bbaa857c37120ff4f6c45ce65119a9401260f13569d78fe0cb",
+      "train_rows": 1496,
+      "train_unique_windows": 155
+    },
+    "D_history_filter": {
+      "sha256": "31d13c92b1b9bc8f011c12a7ee8a0dfa4958373faba87416a8f53f1aa9b68d53",
+      "train_rows": 1490,
+      "train_unique_windows": 155
+    },
+    "D_fixed_filter": {
+      "sha256": "cb4bb8dc93ee08bbaa857c37120ff4f6c45ce65119a9401260f13569d78fe0cb",
+      "train_rows": 1496,
+      "train_unique_windows": 155
+    },
+    "D_long_1_5": {
+      "sha256": "7cfc1d9042a0fd352e0a94448584e1061dce6bd8cd5aefa2379a401cf8e2d152",
+      "train_rows": 718,
+      "train_unique_windows": 76
+    },
+    "D_long_2": {
+      "sha256": "a5886e8c51a7d41674e8f96ea8d6a31be8d8dcc41de872da5ee72fac564eec60",
+      "train_rows": 703,
+      "train_unique_windows": 75
+    }
+  },
+  "metrics_first_run_sha256": "422cd13dc5329ea4fa7c4217a644d62aaec5047188659282201a222c036d2256",
+  "metrics_second_run_sha256": "83d9fbec65cebe2d81d251532b967b17b48d89764ba69935119b21de948c845f",
+  "all_non_timing_metrics_and_artifact_hashes_identical": true,
+  "baseline_B": "pending_em13_em14_review",
+  "gate_results": {
+    "per_rate_gates": {
+      "5": {
+        "coverage": true,
+        "macro_f1": true,
+        "per_class_recall": true,
+        "relative_to_native": true,
+        "native_vs_A": true
+      },
+      "10": {
+        "coverage": true,
+        "macro_f1": true,
+        "per_class_recall": true,
+        "relative_to_native": true,
+        "native_vs_A": true
+      },
+      "15": {
+        "coverage": true,
+        "macro_f1": true,
+        "per_class_recall": true,
+        "relative_to_native": true,
+        "native_vs_A": true
+      },
+      "20": {
+        "coverage": true,
+        "macro_f1": true,
+        "per_class_recall": true,
+        "relative_to_native": true,
+        "native_vs_A": true
+      },
+      "24": {
+        "coverage": true,
+        "macro_f1": true,
+        "per_class_recall": true,
+        "relative_to_native": true,
+        "native_vs_A": true
+      },
+      "25": {
+        "coverage": true,
+        "macro_f1": true,
+        "per_class_recall": true,
+        "relative_to_native": true,
+        "native_vs_A": true
+      },
+      "30": {
+        "coverage": true,
+        "macro_f1": true,
+        "per_class_recall": true,
+        "relative_to_native": true,
+        "native_vs_A": true
+      }
+    },
+    "minimum_acceptable_rate": 5,
+    "native_vs_A_macro_f1_delta": 0.1233333333333334,
+    "mean_gain_from_augmentation": 0.1427142720254175,
+    "augmentation_gate": true,
+    "rank_causal_ablation_1s": [
+      "D",
+      "D_accumulated",
+      "D_history_filter",
+      "D_fixed_filter",
+      "D_raw",
+      "D_observation_weights"
+    ]
+  }
+}

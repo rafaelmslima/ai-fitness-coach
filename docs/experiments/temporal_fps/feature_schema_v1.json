@@ -1,0 +1,188 @@
+{
+  "id": "rf_temporal_v1",
+  "duration_s": 1.0,
+  "weights": "time",
+  "filtering": "rolling",
+  "columns": [
+    {
+      "name": "left_knee_angle_deg__mean",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_knee_angle_deg__std",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_knee_angle_deg__min",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_knee_angle_deg__max",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_knee_angle_deg__mean",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_knee_angle_deg__std",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_knee_angle_deg__min",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_knee_angle_deg__max",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_elbow_angle_deg__mean",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_elbow_angle_deg__std",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_elbow_angle_deg__min",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_elbow_angle_deg__max",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_elbow_angle_deg__mean",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_elbow_angle_deg__std",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_elbow_angle_deg__min",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_elbow_angle_deg__max",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_shoulder_angle_deg__mean",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_shoulder_angle_deg__std",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_shoulder_angle_deg__min",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_shoulder_angle_deg__max",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_shoulder_angle_deg__mean",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_shoulder_angle_deg__std",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_shoulder_angle_deg__min",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_shoulder_angle_deg__max",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "ankle_distance_body__mean",
+      "unit": "torso_lengths",
+      "dtype": "float64"
+    },
+    {
+      "name": "ankle_distance_body__std",
+      "unit": "torso_lengths",
+      "dtype": "float64"
+    },
+    {
+      "name": "ankle_distance_body__min",
+      "unit": "torso_lengths",
+      "dtype": "float64"
+    },
+    {
+      "name": "ankle_distance_body__max",
+      "unit": "torso_lengths",
+      "dtype": "float64"
+    },
+    {
+      "name": "exp_hip_displacement_equivalent__mean",
+      "unit": "torso_lengths_per_reference_1_30_second",
+      "dtype": "float64"
+    },
+    {
+      "name": "exp_hip_displacement_equivalent__std",
+      "unit": "torso_lengths_per_reference_1_30_second",
+      "dtype": "float64"
+    },
+    {
+      "name": "exp_hip_displacement_equivalent__min",
+      "unit": "torso_lengths_per_reference_1_30_second",
+      "dtype": "float64"
+    },
+    {
+      "name": "exp_hip_displacement_equivalent__max",
+      "unit": "torso_lengths_per_reference_1_30_second",
+      "dtype": "float64"
+    },
+    {
+      "name": "hip_vertical_velocity_body_per_s__mean",
+      "unit": "torso_lengths_per_second",
+      "dtype": "float64"
+    },
+    {
+      "name": "hip_vertical_velocity_body_per_s__std",
+      "unit": "torso_lengths_per_second",
+      "dtype": "float64"
+    },
+    {
+      "name": "hip_vertical_velocity_body_per_s__min",
+      "unit": "torso_lengths_per_second",
+      "dtype": "float64"
+    },
+    {
+      "name": "hip_vertical_velocity_body_per_s__max",
+      "unit": "torso_lengths_per_second",
+      "dtype": "float64"
+    }
+  ]
+}

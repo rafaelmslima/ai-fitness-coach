@@ -12,7 +12,14 @@ export const EXERCISE_NAMES: Record<Exercise, string> = {
 };
 
 /** Falhas do servidor que podem passar com uma nova tentativa do mesmo vídeo. */
-const RETRYABLE_CODES = new Set(["SERVICE_BUSY", "MODEL_UNAVAILABLE", "BACKEND_NOT_READY", "INTERNAL_ERROR"]);
+const RETRYABLE_CODES = new Set([
+  "SERVICE_BUSY", "MODEL_UNAVAILABLE", "BACKEND_NOT_READY", "INTERNAL_ERROR", "POSE_FAILURE",
+]);
+
+/** Avisos da API chegam como "[CODIGO] texto"; a tela mostra só o texto. */
+export function cleanWarning(warning: string): string {
+  return warning.replace(/^\[[A-Z][A-Z0-9_]*\]\s*/, "") || warning;
+}
 
 export interface ResultMetric {
   id: "confidence" | "duration" | "frames";
@@ -59,7 +66,7 @@ export function buildResultView({ result, mode, httpStatus }: AnalysisOutcome): 
     const error = describeApiError(result.message);
     return {
       kind: "error", demo, title: error.title, text: error.text, hint: error.hint, code: error.code,
-      httpStatus, retryable: error.code !== null && RETRYABLE_CODES.has(error.code), warnings: result.warnings,
+      httpStatus, retryable: error.code !== null && RETRYABLE_CODES.has(error.code), warnings: result.warnings.map(cleanWarning),
     };
   }
 
@@ -98,7 +105,7 @@ export function buildResultView({ result, mode, httpStatus }: AnalysisOutcome): 
         note: "Quadros do vídeo que passaram pela análise.",
       },
     ],
-    warnings: result.warnings,
+    warnings: result.warnings.map(cleanWarning),
     message: result.message,
   };
 }

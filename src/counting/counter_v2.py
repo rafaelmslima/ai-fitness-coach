@@ -30,9 +30,9 @@ class AdaptiveConfig:
     minimum_observation_seconds: float = .5
     bilateral_sync_seconds: float = .2
     curl_mode: str = "auto"
-    # Proposta (Emersom): com pares dominantes, contar os pares e avisar sobre
-    # movimentos sem par em vez de abster. 1/3 = no máximo 1 solto para cada 3 pares.
-    # 0 restaura a abstenção original para qualquer mistura.
+    # Com pares dominantes, conta os pares e avisa sobre movimentos sem par em vez
+    # de abster. 1/3 = no máximo 1 solto para cada 3 pares. 0 restaura a abstenção
+    # para qualquer mistura de pares e soltos.
     max_unpaired_per_pair: float = 1 / 3
 
     def __post_init__(self):

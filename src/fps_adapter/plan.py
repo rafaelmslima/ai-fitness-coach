@@ -16,6 +16,7 @@ Estratégia B do estudo EM-13 (docs/reports/em13_fps_study_v1.md).
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from statistics import median
 
 TARGET_FPS = 30.0
 # Regras do motor (src/models/video_engine.py): FPS declarado ±0,001 e PTS ±0,5 ms.
@@ -39,6 +40,9 @@ class AdapterPolicy:
     não conversões irregulares como 50 → 30 (deslocamentos de até 6,7 ms)."""
     max_repeat_ratio: float = 0.02
     """Fração máxima de vagas preenchidas repetindo o quadro anterior. 0 desliga."""
+    max_rate_deviation: float = 0.005
+    """Desvio relativo máximo da taxa real para 30 ou 60 FPS que é corrigido esticando
+    o relógio (29,97 e 59,94 FPS ficam a 0,1%). O tremor é medido depois dessa correção."""
     edge_trim_slots: int = 15
     """Falha dentro das primeiras/últimas N vagas (15 = 0,5 s) é cortada em vez de
     repetida: o quadro repetido quebra o elo temporal usado pelo contador."""
@@ -68,6 +72,10 @@ class FramePlan:
     max_shift_ms: float | None = None
     mean_shift_ms: float | None = None
     nominal_fps: float | None = None
+    measured_fps: float | None = None
+    """Taxa real estimada pela mediana dos intervalos."""
+    time_scale: float = 1.0
+    """Fator aplicado ao relógio do vídeo (ex.: 29,97/30 = 0,999). 1 = sem ajuste."""
 
     def summary(self) -> dict:
         data = {k: v for k, v in self.__dict__.items() if k != "selected"}
@@ -84,16 +92,24 @@ def passes_engine_rule(pts: list[float], declared_fps: float | None) -> bool:
 
 
 def _grid_slots(pts: list[float]) -> tuple[list[int | None], list[float]]:
-    """Vagas de 30 Hz a partir de pts[0]: índice do quadro real mais próximo ou None."""
+    """Vagas de 30 Hz: índice do quadro real mais próximo de cada vaga ou None.
+
+    A grade é centralizada pela mediana dos resíduos dos quadros próximos dela, não
+    ancorada só no primeiro quadro: o tremor de um quadro não desloca todos os outros.
+    Quadros a mais de 1/4 de período da grade (ex.: os ímpares de 60 FPS) não votam.
+    """
     period = 1 / TARGET_FPS
     tol = period / 2
-    n_slots = int((pts[-1] - pts[0]) * TARGET_FPS + 0.5 + 1e-9) + 1
+    residuals = [(p - pts[0]) - round((p - pts[0]) / period) * period for p in pts]
+    near = [r for r in residuals if abs(r) < period / 4]
+    origin = pts[0] + (median(near) if near else 0.0)
+    n_slots = int((pts[-1] - origin) * TARGET_FPS + 0.5 - 1e-6) + 1  # empate exato não cria vaga extra
     slots: list[int | None] = []
     shifts: list[float] = []
     last_used: int | None = None
     j = 0
     for k in range(n_slots):
-        t = pts[0] + k * period
+        t = origin + k * period
         while j + 1 < len(pts) and abs(pts[j + 1] - t) <= abs(pts[j] - t):
             j += 1
         err = pts[j] - t
@@ -140,6 +156,22 @@ def plan_frames(pts: list[float], declared_fps: float | None,
         plan.slots, plan.max_shift_ms, plan.mean_shift_ms = n, 0.0, 0.0
         plan.reason = "Já é 30 FPS CFR dentro da tolerância do motor."
         return plan
+
+    # Relógio levemente diferente de 30/60 FPS (29,97, 59,94…): estima a taxa real e
+    # estica o tempo para a taxa-alvo, para não confundir um relógio constante com tremor.
+    # Taxa = períodos-base contidos em cada intervalo / duração total: imune ao tremor
+    # (que se cancela) e a quadros perdidos (um intervalo duplo conta como 2 períodos).
+    intervals = [b - a for a, b in zip(pts, pts[1:])]
+    plan.measured_fps = round(1 / median(intervals), 4)
+    for base in (TARGET_FPS, 2 * TARGET_FPS):
+        periods = sum(max(1, round(d * base)) for d in intervals)
+        estimated = periods / span
+        if abs(estimated / base - 1) <= policy.max_rate_deviation:
+            plan.measured_fps = round(estimated, 4)
+            plan.time_scale = estimated / base
+            break
+    if plan.time_scale != 1.0:
+        pts = [pts[0] + (p - pts[0]) * plan.time_scale for p in pts]
 
     slots, shifts = _grid_slots(pts)
     start, end = (0, n - 1)

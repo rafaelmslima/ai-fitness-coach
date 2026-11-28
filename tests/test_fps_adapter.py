@@ -107,6 +107,31 @@ def test_edge_trim_and_middle_repeat_combine():
     assert plan_frames(pts, 29.5, AdapterPolicy(edge_trim_slots=0)).repeated_slots == 2
 
 
+@pytest.mark.parametrize(("fps", "kept"), [(30000 / 1001, 1), (60000 / 1001, 2)])
+def test_ntsc_rates_are_corrected_by_stretching_the_clock(fps, kept):
+    pts = cfr(fps, 29.5)  # 29,97/59,94 FPS: sem ajuste o atraso passaria de 16 ms
+    plan = plan_frames(pts, fps)
+    assert plan.decision == "ADAPT", plan.reason
+    assert plan.time_scale == pytest.approx(1000 / 1001, abs=1e-5)
+    assert plan.max_shift_ms < 0.1 and plan.gaps == 0 and plan.repeated_slots == 0
+    assert plan.selected[:3] == [0, kept, 2 * kept]
+
+
+def test_rate_estimate_ignores_jitter_and_dropped_frames():
+    import random
+    rng = random.Random(7)
+    jittered = [round(i / 30 + rng.uniform(-0.005, 0.005), 6) for i in range(300)]
+    plan = plan_frames(jittered, 30.0)
+    assert plan.decision == "ADAPT" and plan.time_scale == pytest.approx(1, abs=0.001)
+    dropped = [p for i, p in enumerate(cfr(30, 10)) if i != 150]
+    assert plan_frames(dropped, 29.9).time_scale == pytest.approx(1, abs=1e-6)
+
+
+def test_rates_outside_the_tolerance_are_not_stretched():
+    plan = plan_frames(cfr(29.5, 10), 29.5)  # 1,7% fora
+    assert plan.decision == "REJECT" and plan.time_scale == 1.0
+
+
 def test_consecutive_gaps_are_never_filled():
     pts = [p for i, p in enumerate(cfr(30, 4)) if i not in (40, 41)]
     plan = plan_frames(pts, 29.5)
@@ -258,6 +283,19 @@ def test_dropped_frame_at_the_start_is_trimmed(tmp_path):
     assert frame_md5s(result.output_path) == frame_md5s(src)[2:], "sem repetição: só o início cortado"
     assert result.report["plan"]["repeated_slots"] == 0
     assert "2 quadros da borda cortados" in result.warning
+
+
+@needs_ffmpeg
+def test_ntsc_29_97_video_is_accepted_by_the_engine_after_adaptation(tmp_path):
+    src = tmp_path / "ntsc.mp4"
+    ffmpeg("-f", "lavfi", "-i", "testsrc2=s=160x120:r=30000/1001:d=12", "-c:v", "libx264",
+           "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-video_track_timescale", "90000", src)
+    assert not engine_accepts(src)
+    result = adapt_to_30fps(src, tmp_path / "work")
+    assert result.status == "adapted", result.message
+    assert engine_accepts(result.output_path)
+    assert frame_md5s(result.output_path) == frame_md5s(src)
+    assert "ajustado em 0,1%" in result.warning
 
 
 @needs_ffmpeg

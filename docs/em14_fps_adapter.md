@@ -18,6 +18,7 @@ timestamps):
 | --- | --- | --- |
 | Já cumpre a regra do motor | `passthrough` | O próprio arquivo, intacto; nada é escrito |
 | ≈30 FPS com variação até 8 ms (ex.: celular/WhatsApp) | `adapted` | Mesmos quadros, cada um na sua vaga de 30 Hz |
+| 29,97 / 59,94 FPS (e taxas até ±0,5% de 30/60) | `adapted` | O relógio é esticado para 30/60 FPS (0,1% em NTSC) antes de medir o tremor; duração muda na mesma proporção |
 | ≈30 FPS com quadro perdido no primeiro/último meio segundo | `adapted` | A borda até a falha é cortada; nada é repetido |
 | ≈30 FPS com quadros perdidos isolados no meio (câmera) | `adapted` | Cada falha de uma vaga repete o quadro anterior; até 2% das vagas, nunca duas seguidas; aviso de que a contagem pode ficar indisponível |
 | 60 FPS (ou múltiplos de 30, deslocamento ≤ 3 ms) | `adapted` | Um quadro a cada dois; nenhum duplicado |
@@ -109,7 +110,8 @@ contagem estão corretas. Essa avaliação é a RA-17.
 
 ## Limitações
 
-- `max_shift_ms = 8`, `max_decimation_shift_ms = 3`, `max_repeat_ratio = 0,02` e a
+- `max_shift_ms = 8`, `max_decimation_shift_ms = 3`, `max_repeat_ratio = 0,02`,
+  `max_rate_deviation = 0,005` e a
   aceitação de 60 FPS são propostas, não limites validados.
 - **Repetição de quadros (desvio da recomendação do EM-13, por decisão do Emersom):**
   numa falha isolada no meio do vídeo o quadro anterior é repetido. **Medido:** no
@@ -128,3 +130,15 @@ contagem estão corretas. Essa avaliação é a RA-17.
   (≈2 s para 478×850, 7 s). Os arquivos temporários sem perdas são grandes.
 - Os timestamps vêm do ffprobe; o motor usa os do OpenCV. Nos casos medidos
   coincidem (desvio máximo 1,444 ms no OpenCV e 1,445 ms no ffprobe).
+
+## Taxa real e centralização da grade
+
+A taxa é estimada contando quantos períodos de 30 (ou 60) FPS cabem em cada intervalo
+e dividindo pela duração: o tremor se cancela e um quadro perdido conta como dois
+períodos, em vez de parecer um relógio mais lento. Se a taxa estiver a até 0,5% de
+30 ou 60 FPS, os tempos são esticados para a taxa exata (29,97 → 30: 0,1%; a
+velocidade calculada dos movimentos muda na mesma proporção). A grade de 30 Hz é
+centralizada pela mediana dos resíduos dos quadros, e não ancorada só no primeiro,
+para que o tremor de um quadro não desloque todos os outros. Antes disso, um vídeo de
+29,97 FPS perfeitamente regular era recusado a partir de ~8 s, porque o atraso de
+0,1% por quadro se acumulava.

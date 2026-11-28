@@ -161,6 +161,12 @@ def _warning(plan: FramePlan, info: dict) -> str:
     fps = plan.nominal_fps or 0.0
     repeated = plan.repeated_slots
     trimmed = plan.trimmed_start_frames + plan.trimmed_end_frames
+    if abs(plan.time_scale - 1) >= 0.0005:
+        fps = plan.measured_fps or fps
+        clock = (f"; tempo do vídeo ajustado em {_br(abs(plan.time_scale - 1) * 100, 2)}% "
+                 f"para a taxa de 30 FPS")
+    else:
+        clock = ""
     if repeated or trimmed:
         details = []
         if trimmed:
@@ -171,13 +177,13 @@ def _warning(plan: FramePlan, info: dict) -> str:
             details.append(f"{repeated} quadro{plural} repetido{plural} no meio do vídeo; "
                            "a contagem de repetições pode ficar indisponível")
         return (f"[FPS_ADAPTED] Vídeo de {_br(fps, 4)} FPS ajustado para 30 FPS constantes: "
-                f"quadros reposicionados em até {_br(plan.max_shift_ms or 0.0, 2)} ms; "
+                f"quadros reposicionados em até {_br(plan.max_shift_ms or 0.0, 2)} ms{clock}; "
                 + "; ".join(details) + ".")
     if plan.unused_source_frames:
         return (f"[FPS_ADAPTED] Vídeo de {_br(fps, 3)} FPS reduzido para 30 FPS: "
-                f"{len(plan.selected)} de {plan.source_frames} quadros usados, sem duplicar nenhum.")
+                f"{len(plan.selected)} de {plan.source_frames} quadros usados, sem duplicar nenhum{clock}.")
     return (f"[FPS_ADAPTED] Vídeo de {_br(fps, 4)} FPS ajustado para 30 FPS constantes: "
-            f"quadros reposicionados em até {_br(plan.max_shift_ms or 0.0, 2)} ms, sem duplicar nem descartar.")
+            f"quadros reposicionados em até {_br(plan.max_shift_ms or 0.0, 2)} ms, sem duplicar nem descartar{clock}.")
 
 
 def adapt_to_30fps(source: Path, workdir: Path, policy: AdapterPolicy = AdapterPolicy()) -> AdaptationResult:

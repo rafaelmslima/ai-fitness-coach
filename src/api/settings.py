@@ -46,6 +46,9 @@ class Settings:
     mode: AnalysisMode = "real"
     max_upload_bytes: int = MAX_UPLOAD_BYTES
     max_video_seconds: int = MAX_VIDEO_SECONDS
+    # EM-14: adapta MP4 quase-30/60 FPS para 30 FPS CFR antes do motor. Desligado por
+    # padrão até a validação da RA-17.
+    fps_adapter: bool = False
 
     def __post_init__(self) -> None:
         if not local_host(self.host) or not 1 <= self.port <= 65535:
@@ -68,4 +71,5 @@ class Settings:
             mode=environ.get("ANALYSIS_MODE", "real"),
             max_upload_bytes=int(environ.get("MAX_UPLOAD_BYTES", str(MAX_UPLOAD_BYTES))),
             max_video_seconds=int(environ.get("MAX_VIDEO_SECONDS", str(MAX_VIDEO_SECONDS))),
+            fps_adapter=environ.get("FPS_ADAPTER", "off").strip().lower() in {"on", "1", "true"},
         )

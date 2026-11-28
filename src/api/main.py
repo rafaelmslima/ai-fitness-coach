@@ -2,6 +2,7 @@
 
 import asyncio
 from collections.abc import Callable
+from dataclasses import replace
 from contextlib import asynccontextmanager
 import logging
 from threading import BoundedSemaphore
@@ -31,6 +32,11 @@ from src.pipeline import analyze_video
 from src.pipeline.contract import AnalysisResult
 
 Engine = Callable[[str], AnalysisResult]
+# Recusas do adaptador que já pertencem ao contrato v1; as demais (ADAPTER_UNAVAILABLE,
+# ADAPTER_FAILED) mantêm o fluxo sem adaptação, e o motor decide como hoje.
+ADAPTER_CONTRACT_CODES = {
+    "UNSUPPORTED_FPS", "UNSUPPORTED_TIMING", "UNRELIABLE_TIMESTAMPS", "INVALID_VIDEO", "VIDEO_TOO_LONG",
+}
 logger = logging.getLogger(__name__)
 MODE_HEADER = "X-Analysis-Mode"
 MODE_HEADERS = {
@@ -177,8 +183,21 @@ def build_api(settings: Settings, *, ready_engine: Engine | None = None) -> Fast
             check_video(path, settings.max_video_seconds)
             if settings.mode == "real" and not api.state.engine_available:
                 raise UploadError(503, "MODEL_UNAVAILABLE", "O motor científico local está indisponível.")
+            analysis_path, adapter_warning = path, None
+            if settings.fps_adapter and settings.mode == "real":
+                from src.fps_adapter import adapt_to_30fps
+
+                adapted = adapt_to_30fps(path, path.parent)
+                logger.info("fps_adapter status=%s code=%s report=%s",
+                            adapted.status, adapted.code, adapted.report.get("plan"))
+                if adapted.status == "rejected" and adapted.code in ADAPTER_CONTRACT_CODES:
+                    raise UploadError(422, adapted.code, adapted.message)
+                if adapted.status == "adapted":
+                    analysis_path, adapter_warning = adapted.output_path, adapted.warning
             started = perf_counter()
-            result = engine(str(path))
+            result = engine(str(analysis_path))
+            if adapter_warning:
+                result = replace(result, warnings=[*result.warnings, adapter_warning])
             if settings.mode == "real":
                 elapsed_ms = (perf_counter() - started) * 1000
                 logger.info("pipeline_real_ms=%.2f status=%s", elapsed_ms, result.status)

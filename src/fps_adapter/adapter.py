@@ -10,7 +10,8 @@ que a própria API já cria e limpa:
 - Nunca altera o arquivo de origem (o SHA-256 é conferido antes e depois).
 - Quadros selecionados são regravados SEM PERDAS (x264 -qp 0): os pixels que o
   modelo vê são idênticos aos decodificados do original; só os tempos mudam.
-- Não duplica, não interpola e não reordena quadros (ver plan.py).
+- Não interpola nem reordena; só repete um quadro em falha isolada, contada no
+  relatório e no aviso (ver plan.py).
 - Requer `ffmpeg` e `ffprobe` no PATH; sem eles devolve ADAPTER_UNAVAILABLE e o
   chamador deve manter o comportamento atual.
 
@@ -23,6 +24,7 @@ import hashlib
 import shutil
 import subprocess
 import time
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -116,7 +118,7 @@ def _frame_bytes(width: int, height: int) -> int:
 def _write_selected(source: Path, output: Path, info: dict, selected: list[int], pix_fmt: str) -> int:
     """Decodifica tudo, regrava só os quadros escolhidos, um por vaga, a 30 FPS exatos."""
     size = _frame_bytes(info["width"], info["height"])
-    wanted = set(selected)
+    wanted = Counter(selected)  # quadro repetido em falha isolada é escrito duas vezes
     decoder = subprocess.Popen(
         ["ffmpeg", "-v", "error", "-i", str(source), "-map", "0:v:0", "-fps_mode", "passthrough",
          "-f", "rawvideo", "-pix_fmt", pix_fmt, "-"],
@@ -136,7 +138,7 @@ def _write_selected(source: Path, output: Path, info: dict, selected: list[int],
                 break
             if len(frame) != size:
                 raise _Failure("INVALID_VIDEO", "Quadro decodificado incompleto.")
-            if decoded in wanted:
+            for _ in range(wanted.get(decoded, 0)):
                 encoder.stdin.write(frame)
             decoded += 1
     finally:
@@ -157,6 +159,12 @@ def _br(value: float, digits: int) -> str:
 
 def _warning(plan: FramePlan, info: dict) -> str:
     fps = plan.nominal_fps or 0.0
+    repeated = plan.repeated_slots
+    if repeated:
+        plural = "s" if repeated > 1 else ""
+        return (f"[FPS_ADAPTED] Vídeo de {_br(fps, 4)} FPS ajustado para 30 FPS constantes: "
+                f"quadros reposicionados em até {_br(plan.max_shift_ms or 0.0, 2)} ms e {repeated} "
+                f"quadro{plural} repetido{plural} para cobrir falha{plural} da gravação.")
     if plan.unused_source_frames:
         return (f"[FPS_ADAPTED] Vídeo de {_br(fps, 3)} FPS reduzido para 30 FPS: "
                 f"{len(plan.selected)} de {plan.source_frames} quadros usados, sem duplicar nenhum.")

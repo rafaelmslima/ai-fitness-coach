@@ -49,9 +49,10 @@ def test_near_30_jitter_is_adapted_one_to_one():
 
 
 def test_jitter_above_policy_is_rejected_as_timing():
-    plan = plan_frames(jitter(amount=0.005), 30.0)
+    assert plan_frames(jitter(amount=0.005), 30.0).decision == "ADAPT"  # 5 ms ≤ 8 ms
+    plan = plan_frames(jitter(amount=0.010), 30.0)
     assert plan.decision == "REJECT" and plan.code == "UNSUPPORTED_TIMING"
-    assert plan_frames(jitter(amount=0.005), 30.0, AdapterPolicy(max_shift_ms=6)).decision == "ADAPT"
+    assert plan_frames(jitter(amount=0.010), 30.0, AdapterPolicy(max_shift_ms=12)).decision == "ADAPT"
 
 
 def test_60_fps_is_decimated_without_duplicates():
@@ -67,8 +68,35 @@ def test_60_fps_is_decimated_without_duplicates():
 def test_lower_rates_are_rejected_instead_of_duplicating(fps):
     plan = plan_frames(cfr(fps, 2), float(fps))
     assert plan.decision == "REJECT" and plan.code == "UNSUPPORTED_FPS"
-    assert plan.gaps > 0
-    assert "duplicar" in plan.reason
+    assert plan.gaps / plan.slots > 0.15, "17–20% das vagas: muito acima do limite de 2%"
+    assert "falhas isoladas" in plan.reason
+
+
+def test_single_dropped_frame_repeats_the_previous_one():
+    pts = [p for i, p in enumerate(cfr(30, 4)) if i != 40]
+    plan = plan_frames(pts, 29.9)
+    assert plan.decision == "ADAPT"
+    assert plan.repeated_slots == 1 and plan.longest_gap_slots == 1
+    assert plan.selected[39:42] == [39, 39, 40], "a vaga do quadro perdido repete o anterior"
+    assert len(plan.selected) == plan.slots == 120
+
+
+def test_consecutive_gaps_are_never_filled():
+    pts = [p for i, p in enumerate(cfr(30, 4)) if i not in (40, 41)]
+    plan = plan_frames(pts, 29.5)
+    assert plan.decision == "REJECT" and plan.longest_gap_slots == 2
+
+
+def test_too_many_isolated_gaps_are_rejected():
+    pts = [p for i, p in enumerate(cfr(30, 4)) if i % 30 != 15]  # 4 falhas em 120 vagas (3,3%)
+    plan = plan_frames(pts, 29.0)
+    assert plan.decision == "REJECT" and plan.gaps == 4
+    assert plan_frames(pts, 29.0, AdapterPolicy(max_repeat_ratio=0.05)).decision == "ADAPT"
+
+
+def test_repeats_can_be_disabled():
+    pts = [p for i, p in enumerate(cfr(30, 4)) if i != 40]
+    assert plan_frames(pts, 29.9, AdapterPolicy(max_repeat_ratio=0)).decision == "REJECT"
 
 
 def test_50_fps_needs_shifts_above_policy():
@@ -171,6 +199,23 @@ def test_60_fps_keeps_every_other_frame_with_identical_pixels(tmp_path):
     assert engine_accepts(result.output_path)
     assert frame_md5s(result.output_path) == frame_md5s(src)[::2]
     assert "reduzido para 30 FPS" in result.warning
+
+
+@needs_ffmpeg
+def test_dropped_frame_is_covered_by_repeating_the_previous_one(tmp_path):
+    base = make_video(tmp_path / "v30.mp4", 30)
+    src = tmp_path / "drop.mp4"
+    ffmpeg("-i", base, "-vf", "select='not(eq(n,20))'", "-fps_mode", "passthrough",
+           "-enc_time_base:v", "1/90000", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
+           "-video_track_timescale", "90000", src)
+    assert not engine_accepts(src)
+    result = adapt_to_30fps(src, tmp_path / "work")
+    assert result.status == "adapted", result.message
+    assert engine_accepts(result.output_path)
+    source = frame_md5s(src)
+    assert frame_md5s(result.output_path) == source[:20] + [source[19]] + source[20:]
+    assert result.report["plan"]["repeated_slots"] == 1
+    assert "1 quadro repetido" in result.warning
 
 
 @needs_ffmpeg

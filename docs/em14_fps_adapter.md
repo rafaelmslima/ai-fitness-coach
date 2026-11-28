@@ -10,16 +10,18 @@ Estudo que o fundamenta: [EM-13](reports/em13_fps_study_v1.md).
 ## O que faz
 
 O motor RA-03 só aceita MP4 com FPS declarado 30 ± 0,001 e cada quadro em
-`i × 1000/30` ms ± 0,5 ms. O adaptador prepara a entrada para essa regra **sem
-inventar observações**, usando a estratégia B do EM-13 (grade de 30 Hz por
+`i × 1000/30` ms ± 0,5 ms. O adaptador prepara a entrada para essa regra sem
+interpolar nem reordenar, repetindo um quadro só em falhas isoladas, usando a estratégia B do EM-13 (grade de 30 Hz por
 timestamps):
 
 | Entrada | Decisão | Saída |
 | --- | --- | --- |
 | Já cumpre a regra do motor | `passthrough` | O próprio arquivo, intacto; nada é escrito |
-| ≈30 FPS com variação pequena (ex.: celular/WhatsApp) | `adapted` | Mesmos quadros, cada um na sua vaga de 30 Hz |
-| 60 FPS (ou múltiplos que caiam exatos na grade) | `adapted` | Um quadro a cada dois; nenhum duplicado |
-| 24, 25 FPS ou travamentos | `rejected` (`UNSUPPORTED_FPS`) | Completar exigiria duplicar quadros |
+| ≈30 FPS com variação até 8 ms (ex.: celular/WhatsApp) | `adapted` | Mesmos quadros, cada um na sua vaga de 30 Hz |
+| ≈30 FPS com quadros perdidos isolados (câmera) | `adapted` | Cada falha de uma vaga repete o quadro anterior; até 2% das vagas, nunca duas seguidas |
+| 60 FPS (ou múltiplos de 30, deslocamento ≤ 3 ms) | `adapted` | Um quadro a cada dois; nenhum duplicado |
+| 50 FPS e outras conversões irregulares | `rejected` (`UNSUPPORTED_FPS`) | Deslocariam quadros em até 6,7 ms |
+| 24, 25 FPS ou travamentos | `rejected` (`UNSUPPORTED_FPS`) | 17–20% das vagas ou falhas seguidas: duplicação demais |
 | Variação acima do limite | `rejected` (`UNSUPPORTED_TIMING` / `UNSUPPORTED_FPS`) | — |
 | PTS repetido ou regressivo | `rejected` (`UNRELIABLE_TIMESTAMPS`) | Não reordena nem corrige |
 | Mais de 30 s | `rejected` (`VIDEO_TOO_LONG`) | — |
@@ -32,7 +34,8 @@ timestamps):
   comparam `framemd5` de origem e saída. Outros formatos (ex.: 10 bits de iPhone)
   são convertidos para `yuv420p` e marcados em `report.pixel_format.converted`.
 - **Só o tempo muda.** Cada quadro é deslocado no máximo `max_shift_ms`
-  (padrão 3 ms; 1,445 ms no vídeo real medido).
+  (padrão 8 ms; 1,445 e 4,889 ms nos dois vídeos reais medidos). Exceção: falhas
+  isoladas repetem o quadro anterior.
 - **Original preservado.** O SHA-256 é conferido antes e depois; divergência gera
   exceção.
 - **Saída verificada.** Antes de devolver, o adaptador lê a saída de novo e confere
@@ -105,7 +108,12 @@ contagem estão corretas. Essa avaliação é a RA-17.
 
 ## Limitações
 
-- `max_shift_ms = 3` e a aceitação de 60 FPS são propostas, não limites validados.
+- `max_shift_ms = 8`, `max_decimation_shift_ms = 3`, `max_repeat_ratio = 0,02` e a
+  aceitação de 60 FPS são propostas, não limites validados.
+- **Repetição de quadros (desvio da recomendação do EM-13, por decisão do Emersom):**
+  numa falha isolada o quadro anterior é repetido. Entre ele e a cópia o
+  deslocamento é zero; a RA-17 deve avaliar o efeito nas features de velocidade e
+  no contador. O número de repetições está em `report.plan.repeated_slots` e no aviso.
 - Não aceita 24/25 FPS: pela análise do EM-13, ficariam no limite da cobertura de
   80% das janelas, e completar a grade exigiria duplicar quadros.
 - Testado só com H.264 em MP4; HEVC de iPhone, 10 bits e B-frames longos não

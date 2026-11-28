@@ -160,11 +160,19 @@ def _br(value: float, digits: int) -> str:
 def _warning(plan: FramePlan, info: dict) -> str:
     fps = plan.nominal_fps or 0.0
     repeated = plan.repeated_slots
-    if repeated:
-        plural = "s" if repeated > 1 else ""
+    trimmed = plan.trimmed_start_frames + plan.trimmed_end_frames
+    if repeated or trimmed:
+        details = []
+        if trimmed:
+            details.append(f"{trimmed} quadro{'s' if trimmed > 1 else ''} da borda "
+                           f"cortado{'s' if trimmed > 1 else ''} por falha da gravação")
+        if repeated:
+            plural = "s" if repeated > 1 else ""
+            details.append(f"{repeated} quadro{plural} repetido{plural} no meio do vídeo; "
+                           "a contagem de repetições pode ficar indisponível")
         return (f"[FPS_ADAPTED] Vídeo de {_br(fps, 4)} FPS ajustado para 30 FPS constantes: "
-                f"quadros reposicionados em até {_br(plan.max_shift_ms or 0.0, 2)} ms e {repeated} "
-                f"quadro{plural} repetido{plural} para cobrir falha{plural} da gravação.")
+                f"quadros reposicionados em até {_br(plan.max_shift_ms or 0.0, 2)} ms; "
+                + "; ".join(details) + ".")
     if plan.unused_source_frames:
         return (f"[FPS_ADAPTED] Vídeo de {_br(fps, 3)} FPS reduzido para 30 FPS: "
                 f"{len(plan.selected)} de {plan.source_frames} quadros usados, sem duplicar nenhum.")

@@ -81,6 +81,32 @@ def test_single_dropped_frame_repeats_the_previous_one():
     assert len(plan.selected) == plan.slots == 120
 
 
+def test_gap_near_the_start_is_trimmed_instead_of_repeated():
+    pts = [p for i, p in enumerate(cfr(30, 4)) if i != 2]  # câmera perdeu o 3º quadro
+    plan = plan_frames(pts, 29.9)
+    assert plan.decision == "ADAPT"
+    assert plan.repeated_slots == 0 and plan.gaps == 0
+    assert plan.trimmed_start_frames == 2 and plan.trimmed_end_frames == 0
+    assert plan.selected == list(range(2, len(pts)))
+    assert plan.unused_source_frames == 0, "corte de borda não conta como descarte de taxa"
+
+
+def test_gap_near_the_end_is_trimmed_instead_of_repeated():
+    pts = [p for i, p in enumerate(cfr(30, 4)) if i != 115]
+    plan = plan_frames(pts, 29.9)
+    assert plan.decision == "ADAPT" and plan.repeated_slots == 0
+    assert plan.trimmed_end_frames == len(pts) - 115
+    assert plan.selected == list(range(115))
+
+
+def test_edge_trim_and_middle_repeat_combine():
+    pts = [p for i, p in enumerate(cfr(30, 4)) if i not in (1, 60)]
+    plan = plan_frames(pts, 29.5)
+    assert plan.decision == "ADAPT"
+    assert plan.trimmed_start_frames == 1 and plan.repeated_slots == 1
+    assert plan_frames(pts, 29.5, AdapterPolicy(edge_trim_slots=0)).repeated_slots == 2
+
+
 def test_consecutive_gaps_are_never_filled():
     pts = [p for i, p in enumerate(cfr(30, 4)) if i not in (40, 41)]
     plan = plan_frames(pts, 29.5)
@@ -88,7 +114,7 @@ def test_consecutive_gaps_are_never_filled():
 
 
 def test_too_many_isolated_gaps_are_rejected():
-    pts = [p for i, p in enumerate(cfr(30, 4)) if i % 30 != 15]  # 4 falhas em 120 vagas (3,3%)
+    pts = [p for i, p in enumerate(cfr(30, 4)) if i not in (20, 40, 60, 80)]  # 4 no meio (3,3%)
     plan = plan_frames(pts, 29.0)
     assert plan.decision == "REJECT" and plan.gaps == 4
     assert plan_frames(pts, 29.0, AdapterPolicy(max_repeat_ratio=0.05)).decision == "ADAPT"
@@ -216,6 +242,22 @@ def test_dropped_frame_is_covered_by_repeating_the_previous_one(tmp_path):
     assert frame_md5s(result.output_path) == source[:20] + [source[19]] + source[20:]
     assert result.report["plan"]["repeated_slots"] == 1
     assert "1 quadro repetido" in result.warning
+    assert "contagem de repetições pode ficar indisponível" in result.warning
+
+
+@needs_ffmpeg
+def test_dropped_frame_at_the_start_is_trimmed(tmp_path):
+    base = make_video(tmp_path / "v30.mp4", 30)
+    src = tmp_path / "drop_start.mp4"
+    ffmpeg("-i", base, "-vf", "select='not(eq(n,2))'", "-fps_mode", "passthrough",
+           "-enc_time_base:v", "1/90000", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
+           "-video_track_timescale", "90000", src)
+    result = adapt_to_30fps(src, tmp_path / "work")
+    assert result.status == "adapted", result.message
+    assert engine_accepts(result.output_path)
+    assert frame_md5s(result.output_path) == frame_md5s(src)[2:], "sem repetição: só o início cortado"
+    assert result.report["plan"]["repeated_slots"] == 0
+    assert "2 quadros da borda cortados" in result.warning
 
 
 @needs_ffmpeg

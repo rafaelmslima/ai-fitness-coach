@@ -18,7 +18,8 @@ timestamps):
 | --- | --- | --- |
 | Já cumpre a regra do motor | `passthrough` | O próprio arquivo, intacto; nada é escrito |
 | ≈30 FPS com variação até 8 ms (ex.: celular/WhatsApp) | `adapted` | Mesmos quadros, cada um na sua vaga de 30 Hz |
-| ≈30 FPS com quadros perdidos isolados (câmera) | `adapted` | Cada falha de uma vaga repete o quadro anterior; até 2% das vagas, nunca duas seguidas |
+| ≈30 FPS com quadro perdido no primeiro/último meio segundo | `adapted` | A borda até a falha é cortada; nada é repetido |
+| ≈30 FPS com quadros perdidos isolados no meio (câmera) | `adapted` | Cada falha de uma vaga repete o quadro anterior; até 2% das vagas, nunca duas seguidas; aviso de que a contagem pode ficar indisponível |
 | 60 FPS (ou múltiplos de 30, deslocamento ≤ 3 ms) | `adapted` | Um quadro a cada dois; nenhum duplicado |
 | 50 FPS e outras conversões irregulares | `rejected` (`UNSUPPORTED_FPS`) | Deslocariam quadros em até 6,7 ms |
 | 24, 25 FPS ou travamentos | `rejected` (`UNSUPPORTED_FPS`) | 17–20% das vagas ou falhas seguidas: duplicação demais |
@@ -111,9 +112,14 @@ contagem estão corretas. Essa avaliação é a RA-17.
 - `max_shift_ms = 8`, `max_decimation_shift_ms = 3`, `max_repeat_ratio = 0,02` e a
   aceitação de 60 FPS são propostas, não limites validados.
 - **Repetição de quadros (desvio da recomendação do EM-13, por decisão do Emersom):**
-  numa falha isolada o quadro anterior é repetido. Entre ele e a cópia o
-  deslocamento é zero; a RA-17 deve avaliar o efeito nas features de velocidade e
-  no contador. O número de repetições está em `report.plan.repeated_slots` e no aviso.
+  numa falha isolada no meio do vídeo o quadro anterior é repetido. **Medido:** no
+  vídeo de câmera (1 quadro perdido no início), repetir deixou o braço esquerdo com
+  `invalid_observation_or_temporal_link` e a contagem `null`; cortar os 2 quadros
+  iniciais em vez de repetir deu 3 repetições bilaterais (3 + 3 por braço). Por
+  isso falhas nas bordas (`edge_trim_slots = 15`, 0,5 s) são cortadas, e a repetição
+  ficou só para falhas no meio, com aviso de que a contagem pode ficar
+  indisponível. A RA-17 deve decidir se a repetição no meio fica ou vira recusa.
+  Repetições e cortes estão em `report.plan` e no aviso.
 - Não aceita 24/25 FPS: pela análise do EM-13, ficariam no limite da cobertura de
   80% das janelas, e completar a grade exigiria duplicar quadros.
 - Testado só com H.264 em MP4; HEVC de iPhone, 10 bits e B-frames longos não

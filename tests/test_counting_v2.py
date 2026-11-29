@@ -64,6 +64,36 @@ def test_mixed_modalities_abstain_instead_of_adding_arbitrarily():
     assert r.per_arm['left']['repetitions']==2
 
 
+BILATERAL_3_PLUS_LEFT = [('base',15),('both',15),('base',15),('both',15),('base',15),('both',15),
+                         ('base',15),('left',15),('base',15)]
+
+
+def test_dominant_pairs_are_counted_and_the_unpaired_move_is_reported():
+    r=run('bicep_curls',series('bicep_curls',BILATERAL_3_PLUS_LEFT))
+    assert r.status=='ok' and r.repetitions==3 and r.motion_mode=='bilateral_partial'
+    assert len(r.events)==3 and all(e['arms']==['left','right'] for e in r.events)
+    assert r.per_arm['left']['repetitions']==4 and r.per_arm['right']['repetitions']==3
+    unpaired=[w for w in r.warnings if w.startswith('[UNPAIRED_NOT_COUNTED]')]
+    assert len(unpaired)==1
+    assert 'braço esquerdo' in unpaired[0] and 'flexione o braço direito' in unpaired[0]
+    assert ' s,' in unpaired[0] and not any(w.startswith('[INCONCLUSIVE]') for w in r.warnings)
+
+
+def test_partial_count_can_be_disabled_or_blocked_by_mode():
+    data=series('bicep_curls',BILATERAL_3_PLUS_LEFT)
+    assert run('bicep_curls',data,config=AdaptiveConfig(max_unpaired_per_pair=0)).repetitions is None
+    assert run('bicep_curls',data,config=AdaptiveConfig(curl_mode='alternating')).repetitions is None
+    assert run('bicep_curls',data,config=AdaptiveConfig(curl_mode='bilateral')).repetitions==3
+    with pytest.raises(ValueError):
+        AdaptiveConfig(max_unpaired_per_pair=1)
+
+
+def test_two_unpaired_moves_among_three_pairs_still_abstain():
+    phases=BILATERAL_3_PLUS_LEFT+[('right',15),('base',15)]
+    r=run('bicep_curls',series('bicep_curls',phases))
+    assert r.repetitions is None and r.motion_mode=='mixed'
+
+
 def test_explicit_mode_mismatch_is_not_silently_relabelled():
     data=series('bicep_curls',[('base',15),('left',15),('base',15),('right',15),('base',15)])
     assert run('bicep_curls',data,config=AdaptiveConfig(curl_mode='bilateral')).repetitions is None

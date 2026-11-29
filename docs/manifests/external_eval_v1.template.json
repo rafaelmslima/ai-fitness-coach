@@ -1,0 +1,24 @@
+{
+  "$schema": "./external_eval_v1.schema.json",
+  "manifest_version": 1,
+  "videos": [
+    {
+      "file": "EXEMPLO.mp4",
+      "participant_id": "EXEMPLO",
+      "consent": true,
+      "outside_mmfit": true,
+      "single_person_full_body": true,
+      "exercise": "bicep_curls",
+      "human_repetitions": 5,
+      "phone_model": "EXEMPLO — modelo do celular",
+      "capture_fps": 30,
+      "orientation": "portrait",
+      "duration_seconds": 14,
+      "curl": {
+        "mode": "alternating",
+        "left": 3,
+        "right": 2
+      }
+    }
+  ]
+}

@@ -59,6 +59,7 @@ def analyze_video_detailed(video_path: str, *, temporal_mode: TemporalMode = "gr
         descriptions = {
             "alternating": "alternada",
             "bilateral": "bilateral simultânea",
+            "bilateral_partial": "bilateral simultânea; movimento sem par não contado",
             "left_only": "somente braço esquerdo",
             "right_only": "somente braço direito",
             "mixed": "mista/inconclusiva",

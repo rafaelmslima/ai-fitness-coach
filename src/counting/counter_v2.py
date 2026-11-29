@@ -30,10 +30,14 @@ class AdaptiveConfig:
     minimum_observation_seconds: float = .5
     bilateral_sync_seconds: float = .2
     curl_mode: str = "auto"
+    # Com pares dominantes, conta os pares e avisa sobre movimentos sem par em vez
+    # de abster. 1/3 = no máximo 1 solto para cada 3 pares. 0 restaura a abstenção
+    # para qualquer mistura de pares e soltos.
+    max_unpaired_per_pair: float = 1 / 3
 
     def __post_init__(self):
         for key, value in asdict(self).items():
-            if key in ("version", "curl_mode"):
+            if key in ("version", "curl_mode", "max_unpaired_per_pair"):
                 continue
             if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
                 raise ValueError("Parâmetros numéricos devem ser positivos e finitos.")
@@ -45,6 +49,9 @@ class AdaptiveConfig:
             raise ValueError("Durações mínima/máxima inválidas.")
         if self.curl_mode not in ("auto", "bilateral", "alternating", "left", "right"):
             raise ValueError("Modalidade de rosca não suportada.")
+        ratio = self.max_unpaired_per_pair
+        if type(ratio) not in (int, float) or not math.isfinite(ratio) or not 0 <= ratio < 1:
+            raise ValueError("max_unpaired_per_pair deve estar em [0, 1).")
 
 
 @dataclass
@@ -151,10 +158,8 @@ def _channels(exercise, values, valid, times, frames, temporal, cols, ranges, co
         "baseline_seen": bool(baseline_seen)}
 
 
-def consolidate_arms(left, right, config):
-    """Pares sincronizados contam uma vez; eventos alternados contam por braço."""
-    if left["repetitions"] is None or right["repetitions"] is None:
-        return None, "undetermined_quality", [], ["one_or_both_arms_inconclusive"]
+def pair_arm_events(left, right, config):
+    """Pareia eventos dos dois braços. Devolve (pares, soltos) ou None se ambíguo."""
     L, R, used, pairs = left["events"], right["events"], set(), []
     singles = []
     for event in L:
@@ -162,7 +167,7 @@ def consolidate_arms(left, right, config):
             and abs(event["target_timestamp_msec"]-other["target_timestamp_msec"]) <= config.bilateral_sync_seconds*1000
             and min(event["completion_timestamp_msec"],other["completion_timestamp_msec"]) > max(event["start_timestamp_msec"],other["start_timestamp_msec"])]
         if len(candidates) > 1:
-            return None, "undetermined_pairing", [], ["ambiguous_arm_event_pairing"]
+            return None
         if candidates:
             j = candidates[0]; used.add(j); other = R[j]
             pairs.append({"arms": ["left","right"], "start_frame": min(event["start_frame"],other["start_frame"]),
@@ -174,9 +179,28 @@ def consolidate_arms(left, right, config):
             singles.append({**event,"arms":["left"]})
     singles += [{**e,"arms":["right"]} for j,e in enumerate(R) if j not in used]
     singles.sort(key=lambda e:e["target_timestamp_msec"])
+    return pairs, singles
+
+
+def consolidate_arms(left, right, config):
+    """Pares sincronizados contam uma vez; eventos alternados contam por braço.
+
+    Mistura de pares e eventos soltos: se os soltos forem no máximo
+    `max_unpaired_per_pair` dos pares, conta só os pares (modo bilateral_partial;
+    os soltos viram aviso em count_repetitions_v2). Caso contrário, abstém.
+    """
+    if left["repetitions"] is None or right["repetitions"] is None:
+        return None, "undetermined_quality", [], ["one_or_both_arms_inconclusive"]
+    paired = pair_arm_events(left, right, config)
+    if paired is None:
+        return None, "undetermined_pairing", [], ["ambiguous_arm_event_pairing"]
+    pairs, singles = paired
+    L, R = left["events"], right["events"]
     if pairs and singles:
-        return None, "mixed", [], ["mixed_simultaneous_and_unpaired_events"]
-    if pairs:
+        if config.curl_mode == "alternating" or len(singles) > config.max_unpaired_per_pair * len(pairs):
+            return None, "mixed", [], ["mixed_simultaneous_and_unpaired_events"]
+        mode, combined = "bilateral_partial", pairs
+    elif pairs:
         mode, combined = "bilateral", pairs
     elif not singles:
         mode, combined = "no_complete_cycle", []
@@ -186,10 +210,35 @@ def consolidate_arms(left, right, config):
         mode, combined = "alternating", singles
     else:
         return None, "mixed", [], ["unpaired_events_do_not_form_alternation"]
-    if config.curl_mode in ("bilateral","alternating") and mode not in (config.curl_mode,"no_complete_cycle"):
+    if config.curl_mode in ("bilateral","alternating") and mode not in (
+            config.curl_mode,"no_complete_cycle") and not (config.curl_mode == "bilateral" and mode == "bilateral_partial"):
         return None, mode, [], ["requested_mode_does_not_match_events"]
     combined = sorted(combined,key=lambda e:e["completion_timestamp_msec"])
     return len(combined), mode, [{**e,"number":i+1} for i,e in enumerate(combined)], []
+
+
+ARM_NAMES = {"left": "esquerdo", "right": "direito"}
+
+
+def unpaired_warnings(left, right, config, times):
+    """Um aviso legível por movimento sem par, com o intervalo no vídeo e o braço que faltou."""
+    paired = pair_arm_events(left, right, config)
+    if paired is None:
+        return []
+    origin = float(times[0]) if len(times) else 0.0
+    messages = []
+    for event in paired[1]:
+        side = event["arms"][0]
+        other = "right" if side == "left" else "left"
+        start = (event["start_timestamp_msec"] - origin) / 1000
+        end = (event["completion_timestamp_msec"] - origin) / 1000
+        seconds = lambda value: f"{value:.1f}".replace(".", ",")  # noqa: E731
+        messages.append(
+            f"[UNPAIRED_NOT_COUNTED] 1 movimento do braço {ARM_NAMES[side]}, entre "
+            f"{seconds(start)} e {seconds(end)} s, não teve par no braço {ARM_NAMES[other]} e não foi "
+            f"contado. Se você fez essa repetição com os dois braços, estenda e flexione o braço "
+            f"{ARM_NAMES[other]} por completo.")
+    return messages
 
 
 def count_repetitions_v2(exercise, values, timestamps_msec, valid, *, feature_names,
@@ -244,6 +293,8 @@ def count_repetitions_v2(exercise, values, timestamps_msec, valid, *, feature_na
     if temporal_valid is None:
         warnings.append("[TEMPORAL_MASK_NOT_SUPPLIED] Sem máscara temporal de landmarks.")
     warnings += [f"[INCONCLUSIVE] {reason}" for reason in issues]
+    if mode == "bilateral_partial":
+        warnings += unpaired_warnings(channels["left"], channels["right"], config, times)
     summary = {"frames":n,"required_feature_indices":cols,"valid_frames":int(usable.sum()),
         "valid_fraction":float(usable.mean()) if n else 0.,"inconclusive_reasons":issues,
         "adaptive_ranges":calibrations,"extrema_candidates":extrema,

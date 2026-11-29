@@ -82,7 +82,10 @@ Cada braço tem sua própria escala, máscara e FSM. O resultado preserva `per_a
 2. Se todos são pareados, a modalidade é bilateral e cada par conta **uma** repetição, não duas.
 3. Se não há pares e os eventos dos braços se alternam, a modalidade é alternada e cada ciclo de braço conta um movimento.
 4. Se apenas um braço tem ciclos completos e o outro permanece suficientemente observado, a modalidade pode ser unilateral.
-5. Combinações de pares e eventos soltos, pareamento ambíguo ou braço inconclusivo produzem total `None`, preservando os detalhes por braço.
+5. Combinações de pares e eventos soltos: se os soltos forem no máximo um terço dos pares (`max_unpaired_per_pair`, padrão 1/3), a modalidade é `bilateral_partial` e só os pares contam. Cada evento solto gera o aviso `[UNPAIRED_NOT_COUNTED]` com o braço, o intervalo no vídeo e o braço que não completou o movimento. Com mais soltos, ou com `curl_mode='alternating'`, o total continua `None`.
+6. Pareamento ambíguo ou braço inconclusivo produzem total `None`, preservando os detalhes por braço.
+
+A regra 5 foi adotada em 28/11/2026 a partir de um vídeo próprio de celular: três roscas com os dois braços sincronizados e uma quarta só com o braço esquerdo, no fim. Antes o total era `None`, descartando as três repetições confirmadas; agora é 3, com o aviso indicando o movimento não contado. Os pares são um mínimo seguro: se a quarta repetição foi real e o braço direito não foi detectado, a contagem fica uma abaixo, e o aviso explica a diferença. Essa mudança ainda não foi reavaliada nas nove referências humanas; o caso 1 par + 1 solto continua abstendo.
 
 Há também modos explícitos `left`, `right`, `bilateral` e `alternating`. Um modo exigido incompatível com os eventos não é renomeado silenciosamente. A tolerância de sincronização é uma heurística de desenvolvimento: a lógica bilateral foi testada com sinais controlados, mas não possui avaliação quantitativa independente em vídeos próprios.
 

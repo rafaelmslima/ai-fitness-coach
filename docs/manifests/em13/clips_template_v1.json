@@ -1,0 +1,34 @@
+{
+  "schema": "em13_clips_manifest_v1",
+  "status": "MODELO — aguardando Rafael indicar e transferir os recortes por meio privado",
+  "rules": [
+    "Somente metadados: nenhum vídeo, recorte ou quadro entra no Git.",
+    "Somente segmentos de treino/validação revisados; participantes de teste [4, 7, 9] proibidos.",
+    "sha256 do arquivo recebido antes de qualquer processamento; o original nunca é alterado.",
+    "Variantes geradas pelo estudo são artificiais e não substituem gravações nativas."
+  ],
+  "clips": [
+    {
+      "id": "squats_a",
+      "exercise": "squats",
+      "source": "MM-Fit (fonte oficial)",
+      "participant_id": null,
+      "split": "train | validation",
+      "segment": {"start_frame": null, "end_frame": null, "start_seconds": null, "end_seconds": null},
+      "human_review": {"reference": null, "reviewer": null, "date": null},
+      "file": {"name": null, "sha256": null, "bytes": null},
+      "video": {"codec": null, "width": null, "height": null, "fps_declared": null, "duration_seconds": null, "frames": null},
+      "cadence_kind": null,
+      "license_notes": null
+    },
+    {"id": "squats_b", "exercise": "squats", "participant_id": null, "split": null, "file": {"sha256": null}},
+    {"id": "bicep_curls_a", "exercise": "bicep_curls", "participant_id": null, "split": null, "file": {"sha256": null}},
+    {"id": "bicep_curls_b", "exercise": "bicep_curls", "participant_id": null, "split": null, "file": {"sha256": null}},
+    {"id": "jumping_jacks_a", "exercise": "jumping_jacks", "participant_id": null, "split": null, "file": {"sha256": null}},
+    {"id": "jumping_jacks_b", "exercise": "jumping_jacks", "participant_id": null, "split": null, "file": {"sha256": null}}
+  ],
+  "native_recordings": {
+    "note": "Gravações próprias em 24/25/60 FPS e VFR (celular), separadas das variantes artificiais. Sem pessoas identificáveis ou com consentimento.",
+    "items": []
+  }
+}

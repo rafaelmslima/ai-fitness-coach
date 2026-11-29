@@ -30,6 +30,7 @@ CLASSES = ("squats", "bicep_curls", "jumping_jacks")
 FPS = GRID_FPS
 FPS_TOLERANCE = .001  # Tolerância de metadados, não limiar de acurácia.
 MAX_VIDEO_SECONDS = 30
+MAX_POSE_SIDE = 1280
 
 
 class VideoInputError(ValueError):
@@ -77,11 +78,26 @@ def check_timestamp(index, raw, first, previous, fps):
     return origin
 
 
+def pose_input_size(width, height):
+    longest = max(width, height)
+    if longest <= MAX_POSE_SIDE:
+        return width, height
+    scale = MAX_POSE_SIDE / longest
+    return max(1, round(width * scale)), max(1, round(height * scale))
+
+
+def pose_rgb(bgr, size):
+    if (bgr.shape[1], bgr.shape[0]) != size:
+        bgr = cv2.resize(bgr, size, interpolation=cv2.INTER_AREA)
+    return to_rgb(bgr)
+
+
 def read_poses(path, metadata, pose_model, detector_factory=mediapipe_detector):
     """Leitura sequencial; índice absoluto no MP4 recebido e PTS original preservados."""
     normalized, world, detected, raw_times, timestamps = [], [], [], [], []
     first, previous = None, None
     clock = VideoClock(metadata["fps_reported"])
+    size = pose_input_size(metadata["width"], metadata["height"])
     with open_video(path) as capture, detector_factory(pose_model) as detect:
         while True:
             ok, bgr = capture.read()
@@ -97,7 +113,7 @@ def read_poses(path, metadata, pose_model, detector_factory=mediapipe_detector):
             timestamp, source, _ = clock.next(i, raw - first)
             if source != "opencv_pos_msec":
                 raise VideoInputError("UNRELIABLE_TIMESTAMPS", "Fallback de tempo necessário; entrada recusada nesta versão.", i)
-            pose, lm, wlm = result_arrays(detect(to_rgb(bgr), timestamp))
+            pose, lm, wlm = result_arrays(detect(pose_rgb(bgr, size), timestamp))
             normalized.append(lm); world.append(wlm); detected.append(pose)
             raw_times.append(raw); timestamps.append(timestamp); previous = raw
     n = len(normalized)
@@ -148,10 +164,11 @@ def read_grid_poses(path, pts, plan, pose_model, detector_factory=None):
                 raise VideoInputError("INVALID_VIDEO", "Falha ao decodificar quadro do vídeo.", i)
             if shape is None:
                 shape = bgr.shape[:2]
+                size = pose_input_size(shape[1], shape[0])
             if bgr.shape[:2] != shape:
                 raise VideoInputError("INVALID_VIDEO", "Resolução muda durante o vídeo.", i)
             if i in timestamps:
-                poses[i] = result_arrays(detect(to_rgb(bgr), int(timestamps[i])))
+                poses[i] = result_arrays(detect(pose_rgb(bgr, size), int(timestamps[i])))
     if count != len(pts):
         raise VideoInputError("INVALID_VIDEO", "Vídeo vazio/truncado ou contagem decodificada divergente.", count)
     return assemble_grid(plan, poses), shape
@@ -264,6 +281,8 @@ def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL, temporal_mode: T
     timings["decode_and_pose"] = perf_counter() - poses_started
     features_started = perf_counter()
     n = len(arrays["frame_index"])
+    width, height = pose_input_size(width, height)
+    metadata["video"].update(pose_input_width=width, pose_input_height=height)
     quality, masks, features, aggregate, label_review = build_features(arrays, width, height)
     resampled = plan is not None and plan.counts["snap"] != n
     if resampled:

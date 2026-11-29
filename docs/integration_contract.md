@@ -67,7 +67,7 @@ chamada no Windows, mantém o arquivo até o retorno e limpa em sucesso/erro. O 
 recebe caminho de arquivo local confiável, faz validação técnica, libera leitores antes
 de retornar e não apaga/modifica a entrada. Não aceitar URL como entrada. MVP: MP4
 curto (~30 s), uma pessoa e um exercício. O Streamlit limita o upload a 50 MiB.
-A fachada Python recebe um caminho confiável. Os limites de upload HTTP de 50 MiB
+A fachada Python recebe um caminho confiável. Os limites de upload HTTP de 100 MiB
 e 30 s pertencem à fronteira REST, ainda pendente nesta etapa.
 
 ## Demonstração separada e exemplos

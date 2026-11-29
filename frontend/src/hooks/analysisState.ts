@@ -1,8 +1,8 @@
 import type { AnalysisOutcome } from "../types/api.ts";
 
 /** Limites do contrato REST v1 (docs/api_contract.md). A API valida de novo. */
-export const MAX_VIDEO_BYTES = 50 * 1024 ** 2;
-export const MAX_VIDEO_MIB = 50;
+export const MAX_VIDEO_MIB = 100;
+export const MAX_VIDEO_BYTES = MAX_VIDEO_MIB * 1024 ** 2;
 export const MAX_VIDEO_SECONDS = 30;
 
 export interface FileLike {

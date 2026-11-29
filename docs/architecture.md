@@ -34,7 +34,7 @@ tempo em repouso/atividade nem é condicionado a treinar um segundo modelo.
 Frentes: Rafael mantém src/, scripts/, modelos, contagem, pipeline e API; Emersom
 mantém frontend/, interface/testes e o protótipo app/. Contratos são revisados pelos
 dois. Caminhos científicos, dados e artefatos continuam nos locais existentes.
-Uploads, limites de 50 MiB/30 s, portas, CORS e os oito campos estão no
+Uploads, limites de 100 MiB/30 s, portas, CORS e os oito campos estão no
 [contrato v1](api_contract.md). Sem autenticação, banco, pagamentos ou nova infraestrutura.
 
 ## Versão 2.0 — dois estágios, após aceite do MVP

@@ -18,12 +18,14 @@ from src.models import video_engine as engine
 from src.models.inference import make_schema
 
 
-def small_video(tmp_path, *, frames=60, fps=30):
+def small_video(tmp_path, *, frames=60, fps=30, size=(320, 240)):
     path = tmp_path / f"small-{frames}-{fps}.mp4"
-    writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), fps, (320, 240))
+    width, height = size
+    writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), fps, size)
     assert writer.isOpened()
+    frame = np.full((height, width, 3), [30, 80, 150], dtype=np.uint8)
     for _ in range(frames):
-        writer.write(np.full((240, 320, 3), [30, 80, 150], dtype=np.uint8))
+        writer.write(frame)
     writer.release()
     return path
 
@@ -158,6 +160,29 @@ def test_cfr_grid_preserves_original_result_and_arrays(tmp_path, fake_runtime):
     path = str(small_video(tmp_path))
     assert_identity(engine.classify_video(path, model_dir=folder, temporal_mode="strict"),
                     engine.classify_video(path, model_dir=folder))
+
+
+@pytest.mark.parametrize("size", [(1920, 1080), (3840, 2160)])
+def test_pose_and_features_share_reduced_dimensions(tmp_path, fake_runtime, monkeypatch, size):
+    path = str(small_video(tmp_path, frames=30, size=size))
+    folder, _, _, _ = fake_runtime
+    to_rgb = engine.to_rgb
+    build_features = engine.build_features
+
+    def rgb(bgr):
+        assert bgr.shape[:2] == (720, 1280)
+        return to_rgb(bgr)
+
+    def features(arrays, width, height):
+        assert (width, height) == (1280, 720)
+        return build_features(arrays, width, height)
+
+    monkeypatch.setattr(engine, "to_rgb", rgb)
+    monkeypatch.setattr(engine, "build_features", features)
+    for mode in ("grid30", "strict"):
+        out = engine.classify_video(path, model_dir=folder, temporal_mode=mode)
+        assert out.result.status == "success", out.result.message
+        assert (out.metadata["video"]["pose_input_width"], out.metadata["video"]["pose_input_height"]) == (1280, 720)
 
 
 def test_real_w12_grid_preserves_original_classification_and_count():

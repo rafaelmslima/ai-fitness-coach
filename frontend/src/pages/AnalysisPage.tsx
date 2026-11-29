@@ -5,7 +5,7 @@ import { ResultPanel } from "@/components/ResultPanel";
 import { VideoDropzone } from "@/components/VideoDropzone";
 import {
   analysisReducer, canAnalyze, createPreviewUrls, formatBytes, formatSeconds,
-  initialAnalysisState, MAX_VIDEO_SECONDS,
+  initialAnalysisState,
 } from "@/hooks/analysisState";
 import { buildResultView } from "@/hooks/resultView";
 import type { DemoScenario } from "@/mocks/analysis";
@@ -85,8 +85,8 @@ export function AnalysisPage() {
       <header className="analysis__intro">
         <h1>Análise de vídeo</h1>
         <p>
-          Envie um MP4 de até {MAX_VIDEO_SECONDS} segundos, com uma pessoa e o corpo inteiro
-          no quadro, fazendo um único exercício.
+          Grave de 5 a 20 segundos de um exercício, com uma pessoa e o corpo inteiro no quadro.
+          Use MP4 a partir de 15 FPS, constante ou variável.
         </p>
       </header>
 

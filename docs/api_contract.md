@@ -52,11 +52,11 @@ este contrato; uma extensão futura precisa de acordo/versionamento, sem inventa
 
 ## Upload, validação e temporários — decisão para RA-07/08
 
-MP4 curto: **até 50 MiB de arquivo (52.428.800 bytes) e 30 segundos**, uma pessoa e
-um exercício. O limite de bytes coincide com o protótipo de Emersom. Overhead multipart
-não conta como tamanho do arquivo; deve existir também teto de requisição que o comporte.
-O corpo recebido em blocos tem teto de 50 MiB + 64 KiB para o envelope multipart.
-O campo `file` tem teto próprio de 50 MiB, verificado também durante a cópia em
+MP4 curto de **até 100 MiB de arquivo (104.857.600 bytes) e 30 segundos**,
+com uma pessoa e um exercício. O limite do multipart inclui uma margem para
+o envelope, além do tamanho do arquivo.
+O corpo recebido em blocos tem teto de 100 MiB + 64 KiB para o envelope multipart.
+O campo `file` tem teto próprio de 100 MiB, verificado também durante a cópia em
 blocos. O parser aceita um arquivo. Nome e MIME são verificações iniciais.
 A API verifica o cabeçalho MP4 e a decodificação da trilha de vídeo em OpenCV/FFmpeg.
 Confere os frames reportados e os tempos observados, além da duração nominal

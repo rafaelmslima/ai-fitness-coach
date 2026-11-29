@@ -11,7 +11,7 @@ from src.api.contracts import AnalysisMode
 if TYPE_CHECKING:
     from src.models.temporal_grid import TemporalMode
 
-MAX_UPLOAD_BYTES = 50 * 1024**2
+MAX_UPLOAD_BYTES = 100 * 1024**2
 MAX_VIDEO_SECONDS = 30
 LOCAL_ORIGINS = ("http://127.0.0.1:5173", "http://localhost:5173")
 LAN_NETWORKS = tuple(IPv4Network(cidr) for cidr in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"))
@@ -61,7 +61,7 @@ class Settings:
         if self.temporal_mode not in {"grid30", "strict"}:
             raise ValueError("TEMPORAL_MODE deve ser grid30 ou strict.")
         if not 0 < self.max_upload_bytes <= MAX_UPLOAD_BYTES:
-            raise ValueError("MAX_UPLOAD_BYTES deve estar entre 1 byte e 50 MiB.")
+            raise ValueError("MAX_UPLOAD_BYTES deve estar entre 1 byte e 100 MiB.")
         if not 0 < self.max_video_seconds <= MAX_VIDEO_SECONDS:
             raise ValueError("MAX_VIDEO_SECONDS deve estar entre 1 e 30.")
 

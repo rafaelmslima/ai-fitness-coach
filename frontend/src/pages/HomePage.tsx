@@ -9,7 +9,7 @@ const exercises = [
 ] as const;
 
 const steps = [
-  { title: "Grave", text: "Um MP4 de cerca de 30 segundos, com uma pessoa e o corpo inteiro no quadro." },
+  { title: "Grave", text: "Um MP4 de 5 a 20 segundos, a partir de 15 FPS, com uma pessoa e o corpo inteiro no quadro." },
   { title: "Envie", text: "O vídeo vai para a API do projeto, que localiza os pontos do corpo em cada quadro." },
   { title: "Leia o resultado", text: "Exercício, repetições e avisos. O que não puder ser medido aparece como indisponível." },
 ];

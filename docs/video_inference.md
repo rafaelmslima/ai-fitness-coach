@@ -74,7 +74,10 @@ O MediaPipe recebe só os quadros necessários e o tempo decorrido medido na
 fonte. O motor analisa o MP4 original e cria a grade no domínio da pose.
 `metadata["resampling"]` registra FPS, lacunas e quantidades por tipo de
 posição. `[FPS_RESAMPLED]` sinaliza posições ajustadas fora da tolerância de
-0,5 ms. A resolução usada é a dos quadros decodificados.
+0,5 ms. Nos modos `grid30` e `strict`, se o maior lado passar de 1280 px,
+o motor reduz o quadro proporcionalmente com `INTER_AREA` antes do MediaPipe.
+As features usam as dimensões de entrada da pose, registradas em
+`metadata["video"]["pose_input_width"]` e `pose_input_height`.
 
 Trinta posições correspondem a um segundo nominal, com 29 intervalos entre
 as amostras. Em vídeos ajustados, `processed_frames` e `duration_seconds`

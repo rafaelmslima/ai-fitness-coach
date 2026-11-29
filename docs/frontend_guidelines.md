@@ -38,7 +38,7 @@ resultado em `services/api.ts`; EM-10 deve usar esse campo, não deduzir pelo co
 | Tela | Conteúdo | Tickets |
 | --- | --- | --- |
 | Inicial | Marca, escopo acadêmico, três exercícios e CTA para análise. Sem estatísticas comerciais fictícias. | EM-08 |
-| Análise | Upload/drag and drop, seleção por teclado, MP4 50 MiB/30 s, prévia, validação superficial e processamento. | EM-09 |
+| Análise | Upload/drag and drop, seleção por teclado, MP4 100 MiB/30 s, prévia, validação superficial e processamento. | EM-09 |
 | Resultados | Classe, repetições/confiança se disponíveis, duração, frames, warnings, nova análise. Gráficos só quando API fornecer dados. | EM-10 |
 
 O backend valida duração/decodificação novamente; extensão/MIME não provam validade.

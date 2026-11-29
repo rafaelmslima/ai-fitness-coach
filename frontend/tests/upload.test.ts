@@ -22,7 +22,8 @@ test("superficial check accepts MP4 up to the byte limit and rejects the rest", 
   assert.match(checkVideoFile({ name: "a.mov", type: "video/quicktime", size: 10 })!, /MP4/);
   assert.match(checkVideoFile({ name: "a.mp4.txt", type: "text/plain", size: 10 })!, /MP4/);
   assert.match(checkVideoFile({ name: "a.mp4", type: "video/mp4", size: 0 })!, /vazio/);
-  assert.match(checkVideoFile({ name: "a.mp4", type: "video/mp4", size: MAX_VIDEO_BYTES + 1 })!, /50 MiB/);
+  assert.equal(MAX_VIDEO_BYTES, 104_857_600);
+  assert.match(checkVideoFile({ name: "a.mp4", type: "video/mp4", size: MAX_VIDEO_BYTES + 1 })!, /100 MiB/);
 });
 
 test("duration blocks only when known and above 30 s", () => {

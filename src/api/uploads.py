@@ -4,6 +4,7 @@ from collections.abc import AsyncIterator, Iterator
 from contextlib import asynccontextmanager, contextmanager
 import math
 from pathlib import Path, PureWindowsPath
+from statistics import median
 from tempfile import TemporaryDirectory
 
 import cv2
@@ -125,9 +126,10 @@ def check_mp4_container(path: Path) -> None:
     raise UploadError(415, "UNSUPPORTED_FORMAT", "O conteúdo não identifica um contêiner MP4 suportado.")
 
 
-def check_video(path: Path, max_seconds: int) -> None:
+def check_video(path: Path, max_seconds: int, *, measured: bool = False) -> None:
     check_mp4_container(path)
     invalid = UploadError(422, "INVALID_VIDEO", "O MP4 não pôde ser decodificado por completo com duração verificável.")
+    unreliable = UploadError(422, "UNRELIABLE_TIMESTAMPS", "PTS ausente, negativo, repetido ou regressivo.") if measured else invalid
     too_long = UploadError(422, "VIDEO_TOO_LONG", f"O vídeo deve ter até {max_seconds} segundos.")
     try:
         capture = cv2.VideoCapture(str(path), cv2.CAP_FFMPEG)
@@ -136,28 +138,39 @@ def check_video(path: Path, max_seconds: int) -> None:
                 raise invalid
             fps = capture.get(cv2.CAP_PROP_FPS)
             expected = capture.get(cv2.CAP_PROP_FRAME_COUNT)
-            if not math.isfinite(fps) or fps <= 0 or not expected.is_integer() or expected < 1:
+            if not expected.is_integer() or expected < 1:
                 raise invalid
-            if expected / fps > max_seconds:
-                raise too_long
+            if not measured:
+                if not math.isfinite(fps) or fps <= 0:
+                    raise invalid
+                if expected / fps > max_seconds:
+                    raise too_long
 
             count = 0
             first = previous = None
+            intervals = []
             # grab decodifica sem materializar uma matriz BGR para cada imagem.
             while capture.grab():
                 count += 1
                 timestamp = capture.get(cv2.CAP_PROP_POS_MSEC)
-                if count > expected or not math.isfinite(timestamp) or timestamp < 0:
+                if count > expected:
                     raise invalid
+                if not math.isfinite(timestamp) or timestamp < 0:
+                    raise unreliable
                 if previous is not None and timestamp <= previous:
-                    raise invalid
+                    raise unreliable
                 if first is None:
                     first = timestamp
-                if (timestamp - first) / 1000 + 1 / fps > max_seconds + 1e-9:
+                if measured and previous is not None:
+                    intervals.append(timestamp - previous)
+                tail = 0 if measured else 1 / fps
+                if (timestamp - first) / 1000 + tail > max_seconds + 1e-9:
                     raise too_long
                 previous = timestamp
             if count != expected:
                 raise invalid
+            if intervals and (previous - first + median(intervals)) / 1000 > max_seconds + 1e-9:
+                raise too_long
         finally:
             capture.release()
     except cv2.error:

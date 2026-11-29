@@ -5,6 +5,7 @@ from time import perf_counter
 
 from src.pipeline.contract import AnalysisResult
 from src.models.video_engine import VideoClassification, classify_video
+from src.models.temporal_grid import TemporalMode
 from src.counting.counter import temporal_feature_mask
 from src.counting.counter_v2 import RefinedCountResult, count_repetitions_v2
 from src.features.extraction import FEATURE_NAMES
@@ -20,14 +21,14 @@ class AnalysisDiagnostics:
     timings_seconds: dict[str, float]
 
 
-def analyze_video_impl(video_path: str) -> AnalysisResult:
-    return analyze_video_detailed(video_path).result
+def analyze_video_impl(video_path: str, *, temporal_mode: TemporalMode = "grid30") -> AnalysisResult:
+    return analyze_video_detailed(video_path, temporal_mode=temporal_mode).result
 
 
-def analyze_video_detailed(video_path: str) -> AnalysisDiagnostics:
+def analyze_video_detailed(video_path: str, *, temporal_mode: TemporalMode = "grid30") -> AnalysisDiagnostics:
     """Reúne votos, janelas, eventos e tempos sem executar novamente a pose."""
     started = perf_counter()
-    analysis = classify_video(video_path)
+    analysis = classify_video(video_path, temporal_mode=temporal_mode)
     classification_finished = perf_counter()
     timings = {"classification": classification_finished - started}
     classified = analysis.result

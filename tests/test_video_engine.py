@@ -3,8 +3,11 @@
 from contextlib import contextmanager
 from dataclasses import asdict
 from pathlib import Path
+from shutil import which
 from types import SimpleNamespace
 import json
+import os
+import subprocess
 
 import cv2
 import numpy as np
@@ -80,6 +83,7 @@ def fake_runtime(tmp_path, monkeypatch):
             return original(path, metadata, model, detector_factory=factory)
         reader.unwrapped = original
         monkeypatch.setattr(engine, "read_poses", reader)
+        monkeypatch.setattr(engine, "mediapipe_detector", factory)
     install_detector()
     return folder, calls, submitted, install_detector
 
@@ -134,9 +138,95 @@ def test_invalid_type_and_broken_mp4(tmp_path):
 
 @pytest.mark.parametrize("fps", [25, 29.97, 60])
 def test_non_training_fps_is_rejected_without_silent_resampling(tmp_path, fps):
-    out = engine.classify_video(str(small_video(tmp_path, fps=fps)))
+    out = engine.classify_video(str(small_video(tmp_path, fps=fps)), temporal_mode="strict")
     assert "[UNSUPPORTED_FPS]" in out.result.message
     assert out.result.processed_frames == 0
+
+
+def assert_identity(strict, grid):
+    assert strict.result == grid.result
+    assert strict.windows == grid.windows
+    assert strict.votes == grid.votes
+    for name, original in strict.arrays.items():
+        updated = grid.arrays[name]
+        assert original.dtype == updated.dtype and original.shape == updated.shape, name
+        assert original.tobytes() == updated.tobytes(), name
+
+
+def test_cfr_grid_preserves_original_result_and_arrays(tmp_path, fake_runtime):
+    folder, _, _, _ = fake_runtime
+    path = str(small_video(tmp_path))
+    assert_identity(engine.classify_video(path, model_dir=folder, temporal_mode="strict"),
+                    engine.classify_video(path, model_dir=folder))
+
+
+def test_real_w12_grid_preserves_original_classification_and_count():
+    from src.pipeline.real_analysis import analyze_video_detailed
+
+    path = os.environ.get("RA08_W12_REFERENCE_CLIP")
+    if path is None:
+        pytest.skip("Requer o recorte w12 e o bundle científico local.")
+    assert digest(Path(path)) == "86774536a06ddd83390a374a0520497f8954b482a1049495dd9e000eac7ce75c"
+    strict = analyze_video_detailed(path, temporal_mode="strict")
+    grid = analyze_video_detailed(path)
+    assert strict.result.status == "success" and strict.result.exercise == "squats"
+    assert_identity(strict.classification, grid.classification)
+    assert strict.result == grid.result
+
+
+def ffmpeg_video(tmp_path, source, *, rotate=False):
+    ffmpeg = which("ffmpeg")
+    if not ffmpeg:
+        pytest.skip("Requer FFmpeg somente para gerar vídeo de teste.")
+    dest = tmp_path / ("rotated.mp4" if rotate else "vfr.mp4")
+    args = (["-display_rotation", "90", "-i", str(source), "-c:v", "copy"] if rotate else
+            ["-i", str(source), "-vf", r"settb=1/30000,setpts=N*1000+150*mod(N\,2),select=not(eq(mod(n\,50)\,29))",
+             "-enc_time_base", "1:30000", "-fps_mode", "vfr", "-c:v", "mpeg4"])
+    subprocess.run([ffmpeg, "-hide_banner", "-loglevel", "error", *args, str(dest)], check=True)
+    return dest
+
+
+@pytest.mark.parametrize("fps", [24, 25, 60, "vfr"])
+def test_grid_classifies_adjusted_fps_through_real_api(tmp_path, fake_runtime, monkeypatch, fps):
+    pytest.importorskip("fastapi")
+    pytest.importorskip("httpx2")
+    from fastapi.testclient import TestClient
+    from src.api import main
+
+    path = small_video(tmp_path, frames=120, fps=30 if fps == "vfr" else fps)
+    if fps == "vfr":
+        path = ffmpeg_video(tmp_path, path)
+    folder, _, submitted, _ = fake_runtime
+    monkeypatch.setattr(engine, "digest", lambda p: digest(folder / p.name))
+    out = engine.classify_video(str(path), model_dir=folder)
+    meta = out.metadata["resampling"]
+    assert out.result.status == "success"
+    assert np.all(np.diff(submitted) > 0)
+    assert meta["detector_frames"] == len(submitted)
+    if fps == 60:
+        assert meta["detector_frames"] == 60
+    else:
+        assert meta["slots"]["interp"] > 0
+        assert any(w.startswith("[FPS_RESAMPLED]") for w in out.result.warnings)
+    if fps == "vfr":
+        assert not meta["constant"]
+    monkeypatch.setattr(main, "check_real_engine", lambda: True)
+    with TestClient(main.create_app(main.Settings())) as client:
+        response = client.post("/api/v1/analyze", files={"file": (path.name, path.read_bytes(), "video/mp4")})
+    assert response.status_code == 200, response.text
+    assert response.json()["exercise"] == "squats" and len(response.json()) == 8
+    if fps == 25:
+        with TestClient(main.create_app(main.Settings(temporal_mode="strict"))) as client:
+            response = client.post("/api/v1/analyze", files={"file": (path.name, path.read_bytes(), "video/mp4")})
+        assert response.status_code == 422 and response.json()["message"].startswith("[UNSUPPORTED_FPS]")
+
+
+def test_grid_uses_decoded_orientation(tmp_path, fake_runtime):
+    folder, _, _, _ = fake_runtime
+    path = ffmpeg_video(tmp_path, small_video(tmp_path), rotate=True)
+    out = engine.classify_video(str(path), model_dir=folder)
+    assert out.result.status == "success", out.result.message
+    assert (out.metadata["video"]["decoded_width"], out.metadata["video"]["decoded_height"]) == (240, 320)
 
 
 def test_missing_model_reports_error_without_changing_input(tmp_path):

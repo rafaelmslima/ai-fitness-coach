@@ -81,10 +81,10 @@ test("demo provenance comes from mode, not from the message", () => {
 test("FPS and inconclusive codes from the real engine get specific guidance", () => {
   const base = { ...success, status: "error" as const, exercise: null, repetitions: null, confidence: null };
   const fps = buildResultView(real({ ...base,
-    message: "[UNSUPPORTED_FPS] Modelo exige 30 FPS CFR; entrada informa 25 FPS. Não foi reamostrada." }, 422));
+    message: "[UNSUPPORTED_FPS] Vídeo abaixo do FPS mínimo medido." }, 422));
   assert.ok(fps.kind === "error");
   assert.equal(fps.code, "UNSUPPORTED_FPS");
-  assert.match(fps.hint, /30 FPS/);
+  assert.match(fps.hint, /taxa de quadros mais alta/);
   assert.equal(fps.retryable, false);
   for (const code of ["UNSUPPORTED_TIMING", "UNRELIABLE_TIMESTAMPS", "NO_ELIGIBLE_WINDOWS", "NO_STRICT_MAJORITY", "TIED_VOTES"]) {
     const view = buildResultView(real({ ...base, message: `[${code}] detalhe` }, 422));

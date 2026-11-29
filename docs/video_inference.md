@@ -8,7 +8,8 @@ O motor recebe um MP4 local e aplica o Random Forest da Etapa 5.1, sem CSV de r�
 classify_video(caminho.mp4)
   -> existência/extensão + OpenCV: FPS, resolução, decodificação e timestamps
   -> integridade do RF, esquema e bundle oficial Pose Landmarker
-  -> MediaPipe VIDEO/CPU, uma pose, BGR -> RGB
+  -> MediaPipe VIDEO/CPU nos quadros necessários à grade, BGR -> RGB
+  -> grade temporal de poses de 30 Hz
   -> analyze_arrays: política estática e temporal anterior
   -> compute_frame_features: nove atributos XY e referência corporal causal
   -> aggregate_windows: 30 frames, passo 30, cobertura mínima 80%
@@ -41,7 +42,9 @@ print(analysis.votes, analysis.agreement)
 
 Na representação JSON, valores ausentes das features aparecem como `null`, acompanhados da máscara. Isso é apenas serialização; o NPZ e os arrays mantêm NaN. Não existe preenchimento com zero.
 
-A fachada `src.pipeline.analyze_video` continua reservada à integração RA-05 e não foi alterada. O frontend continua dependente apenas do contrato/fachada, sem importar este módulo. A arquitetura v1 local descreve a integração Python/Streamlit histórica; o ticket remoto RA-03 e a solicitação atual preparam a evolução para FastAPI. Nenhum servidor ou frontend foi implementado nesta etapa.
+A fachada `src.pipeline.analyze_video` integra o motor e o contador v2. FastAPI
+e os clientes usam os mesmos oito campos de `AnalysisResult`. A RA-17 acrescenta
+o argumento `temporal_mode` à fachada e à classificação local.
 
 ## Compatibilidade com o treinamento
 
@@ -55,13 +58,28 @@ A resolução real é usada para converter XY normalizado em pixels antes dos â
 
 ## FPS, timestamps e duração das janelas
 
-Esta versão suporta **CFR de 30 FPS**, com tolerância técnica de 0,001 FPS na leitura do metadado. Entradas de 25, 29,97 ou 60 FPS são recusadas explicitamente com `UNSUPPORTED_FPS`. **Não há reamostragem, duplicação ou interpolação de frames.** Isso é uma limitação intencional da primeira versão, pois deslocamento por frame e a representação de 30 amostras não podem mudar silenciosamente.
+O padrão `grid30` aceita MP4 de **15 FPS medidos ou mais**, constante ou
+variável, com PTS finitos, não negativos e estritamente crescentes. O FPS
+medido vem da mediana dos intervalos entre quadros. O limite é de 30 s.
+O mínimo foi definido na [validação com MediaPipe real](reports/ra17_fps_validation_v1.md).
 
-Todos os frames são lidos sequencialmente. Os timestamps reportados pelo backend OpenCV precisam ser finitos, não negativos, crescentes e coerentes com CFR dentro de 0,5 ms de quantização. PTS repetido/regressivo/ausente ou variação temporal material produz resultado inconclusivo, sem substituir os tempos por valores inventados. São timestamps reportados pelo decodificador, não uma certificação independente do instante físico de captura.
+Cada posição da grade usa o quadro real a até 0,5 ms, quando disponível. Em
+fontes acima de 40 FPS, também pode usar o quadro mais próximo a até 8,33 ms.
+Nas demais posições, o motor interpola as coordenadas entre duas poses
+observadas com intervalo de até 70 ms e usa os menores escores de visibilidade
+e presença. A posição fica sem pose quando falta uma detecção ou o intervalo
+é maior que 70 ms. A cobertura mínima das janelas continua em 80%.
 
-O PTS original fica preservado. Para o relógio inteiro do MediaPipe, subtrai-se somente a origem do primeiro PTS e aplica-se o relógio existente; se ele necessitar fallback, o vídeo é recusado nesta versão. Remover uma origem constante não altera intervalos, velocidades ou duração. O cálculo das features continua usando os PTS originais confiáveis.
+O MediaPipe recebe só os quadros necessários e o tempo decorrido medido na
+fonte. O motor analisa o MP4 original e cria a grade no domínio da pose.
+`metadata["resampling"]` registra FPS, lacunas e quantidades por tipo de
+posição. `[FPS_RESAMPLED]` sinaliza posições ajustadas fora da tolerância de
+0,5 ms. A resolução usada é a dos quadros decodificados.
 
-Trinta frames a 30 FPS representam **um segundo nominal de conteúdo**. O intervalo entre o timestamp do primeiro e do último frame é **29/30 s**, porque existem 29 intervalos entre 30 amostras. Guardamos os dois conceitos. A duração do vídeo completo usa último PTS menos primeiro PTS mais um período. Os índices são absolutos dentro do MP4 recebido, baseados em zero; um recorte novo começa em zero, sem depender da numeração de um CSV MM-Fit.
+Trinta posições correspondem a um segundo nominal, com 29 intervalos entre
+as amostras. Em vídeos ajustados, `processed_frames` e `duration_seconds`
+descrevem a grade. `temporal_mode="strict"` mantém a leitura RA-03 de 30 FPS
+CFR com tolerâncias de 0,001 FPS e 0,5 ms e preserva os PTS do MP4.
 
 ## Elegibilidade, votação e inconclusivos
 
@@ -116,7 +134,9 @@ Foram adicionados 29 testes em `tests/test_video_engine.py`: voto/empate/plurali
 
 Resultado: **348 testes passaram em 13,75 segundos**, `pip check` sem conflitos. Não houve instalação, download ou alteração de dependências. Ambiente: Python 3.14.7, MediaPipe 1.2.3, NumPy 2.5.4, opencv-contrib-python 5.0.0.93, scikit-learn 1.9.0 e joblib 1.6.0. A conferência final de hashes fica em `docs/reports/stage5_2_ra03_verification_v1.json`.
 
-## Integração futura com FastAPI
+## Planejamento histórico da integração FastAPI na RA-03
+
+A composição atual está no [guia RA-08](ra08_integration.md).
 
 O motor é síncrono e independente de FastAPI. Uma futura rota deverá validar o upload, criar um MP4 temporário com nome gerado pelo servidor, fechar o handle de escrita no Windows e manter o arquivo até a inferência terminar. O servidor deve fixar os caminhos dos modelos confiáveis; nunca aceitar joblib, `.task`, receipt ou `model_dir` enviado pelo cliente.
 
@@ -142,4 +162,9 @@ O mapeamento de erros HTTP e um eventual envelope de diagnóstico precisarão re
 
 O uso previsto é um vídeo curto de **uma pessoa executando um único exercício entre três conhecidos**. `num_poses=1` limita a saída do SDK, mas não certifica que há só uma pessoa na cena. Votos divergentes podem sinalizar ruído ou mistura de ações, sem localizar automaticamente suas fronteiras. Repouso, outros exercícios e técnica incorreta não são classes aprendidas; até votos unânimes podem ser inadequados fora desse domínio.
 
-Persistem limitações de poucos participantes, enquadramento, câmera, ausência de revisão individual de alguns overlays históricos, referência corporal por início de vídeo e falta de validação de reamostragem para outros FPS. Nenhuma contagem, interface, endpoint, download ou mudança do experimento congelado foi implementada aqui.
+Persistem limitações de poucos participantes, enquadramento, câmera, ausência
+de revisão individual de alguns overlays históricos e referência corporal por
+início de vídeo. A [validação RA-17](reports/ra17_fps_validation_v1.md) mede o
+efeito da grade em recortes MM-Fit regravados. Gravações nativas e pessoas
+externas ao dataset fazem parte do
+[protocolo externo](reports/external_eval_protocol_v1.md).

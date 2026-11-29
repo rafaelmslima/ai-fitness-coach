@@ -132,14 +132,13 @@ const ERROR_TEXT: Record<string, { title: string; hint: string }> = {
   INVALID_VIDEO: { title: "Não foi possível ler o vídeo", hint: "Grave de novo ou exporte o vídeo em MP4." },
   VIDEO_TOO_LONG: { title: "O vídeo é longo demais", hint: `Envie um trecho de até ${MAX_VIDEO_SECONDS} s.` },
   INSUFFICIENT_POSE: { title: "O corpo não apareceu o suficiente", hint: "Grave com o corpo inteiro no quadro e boa luz." },
-  // O modelo atual só aceita 30 FPS constantes; o vídeo não é convertido (ver EM-13/14).
   UNSUPPORTED_FPS: {
     title: "A taxa de quadros do vídeo não é suportada",
-    hint: "Por enquanto o app só analisa vídeos gravados a 30 FPS constantes. Grave de novo com a câmera em 30 FPS.",
+    hint: "Grave de novo com uma taxa de quadros mais alta. Se a câmera oferecer a opção, selecione 30 FPS.",
   },
   UNSUPPORTED_TIMING: {
     title: "O ritmo dos quadros do vídeo é irregular",
-    hint: "Grave de novo a 30 FPS constantes. Vídeos editados ou com taxa variável não são aceitos.",
+    hint: "O modo estrito requer 30 FPS constantes. Grave com essa opção ou use o modo de análise padrão.",
   },
   UNRELIABLE_TIMESTAMPS: {
     title: "Os tempos dos quadros do vídeo estão inconsistentes",

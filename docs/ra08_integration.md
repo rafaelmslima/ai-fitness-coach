@@ -22,8 +22,10 @@ cada vídeo. Uma falha posterior de disponibilidade também desabilita o motor.
 | Falha interna ou falha do SDK de pose | 500 com mensagem pública |
 | Demonstração selecionada explicitamente | `X-Analysis-Mode: demo` e resultado rotulado |
 
-O limite continua em 50 MiB, 30 s e MP4. O motor real exige 30 FPS constantes
-com timestamps regulares. O multipart e a cópia temporária são fechados em
+O limite continua em 50 MiB, 30 s e MP4. O motor real usa PTS verificáveis
+e uma grade de pose de 30 Hz. Aceita FPS constante ou variável a partir de
+15 FPS medidos. `TEMPORAL_MODE=strict` ativa a regra original de 30 FPS CFR.
+O multipart e a cópia temporária são fechados em
 sucesso ou erro. Se a tarefa HTTP for cancelada durante o trabalho, a vaga e
 os arquivos aguardam o worker terminar antes da limpeza. O timeout do cliente
 não interrompe a inferência nativa em andamento.
@@ -66,7 +68,7 @@ permitiu enviar e analisar o arquivo.
 | Mesmo clipe em cliente HTTP, após o navegador | 200 | 5,74 s | 5,61 s |
 | Vídeo preto de 2 s | 422 `INSUFFICIENT_POSE` | 2,37 s | 2,32 s |
 | MP4 inválido | 422 `INVALID_VIDEO` | 43 ms | — |
-| Arquivo de teste a 25 FPS | 422 `UNSUPPORTED_FPS` | 49 ms | 10 ms até rejeição |
+| Arquivo de teste a 25 FPS, no motor RA-08 original | 422 `UNSUPPORTED_FPS` | 49 ms | 10 ms até rejeição |
 | Primeiro upload, com segundo concorrente | 200 | 4,99 s | 4,84 s |
 | Segundo upload, com a vaga ocupada | 503 `SERVICE_BUSY` | 20 ms | — |
 | MP4 válido sem bundle na worktree | 503 `MODEL_UNAVAILABLE` | 324 ms | — |
@@ -96,10 +98,9 @@ ignorados no ambiente científico e executados no ambiente combinado.
 ## Primeiro upload pelo celular
 
 A integração está pronta para um primeiro teste controlado em rede local.
-Use um MP4 já verificado com **30 FPS constantes**, preferencialmente H.264
-para a prévia, com uma pessoa, um exercício, até 30 s e 50 MiB.
-Gravadores de celular podem usar FPS variável. A RA-08 informa a recusa
-desse arquivo. A normalização pertence a EM-13, EM-14 e RA-17.
+Use um MP4 de **15 FPS medidos ou mais**, constante ou variável, com uma
+pessoa, um exercício, até 30 s e 50 MiB. H.264 facilita a prévia no navegador.
+Registre o modelo do celular, a orientação e os avisos da análise.
 
 Para o teste, escolha o IP privado do computador na mesma rede Wi-Fi do
 celular. Em um terminal, configure a API para esse IP. Em outro, configure

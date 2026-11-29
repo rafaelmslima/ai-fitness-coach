@@ -8,7 +8,8 @@ O motor recebe um MP4 local e aplica o Random Forest da Etapa 5.1, sem CSV de r�
 classify_video(caminho.mp4)
   -> existência/extensão + OpenCV: FPS, resolução, decodificação e timestamps
   -> integridade do RF, esquema e bundle oficial Pose Landmarker
-  -> MediaPipe VIDEO/CPU, uma pose, BGR -> RGB
+  -> MediaPipe VIDEO/CPU nos quadros necessários à grade, BGR -> RGB
+  -> grade temporal de poses de 30 Hz
   -> analyze_arrays: política estática e temporal anterior
   -> compute_frame_features: nove atributos XY e referência corporal causal
   -> aggregate_windows: 30 frames, passo 30, cobertura mínima 80%
@@ -41,7 +42,9 @@ print(analysis.votes, analysis.agreement)
 
 Na representação JSON, valores ausentes das features aparecem como `null`, acompanhados da máscara. Isso é apenas serialização; o NPZ e os arrays mantêm NaN. Não existe preenchimento com zero.
 
-A fachada `src.pipeline.analyze_video` continua reservada à integração RA-05 e não foi alterada. O frontend continua dependente apenas do contrato/fachada, sem importar este módulo. A arquitetura v1 local descreve a integração Python/Streamlit histórica; o ticket remoto RA-03 e a solicitação atual preparam a evolução para FastAPI. Nenhum servidor ou frontend foi implementado nesta etapa.
+A fachada `src.pipeline.analyze_video` integra o motor e o contador v2. FastAPI
+e os clientes usam os mesmos oito campos de `AnalysisResult`. A RA-17 acrescenta
+o argumento `temporal_mode` à fachada e à classificação local.
 
 ## Compatibilidade com o treinamento
 
@@ -55,13 +58,27 @@ A resolução real é usada para converter XY normalizado em pixels antes dos â
 
 ## FPS, timestamps e duração das janelas
 
-Esta versão suporta **CFR de 30 FPS**, com tolerância técnica de 0,001 FPS na leitura do metadado. Entradas de 25, 29,97 ou 60 FPS são recusadas explicitamente com `UNSUPPORTED_FPS`. **Não há reamostragem, duplicação ou interpolação de frames.** Isso é uma limitação intencional da primeira versão, pois deslocamento por frame e a representação de 30 amostras não podem mudar silenciosamente.
+O padrão `grid30` aceita MP4 de **15 FPS medidos ou mais**, constante ou
+variável, com PTS finitos, não negativos e estritamente crescentes. O FPS
+medido vem da mediana dos intervalos entre quadros. O limite é de 30 s.
 
-Todos os frames são lidos sequencialmente. Os timestamps reportados pelo backend OpenCV precisam ser finitos, não negativos, crescentes e coerentes com CFR dentro de 0,5 ms de quantização. PTS repetido/regressivo/ausente ou variação temporal material produz resultado inconclusivo, sem substituir os tempos por valores inventados. São timestamps reportados pelo decodificador, não uma certificação independente do instante físico de captura.
+Cada posição da grade usa o quadro real a até 0,5 ms, quando disponível. Em
+fontes acima de 40 FPS, também pode usar o quadro mais próximo a até 8,33 ms.
+Nas demais posições, o motor interpola as coordenadas entre duas poses
+observadas com intervalo de até 70 ms e usa os menores escores de visibilidade
+e presença. A posição fica sem pose quando falta uma detecção ou o intervalo
+é maior que 70 ms. A cobertura mínima das janelas continua em 80%.
 
-O PTS original fica preservado. Para o relógio inteiro do MediaPipe, subtrai-se somente a origem do primeiro PTS e aplica-se o relógio existente; se ele necessitar fallback, o vídeo é recusado nesta versão. Remover uma origem constante não altera intervalos, velocidades ou duração. O cálculo das features continua usando os PTS originais confiáveis.
+O MediaPipe recebe só os quadros necessários e o tempo decorrido medido na
+fonte. O motor analisa o MP4 original e cria a grade no domínio da pose.
+`metadata["resampling"]` registra FPS, lacunas e quantidades por tipo de
+posição. `[FPS_RESAMPLED]` sinaliza posições ajustadas fora da tolerância de
+0,5 ms. A resolução usada é a dos quadros decodificados.
 
-Trinta frames a 30 FPS representam **um segundo nominal de conteúdo**. O intervalo entre o timestamp do primeiro e do último frame é **29/30 s**, porque existem 29 intervalos entre 30 amostras. Guardamos os dois conceitos. A duração do vídeo completo usa último PTS menos primeiro PTS mais um período. Os índices são absolutos dentro do MP4 recebido, baseados em zero; um recorte novo começa em zero, sem depender da numeração de um CSV MM-Fit.
+Trinta posições correspondem a um segundo nominal, com 29 intervalos entre
+as amostras. Em vídeos ajustados, `processed_frames` e `duration_seconds`
+descrevem a grade. `temporal_mode="strict"` mantém a leitura RA-03 de 30 FPS
+CFR com tolerâncias de 0,001 FPS e 0,5 ms e preserva os PTS do MP4.
 
 ## Elegibilidade, votação e inconclusivos
 

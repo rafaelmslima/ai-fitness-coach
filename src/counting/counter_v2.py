@@ -34,10 +34,11 @@ class AdaptiveConfig:
     # de abster. 1/3 = no máximo 1 solto para cada 3 pares. 0 restaura a abstenção
     # para qualquer mistura de pares e soltos.
     max_unpaired_per_pair: float = 1 / 3
+    max_invalid_run_frames: int = 2
 
     def __post_init__(self):
         for key, value in asdict(self).items():
-            if key in ("version", "curl_mode", "max_unpaired_per_pair"):
+            if key in ("version", "curl_mode", "max_unpaired_per_pair", "max_invalid_run_frames"):
                 continue
             if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
                 raise ValueError("Parâmetros numéricos devem ser positivos e finitos.")
@@ -52,6 +53,8 @@ class AdaptiveConfig:
         ratio = self.max_unpaired_per_pair
         if type(ratio) not in (int, float) or not math.isfinite(ratio) or not 0 <= ratio < 1:
             raise ValueError("max_unpaired_per_pair deve estar em [0, 1).")
+        if type(self.max_invalid_run_frames) is not int or self.max_invalid_run_frames < 0:
+            raise ValueError("max_invalid_run_frames deve ser um inteiro não negativo.")
 
 
 @dataclass
@@ -66,24 +69,36 @@ class RefinedCountResult(CountResult):
 
 
 def _channels(exercise, values, valid, times, frames, temporal, cols, ranges, config):
-    """Calibração sem rótulos por trecho contínuo; nunca atravessa lacunas."""
+    """Calibra com observações válidas e pausa a FSM durante falhas curtas."""
     n = len(values)
     usable = valid[:, cols].all(axis=1) & np.isfinite(values[:, cols]).all(axis=1)
     for j in cols:
         usable &= (values[:, j] >= 0) & ((values[:, j] <= 180) if j < 6 else True)
+    hard_breaks = np.zeros(n, bool)
     breaks = np.zeros(n, bool)
     if n > 1:
-        breaks[1:] = ((np.diff(frames) != 1) | (np.diff(times) > config.maximum_gap_seconds * 1000)
-                      | ~temporal[1:, cols].all(axis=1))
+        hard_breaks[1:] = (np.diff(frames) != 1) | (np.diff(times) > config.maximum_gap_seconds * 1000)
+        breaks[1:] = hard_breaks[1:] | ~temporal[1:, cols].all(axis=1)
+    held = np.zeros(n, bool)
+    if config.max_invalid_run_frames:
+        invalid_runs = np.flatnonzero(np.diff(np.r_[False, ~usable, False])).reshape(-1, 2)
+        for begin, end in invalid_runs:
+            if (begin > 0 and end < n and end - begin <= config.max_invalid_run_frames
+                    and not hard_breaks[begin:end + 1].any()
+                    and times[end] - times[begin - 1] <= config.maximum_gap_seconds * 1000):
+                held[begin:end] = True
+                # As ligações que tocam os quadros ausentes não têm observação dos dois lados.
+                breaks[begin:end + 1] = False
     smoothed = np.full((n, len(cols)), np.nan)
     activation = np.full(n, np.nan)
     states = np.full(n, "unarmed", dtype="U16")
     phases = np.full(n, "invalid", dtype="U16")
     trace_count = np.zeros(n, np.int64)
-    resets = breaks | ~usable
+    uninterrupted = usable | held
+    resets = breaks | ~uninterrupted
     chunks, start = [], None
     for i in range(n):
-        if start is not None and (not usable[i] or breaks[i]):
+        if start is not None and (not uninterrupted[i] or breaks[i]):
             chunks.append((start, i)); start = None
         if usable[i] and start is None:
             start = i
@@ -92,19 +107,20 @@ def _channels(exercise, values, valid, times, frames, temporal, cols, ranges, co
     events, extrema, calibrations, issues = [], [], [], []
     baseline_seen, longest = False, 0.
     for start, end in chunks:
+        observed = np.flatnonzero(usable[start:end]) + start
         duration = (times[end-1] - times[start]) / 1000
         longest = max(longest, duration)
         buffer = deque()
-        for i in range(start, end):
+        for i in observed:
             buffer.append(i)
             while buffer and times[i] - times[buffer[0]] > config.smoothing_seconds * 1000 + 1e-6:
                 buffer.popleft()
             smoothed[i] = np.median(values[np.array(buffer)[:, None], np.array(cols)], axis=0)
-        low = np.quantile(smoothed[start:end], config.lower_quantile, axis=0)
-        high = np.quantile(smoothed[start:end], config.upper_quantile, axis=0)
+        raw = smoothed[observed]
+        low = np.quantile(raw, config.lower_quantile, axis=0)
+        high = np.quantile(raw, config.upper_quantile, axis=0)
         span = high - low
         dynamic = bool(np.all(span >= np.array(ranges)))
-        raw = smoothed[start:end]
         if exercise == "squats":
             stationary_base = bool(np.all(raw >= 160))
         elif exercise == "bicep_curls":
@@ -125,10 +141,13 @@ def _channels(exercise, values, valid, times, frames, temporal, cols, ranges, co
             if exercise == "jumping_jacks":
                 signal = 1 - signal  # Base fechada sempre tem ativação alta.
         else:
-            signal = np.ones(end-start)
-        activation[start:end] = signal
+            signal = np.ones(len(observed))
+        activation[observed] = signal
         machine = CycleMachine(config)
-        for i in range(start, end):
+        previous = start - 1
+        for i in observed:
+            states[previous + 1:i] = machine.state
+            trace_count[previous + 1:i] = len(events) + len(machine.events)
             value = activation[i]
             phase = "baseline" if value >= config.baseline_fraction else ("target" if value <= config.target_fraction else "transition")
             if machine.step(phase, times[i]/1000, int(frames[i])):
@@ -136,14 +155,15 @@ def _channels(exercise, values, valid, times, frames, temporal, cols, ranges, co
             phases[i], states[i] = phase, machine.state
             baseline_seen |= machine.state == "baseline"
             trace_count[i] = len(events) + len(machine.events)
+            previous = i
         for event in machine.events:
             events.append({**event, "number": len(events)+1})
         # Picos/vales são evidência diagnóstica, não um contador que ignore a FSM.
         for k in range(1, len(signal)-1):
             if signal[k] > signal[k-1] and signal[k] >= signal[k+1] and signal[k] >= config.baseline_fraction:
-                extrema.append({"kind": "baseline_peak", "frame_index": int(frames[start+k]), "timestamp_msec": float(times[start+k])})
+                extrema.append({"kind": "baseline_peak", "frame_index": int(frames[observed[k]]), "timestamp_msec": float(times[observed[k]])})
             if signal[k] < signal[k-1] and signal[k] <= signal[k+1] and signal[k] <= config.target_fraction:
-                extrema.append({"kind": "target_valley", "frame_index": int(frames[start+k]), "timestamp_msec": float(times[start+k])})
+                extrema.append({"kind": "target_valley", "frame_index": int(frames[observed[k]]), "timestamp_msec": float(times[observed[k]])})
     if n == 0 or longest + 1e-9 < config.minimum_observation_seconds:
         issues.append("insufficient_continuous_observation")
     if not baseline_seen:
@@ -154,7 +174,7 @@ def _channels(exercise, values, valid, times, frames, temporal, cols, ranges, co
     return {"repetitions": None if issues else len(events), "observed_complete_cycles": len(events),
         "events": events, "issues": issues, "calibrations": calibrations, "extrema": extrema,
         "usable": usable, "smoothed": smoothed, "activation": activation, "states": states,
-        "phases": phases, "resets": resets, "trace": trace_count, "longest": longest,
+        "phases": phases, "resets": resets, "held": held, "trace": trace_count, "longest": longest,
         "baseline_seen": bool(baseline_seen)}
 
 
@@ -266,6 +286,7 @@ def count_repetitions_v2(exercise, values, timestamps_msec, valid, *, feature_na
                      (config.minimum_elbow_range_deg,),config) for side,j in (("left",2),("right",3))}
         for side, channel in channels.items():
             per_arm[side] = {k:channel[k] for k in ("repetitions","observed_complete_cycles","events","issues","calibrations","extrema")}
+            per_arm[side]["held_invalid_frames"] = frames[channel["held"]].tolist()
         if config.curl_mode in ("left","right"):
             chosen = channels[config.curl_mode]
             count,mode,events,issues = chosen["repetitions"],config.curl_mode,chosen["events"],chosen["issues"]
@@ -278,6 +299,7 @@ def count_repetitions_v2(exercise, values, timestamps_msec, valid, *, feature_na
         states = np.asarray([f"L:{a}|R:{b}" for a,b in zip(channels["left"]["states"],channels["right"]["states"])])
         usable = np.logical_and.reduce([channels[s]["usable"] for s in active])
         resets = np.logical_or.reduce([channels[s]["resets"] for s in active])
+        held = np.logical_or.reduce([channels[s]["held"] for s in active])
         cols = [2,3]; calibrations = per_arm; extrema = []
     else:
         cols = [0,1] if exercise == "squats" else [4,5,6]
@@ -285,6 +307,7 @@ def count_repetitions_v2(exercise, values, timestamps_msec, valid, *, feature_na
         base = _channels(exercise,values,valid,times,frames,temporal,tuple(cols),ranges,config)
         count, events, issues = base["repetitions"],base["events"],base["issues"]
         usable,resets,smoothed,activation,states = (base[k] for k in ("usable","resets","smoothed","activation","states"))
+        held = base["held"]
         calibrations,extrema = base["calibrations"],base["extrema"]
     trace = np.asarray([sum(e["completion_timestamp_msec"] <= t+1e-6 for e in events) for t in times],dtype=np.int64)
     warnings = ["[PRELIMINARY] Rodada adaptativa única; não é avaliação externa independente.",
@@ -299,11 +322,12 @@ def count_repetitions_v2(exercise, values, timestamps_msec, valid, *, feature_na
         "valid_fraction":float(usable.mean()) if n else 0.,"inconclusive_reasons":issues,
         "adaptive_ranges":calibrations,"extrema_candidates":extrema,
         "baseline_seen":base["baseline_seen"],"reset_frames":int(resets.sum()),
+        "held_invalid_frames":int(held.sum()),
         "rule":"normalized amplitude + hysteresis + independent FSMs; no interpolation across gaps"}
     diagnostics={"summary":summary,"frame_index":frames.copy(),"timestamp_msec":times.copy(),
         "raw_features":values.copy(),"feature_valid":valid.copy(),"required_valid":usable,
         "smoothed_signals":smoothed,"activation":activation,"state":states,
-        "observed_count":trace,"reset":resets}
+        "observed_count":trace,"reset":resets,"held_invalid":held}
     observed = len(events)
     return RefinedCountResult(exercise,"ok" if count is not None else "inconclusive",count,observed,
         events,warnings,asdict(config),diagnostics,per_arm,mode)

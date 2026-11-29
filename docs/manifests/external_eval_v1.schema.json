@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manifesto da avaliação externa v1",
+  "type": "object",
+  "required": ["manifest_version", "videos"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "manifest_version": {"const": 1},
+    "videos": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/video"}}
+  },
+  "$defs": {
+    "count": {"type": "integer", "minimum": 0},
+    "curl": {
+      "type": "object",
+      "required": ["mode", "left", "right"],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {"enum": ["bilateral", "alternating"]},
+        "left": {"$ref": "#/$defs/count"},
+        "right": {"$ref": "#/$defs/count"}
+      }
+    },
+    "video": {
+      "type": "object",
+      "required": [
+        "file", "participant_id", "consent", "outside_mmfit", "single_person_full_body",
+        "exercise", "human_repetitions", "phone_model", "capture_fps", "orientation", "duration_seconds"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "file": {"type": "string", "pattern": "^[^/\\\\:]+\\.[mM][pP]4$"},
+        "participant_id": {"type": "string", "minLength": 1},
+        "consent": {"const": true},
+        "outside_mmfit": {"const": true},
+        "single_person_full_body": {"const": true},
+        "exercise": {"enum": ["squats", "bicep_curls", "jumping_jacks"]},
+        "human_repetitions": {"$ref": "#/$defs/count"},
+        "phone_model": {"type": "string", "minLength": 1},
+        "capture_fps": {"type": "number", "exclusiveMinimum": 0},
+        "orientation": {"enum": ["portrait", "landscape"]},
+        "duration_seconds": {"type": "number", "minimum": 5, "maximum": 20},
+        "curl": {"type": ["object", "null"]}
+      },
+      "if": {"properties": {"exercise": {"const": "bicep_curls"}}},
+      "then": {"required": ["curl"], "properties": {"curl": {"$ref": "#/$defs/curl"}}},
+      "else": {"properties": {"curl": {"type": "null"}}}
+    }
+  }
+}

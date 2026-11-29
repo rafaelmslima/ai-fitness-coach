@@ -1,6 +1,6 @@
 # API FastAPI — RA-07 e RA-08
 
-Na raiz da worktree, use Python 3.14 e um ambiente separado:
+Clone o repositório. Na raiz do clone, use Python 3.14 e um ambiente separado:
 
 ```powershell
 py -3.14 -m venv .venv-api
@@ -8,8 +8,8 @@ py -3.14 -m venv .venv-api
 .\.venv-api\Scripts\python.exe -m src.api.main
 ```
 
-O servidor inicia em `127.0.0.1:8000`. Antes de iniciar, provisione o bundle
-RF congelado e o Pose Landmarker conforme [o relatório RA-08](../../docs/ra08_integration.md).
+O servidor inicia em `127.0.0.1:8000`. O clone inclui o bundle RF congelado e o Pose
+Landmarker nos caminhos usados pela API. Confira os recibos e hashes no [relatório RA-08](../../docs/ra08_integration.md#provisionamento).
 `GET /api/v1/health` deve informar `engine_available: true` em modo real.
 Se a inicialização ou o carregamento posterior detectar um artefato ausente ou
 incompatível, a API mantém o health acessível e responde `503 MODEL_UNAVAILABLE`

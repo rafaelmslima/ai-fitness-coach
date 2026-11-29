@@ -9,9 +9,9 @@ const exercises = [
 ] as const;
 
 const steps = [
-  { title: "Grave", text: "Um MP4 de 5 a 20 segundos, a partir de 15 FPS, com uma pessoa e o corpo inteiro no quadro." },
-  { title: "Envie", text: "O vídeo vai para a API do projeto, que localiza os pontos do corpo em cada quadro." },
-  { title: "Leia o resultado", text: "Exercício, repetições e avisos. O que não puder ser medido aparece como indisponível." },
+  { title: "Grave", text: "Faça um vídeo de 5 a 20 segundos, com o corpo inteiro no quadro e boa luz." },
+  { title: "Envie", text: "Escolha um vídeo da sua galeria e aguarde a análise." },
+  { title: "Veja o resultado", text: "Confira o exercício, as repetições e as dicas para a próxima gravação." },
 ];
 
 export function HomePage() {
@@ -21,8 +21,8 @@ export function HomePage() {
         <div className="home-hero__copy">
           <h1 id="home-title">Grave o treino. O app conta as repetições.</h1>
           <p className="home-lede">
-            Envie um vídeo curto de agachamento, rosca bíceps ou polichinelo. O modelo
-            identifica o exercício pela posição do corpo e conta cada repetição completa.
+            Envie um vídeo curto de agachamento, rosca bíceps ou polichinelo. Veja qual exercício
+            foi reconhecido e quantas repetições conseguimos contar.
           </p>
           <Button asChild size="lg" className="home-cta">
             <a href="#/analise">Analisar um vídeo <ArrowRight aria-hidden="true" /></a>
@@ -30,7 +30,7 @@ export function HomePage() {
         </div>
         <figure className="viewfinder">
           <SquatLoop />
-          <figcaption>Ilustração do rastreamento de pose durante um agachamento.</figcaption>
+          <figcaption>Agachamento ilustrado.</figcaption>
         </figure>
       </section>
 

@@ -25,8 +25,10 @@ inventar evolução temporal, score corporal, velocidade ou acurácia.
 
 Estados de análise: sem arquivo → arquivo válido/prévia → processando → resultado
 ou erro. Troca de arquivo limpa resultado anterior. Falha mantém opção clara de tentar
-novamente; bloquear múltiplos cliques. Spinner sem percentagem fictícia: API síncrona
-não envia progresso. Ausência de contagem/confiança é “Indisponível”, nunca zero/0%.
+novamente e bloquear múltiplos cliques. Durante a espera, exibir um indicador
+indeterminado e uma estimativa aproximada baseada na duração do vídeo.
+A falta de contagem aparece como “Não foi possível contar”. Os detalhes técnicos
+ficam nos registros da análise.
 
 **DEMONSTRAÇÃO** deve permanecer visível no cabeçalho e no resultado quando a origem
 for demo local ou servidor demo. O mock não lê vídeo e seus valores não são medidas.
@@ -38,8 +40,8 @@ resultado em `services/api.ts`; EM-10 deve usar esse campo, não deduzir pelo co
 | Tela | Conteúdo | Tickets |
 | --- | --- | --- |
 | Inicial | Marca, escopo acadêmico, três exercícios e CTA para análise. Sem estatísticas comerciais fictícias. | EM-08 |
-| Análise | Upload/drag and drop, seleção por teclado, MP4 100 MiB/30 s, prévia, validação superficial e processamento. | EM-09 |
-| Resultados | Classe, repetições/confiança se disponíveis, duração, frames, warnings, nova análise. Gráficos só quando API fornecer dados. | EM-10 |
+| Análise | Quatro dicas de gravação, seleção por teclado ou arraste, limite de 100 MiB e 30 s, prévia e análise. | EM-09 |
+| Resultados | Exercício, repetições, até três dicas para o próximo vídeo e ação de nova análise. Erros mostram um título e a próxima ação. | EM-10 |
 
 O backend valida duração/decodificação novamente; extensão/MIME não provam validade.
 Player usa URL de objeto e a libera ao trocar arquivo/desmontar a tela. Não salvar

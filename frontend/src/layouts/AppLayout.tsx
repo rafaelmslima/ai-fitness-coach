@@ -63,7 +63,7 @@ export function AppLayout({ links, contentRef, children }: AppLayoutProps) {
         {children}
       </main>
       <footer className="app-footer">
-        <p>Projeto acadêmico. Não avalia postura nem substitui orientação profissional.</p>
+        <p>Reconhece agachamento, rosca bíceps e polichinelo.</p>
       </footer>
     </div>
   );

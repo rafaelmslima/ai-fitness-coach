@@ -1,9 +1,5 @@
 import type { AnalysisOutcome, Exercise } from "../types/api.ts";
-import { describeApiError, formatSeconds } from "./analysisState.ts";
-
-/** Converte AnalysisOutcome no que a tela mostra. null vira "Indisponível", nunca zero. */
-
-export const UNAVAILABLE = "Indisponível";
+import { describeApiError } from "./analysisState.ts";
 
 export const EXERCISE_NAMES: Record<Exercise, string> = {
   squats: "Agachamento",
@@ -16,20 +12,21 @@ const RETRYABLE_CODES = new Set([
   "SERVICE_BUSY", "MODEL_UNAVAILABLE", "BACKEND_NOT_READY", "INTERNAL_ERROR", "POSE_FAILURE",
 ]);
 
-/** Avisos da API chegam como "[CODIGO] texto"; a tela mostra só o texto. */
-export function cleanWarning(warning: string): string {
-  return warning.replace(/^\[[A-Z][A-Z0-9_]*\]\s*/, "") || warning;
-}
+const COUNT_TIP_CODES = new Set(["TIP_COUNT_UNAVAILABLE", "TIP_CURL_SIDE_VIEW"]);
+const DEFAULT_COUNT_TIP =
+  "Comece e termine na posição inicial, com uma pausa. Mantenha o corpo inteiro no quadro.";
 
-export interface ResultMetric {
-  id: "confidence" | "duration" | "frames";
-  label: string;
-  /** Texto pronto para exibir; "Indisponível" quando o campo é null. */
-  value: string;
-  available: boolean;
-  note: string;
-  /** Fração 0–1 para o medidor; só existe para confiança disponível. */
-  fraction?: number;
+/** Só mensagens destinadas à pessoa entram na tela. */
+function visibleTips(warnings: string[], countMissing: boolean): string[] {
+  const tips = warnings.flatMap((warning) => {
+    const match = /^\[((?:TIP|INFO)_[A-Z0-9_]+)\]\s+(.+)$/.exec(warning.trim());
+    return match ? [{ code: match[1], text: match[2] }] : [];
+  });
+  const firstTips = tips.slice(0, 3);
+  if (countMissing && !firstTips.some(({ code }) => COUNT_TIP_CODES.has(code))) {
+    return [DEFAULT_COUNT_TIP, ...firstTips.slice(0, 2).map(({ text }) => text)];
+  }
+  return firstTips.map(({ text }) => text);
 }
 
 export type ResultView =
@@ -38,35 +35,27 @@ export type ResultView =
       demo: boolean;
       exercise: Exercise;
       exerciseName: string;
-      repetitions: { available: boolean; value: string; unit: string };
-      metrics: ResultMetric[];
-      warnings: string[];
-      message: string;
+      repetitions: { value: string; unit: string } | null;
+      tips: string[];
     }
   | {
       kind: "error";
       demo: boolean;
       title: string;
-      text: string;
       hint: string;
-      code: string | null;
-      httpStatus: number;
       retryable: boolean;
-      warnings: string[];
+      tips: string[];
     };
 
-export function formatConfidence(value: number): string {
-  return `${Math.round(value * 100)}%`;
-}
-
-export function buildResultView({ result, mode, httpStatus }: AnalysisOutcome): ResultView {
+export function buildResultView({ result, mode }: AnalysisOutcome): ResultView {
   const demo = mode === "demo";
 
   if (result.status === "error" || result.exercise === null) {
     const error = describeApiError(result.message);
     return {
-      kind: "error", demo, title: error.title, text: error.text, hint: error.hint, code: error.code,
-      httpStatus, retryable: error.code !== null && RETRYABLE_CODES.has(error.code), warnings: result.warnings.map(cleanWarning),
+      kind: "error", demo, title: error.title, hint: error.hint,
+      retryable: error.code !== null && RETRYABLE_CODES.has(error.code),
+      tips: visibleTips(result.warnings, false),
     };
   }
 
@@ -76,36 +65,10 @@ export function buildResultView({ result, mode, httpStatus }: AnalysisOutcome): 
     demo,
     exercise: result.exercise,
     exerciseName: EXERCISE_NAMES[result.exercise],
-    repetitions: {
-      available: reps !== null,
-      value: reps === null ? UNAVAILABLE : reps.toLocaleString("pt-BR"),
+    repetitions: reps === null ? null : {
+      value: reps.toLocaleString("pt-BR"),
       unit: reps === 1 ? "repetição" : "repetições",
     },
-    metrics: [
-      {
-        id: "confidence",
-        label: "Confiança da classificação",
-        available: result.confidence !== null,
-        value: result.confidence === null ? UNAVAILABLE : formatConfidence(result.confidence),
-        note: "Quanto o modelo confia em qual exercício é. Não avalia a execução.",
-        ...(result.confidence !== null && { fraction: result.confidence }),
-      },
-      {
-        id: "duration",
-        label: "Duração do vídeo",
-        available: result.duration_seconds !== null,
-        value: result.duration_seconds === null ? UNAVAILABLE : formatSeconds(result.duration_seconds),
-        note: "Tempo do vídeo enviado, não do processamento.",
-      },
-      {
-        id: "frames",
-        label: "Quadros processados",
-        available: result.processed_frames !== null,
-        value: result.processed_frames === null ? UNAVAILABLE : result.processed_frames.toLocaleString("pt-BR"),
-        note: "Quadros do vídeo que passaram pela análise.",
-      },
-    ],
-    warnings: result.warnings.map(cleanWarning),
-    message: result.message,
+    tips: visibleTips(result.warnings, reps === null),
   };
 }

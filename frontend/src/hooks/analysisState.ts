@@ -19,7 +19,7 @@ export function checkVideoFile(file: FileLike): string | null {
     return "Escolha um vídeo MP4 ou MOV.";
   }
   if (file.size <= 0) return "O arquivo está vazio. Escolha outro vídeo.";
-  if (file.size > MAX_VIDEO_BYTES) return `O vídeo passa de ${MAX_VIDEO_MIB} MiB. Escolha um arquivo menor.`;
+  if (file.size > MAX_VIDEO_BYTES) return `O vídeo passa de ${MAX_VIDEO_MIB} MB. Escolha um arquivo menor.`;
   return null;
 }
 
@@ -38,7 +38,7 @@ export function formatSeconds(seconds: number): string {
 
 export function formatBytes(bytes: number): string {
   if (bytes < 1024 ** 2) return `${Math.max(1, Math.round(bytes / 1024)).toLocaleString("pt-BR")} KB`;
-  return `${(bytes / 1024 ** 2).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} MiB`;
+  return `${(bytes / 1024 ** 2).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} MB`;
 }
 
 export type AnalysisState =
@@ -126,55 +126,71 @@ export function createPreviewUrls(
   };
 }
 
-const ERROR_TEXT: Record<string, { title: string; hint: string }> = {
-  EMPTY_UPLOAD: { title: "O arquivo chegou vazio", hint: "Escolha o vídeo de novo." },
-  FILE_TOO_LARGE: { title: "O vídeo é grande demais", hint: `Envie um MP4 de até ${MAX_VIDEO_MIB} MiB.` },
-  UNSUPPORTED_FORMAT: { title: "Formato não suportado", hint: "Envie um arquivo MP4." },
-  INVALID_REQUEST: { title: "O envio não foi aceito", hint: "Escolha o vídeo de novo." },
-  INVALID_VIDEO: { title: "Não foi possível ler o vídeo", hint: "Grave de novo ou exporte o vídeo em MP4." },
-  VIDEO_TOO_LONG: { title: "O vídeo é longo demais", hint: `Envie um trecho de até ${MAX_VIDEO_SECONDS} s.` },
-  INSUFFICIENT_POSE: { title: "O corpo não apareceu o suficiente", hint: "Grave com o corpo inteiro no quadro e boa luz." },
-  UNSUPPORTED_FPS: {
-    title: "A taxa de quadros do vídeo não é suportada",
-    hint: "Grave de novo com uma taxa de quadros mais alta. Se a câmera oferecer a opção, selecione 30 FPS.",
-  },
-  UNSUPPORTED_TIMING: {
-    title: "O ritmo dos quadros do vídeo é irregular",
-    hint: "O modo estrito requer 30 FPS constantes. Grave com essa opção ou use o modo de análise padrão.",
-  },
-  UNRELIABLE_TIMESTAMPS: {
-    title: "Os tempos dos quadros do vídeo estão inconsistentes",
-    hint: "Envie o arquivo original da câmera, sem editar nem converter.",
-  },
-  POSE_FAILURE: { title: "A detecção de pose falhou", hint: "Tente de novo. Se continuar, envie outro vídeo." },
-  NO_ELIGIBLE_WINDOWS: {
-    title: "Não houve trechos suficientes para classificar",
-    hint: "Grave pelo menos alguns segundos do exercício, com o corpo inteiro visível o tempo todo.",
-  },
-  NO_STRICT_MAJORITY: {
-    title: "O exercício não pôde ser identificado com segurança",
-    hint: "Grave um único exercício do início ao fim, sem trocar de movimento.",
-  },
-  TIED_VOTES: {
-    title: "O exercício não pôde ser identificado com segurança",
-    hint: "Grave um único exercício do início ao fim, sem trocar de movimento.",
-  },
-  BACKEND_NOT_READY: { title: "A análise ainda não está disponível", hint: "O modelo não está pronto no servidor." },
-  MODEL_UNAVAILABLE: { title: "O modelo não está disponível", hint: "Tente de novo mais tarde." },
-  SERVICE_BUSY: { title: "O servidor está ocupado", hint: "Aguarde um pouco e tente de novo." },
-  INTERNAL_ERROR: { title: "A análise falhou", hint: "Tente de novo. Se continuar, envie outro vídeo." },
+const unclearExercise = {
+  title: "Não reconhecemos o exercício",
+  hint: "Grave um exercício por vídeo, de frente ou de lado.",
 };
 
-/** Separa o prefixo [CODE] da mensagem da API e sugere o próximo passo. */
+const unavailable = {
+  title: "A análise está indisponível agora",
+  hint: "Aguarde um pouco e tente de novo.",
+};
+
+const unreadableVideo = {
+  title: "Não conseguimos abrir o vídeo",
+  hint: "Escolha outro vídeo ou grave de novo pela câmera do celular.",
+};
+
+const ERROR_TEXT: Record<string, { title: string; hint: string }> = {
+  EMPTY_UPLOAD: { title: "O arquivo está vazio", hint: "Escolha um vídeo da sua galeria e tente de novo." },
+  FILE_TOO_LARGE: { title: "O arquivo é grande demais", hint: "Escolha um trecho mais curto do exercício." },
+  UNSUPPORTED_FORMAT: { title: "Este formato de vídeo não abre aqui", hint: "Escolha um vídeo em MP4 ou MOV." },
+  INVALID_REQUEST: { title: "Não conseguimos receber o vídeo", hint: "Escolha um vídeo por vez e tente de novo." },
+  INVALID_PATH: unreadableVideo,
+  INVALID_VIDEO: unreadableVideo,
+  VIDEO_TOO_LONG: { title: "O vídeo é longo demais", hint: `Envie um trecho de até ${MAX_VIDEO_SECONDS} segundos.` },
+  INSUFFICIENT_POSE: {
+    title: "Não encontramos uma pessoa com clareza",
+    hint: "Afaste um pouco o celular e grave com o corpo inteiro no quadro e boa luz.",
+  },
+  UNSUPPORTED_FPS: {
+    title: "O registro do movimento está difícil de ler",
+    hint: "Grave de novo no modo normal de vídeo da câmera do celular.",
+  },
+  UNSUPPORTED_TIMING: {
+    title: "Não conseguimos acompanhar o ritmo do vídeo",
+    hint: "Grave de novo no modo normal de vídeo e envie o arquivo original da câmera.",
+  },
+  UNRELIABLE_TIMESTAMPS: {
+    title: "Não conseguimos acompanhar o movimento no vídeo",
+    hint: "Escolha a gravação original, direto da câmera do celular.",
+  },
+  POSE_FAILURE: { title: "Não conseguimos ler os movimentos", hint: "Tente de novo. Se precisar, escolha outro vídeo." },
+  NO_ELIGIBLE_WINDOWS: {
+    title: "O exercício ficou difícil de reconhecer",
+    hint: "Grave de 5 a 20 segundos com o corpo inteiro visível.",
+  },
+  NO_STRICT_MAJORITY: unclearExercise,
+  TIED_VOTES: unclearExercise,
+  BACKEND_NOT_READY: unavailable,
+  MODEL_UNAVAILABLE: unavailable,
+  SERVICE_BUSY: { title: "Estamos analisando outro vídeo", hint: "Aguarde um pouco e tente de novo." },
+  INTERNAL_ERROR: { title: "A análise foi interrompida", hint: "Tente de novo. Se precisar, escolha outro vídeo." },
+};
+
+/** Usa o código da API para escolher o texto e a próxima ação. */
 export function describeApiError(message: string) {
-  const match = /^\[([A-Z][A-Z0-9_]*)\]\s*/.exec(message);
-  const code = match?.[1] ?? null;
-  const text = match ? message.slice(match[0].length).trim() || message : message;
+  const code = /^\[([A-Z][A-Z0-9_]*)\]/.exec(message)?.[1] ?? null;
   const known = code ? ERROR_TEXT[code] : undefined;
   return {
     code,
-    text,
     title: known?.title ?? "A análise não foi concluída",
     hint: known?.hint ?? "Tente de novo ou escolha outro vídeo.",
   };
+}
+
+/** Aproxima dois segundos de análise por segundo de vídeo (10 a 60 s). */
+export function estimateAnalysisSeconds(duration: number | null): number | null {
+  if (duration === null || !Number.isFinite(duration) || duration <= 0) return null;
+  return Math.min(60, Math.max(10, Math.ceil(duration * 2 / 5) * 5));
 }

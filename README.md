@@ -25,29 +25,47 @@ modelos do produto 2.0. Esta tarefa não implementa nem treina esse segundo mode
 Evolução adotada: **React + TypeScript + Vite** em frontend/ e **FastAPI + Python 3.14**
 em src/api/, preservando o pipeline científico e o protótipo Streamlit em app/.
 O React tem upload, prévia e resultados. A FastAPI valida o upload e,
-com o bundle local disponível, chama o mesmo motor que o Streamlit usa
-pela fachada Python. Veja a [verificação da RA-08](docs/ra08_integration.md).
+pela fachada Python, chama o mesmo motor que o Streamlit usa. O modo real
+carrega o Random Forest congelado e o Pose Landmarker versionados no Git.
+
+O upload aceita MP4 de até **30 s** e **50 MiB**, com FPS constante ou
+variável a partir de **15 FPS medidos**. O motor usa os timestamps do vídeo para
+ajustar as poses à grade de 30 Hz. A validação interna preservou exatamente os
+57 resultados de referência em 30 FPS. A variante de 25 FPS ficou abaixo do
+limiar de concordância de classe do estudo. [Validação RA-17](docs/reports/ra17_fps_validation_v1.md)
+
+### Rodar em três passos
+
+1. Clone o repositório e entre em `ai-fitness-coach`. O clone inclui os modelos.
+2. Na raiz, instale e inicie a API com Python 3.14.
+
+   ```powershell
+   py -3.14 -m venv .venv-api
+   .\.venv-api\Scripts\python.exe -m pip install -r requirements.txt -r requirements-api.txt
+   .\.venv-api\Scripts\python.exe -m src.api.main
+   ```
+
+3. Em outro terminal, inicie o React com Node 24 e abra
+   [a tela local de análise](http://127.0.0.1:5173/#/analise).
+
+   ```powershell
+   cd frontend
+   npm.cmd ci
+   npm.cmd run dev
+   ```
+
+O health da API em `127.0.0.1:8000/api/v1/health` informa
+`engine_available: true` quando o motor real está pronto. O Streamlit usa
+a porta 8501. [Guia da API](src/api/README.md) · [Smoke final](docs/reports/mvp_1_0_smoke_2026_11_29.md)
 
 - [Arquitetura e diagramas](docs/architecture.md) e [decisão ADR](docs/adr/0002-react-fastapi.md).
 - [Contrato REST / OpenAPI](docs/api_contract.md), [guia web](frontend/README.md) e [UI/UX](docs/frontend_guidelines.md).
 - [Roadmap e milestones](docs/roadmap.md), [19 tickets](docs/tasks/README.md) e [fluxo do time](docs/team_workflow.md).
 - [Diagnóstico e verificações v2](docs/architecture_v2_audit.md), [compatibilidade](docs/compatibility.md).
 
-Veja os guias da [API](src/api/README.md), do [Streamlit](app/README.md) e da
-[inferência de vídeo](docs/video_inference.md). O modo DEMONSTRAÇÃO é explícito.
-Os dados e binários dos modelos ficam no ambiente científico local.
-
-```powershell
-cd frontend
-npm.cmd ci
-npm.cmd run typecheck
-npm.cmd test
-npm.cmd run build
-npm.cmd run dev
-```
-
-A porta 5173 serve o React, 8000 serve a API e 8501 serve o protótipo Streamlit.
-As seções seguintes preservam o registro histórico da preparação e ciência v1.
+O modo DEMONSTRAÇÃO é explícito. Dados científicos e vídeos permanecem
+no ambiente local. O teste em celular físico, a avaliação externa e o
+aceite conjunto estão no [checklist final](docs/mvp_final_validation_checklist.md).
 
 ## Histórico da preparação colaborativa — 16/11/2026
 

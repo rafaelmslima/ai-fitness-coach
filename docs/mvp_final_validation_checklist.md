@@ -4,14 +4,25 @@ Use este checklist depois da validação técnica da RA-06. Registre evidências
 com data, commit, ambiente e resultado esperado. A Issue RA-06 fica aberta
 até cumprir os critérios de avaliação externa.
 
+## Verificação técnica concluída em 29/11/2026
+
+- [x] Checkout limpo inicializou o modo real com os modelos versionados e
+  `engine_available: true`. [Smoke](reports/mvp_1_0_smoke_2026_11_29.md)
+- [x] A grade preservou 57/57 resultados a 30 FPS e o estudo confirmou
+  o mínimo operacional de 15 FPS. [Validação RA-17](reports/ra17_fps_validation_v1.md)
+- [x] Os quatro cenários HTTP e os uploads em viewport móvel de 390 × 844
+  foram verificados. [Resultados ponta a ponta](reports/mvp_1_0_smoke_2026_11_29.md)
+- [x] Regressões Python, React e estudo EM-13 registrados.
+  [Comandos e resultados](reports/mvp_1_0_smoke_2026_11_29.md)
+
 ## Upload manual pelo celular
 
 - [ ] Provisionar o bundle congelado e confirmar `engine_available: true`.
 - [ ] Usar a rede local e a configuração de API e React do
   [guia RA-08](ra08_integration.md#primeiro-upload-pelo-celular).
-- [ ] Registrar aparelho, navegador, codec, FPS, duração e tamanho. Começar
-  com MP4 de 30 FPS constantes, até 30 s e 50 MiB, com uma pessoa e um
-  exercício completo no quadro.
+- [ ] Registrar aparelho, navegador, codec, FPS, duração e tamanho. Testar
+  um MP4 de 30 FPS e uma gravação nativa com FPS variável, até 30 s e 50 MiB,
+  com uma pessoa e um exercício completo no quadro.
 - [ ] Conferir seleção, prévia, envio, espera e exibição do exercício,
   contagem, confiança indisponível e avisos. Confirmar o modo `real`.
 - [ ] Conferir a resposta para entrada incompatível ou inconclusiva e a
@@ -20,8 +31,8 @@ até cumprir os critérios de avaliação externa.
 
 ## Avaliação externa e aceite
 
-- [ ] Definir antes do teste os exercícios, os critérios de inclusão,
-  as tolerâncias e o tratamento de contagens indisponíveis.
+- [x] Pré-registrar exercícios, inclusão, métricas e tratamento de contagens
+  indisponíveis. [Protocolo](reports/external_eval_protocol_v1.md)
 - [ ] Usar vídeos autorizados de pessoas externas ao MM-Fit. Registrar
   exercício e ciclos completos por revisão humana. Para rosca alternada,
   anotar os braços e a modalidade antes de comparar.

@@ -19,7 +19,7 @@ export function checkVideoFile(file: FileLike): string | null {
     return "Escolha um vídeo MP4 ou MOV.";
   }
   if (file.size <= 0) return "O arquivo está vazio. Escolha outro vídeo.";
-  if (file.size > MAX_VIDEO_BYTES) return `O vídeo passa de ${MAX_VIDEO_MIB} MiB. Escolha um arquivo menor.`;
+  if (file.size > MAX_VIDEO_BYTES) return `O vídeo passa de ${MAX_VIDEO_MIB} MB. Escolha um arquivo menor.`;
   return null;
 }
 
@@ -38,7 +38,7 @@ export function formatSeconds(seconds: number): string {
 
 export function formatBytes(bytes: number): string {
   if (bytes < 1024 ** 2) return `${Math.max(1, Math.round(bytes / 1024)).toLocaleString("pt-BR")} KB`;
-  return `${(bytes / 1024 ** 2).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} MiB`;
+  return `${(bytes / 1024 ** 2).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} MB`;
 }
 
 export type AnalysisState =

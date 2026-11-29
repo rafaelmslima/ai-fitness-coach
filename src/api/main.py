@@ -5,6 +5,7 @@ from collections.abc import Callable
 from contextlib import asynccontextmanager
 from functools import partial
 import logging
+from pathlib import Path
 from threading import BoundedSemaphore
 from time import perf_counter
 
@@ -16,6 +17,7 @@ from starlette.datastructures import MutableHeaders, UploadFile
 from starlette.exceptions import HTTPException
 from starlette.middleware.cors import CORSMiddleware
 from starlette.responses import JSONResponse
+from starlette.staticfiles import StaticFiles
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from src.api.analysis_logging import record_analysis
@@ -217,6 +219,10 @@ def build_api(settings: Settings, *, ready_engine: Engine | None = None) -> Fast
             return error_response(500, "[INTERNAL_ERROR] Não foi possível concluir a análise.")
         finally:
             slot.release()
+
+    if settings.static_dir and (Path(settings.static_dir) / "index.html").is_file():
+        # Registrado por último: as rotas /api/v1 têm prioridade sobre os arquivos estáticos.
+        api.mount("/", StaticFiles(directory=settings.static_dir, html=True), name="frontend")
 
     return api
 

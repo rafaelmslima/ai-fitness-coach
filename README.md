@@ -131,6 +131,10 @@ As pastas vazias contêm `.gitkeep`, um arquivo marcador para permitir que o Git
 
 Execute os comandos na raiz do projeto, no PowerShell do Windows. Use Python 3.14.
 
+Para usar a análise real, clone o repositório e siga a instalação da [API](src/api/README.md)
+e do [frontend](frontend/README.md). O clone já inclui o bundle do Random Forest e o Pose
+Landmarker. Os hashes e os recibos estão no [guia de provisionamento](docs/ra08_integration.md#provisionamento).
+
 Em uma nova cópia, **somente se `.venv/` ainda não existir**, crie o ambiente virtual:
 
 ```powershell

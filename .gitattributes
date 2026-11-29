@@ -7,6 +7,10 @@ docs/reports/stage4_3_1_human_review_*.json -text whitespace=cr-at-eol
 docs/reports/stage4_3_2_*.json -text whitespace=cr-at-eol
 docs/reports/stage5_*.json -text whitespace=cr-at-eol
 
+# Conservar os bytes dos dois bundles nas cópias Windows e Unix.
+models/stage5_1/rf_v1/** -text whitespace=cr-at-eol
+models/pretrained/*.task -text
+
 # O manifesto congelado também registra o hash destes três arquivos-fonte em LF.
 scripts/train_first_classifier.py text eol=lf
 src/models/first_experiment.py text eol=lf

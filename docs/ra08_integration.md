@@ -37,11 +37,12 @@ Use um único ambiente Python para as dependências científicas e HTTP do
 Python 3.14.7, NumPy 2.5.4, MediaPipe 1.2.3, scikit-learn 1.9.0,
 Node 24.19.0 e Chromium 145.0.7632.6.
 
-Obtenha o bundle previamente congelado com a equipe, de fonte confiável,
-incluindo `artifact_receipt.json`. Mantenha os artefatos nas pastas locais
-ignoradas pelo Git. O hash do modelo de pose identifica os bytes do recibo
-[oficial](models/pose_landmarker_full_official.json), mesmo se o alias upstream
-mudar. Confira a proveniência antes de carregar um Joblib.
+Clone o repositório, instale os requisitos do guia da API e inicie o servidor.
+O clone inclui o bundle congelado com `artifact_receipt.json` e o Pose
+Landmarker. Confira a proveniência antes de carregar um Joblib. O hash do
+modelo de pose identifica os bytes do [recibo oficial](models/pose_landmarker_full_official.json),
+mesmo se o alias upstream mudar. O modelo é distribuído sem modificações sob a
+[licença Apache 2.0](../models/pretrained/LICENSE-APACHE-2.0.txt).
 
 | Arquivo | SHA-256 |
 | --- | --- |

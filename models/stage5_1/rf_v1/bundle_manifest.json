@@ -1,0 +1,22 @@
+{
+  "artifact_receipt.json": {
+    "sha256": "e0e5c124cb449ad0ff37f500c941ed2a5fb4c601b661f53e55f71ff12a9bac44",
+    "size_bytes": 1405
+  },
+  "dummy.joblib": {
+    "sha256": "556742571f575d629c83a2dd8935500877df29b8f3c7cff3ff0d462cf380a084",
+    "size_bytes": 491
+  },
+  "environment.json": {
+    "sha256": "540f3db676334bc88317eabedf497f36d14f951094b17593f03bd37d17e34b1b",
+    "size_bytes": 236
+  },
+  "feature_schema.json": {
+    "sha256": "c36e522bd39c5e83683c20e8e7fe7f23e4e9696389731ba187cd414b231be321",
+    "size_bytes": 7936
+  },
+  "random_forest.joblib": {
+    "sha256": "fe74bece36c79d29e397fe7344f0977b40aa88d27f283a41c6991fabfc35e359",
+    "size_bytes": 29206
+  }
+}

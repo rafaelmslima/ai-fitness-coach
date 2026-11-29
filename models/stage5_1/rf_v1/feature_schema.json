@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "columns": [
+    {
+      "name": "left_knee_angle_deg__mean",
+      "base_feature": "left_knee_angle_deg",
+      "aggregation": "mean",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_knee_angle_deg__std",
+      "base_feature": "left_knee_angle_deg",
+      "aggregation": "std",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_knee_angle_deg__min",
+      "base_feature": "left_knee_angle_deg",
+      "aggregation": "min",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_knee_angle_deg__max",
+      "base_feature": "left_knee_angle_deg",
+      "aggregation": "max",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_knee_angle_deg__mean",
+      "base_feature": "right_knee_angle_deg",
+      "aggregation": "mean",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_knee_angle_deg__std",
+      "base_feature": "right_knee_angle_deg",
+      "aggregation": "std",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_knee_angle_deg__min",
+      "base_feature": "right_knee_angle_deg",
+      "aggregation": "min",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_knee_angle_deg__max",
+      "base_feature": "right_knee_angle_deg",
+      "aggregation": "max",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_elbow_angle_deg__mean",
+      "base_feature": "left_elbow_angle_deg",
+      "aggregation": "mean",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_elbow_angle_deg__std",
+      "base_feature": "left_elbow_angle_deg",
+      "aggregation": "std",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_elbow_angle_deg__min",
+      "base_feature": "left_elbow_angle_deg",
+      "aggregation": "min",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_elbow_angle_deg__max",
+      "base_feature": "left_elbow_angle_deg",
+      "aggregation": "max",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_elbow_angle_deg__mean",
+      "base_feature": "right_elbow_angle_deg",
+      "aggregation": "mean",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_elbow_angle_deg__std",
+      "base_feature": "right_elbow_angle_deg",
+      "aggregation": "std",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_elbow_angle_deg__min",
+      "base_feature": "right_elbow_angle_deg",
+      "aggregation": "min",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_elbow_angle_deg__max",
+      "base_feature": "right_elbow_angle_deg",
+      "aggregation": "max",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_shoulder_angle_deg__mean",
+      "base_feature": "left_shoulder_angle_deg",
+      "aggregation": "mean",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_shoulder_angle_deg__std",
+      "base_feature": "left_shoulder_angle_deg",
+      "aggregation": "std",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_shoulder_angle_deg__min",
+      "base_feature": "left_shoulder_angle_deg",
+      "aggregation": "min",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "left_shoulder_angle_deg__max",
+      "base_feature": "left_shoulder_angle_deg",
+      "aggregation": "max",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_shoulder_angle_deg__mean",
+      "base_feature": "right_shoulder_angle_deg",
+      "aggregation": "mean",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_shoulder_angle_deg__std",
+      "base_feature": "right_shoulder_angle_deg",
+      "aggregation": "std",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_shoulder_angle_deg__min",
+      "base_feature": "right_shoulder_angle_deg",
+      "aggregation": "min",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "right_shoulder_angle_deg__max",
+      "base_feature": "right_shoulder_angle_deg",
+      "aggregation": "max",
+      "unit": "degrees",
+      "dtype": "float64"
+    },
+    {
+      "name": "ankle_distance_body__mean",
+      "base_feature": "ankle_distance_body",
+      "aggregation": "mean",
+      "unit": "reference_torso_lengths",
+      "dtype": "float64"
+    },
+    {
+      "name": "ankle_distance_body__std",
+      "base_feature": "ankle_distance_body",
+      "aggregation": "std",
+      "unit": "reference_torso_lengths",
+      "dtype": "float64"
+    },
+    {
+      "name": "ankle_distance_body__min",
+      "base_feature": "ankle_distance_body",
+      "aggregation": "min",
+      "unit": "reference_torso_lengths",
+      "dtype": "float64"
+    },
+    {
+      "name": "ankle_distance_body__max",
+      "base_feature": "ankle_distance_body",
+      "aggregation": "max",
+      "unit": "reference_torso_lengths",
+      "dtype": "float64"
+    },
+    {
+      "name": "hip_vertical_displacement_body__mean",
+      "base_feature": "hip_vertical_displacement_body",
+      "aggregation": "mean",
+      "unit": "reference_torso_lengths_per_frame_step",
+      "dtype": "float64"
+    },
+    {
+      "name": "hip_vertical_displacement_body__std",
+      "base_feature": "hip_vertical_displacement_body",
+      "aggregation": "std",
+      "unit": "reference_torso_lengths_per_frame_step",
+      "dtype": "float64"
+    },
+    {
+      "name": "hip_vertical_displacement_body__min",
+      "base_feature": "hip_vertical_displacement_body",
+      "aggregation": "min",
+      "unit": "reference_torso_lengths_per_frame_step",
+      "dtype": "float64"
+    },
+    {
+      "name": "hip_vertical_displacement_body__max",
+      "base_feature": "hip_vertical_displacement_body",
+      "aggregation": "max",
+      "unit": "reference_torso_lengths_per_frame_step",
+      "dtype": "float64"
+    },
+    {
+      "name": "hip_vertical_velocity_body_per_s__mean",
+      "base_feature": "hip_vertical_velocity_body_per_s",
+      "aggregation": "mean",
+      "unit": "reference_torso_lengths_per_second",
+      "dtype": "float64"
+    },
+    {
+      "name": "hip_vertical_velocity_body_per_s__std",
+      "base_feature": "hip_vertical_velocity_body_per_s",
+      "aggregation": "std",
+      "unit": "reference_torso_lengths_per_second",
+      "dtype": "float64"
+    },
+    {
+      "name": "hip_vertical_velocity_body_per_s__min",
+      "base_feature": "hip_vertical_velocity_body_per_s",
+      "aggregation": "min",
+      "unit": "reference_torso_lengths_per_second",
+      "dtype": "float64"
+    },
+    {
+      "name": "hip_vertical_velocity_body_per_s__max",
+      "base_feature": "hip_vertical_velocity_body_per_s",
+      "aggregation": "max",
+      "unit": "reference_torso_lengths_per_second",
+      "dtype": "float64"
+    }
+  ],
+  "n_features": 36,
+  "storage_dtype": "float64",
+  "input": "finite floating numpy matrix (N,36), N>0; explicit ordered names required",
+  "window_policy": {
+    "frames": 30,
+    "stride": 30,
+    "minimum_valid_fraction": 0.8,
+    "std_ddof": 0
+  },
+  "geometry": "XY in pixels using video resolution; fixed first-valid causal torso reference per segment",
+  "metadata_excluded": [
+    "exercise",
+    "participant_id",
+    "session",
+    "segment_id",
+    "split",
+    "frames",
+    "timestamps",
+    "coverage"
+  ],
+  "missing_policy": "reject; no imputation or scaling",
+  "uses_z": false
+}

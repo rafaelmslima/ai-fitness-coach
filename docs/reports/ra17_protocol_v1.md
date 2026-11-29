@@ -27,6 +27,8 @@ derivadas usando o Random Forest, o esquema, as máscaras e o contador v2 congel
 Usar todos os segmentos disponíveis em
 `data/processed/supervised_preparation/stage4_3*/v1/segments/` com participante
 registrado, vídeo-fonte local e intervalo inclusivo em `pose/metadata.json`.
+Quando a preparação reutiliza uma pose anterior, seguir o `pose_path` de
+`segment_result.json` e conferir se o intervalo coincide nos dois recibos.
 Excluir os participantes 4, 7 e 9 antes de abrir as fontes. O estudo é interno
 ao MM-Fit, com recortes de treino e validação já conhecidos.
 

@@ -37,13 +37,21 @@ class Clip:
 
 def list_clips(data: Path):
     clips = {}
-    candidates = data.glob("processed/supervised_preparation/stage4_3*/v1/segments/*/pose/metadata.json")
-    for path in sorted(candidates):
-        receipt = json.loads(path.read_text(encoding="utf-8"))
-        participant = receipt["participant_id"]
+    candidates = data.glob("processed/supervised_preparation/stage4_3*/v1/segments/*/segment_result.json")
+    for manifest in sorted(candidates):
+        prepared = json.loads(manifest.read_text(encoding="utf-8"))
+        participant = prepared["participant_id"]
         if participant in EXCLUDED:
             continue
+        path = manifest.parent / "pose/metadata.json"
+        if not path.is_file() and prepared.get("reused_original_pose_and_features"):
+            path = (data.parent / prepared["pose_path"] / "metadata.json").resolve()
+            if not path.is_relative_to(data / "processed/poses"):
+                raise ValueError(f"Origem da pose fora da preparação em {manifest}.")
+        receipt = json.loads(path.read_text(encoding="utf-8"))
         segment = receipt["segment"]
+        if segment != prepared["segment"] or receipt.get("participant_id", participant) != participant:
+            raise ValueError(f"Proveniência de pose divergente em {manifest}.")
         if not re.fullmatch(r"w\d{2}", segment["session"]) or not re.fullmatch(r"w\d{2}-row\d+", segment["id"]):
             raise ValueError(f"Sessão ou segmento inválido em {path}.")
         session = segment["session"]

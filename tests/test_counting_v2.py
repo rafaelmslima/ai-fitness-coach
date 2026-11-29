@@ -116,12 +116,45 @@ def test_single_spikes_do_not_confirm_a_cycle():
     assert run('squats',data).repetitions is None  # Range robusto insuficiente; não inventar ciclos.
 
 
-def test_missing_required_point_resets_and_preserves_raw_nan():
+def test_zero_tolerance_restores_reset_and_preserves_raw_nan():
     data=series('squats',[('base',15),('target',15),('base',15)])
     data[0][20,0]=np.nan;data[2][20,0]=False
-    r=run('squats',data)
+    r=run('squats',data,config=AdaptiveConfig(max_invalid_run_frames=0))
     assert r.repetitions is None and not r.events
     assert np.isnan(r.diagnostics['raw_features'][20,0])
+
+
+@pytest.mark.parametrize("exercise,target,feature", [
+    ("squats", "target", 0), ("bicep_curls", "both", 2), ("jumping_jacks", "target", 4),
+])
+@pytest.mark.parametrize("missing", [1, 2, 3])
+def test_short_invalid_run_at_peak_preserves_observed_cycle(exercise, target, feature, missing):
+    data = series(exercise, [("base", 15), (target, 15), ("base", 15)])
+    assert run(exercise, data).repetitions == 1
+    data[0][22:22 + missing, feature] = np.nan
+    data[2][22:22 + missing, feature] = False
+    temporal = np.ones_like(data[2])
+    temporal[22:23 + missing, feature] = False
+    out = run(exercise, data, temporal_valid=temporal)
+    assert not out.diagnostics["required_valid"][22:22 + missing].any()
+    if missing <= 2:
+        assert out.repetitions == 1
+        assert not out.diagnostics["reset"].any()
+        assert out.diagnostics["summary"]["held_invalid_frames"] == missing
+        activation = out.diagnostics["activation"]
+        assert np.isnan(activation[22:22 + missing, 0] if exercise == "bicep_curls" else activation[22:22 + missing]).all()
+    else:
+        assert out.repetitions is None and out.diagnostics["reset"][22]
+
+
+def test_short_invalid_run_requires_two_observed_endpoints_and_continuous_clock():
+    data = series("squats", [("base", 15), ("target", 15), ("base", 15)])
+    data[2][[0, 22, 44], 0] = False
+    data[1][23:] += 250
+    out = run("squats", data)
+    assert out.repetitions is None
+    assert out.diagnostics["reset"][[0, 22, 44]].all()
+    assert out.diagnostics["summary"]["held_invalid_frames"] == 0
 
 
 @pytest.mark.parametrize('kind',['frame','time','mask'])

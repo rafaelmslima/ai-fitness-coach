@@ -16,10 +16,14 @@ function idOf(state: AnalysisState) {
   return state.id;
 }
 
-test("superficial check accepts MP4 up to the byte limit and rejects the rest", () => {
+test("superficial check accepts MP4 and MOV up to the byte limit", () => {
   assert.equal(checkVideoFile({ name: "a.MP4", type: "video/mp4", size: MAX_VIDEO_BYTES }), null);
   assert.equal(checkVideoFile({ name: "a.mp4", type: "", size: 10 }), null);
-  assert.match(checkVideoFile({ name: "a.mov", type: "video/quicktime", size: 10 })!, /MP4/);
+  assert.equal(checkVideoFile({ name: "a.MOV", type: "video/quicktime", size: MAX_VIDEO_BYTES }), null);
+  assert.equal(checkVideoFile({ name: "a.mov", type: "video/mp4", size: 10 }), null);
+  assert.equal(checkVideoFile({ name: "a.mov", type: "", size: 10 }), null);
+  assert.equal(checkVideoFile({ name: "a.mov", type: "application/octet-stream", size: 10 }), null);
+  assert.match(checkVideoFile({ name: "a.mov", type: "text/plain", size: 10 })!, /MP4 ou MOV/);
   assert.match(checkVideoFile({ name: "a.mp4.txt", type: "text/plain", size: 10 })!, /MP4/);
   assert.match(checkVideoFile({ name: "a.mp4", type: "video/mp4", size: 0 })!, /vazio/);
   assert.equal(MAX_VIDEO_BYTES, 104_857_600);

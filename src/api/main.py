@@ -18,6 +18,7 @@ from starlette.middleware.cors import CORSMiddleware
 from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+from src.api.analysis_logging import record_analysis
 from src.api.contracts import (
     SUPPORTED_EXERCISES,
     AnalysisMode,
@@ -27,9 +28,10 @@ from src.api.contracts import (
 )
 from src.api.settings import Settings
 from src.api.real_engine import check_real_engine
-from src.api.uploads import UploadError, check_video, temporary_mp4, uploaded_file
+from src.api.uploads import UploadError, check_video, temporary_video, uploaded_file
 from src.pipeline import analyze_video
-from src.pipeline.contract import AnalysisResult
+from src.pipeline.contract import AnalysisResult, VIDEO_MIME_TYPES
+from src.pipeline.user_messages import friendly_error
 
 Engine = Callable[[str], AnalysisResult]
 logger = logging.getLogger(__name__)
@@ -59,7 +61,7 @@ UPLOAD_BODY = {
                     "additionalProperties": False,
                     "properties": {"file": {"type": "string", "format": "binary"}},
                 },
-                "encoding": {"file": {"contentType": "video/mp4"}},
+                "encoding": {"file": {"contentType": ", ".join((*VIDEO_MIME_TYPES.values(), "application/octet-stream"))}},
             }
         },
     }
@@ -81,7 +83,7 @@ class AnalysisModeHeader:
 
 
 def error_response(status: int, message: str, *, headers: dict[str, str] | None = None) -> JSONResponse:
-    result = AnalysisResult(status="error", message=message)
+    result = AnalysisResult(status="error", message=friendly_error(message))
     body = AnalysisResponse.from_result(result).model_dump(mode="json")
     return JSONResponse(body, status_code=status, headers=headers)
 
@@ -134,7 +136,10 @@ def build_api(settings: Settings, *, ready_engine: Engine | None = None) -> Fast
     # Um slot cobre upload e processamento para limitar uso simultâneo de disco e CPU.
     slot = BoundedSemaphore()
     api.state.engine_available = settings.mode == "real" and ready_engine is not None
-    engine = partial(analyze_video, temporal_mode=settings.temporal_mode) if ready_engine is None else ready_engine
+    engine = partial(
+        analyze_video, temporal_mode=settings.temporal_mode,
+        on_diagnostics=partial(record_analysis, logger=logger),
+    ) if ready_engine is None else ready_engine
     if settings.mode == "demo":
         from src.pipeline.demo import analyze_video_demo
 
@@ -174,7 +179,7 @@ def build_api(settings: Settings, *, ready_engine: Engine | None = None) -> Fast
         return SUPPORTED_EXERCISES
 
     def process(upload: UploadFile) -> AnalysisResponse:
-        with temporary_mp4(upload, settings.max_upload_bytes) as path:
+        with temporary_video(upload, settings.max_upload_bytes) as path:
             check_video(path, settings.max_video_seconds, measured=settings.mode == "real" and settings.temporal_mode == "grid30")
             if settings.mode == "real" and not api.state.engine_available:
                 raise UploadError(503, "MODEL_UNAVAILABLE", "O motor científico local está indisponível.")
@@ -198,7 +203,7 @@ def build_api(settings: Settings, *, ready_engine: Engine | None = None) -> Fast
         openapi_extra=UPLOAD_BODY,
     )
     async def analyze(request: Request) -> JSONResponse:
-        """Valida um MP4 de até 100 MiB e 30 s em uma solicitação síncrona para o cliente."""
+        """Valida um vídeo MP4 ou MOV de até 100 MiB e 30 s em uma solicitação síncrona."""
         if not slot.acquire(blocking=False):
             raise UploadError(503, "SERVICE_BUSY", "Já existe uma análise em andamento. Tente novamente.")
         try:

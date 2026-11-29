@@ -6,6 +6,7 @@ from typing import Literal
 
 Status = Literal["success", "error"]
 Exercise = Literal["squats", "bicep_curls", "jumping_jacks"]
+VIDEO_MIME_TYPES = {".mp4": "video/mp4", ".mov": "video/quicktime"}
 
 
 @dataclass(slots=True, kw_only=True)

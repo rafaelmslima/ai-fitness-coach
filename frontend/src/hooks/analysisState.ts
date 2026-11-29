@@ -13,9 +13,11 @@ export interface FileLike {
 
 /** Checagem superficial: extensão, MIME declarado e tamanho. Não prova que o vídeo é válido. */
 export function checkVideoFile(file: FileLike): string | null {
-  const isMp4Name = /\.mp4$/i.test(file.name);
-  const isMp4Type = file.type === "" || file.type === "video/mp4";
-  if (!isMp4Name || !isMp4Type) return "Escolha um arquivo MP4.";
+  const supportedName = /\.(mp4|mov)$/i.test(file.name);
+  const supportedType = ["", "video/mp4", "video/quicktime", "application/octet-stream"].includes(file.type.toLowerCase());
+  if (!supportedName || !supportedType) {
+    return "Escolha um vídeo MP4 ou MOV.";
+  }
   if (file.size <= 0) return "O arquivo está vazio. Escolha outro vídeo.";
   if (file.size > MAX_VIDEO_BYTES) return `O vídeo passa de ${MAX_VIDEO_MIB} MiB. Escolha um arquivo menor.`;
   return null;

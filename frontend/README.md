@@ -30,8 +30,8 @@ a escolha fica salva neste navegador (`localStorage`, chave `ai-fitness-coach:th
 
 ## Análise (EM-09)
 
-A tela aceita arrastar ou escolher um MP4 (campo de arquivo comum, acessível por
-teclado). A checagem local é superficial: extensão/MIME `.mp4`, arquivo não vazio,
+A tela aceita arrastar ou escolher um MP4 ou MOV em um campo acessível por
+teclado. A checagem local confere extensão, tipo, arquivo não vazio,
 até 100 MiB e, quando o navegador lê os metadados, até 30 s. A API valida de novo.
 A prévia usa uma URL de objeto, revogada ao trocar, remover ou sair da tela.
 O botão fica desabilitado sem arquivo válido e durante a chamada, sem percentual

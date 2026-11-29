@@ -42,23 +42,34 @@ Todos os retornos de análise têm **os mesmos oito campos**, inclusive quando n
 | confidence | number ou null | Finito entre 0 e 1; manter null até existir medida definida/validada. |
 | duration_seconds | number ou null | Duração do vídeo, não tempo de processamento. |
 | processed_frames | integer / number ou null | Frames realmente processados, não total presumido. |
-| warnings | string[] | Avisos legíveis; lista vazia é válida. |
-| message | string | Mensagem não vazia; erro com prefixo `[CODE]`. |
+| warnings | string[] | No modo real, até três dicas em português, com prefixo `[TIP_...]` ou `[INFO_...]`. Lista vazia é válida. |
+| message | string | Mensagem em português. Erros preservam o prefixo `[CODE]`. |
 
 Não enviar NaN/infinito ou omitir campos. Erro não traz classe, contagem ou confiança.
 Sucesso com contagem indisponível tem `repetitions=null` e aviso. Confiança não é nota
 biomecânica nem probabilidade calibrada sem evidência. Nenhum gráfico temporal integra
 este contrato; uma extensão futura precisa de acordo/versionamento, sem inventar séries.
 
+As dicas descrevem apenas o que o pipeline observou no vídeo. A aplicação
+usa os códigos para escolher como exibi-las. Os votos, a concordância, os
+avisos técnicos e os tempos de processamento ficam no diagnóstico local.
+A API registra uma linha JSON por execução do motor no logger e em
+`.local/logs/analyses.jsonl`. Ao atingir 5 MiB, o arquivo gira para
+`analyses.jsonl.1`. O log registra duração, resoluções, reamostragem, janelas
+e diagnósticos da contagem, sem vídeo, nome do arquivo ou landmarks.
+
 ## Upload, validação e temporários — decisão para RA-07/08
 
-MP4 curto de **até 100 MiB de arquivo (104.857.600 bytes) e 30 segundos**,
+Vídeo MP4 ou MOV de **até 100 MiB de arquivo (104.857.600 bytes) e 30 segundos**,
 com uma pessoa e um exercício. O limite do multipart inclui uma margem para
 o envelope, além do tamanho do arquivo.
 O corpo recebido em blocos tem teto de 100 MiB + 64 KiB para o envelope multipart.
 O campo `file` tem teto próprio de 100 MiB, verificado também durante a cópia em
-blocos. O parser aceita um arquivo. Nome e MIME são verificações iniciais.
-A API verifica o cabeçalho MP4 e a decodificação da trilha de vídeo em OpenCV/FFmpeg.
+blocos. O parser aceita um arquivo com extensão `.mp4` ou `.mov`. Os tipos
+de arquivo aceitos são `video/mp4`, `video/quicktime`, `application/octet-stream`
+ou sem tipo declarado. A API valida o cabeçalho ISO-BMFF ou QuickTime e a
+decodificação da trilha de vídeo em OpenCV. O MOV pode conter HEVC de
+8 ou 10 bits.
 Em `grid30`, a contagem decodificada e os PTS verificáveis determinam a
 duração da trilha de vídeo. A API aceita cadência constante ou variável
 a partir de 15 FPS medidos. Se a contagem declarada for diferente, o
@@ -66,7 +77,8 @@ diagnóstico fica no log do motor. O modo `strict` exige 30 FPS constantes,
 PTS regulares e concordância com a contagem declarada. A resposta informa
 incompatibilidade de FPS ou tempo como erro 422.
 
-A API cria `video.mp4` em um diretório temporário aleatório, fecha a escrita
+A API cria `video.mp4` ou `video.mov` em um diretório temporário aleatório,
+conforme a extensão enviada, fecha a escrita
 antes de abrir o decodificador e libera o VideoCapture antes da limpeza.
 O nome enviado só é usado para validar formato. O multipart e a cópia
 temporária são fechados após sucesso ou falha. Se a espera do worker for
@@ -127,7 +139,7 @@ sequenceDiagram
     participant F as React
     participant A as FastAPI
     participant P as Pipeline Python
-    U->>F: Seleciona MP4
+    U->>F: Seleciona MP4 ou MOV
     opt Checagem de prontidão
         F->>A: GET /api/v1/health
         A-->>F: mode e engine_available
@@ -167,6 +179,7 @@ Em outro terminal:
 curl.exe -i http://127.0.0.1:8000/api/v1/health
 curl.exe -i http://127.0.0.1:8000/api/v1/exercises
 curl.exe -i -F "file=@exercicio.mp4;type=video/mp4" http://127.0.0.1:8000/api/v1/analyze
+curl.exe -i -F "file=@exercicio.mov;type=video/quicktime" http://127.0.0.1:8000/api/v1/analyze
 ```
 
 Exemplo para um MP4 válido com o motor indisponível, HTTP 503 e

@@ -1,0 +1,423 @@
+{
+  "schema_version": 1,
+  "source_sha256": "ee8534aa65c75914c845d2bb8db7a2b6ba0768d5c40137d6bf42f4403bc23dd3",
+  "source_code_commit": "33a355a49955bbb13959ebcb76dd10f12ea179ca",
+  "total_clips": 57,
+  "variants": {
+    "identity30": {
+      "clips_with_final_window_lost": 0,
+      "aligned_windows": 226,
+      "comparable_predictions": 204,
+      "changed_predictions": 0,
+      "lost_eligibility": 0,
+      "gained_eligibility": 0,
+      "eligible_reference_windows_lost_at_end": 0,
+      "changed_outcomes": []
+    },
+    "fps25": {
+      "clips_with_final_window_lost": 57,
+      "aligned_windows": 169,
+      "comparable_predictions": 150,
+      "changed_predictions": 1,
+      "lost_eligibility": 1,
+      "gained_eligibility": 1,
+      "eligible_reference_windows_lost_at_end": 53,
+      "changed_outcomes": [
+        {
+          "clip": "w16-row031",
+          "reference_windows": [
+            null,
+            null,
+            null,
+            "jumping_jacks"
+          ],
+          "variant_windows": [
+            null,
+            null,
+            null
+          ],
+          "reference_class": "jumping_jacks",
+          "variant_class": null,
+          "reference_class_without_tail": null
+        },
+        {
+          "clip": "w17-row001",
+          "reference_windows": [
+            "bicep_curls",
+            "squats",
+            "squats",
+            "squats"
+          ],
+          "variant_windows": [
+            "bicep_curls",
+            "squats",
+            "bicep_curls"
+          ],
+          "reference_class": "squats",
+          "variant_class": "bicep_curls",
+          "reference_class_without_tail": "squats"
+        },
+        {
+          "clip": "w17-row002",
+          "reference_windows": [
+            "bicep_curls",
+            "squats",
+            "bicep_curls",
+            "squats"
+          ],
+          "variant_windows": [
+            "bicep_curls",
+            "squats",
+            "bicep_curls"
+          ],
+          "reference_class": null,
+          "variant_class": "bicep_curls",
+          "reference_class_without_tail": "bicep_curls"
+        },
+        {
+          "clip": "w17-row004",
+          "reference_windows": [
+            "squats",
+            "bicep_curls",
+            "squats",
+            "bicep_curls"
+          ],
+          "variant_windows": [
+            "squats",
+            "bicep_curls",
+            "squats"
+          ],
+          "reference_class": null,
+          "variant_class": "squats",
+          "reference_class_without_tail": "squats"
+        },
+        {
+          "clip": "w17-row026",
+          "reference_windows": [
+            null,
+            null,
+            "bicep_curls",
+            "bicep_curls"
+          ],
+          "variant_windows": [
+            null,
+            null,
+            null
+          ],
+          "reference_class": "bicep_curls",
+          "variant_class": null,
+          "reference_class_without_tail": "bicep_curls"
+        }
+      ]
+    },
+    "fps24": {
+      "clips_with_final_window_lost": 57,
+      "aligned_windows": 169,
+      "comparable_predictions": 150,
+      "changed_predictions": 1,
+      "lost_eligibility": 1,
+      "gained_eligibility": 2,
+      "eligible_reference_windows_lost_at_end": 53,
+      "changed_outcomes": [
+        {
+          "clip": "w16-row031",
+          "reference_windows": [
+            null,
+            null,
+            null,
+            "jumping_jacks"
+          ],
+          "variant_windows": [
+            null,
+            null,
+            null
+          ],
+          "reference_class": "jumping_jacks",
+          "variant_class": null,
+          "reference_class_without_tail": null
+        },
+        {
+          "clip": "w17-row002",
+          "reference_windows": [
+            "bicep_curls",
+            "squats",
+            "bicep_curls",
+            "squats"
+          ],
+          "variant_windows": [
+            "bicep_curls",
+            "squats",
+            "bicep_curls"
+          ],
+          "reference_class": null,
+          "variant_class": "bicep_curls",
+          "reference_class_without_tail": "bicep_curls"
+        },
+        {
+          "clip": "w17-row004",
+          "reference_windows": [
+            "squats",
+            "bicep_curls",
+            "squats",
+            "bicep_curls"
+          ],
+          "variant_windows": [
+            "squats",
+            "squats",
+            "squats"
+          ],
+          "reference_class": null,
+          "variant_class": "squats",
+          "reference_class_without_tail": "squats"
+        },
+        {
+          "clip": "w17-row026",
+          "reference_windows": [
+            null,
+            null,
+            "bicep_curls",
+            "bicep_curls"
+          ],
+          "variant_windows": [
+            null,
+            null,
+            null
+          ],
+          "reference_class": "bicep_curls",
+          "variant_class": null,
+          "reference_class_without_tail": "bicep_curls"
+        }
+      ]
+    },
+    "fps20": {
+      "clips_with_final_window_lost": 57,
+      "aligned_windows": 169,
+      "comparable_predictions": 150,
+      "changed_predictions": 0,
+      "lost_eligibility": 1,
+      "gained_eligibility": 2,
+      "eligible_reference_windows_lost_at_end": 53,
+      "changed_outcomes": [
+        {
+          "clip": "w16-row031",
+          "reference_windows": [
+            null,
+            null,
+            null,
+            "jumping_jacks"
+          ],
+          "variant_windows": [
+            null,
+            null,
+            null
+          ],
+          "reference_class": "jumping_jacks",
+          "variant_class": null,
+          "reference_class_without_tail": null
+        },
+        {
+          "clip": "w17-row002",
+          "reference_windows": [
+            "bicep_curls",
+            "squats",
+            "bicep_curls",
+            "squats"
+          ],
+          "variant_windows": [
+            "bicep_curls",
+            "squats",
+            "bicep_curls"
+          ],
+          "reference_class": null,
+          "variant_class": "bicep_curls",
+          "reference_class_without_tail": "bicep_curls"
+        },
+        {
+          "clip": "w17-row004",
+          "reference_windows": [
+            "squats",
+            "bicep_curls",
+            "squats",
+            "bicep_curls"
+          ],
+          "variant_windows": [
+            "squats",
+            "bicep_curls",
+            "squats"
+          ],
+          "reference_class": null,
+          "variant_class": "squats",
+          "reference_class_without_tail": "squats"
+        },
+        {
+          "clip": "w17-row026",
+          "reference_windows": [
+            null,
+            null,
+            "bicep_curls",
+            "bicep_curls"
+          ],
+          "variant_windows": [
+            null,
+            null,
+            null
+          ],
+          "reference_class": "bicep_curls",
+          "variant_class": null,
+          "reference_class_without_tail": "bicep_curls"
+        }
+      ]
+    },
+    "fps15": {
+      "clips_with_final_window_lost": 57,
+      "aligned_windows": 169,
+      "comparable_predictions": 150,
+      "changed_predictions": 0,
+      "lost_eligibility": 1,
+      "gained_eligibility": 3,
+      "eligible_reference_windows_lost_at_end": 53,
+      "changed_outcomes": [
+        {
+          "clip": "w16-row031",
+          "reference_windows": [
+            null,
+            null,
+            null,
+            "jumping_jacks"
+          ],
+          "variant_windows": [
+            null,
+            null,
+            null
+          ],
+          "reference_class": "jumping_jacks",
+          "variant_class": null,
+          "reference_class_without_tail": null
+        },
+        {
+          "clip": "w17-row002",
+          "reference_windows": [
+            "bicep_curls",
+            "squats",
+            "bicep_curls",
+            "squats"
+          ],
+          "variant_windows": [
+            "bicep_curls",
+            "squats",
+            "bicep_curls"
+          ],
+          "reference_class": null,
+          "variant_class": "bicep_curls",
+          "reference_class_without_tail": "bicep_curls"
+        },
+        {
+          "clip": "w17-row004",
+          "reference_windows": [
+            "squats",
+            "bicep_curls",
+            "squats",
+            "bicep_curls"
+          ],
+          "variant_windows": [
+            "squats",
+            "bicep_curls",
+            "squats"
+          ],
+          "reference_class": null,
+          "variant_class": "squats",
+          "reference_class_without_tail": "squats"
+        },
+        {
+          "clip": "w17-row026",
+          "reference_windows": [
+            null,
+            null,
+            "bicep_curls",
+            "bicep_curls"
+          ],
+          "variant_windows": [
+            null,
+            null,
+            null
+          ],
+          "reference_class": "bicep_curls",
+          "variant_class": null,
+          "reference_class_without_tail": "bicep_curls"
+        }
+      ]
+    },
+    "vfr": {
+      "clips_with_final_window_lost": 55,
+      "aligned_windows": 171,
+      "comparable_predictions": 153,
+      "changed_predictions": 0,
+      "lost_eligibility": 0,
+      "gained_eligibility": 1,
+      "eligible_reference_windows_lost_at_end": 51,
+      "changed_outcomes": [
+        {
+          "clip": "w16-row031",
+          "reference_windows": [
+            null,
+            null,
+            null,
+            "jumping_jacks"
+          ],
+          "variant_windows": [
+            null,
+            null,
+            null
+          ],
+          "reference_class": "jumping_jacks",
+          "variant_class": null,
+          "reference_class_without_tail": null
+        },
+        {
+          "clip": "w17-row002",
+          "reference_windows": [
+            "bicep_curls",
+            "squats",
+            "bicep_curls",
+            "squats"
+          ],
+          "variant_windows": [
+            "bicep_curls",
+            "squats",
+            "bicep_curls"
+          ],
+          "reference_class": null,
+          "variant_class": "bicep_curls",
+          "reference_class_without_tail": "bicep_curls"
+        },
+        {
+          "clip": "w17-row004",
+          "reference_windows": [
+            "squats",
+            "bicep_curls",
+            "squats",
+            "bicep_curls"
+          ],
+          "variant_windows": [
+            "squats",
+            "bicep_curls",
+            "squats"
+          ],
+          "reference_class": null,
+          "variant_class": "squats",
+          "reference_class_without_tail": "squats"
+        }
+      ]
+    },
+    "fps60dup": {
+      "clips_with_final_window_lost": 0,
+      "aligned_windows": 226,
+      "comparable_predictions": 204,
+      "changed_predictions": 0,
+      "lost_eligibility": 0,
+      "gained_eligibility": 0,
+      "eligible_reference_windows_lost_at_end": 0,
+      "changed_outcomes": []
+    }
+  }
+}

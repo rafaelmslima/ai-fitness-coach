@@ -15,7 +15,7 @@ import cv2
 import numpy as np
 
 from src.data.acquisition import digest
-from src.models.video_engine import DEFAULT_MODEL, ROOT
+from src.models.video_engine import DEFAULT_MODEL, ROOT, majority_vote
 from src.pipeline.real_analysis import analyze_video_detailed
 from scripts.inspect_video import inspect_video
 
@@ -238,6 +238,45 @@ def aggregate(studies):
     return summary
 
 
+def analyze_saved_windows(source: Path) -> dict:
+    """Compara janelas alinhadas no relatório existente, sem abrir vídeos."""
+    report = json.loads(source.read_bytes())
+    variants = {}
+    for name in VARIANTS:
+        metrics = dict(clips_with_final_window_lost=0, aligned_windows=0, comparable_predictions=0,
+                       changed_predictions=0, lost_eligibility=0, gained_eligibility=0,
+                       eligible_reference_windows_lost_at_end=0, changed_outcomes=[])
+        for study in report["clips"]:
+            reference = study["reference"]["windows"]
+            variant = study["variants"][name]
+            observed = variant["windows"]
+            aligned = min(len(reference), len(observed))
+            if aligned != variant["windows_aligned"]:
+                raise ValueError(f"Janelas sem alinhamento por posição em {study['clip']['id']}/{name}.")
+            missing = reference[aligned:]
+            metrics["clips_with_final_window_lost"] += bool(missing)
+            metrics["eligible_reference_windows_lost_at_end"] += sum(p is not None for p in missing)
+            metrics["aligned_windows"] += aligned
+            for before, after in zip(reference, observed):
+                if before is None:
+                    metrics["gained_eligibility"] += after is not None
+                elif after is None:
+                    metrics["lost_eligibility"] += 1
+                else:
+                    metrics["comparable_predictions"] += 1
+                    metrics["changed_predictions"] += before != after
+            if not variant["outcome_equal"]:
+                metrics["changed_outcomes"].append({
+                    "clip": study["clip"]["id"], "reference_windows": reference, "variant_windows": observed,
+                    "reference_class": study["reference"]["result"]["exercise"],
+                    "variant_class": variant["result"]["exercise"],
+                    "reference_class_without_tail": majority_vote([p for p in reference[:aligned] if p is not None])["exercise"],
+                })
+        variants[name] = metrics
+    return {"schema_version": 1, "source_sha256": digest(source), "source_code_commit": report["code_commit"],
+            "total_clips": len(report["clips"]), "variants": variants}
+
+
 def render(report):
     checks = report["summary"]
     text = [
@@ -274,10 +313,18 @@ def render(report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", required=True, type=Path)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--data", type=Path, help="Raiz dos dados para a execução com MediaPipe.")
+    mode.add_argument("--addendum", type=Path, help="JSON existente para análise das janelas, sem inferência.")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
+    if args.addendum:
+        summary = analyze_saved_windows(args.addendum)
+        with args.output.open("x", encoding="utf-8") as stream:
+            json.dump(summary, stream, ensure_ascii=False, allow_nan=False, indent=2)
+            stream.write("\n")
+        return 0
     ffmpeg = which("ffmpeg")
     if not ffmpeg or args.workers < 1:
         parser.error("Adicione FFmpeg ao PATH e use pelo menos um worker.")

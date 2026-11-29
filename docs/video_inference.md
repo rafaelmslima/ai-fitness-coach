@@ -61,6 +61,7 @@ A resolução real é usada para converter XY normalizado em pixels antes dos â
 O padrão `grid30` aceita MP4 de **15 FPS medidos ou mais**, constante ou
 variável, com PTS finitos, não negativos e estritamente crescentes. O FPS
 medido vem da mediana dos intervalos entre quadros. O limite é de 30 s.
+O mínimo foi definido na [validação com MediaPipe real](reports/ra17_fps_validation_v1.md).
 
 Cada posição da grade usa o quadro real a até 0,5 ms, quando disponível. Em
 fontes acima de 40 FPS, também pode usar o quadro mais próximo a até 8,33 ms.
@@ -133,7 +134,9 @@ Foram adicionados 29 testes em `tests/test_video_engine.py`: voto/empate/plurali
 
 Resultado: **348 testes passaram em 13,75 segundos**, `pip check` sem conflitos. Não houve instalação, download ou alteração de dependências. Ambiente: Python 3.14.7, MediaPipe 1.2.3, NumPy 2.5.4, opencv-contrib-python 5.0.0.93, scikit-learn 1.9.0 e joblib 1.6.0. A conferência final de hashes fica em `docs/reports/stage5_2_ra03_verification_v1.json`.
 
-## Integração futura com FastAPI
+## Planejamento histórico da integração FastAPI na RA-03
+
+A composição atual está no [guia RA-08](ra08_integration.md).
 
 O motor é síncrono e independente de FastAPI. Uma futura rota deverá validar o upload, criar um MP4 temporário com nome gerado pelo servidor, fechar o handle de escrita no Windows e manter o arquivo até a inferência terminar. O servidor deve fixar os caminhos dos modelos confiáveis; nunca aceitar joblib, `.task`, receipt ou `model_dir` enviado pelo cliente.
 
@@ -159,4 +162,9 @@ O mapeamento de erros HTTP e um eventual envelope de diagnóstico precisarão re
 
 O uso previsto é um vídeo curto de **uma pessoa executando um único exercício entre três conhecidos**. `num_poses=1` limita a saída do SDK, mas não certifica que há só uma pessoa na cena. Votos divergentes podem sinalizar ruído ou mistura de ações, sem localizar automaticamente suas fronteiras. Repouso, outros exercícios e técnica incorreta não são classes aprendidas; até votos unânimes podem ser inadequados fora desse domínio.
 
-Persistem limitações de poucos participantes, enquadramento, câmera, ausência de revisão individual de alguns overlays históricos, referência corporal por início de vídeo e falta de validação de reamostragem para outros FPS. Nenhuma contagem, interface, endpoint, download ou mudança do experimento congelado foi implementada aqui.
+Persistem limitações de poucos participantes, enquadramento, câmera, ausência
+de revisão individual de alguns overlays históricos e referência corporal por
+início de vídeo. A [validação RA-17](reports/ra17_fps_validation_v1.md) mede o
+efeito da grade em recortes MM-Fit regravados. Gravações nativas e pessoas
+externas ao dataset fazem parte do
+[protocolo externo](reports/external_eval_protocol_v1.md).

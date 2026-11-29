@@ -41,7 +41,7 @@ def test_real_entrypoint_does_not_fall_back_to_demo_or_change_input(tmp_path):
     video = tmp_path / 'original.mp4'
     video.write_bytes(b'not a real video')
     result = analyze_video(str(video))
-    assert result.status == 'error' and '[BACKEND_NOT_READY]' in result.message
+    assert result.status == 'error' and '[INVALID_VIDEO]' in result.message
     assert result.exercise is result.repetitions is result.confidence is None
     assert result.warnings == [] and video.read_bytes() == b'not a real video'
 

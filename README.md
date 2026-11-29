@@ -3,7 +3,13 @@
 Repositório privado: [rafaelmslima/ai-fitness-coach](https://github.com/rafaelmslima/ai-fitness-coach).
 Veja o [estado da publicação e acesso do time](docs/github.md).
 
-## Desenvolvimento colaborativo — estado atual em 16/11/2026
+## Integração local — Etapa 5.4
+
+O Streamlit chama o Random Forest treinado e o contador preliminar v2 pela
+fachada `src.pipeline.analyze_video`. Veja [como executar a análise e o estado
+da integração com o React](docs/pipeline_analysis.md).
+
+## Histórico da preparação colaborativa — 16/11/2026
 
 Workspace preparado para Rafael (ML + Backend) e Emersom (Frontend Streamlit), conforme
 a arquitetura v1.0. **O Random Forest ainda não foi treinado e o pipeline online ainda

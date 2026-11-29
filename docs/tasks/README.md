@@ -1,5 +1,22 @@
 # Tickets e dependências
 
+## Atualização local — Etapa 5.2
+
+Etapa 5.3.1: as nove referências humanas da RA-04 foram registradas e comparadas
+em uma única rodada v2. Há suporte preliminar à rosca alternada, 406 testes e
+cinco divergências de contagem ainda documentadas. [Comparação](../counting_refinement_v2.md).
+A Issue permanece aberta para aceite/publicação; não é avaliação externa independente.
+
+Etapa 5.3: RA-04 tem contador preliminar e 381 testes passando, com revisão de
+contagens humanas dos recortes exatos ainda pendente. [Detalhes](RA-04.md).
+A Issue permanece aberta; não há precisão quantitativa de contagem demonstrada.
+
+RA-03 possui implementação e validação local do motor de vídeo, com 348 testes e
+`pip check` sem conflitos; veja [RA-03](RA-03.md) e [motor de inferência](../video_inference.md).
+O código desta etapa ainda não foi publicado/mesclado. A Issue permanece aberta,
+e isso não conclui a integração RA-05, a API ou o frontend. A descrição de todos os
+tickets como planejados abaixo é o registro histórico da preparação inicial.
+
 Fonte: arquitetura v1.0 de 16/11/2026, identificada em [workspace_audit.md](../workspace_audit.md).
 Todos os tickets estão **planejados**. Preparar contrato/mock/entrada provisória não
 encerra nenhum ticket. Responsáveis são nomes do time; contas GitHub não foram

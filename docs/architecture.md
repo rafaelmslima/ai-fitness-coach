@@ -1,6 +1,19 @@
-# Arquitetura planejada
+# Arquitetura do AI Fitness Coach
 
-## Alinhamento atual — arquitetura v1.0, 16/11/2026
+## Integração local da Etapa 5.4
+
+O Streamlit usa a fachada `src.pipeline.analyze_video`. A RA-03 valida os
+artefatos e executa uma passagem MediaPipe pelo MP4. Máscaras e nove atributos XY
+por frame alimentam tanto a agregação de 36 atributos por janela para o Random
+Forest quanto o contador v2, acionado após a maioria estrita. O frontend recebe
+`AnalysisResult`. Janelas, votos, eventos e tempos ficam nos diagnósticos Python.
+Veja o [diagrama e a auditoria da RA-05](pipeline_analysis.md).
+
+O React está na branch `codex/em-06-react-foundation`. O cliente multipart espera
+as rotas e o cabeçalho de modo previstos na arquitetura REST. As rotas e a
+ligação ao pipeline fazem parte de RA-07 e RA-08.
+
+## Histórico — arquitetura v1.0, 16/11/2026
 
 Fonte principal e hash registrados em [workspace_audit.md](workspace_audit.md).
 Um repositório Python, três componentes lógicos: Modelo ML, Backend e Frontend.

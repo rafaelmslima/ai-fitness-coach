@@ -13,6 +13,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from app.video_upload import MAX_UPLOAD_MIB, temporary_video, validate_video_upload
+from app.video_preview import prepare_video_preview
 from src.pipeline import AnalysisResult, analyze_video
 from src.pipeline.demo import analyze_video_demo
 
@@ -26,6 +27,11 @@ EXERCISES = {
     "bicep_curls": "Rosca bíceps",
     "jumping_jacks": "Polichinelo",
 }
+
+
+@st.cache_data(show_spinner=False, max_entries=3)
+def cached_video_preview(data: bytes) -> tuple[bytes, str, bool]:
+    return prepare_video_preview(data)
 
 
 def show_result(result: AnalysisResult, *, demo_mode: bool) -> None:
@@ -69,7 +75,16 @@ with st.container(key="video_upload", gap="small"):
             st.error(str(error))
         else:
             video = data
-            st.video(video, format="video/mp4", width=640)
+            try:
+                with st.spinner("Preparando a prévia do vídeo…"):
+                    preview, mime, converted = cached_video_preview(video)
+            except (ImportError, OSError, ValueError) as error:
+                logging.getLogger(__name__).warning("Prévia indisponível: %s", error)
+                st.warning("Não foi possível preparar a prévia. A análise do arquivo original continua disponível.")
+            else:
+                st.video(preview, format=mime, width=640)
+                if converted:
+                    st.caption("Prévia compatível com o navegador, sem áudio. A análise utiliza o MP4 original.")
 
     scenario = None
     if demo_mode:

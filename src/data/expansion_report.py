@@ -96,7 +96,7 @@ def finalize_expansion(root):
     (checks / "pytest.txt").write_text(tests.stdout + tests.stderr, encoding="utf-8")
     pip = subprocess.run([sys.executable, "-m", "pip", "check"], cwd=root, capture_output=True, text=True, encoding="utf-8")
     (checks / "pip_check.txt").write_text(pip.stdout + pip.stderr, encoding="utf-8")
-    match = re.search(r"(\d+) passed in ([\d.]+)s", tests.stdout)
+    match = re.search(r"(\d+) passed(?:,[^\n]*?)? in ([\d.]+)s", tests.stdout)
     pytest_result = {"exit_code": tests.returncode, "passed": int(match[1]) if match else None,
                      "elapsed_seconds": float(match[2]) if match else None}
     stats = {"schema_version": 1, "completed_at_utc": utcnow(), "budget": budget,

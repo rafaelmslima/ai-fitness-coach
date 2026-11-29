@@ -132,6 +132,32 @@ const ERROR_TEXT: Record<string, { title: string; hint: string }> = {
   INVALID_VIDEO: { title: "Não foi possível ler o vídeo", hint: "Grave de novo ou exporte o vídeo em MP4." },
   VIDEO_TOO_LONG: { title: "O vídeo é longo demais", hint: `Envie um trecho de até ${MAX_VIDEO_SECONDS} s.` },
   INSUFFICIENT_POSE: { title: "O corpo não apareceu o suficiente", hint: "Grave com o corpo inteiro no quadro e boa luz." },
+  // O modelo atual só aceita 30 FPS constantes; o vídeo não é convertido (ver EM-13/14).
+  UNSUPPORTED_FPS: {
+    title: "A taxa de quadros do vídeo não é suportada",
+    hint: "Por enquanto o app só analisa vídeos gravados a 30 FPS constantes. Grave de novo com a câmera em 30 FPS.",
+  },
+  UNSUPPORTED_TIMING: {
+    title: "O ritmo dos quadros do vídeo é irregular",
+    hint: "Grave de novo a 30 FPS constantes. Vídeos editados ou com taxa variável não são aceitos.",
+  },
+  UNRELIABLE_TIMESTAMPS: {
+    title: "Os tempos dos quadros do vídeo estão inconsistentes",
+    hint: "Envie o arquivo original da câmera, sem editar nem converter.",
+  },
+  POSE_FAILURE: { title: "A detecção de pose falhou", hint: "Tente de novo. Se continuar, envie outro vídeo." },
+  NO_ELIGIBLE_WINDOWS: {
+    title: "Não houve trechos suficientes para classificar",
+    hint: "Grave pelo menos alguns segundos do exercício, com o corpo inteiro visível o tempo todo.",
+  },
+  NO_STRICT_MAJORITY: {
+    title: "O exercício não pôde ser identificado com segurança",
+    hint: "Grave um único exercício do início ao fim, sem trocar de movimento.",
+  },
+  TIED_VOTES: {
+    title: "O exercício não pôde ser identificado com segurança",
+    hint: "Grave um único exercício do início ao fim, sem trocar de movimento.",
+  },
   BACKEND_NOT_READY: { title: "A análise ainda não está disponível", hint: "O modelo não está pronto no servidor." },
   MODEL_UNAVAILABLE: { title: "O modelo não está disponível", hint: "Tente de novo mais tarde." },
   SERVICE_BUSY: { title: "O servidor está ocupado", hint: "Aguarde um pouco e tente de novo." },

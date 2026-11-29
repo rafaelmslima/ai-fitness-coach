@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "quality_report_sha256": "9119e6ef8e2fd6dade44195bd228cc60c819abfc1de61838fdc24ac3a10c7973",
+  "scope": "new_overlays_only; numerical quality policy and original clip decisions remain separate",
+  "priority_ids": [
+    "w13-row028",
+    "w13-row029",
+    "w13-row030",
+    "w12-row022",
+    "w12-row001"
+  ],
+  "segments": [
+    {
+      "segment_id": "w12-row001",
+      "status": "aprovado",
+      "reviewer": "User of this conversation; name not supplied",
+      "reason": "User explicitly confirmed approval of all 13 new overlays.",
+      "recorded_at": "2026-11-17T01:57:26.212507+00:00",
+      "actual_viewing_time": null,
+      "decision_origin": "explicit_human_review",
+      "retained_qualitative_caveat": null,
+      "session": "w12",
+      "participant_id": 3,
+      "exercise": "squats",
+      "video_frames": {
+        "start": 6026,
+        "end": 6145
+      },
+      "artifacts": {
+        "landmarks.npz": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w12-row001/pose/landmarks.npz",
+          "sha256": "28c4fb33a7a2b36bc7b5ab07260337e42832b4e60810473f1bebccc6e1486632"
+        },
+        "raw_results.jsonl": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w12-row001/pose/raw_results.jsonl",
+          "sha256": "ca0587de1d2738d56d9065e25ee8b1f106cc6c9b5d3196b7da281c5d34c840dd"
+        },
+        "overlay.webm": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w12-row001/pose/overlay.webm",
+          "sha256": "e92e7f0e32f668657f4187f44c272f73e419900ff7300b6004a47d15bcc61155"
+        }
+      }
+    },
+    {
+      "segment_id": "w12-row002",
+      "status": "aprovado",
+      "reviewer": "User of this conversation; name not supplied",
+      "reason": "User explicitly confirmed approval of all 13 new overlays.",
+      "recorded_at": "2026-11-17T01:57:26.212507+00:00",
+      "actual_viewing_time": null,
+      "decision_origin": "explicit_human_review",
+      "retained_qualitative_caveat": null,
+      "session": "w12",
+      "participant_id": 3,
+      "exercise": "squats",
+      "video_frames": {
+        "start": 7414,
+        "end": 7533
+      },
+      "artifacts": {
+        "landmarks.npz": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w12-row002/pose/landmarks.npz",
+          "sha256": "da0ff14f2e90f2fe2f6cc219eb86620fb08cce173ffb1ada58c34acc3041cb23"
+        },
+        "raw_results.jsonl": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w12-row002/pose/raw_results.jsonl",
+          "sha256": "baec4e1da2a060a12c8118625ec6b6c7b4dffd688f49686c4199be1c65a5dc39"
+        },
+        "overlay.webm": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w12-row002/pose/overlay.webm",
+          "sha256": "a6b9150aaeed1a6be3c8d5a3831c256f38ee5467c5d8c4a53acf85e6b20f9b46"
+        }
+      }
+    },
+    {
+      "segment_id": "w12-row003",
+      "status": "aprovado",
+      "reviewer": "User of this conversation; name not supplied",
+      "reason": "User explicitly confirmed approval of all 13 new overlays.",
+      "recorded_at": "2026-11-17T01:57:26.212507+00:00",
+      "actual_viewing_time": null,
+      "decision_origin": "explicit_human_review",
+      "retained_qualitative_caveat": null,
+      "session": "w12",
+      "participant_id": 3,
+      "exercise": "squats",
+      "video_frames": {
+        "start": 9175,
+        "end": 9294
+      },
+      "artifacts": {
+        "landmarks.npz": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w12-row003/pose/landmarks.npz",
+          "sha256": "45cda60475ab66c0de28e4faa4ff3ff006f104a4bc633c975e901ce1c9ab7c6b"
+        },
+        "raw_results.jsonl": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w12-row003/pose/raw_results.jsonl",
+          "sha256": "d5042d5663110e07855800318b5ea36de5d169f2c875278bb4f2b9a42769e8da"
+        },
+        "overlay.webm": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w12-row003/pose/overlay.webm",
+          "sha256": "aeb49ee752b53f111d497f5af444fae394dcebfa875de0df986d0e10536f66ad"
+        }
+      }
+    },
+    {
+      "segment_id": "w12-row022",
+      "status": "aprovado",
+      "reviewer": "User of this conversation; name not supplied",
+      "reason": "User explicitly confirmed approval of all 13 new overlays.",
+      "recorded_at": "2026-11-17T01:57:26.212507+00:00",
+      "actual_viewing_time": null,
+      "decision_origin": "explicit_human_review",
+      "retained_qualitative_caveat": null,
+      "session": "w12",
+      "participant_id": 3,
+      "exercise": "bicep_curls",
+      "video_frames": {
+        "start": 70225,
+        "end": 70344
+      },
+      "artifacts": {
+        "landmarks.npz": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w12-row022/pose/landmarks.npz",
+          "sha256": "491b898099a71d4197398929c93e0d27b339deaf850d8aba662905acc6f8e45e"
+        },
+        "raw_results.jsonl": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w12-row022/pose/raw_results.jsonl",
+          "sha256": "394f2c77d8b6f023705e1f94528ee36133dbfb8a40d4993646f55bdeee0e6dc9"
+        },
+        "overlay.webm": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w12-row022/pose/overlay.webm",
+          "sha256": "941719744b660835b421869cddc3863331ef5b6a475a13fc7b1dfb5ceee858ac"
+        }
+      }
+    },
+    {
+      "segment_id": "w13-row001",
+      "status": "aprovado",
+      "reviewer": "User of this conversation; name not supplied",
+      "reason": "User explicitly confirmed approval of all 13 new overlays.",
+      "recorded_at": "2026-11-17T01:57:26.212507+00:00",
+      "actual_viewing_time": null,
+      "decision_origin": "explicit_human_review",
+      "retained_qualitative_caveat": null,
+      "session": "w13",
+      "participant_id": 4,
+      "exercise": "squats",
+      "video_frames": {
+        "start": 5701,
+        "end": 5820
+      },
+      "artifacts": {
+        "landmarks.npz": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row001/pose/landmarks.npz",
+          "sha256": "574f7179233547b992d7b9da800a032606f89bcb8ad4c48544f756e0f59187dc"
+        },
+        "raw_results.jsonl": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row001/pose/raw_results.jsonl",
+          "sha256": "18ccf4246e36a47f48d72fd12ab88ce2743f1f1c85ab58c447df114998ce526b"
+        },
+        "overlay.webm": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row001/pose/overlay.webm",
+          "sha256": "b7ca220bd333a36b5d0db8cb73ceec6f023deb19860d49cff38fb75b62d245b1"
+        }
+      }
+    },
+    {
+      "segment_id": "w13-row002",
+      "status": "aprovado",
+      "reviewer": "User of this conversation; name not supplied",
+      "reason": "User explicitly confirmed approval of all 13 new overlays.",
+      "recorded_at": "2026-11-17T01:57:26.212507+00:00",
+      "actual_viewing_time": null,
+      "decision_origin": "explicit_human_review",
+      "retained_qualitative_caveat": null,
+      "session": "w13",
+      "participant_id": 4,
+      "exercise": "squats",
+      "video_frames": {
+        "start": 7138,
+        "end": 7257
+      },
+      "artifacts": {
+        "landmarks.npz": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row002/pose/landmarks.npz",
+          "sha256": "06c8b1abdadacd57ddbe9d625e46a670ba33c4380da09eb129b4136f5a91c8e4"
+        },
+        "raw_results.jsonl": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row002/pose/raw_results.jsonl",
+          "sha256": "d919d011d83004aad6404803e4675a9448991af310f8ea015bff51bd5925699f"
+        },
+        "overlay.webm": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row002/pose/overlay.webm",
+          "sha256": "9c0c0c5232534d2e0607a4795ed94b74153681d0b3c4444a3ae334f9575118b9"
+        }
+      }
+    },
+    {
+      "segment_id": "w13-row003",
+      "status": "aprovado",
+      "reviewer": "User of this conversation; name not supplied",
+      "reason": "User explicitly confirmed approval of all 13 new overlays.",
+      "recorded_at": "2026-11-17T01:57:26.212507+00:00",
+      "actual_viewing_time": null,
+      "decision_origin": "explicit_human_review",
+      "retained_qualitative_caveat": null,
+      "session": "w13",
+      "participant_id": 4,
+      "exercise": "squats",
+      "video_frames": {
+        "start": 9431,
+        "end": 9550
+      },
+      "artifacts": {
+        "landmarks.npz": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row003/pose/landmarks.npz",
+          "sha256": "ddf370960042547bfd35ce128b9faf72f46bdfee08fb3ba8099a9f5ae3666e3e"
+        },
+        "raw_results.jsonl": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row003/pose/raw_results.jsonl",
+          "sha256": "475c851c5e19aec23a3ffc91ca1724f1a2db2d9399cc606c11971bc941aa41bb"
+        },
+        "overlay.webm": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row003/pose/overlay.webm",
+          "sha256": "1cd641e58c64ae6bc4d4989246d5e29446adc2f4ac861f2c4b87845c45a78e4c"
+        }
+      }
+    },
+    {
+      "segment_id": "w13-row022",
+      "status": "aprovado",
+      "reviewer": "User of this conversation; name not supplied",
+      "reason": "User explicitly confirmed approval of all 13 new overlays.",
+      "recorded_at": "2026-11-17T01:57:26.212507+00:00",
+      "actual_viewing_time": null,
+      "decision_origin": "explicit_human_review",
+      "retained_qualitative_caveat": null,
+      "session": "w13",
+      "participant_id": 4,
+      "exercise": "bicep_curls",
+      "video_frames": {
+        "start": 55930,
+        "end": 56049
+      },
+      "artifacts": {
+        "landmarks.npz": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row022/pose/landmarks.npz",
+          "sha256": "77e2da57575c52facc535a500e5de594d3fb7ac52ad5110ac82860a384d309d0"
+        },
+        "raw_results.jsonl": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row022/pose/raw_results.jsonl",
+          "sha256": "fe24dd15f494078351afcd45b90c00dcf0106abf8a2e5c69152aed9f36da7d46"
+        },
+        "overlay.webm": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row022/pose/overlay.webm",
+          "sha256": "3ffb4b7e9834a810633d12c8fc6c4229d12f5004980c2360fd16be05790b21e5"
+        }
+      }
+    },
+    {
+      "segment_id": "w13-row023",
+      "status": "aprovado",
+      "reviewer": "User of this conversation; name not supplied",
+      "reason": "User explicitly confirmed approval of all 13 new overlays.",
+      "recorded_at": "2026-11-17T01:57:26.212507+00:00",
+      "actual_viewing_time": null,
+      "decision_origin": "explicit_human_review",
+      "retained_qualitative_caveat": null,
+      "session": "w13",
+      "participant_id": 4,
+      "exercise": "bicep_curls",
+      "video_frames": {
+        "start": 57210,
+        "end": 57329
+      },
+      "artifacts": {
+        "landmarks.npz": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row023/pose/landmarks.npz",
+          "sha256": "613c76037c8bb44e14190941b444ffba6b5cc2cb07496912dbf83b5a4eec9a60"
+        },
+        "raw_results.jsonl": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row023/pose/raw_results.jsonl",
+          "sha256": "297f0b296fd48eab49d9dd339b6aa0cb5a4d9408b31931da5d65aad9ac88e766"
+        },
+        "overlay.webm": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row023/pose/overlay.webm",
+          "sha256": "84c3a4bda88f7b08502c1dd7b5f566b545331e21fe0343c4dce084e958495b26"
+        }
+      }
+    },
+    {
+      "segment_id": "w13-row024",
+      "status": "aprovado",
+      "reviewer": "User of this conversation; name not supplied",
+      "reason": "User explicitly confirmed approval of all 13 new overlays.",
+      "recorded_at": "2026-11-17T01:57:26.212507+00:00",
+      "actual_viewing_time": null,
+      "decision_origin": "explicit_human_review",
+      "retained_qualitative_caveat": null,
+      "session": "w13",
+      "participant_id": 4,
+      "exercise": "bicep_curls",
+      "video_frames": {
+        "start": 59023,
+        "end": 59142
+      },
+      "artifacts": {
+        "landmarks.npz": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row024/pose/landmarks.npz",
+          "sha256": "89001c5128c63902768ec26909eaee442fa4f88696301ea985c67480409bed51"
+        },
+        "raw_results.jsonl": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row024/pose/raw_results.jsonl",
+          "sha256": "0db37b4efbe44ad8b11cd311a010a250742dac05931eed2a3f69f11ba61ca444"
+        },
+        "overlay.webm": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row024/pose/overlay.webm",
+          "sha256": "467a2d3c0d7a20b20454f6339f1a4a961221c75765af7d3936505a372dd3c056"
+        }
+      }
+    },
+    {
+      "segment_id": "w13-row028",
+      "status": "aprovado_com_ressalvas",
+      "reviewer": "User of this conversation; name not supplied",
+      "reason": "User explicitly confirmed approval of all 13 new overlays. Existing upper-frame hand-cropping caveat retained.",
+      "recorded_at": "2026-11-17T01:57:26.212507+00:00",
+      "actual_viewing_time": null,
+      "decision_origin": "explicit_human_review",
+      "retained_qualitative_caveat": "Hands leave the image when raised; previously reported framing caveat.",
+      "session": "w13",
+      "participant_id": 4,
+      "exercise": "jumping_jacks",
+      "video_frames": {
+        "start": 69431,
+        "end": 69550
+      },
+      "artifacts": {
+        "landmarks.npz": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row028/pose/landmarks.npz",
+          "sha256": "dc40943943f60422014b7b3da1744cb209f6491f56d03aeb01d59d47ca3123f1"
+        },
+        "raw_results.jsonl": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row028/pose/raw_results.jsonl",
+          "sha256": "1b10fa84ddc260b86f1170b343cc60071b7962d1c9eb890f8a1a0321b598e5e0"
+        },
+        "overlay.webm": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row028/pose/overlay.webm",
+          "sha256": "480a257865919a4c74cfee44e000ad5a331166bc8178f3ff3232af9f1a9d1247"
+        }
+      }
+    },
+    {
+      "segment_id": "w13-row029",
+      "status": "aprovado_com_ressalvas",
+      "reviewer": "User of this conversation; name not supplied",
+      "reason": "User explicitly confirmed approval of all 13 new overlays. Existing upper-frame hand-cropping caveat retained.",
+      "recorded_at": "2026-11-17T01:57:26.212507+00:00",
+      "actual_viewing_time": null,
+      "decision_origin": "explicit_human_review",
+      "retained_qualitative_caveat": "Hands leave the image when raised; previously reported framing caveat.",
+      "session": "w13",
+      "participant_id": 4,
+      "exercise": "jumping_jacks",
+      "video_frames": {
+        "start": 71345,
+        "end": 71464
+      },
+      "artifacts": {
+        "landmarks.npz": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row029/pose/landmarks.npz",
+          "sha256": "f805998a8f9fca0224d1e220e00f5888f7c56a809e2f118461dff8475d622c35"
+        },
+        "raw_results.jsonl": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row029/pose/raw_results.jsonl",
+          "sha256": "cf064568420e41f7a13edf1069d392be6201a45e0926b1ff24a8815a3519c71a"
+        },
+        "overlay.webm": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row029/pose/overlay.webm",
+          "sha256": "de4b5f9f22ce60c7db6921cd6e1b936eaad9bb47aae2f93639102c318aab3d1d"
+        }
+      }
+    },
+    {
+      "segment_id": "w13-row030",
+      "status": "aprovado_com_ressalvas",
+      "reviewer": "User of this conversation; name not supplied",
+      "reason": "User explicitly confirmed approval of all 13 new overlays. Existing upper-frame hand-cropping caveat retained.",
+      "recorded_at": "2026-11-17T01:57:26.212507+00:00",
+      "actual_viewing_time": null,
+      "decision_origin": "explicit_human_review",
+      "retained_qualitative_caveat": "Hands leave the image when raised; previously reported framing caveat.",
+      "session": "w13",
+      "participant_id": 4,
+      "exercise": "jumping_jacks",
+      "video_frames": {
+        "start": 72797,
+        "end": 72916
+      },
+      "artifacts": {
+        "landmarks.npz": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row030/pose/landmarks.npz",
+          "sha256": "420892eb1febf3322383329d24ea3859cc025b79c33cfcc000f5f46137738c80"
+        },
+        "raw_results.jsonl": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row030/pose/raw_results.jsonl",
+          "sha256": "bc21fd3790a10c14d408ec78d2a73ef8c8f7af176171bf98482d0aa073c5db11"
+        },
+        "overlay.webm": {
+          "path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w13-row030/pose/overlay.webm",
+          "sha256": "e9f6a355fd1da5a134038ab91b3d1aa9c2d4434209833bfa54e8a6f037642a8c"
+        }
+      }
+    }
+  ],
+  "report_type": "user_reported_visual_overlay_review",
+  "recorded_at_utc": "2026-11-17T01:57:26.212507+00:00",
+  "recorded_at_local": "2026-11-16T22:57:26.212507-03:00",
+  "timezone": "America/Fortaleza",
+  "actual_viewing_time": null,
+  "timestamp_basis": "Recording time only; actual video viewing time was not supplied.",
+  "decision_origin": "Explicit user-reported visual review and clarification in this conversation.",
+  "user_statement": "Cara, eu visualizei os dados e acho que está tudo correto",
+  "scope_confirmation": {
+    "question": "Whether the user reviewed all 13 overlays including the eight collapsed entries or only the five priority entries.",
+    "answer_verbatim": "Revisei e aprovo os 13 overlays",
+    "caveats_retained_as_disclosed_in_question": true
+  },
+  "source_template": {
+    "path": "data/processed/supervised_preparation/stage4_3_2/v1/review_template.json",
+    "sha256": "26f3321669db56b33d55b1be97a2d0a2d85b9be4be2187d4e1559a004c777fdf"
+  },
+  "source_processing_summary": {
+    "path": "data/processed/supervised_preparation/stage4_3_2/v1/processing_summary.json",
+    "sha256": "6108e29597622bc9985b44c543a6079e1a969c9efa42dc755fbefbf7eaa3e075"
+  },
+  "limitations": {
+    "qualitative_visual_assessment_only": true,
+    "biomechanical_precision_certified": false,
+    "numerical_landmark_accuracy_validated": false,
+    "classifier_performance_validated": false,
+    "new_training_authorized_or_performed": false,
+    "quality_masks_relaxed": false,
+    "uncertain_window_labels_automatically_approved": false,
+    "split_proposal_activated": false
+  },
+  "summary": {
+    "approved_without_caveats": 10,
+    "approved_with_caveats": 3,
+    "pending_new_overlays": 0,
+    "new_window_metadata_updated": 52,
+    "new_complete_candidates_with_visual_review": 46,
+    "uncertain_new_windows_preserved": 4,
+    "all_counts_unchanged": {
+      "all_windows": 328,
+      "candidates_complete_case": 282,
+      "candidates_with_missing": 294,
+      "uncertain_windows": 34,
+      "incomplete_candidates": 12,
+      "no_eligible_features": 0
+    },
+    "feature_values_recalculated": false,
+    "original_results_modified": false
+  }
+}

@@ -1,0 +1,604 @@
+{
+  "schema_version": 1,
+  "experiment_id": "stage5_1_v1",
+  "frozen_at_utc": "2026-11-17T02:11:24.210827+00:00",
+  "stage": "data_and_protocol_frozen_before_fitting",
+  "source": {
+    "path": "data/processed/supervised_preparation/stage4_3_2/human_overlay_review_v1/candidates_complete_case.npz",
+    "sha256": "016a27a26b8f81ae0d71fe4dd1ed2445f80de4f32dbe1fb95cee18cd7e962db8",
+    "human_review": {
+      "path": "docs/reports/stage4_3_2_overlay_human_review_v1.json",
+      "sha256": "deeef228026554db16d8dbc695758ee755b82dfecd18839b3093792ef504ca2d"
+    }
+  },
+  "source_all_windows_sha256": "46616d8b815bd1ece62f9d22001cca5e3ace1af57079f3bd812d3723556e0158",
+  "classes_in_metric_order": [
+    "squats",
+    "bicep_curls",
+    "jumping_jacks"
+  ],
+  "seed": 42,
+  "splits": {
+    "train": {
+      "path": "data/processed/experiments/stage5_1/v1/train.npz",
+      "sha256": "cb72f9a02c1e10dfe95eeebf6e756e2e726b855c3ead9f29836c404e722e0e38",
+      "window_ids": [
+        "w05-row001:3033-3062",
+        "w05-row001:3063-3092",
+        "w05-row001:3093-3122",
+        "w05-row001:3123-3152",
+        "w05-row002:3834-3863",
+        "w05-row002:3864-3893",
+        "w05-row002:3894-3923",
+        "w05-row002:3924-3953",
+        "w05-row003:5352-5381",
+        "w05-row003:5382-5411",
+        "w05-row003:5412-5441",
+        "w05-row003:5442-5471",
+        "w05-row022:46449-46478",
+        "w05-row022:46479-46508",
+        "w05-row022:46509-46538",
+        "w05-row022:46539-46568",
+        "w05-row023:47559-47588",
+        "w05-row023:47589-47618",
+        "w05-row023:47619-47648",
+        "w05-row023:47649-47678",
+        "w05-row024:48683-48712",
+        "w05-row024:48713-48742",
+        "w05-row024:48743-48772",
+        "w05-row024:48773-48802",
+        "w05-row028:56703-56732",
+        "w05-row028:56733-56762",
+        "w05-row028:56763-56792",
+        "w05-row028:56793-56822",
+        "w05-row029:57830-57859",
+        "w05-row029:57860-57889",
+        "w05-row029:57890-57919",
+        "w05-row030:58997-59026",
+        "w05-row030:59027-59056",
+        "w05-row030:59057-59086",
+        "w11-row001:3384-3413",
+        "w11-row001:3444-3473",
+        "w11-row001:3474-3503",
+        "w11-row002:6203-6232",
+        "w11-row002:6233-6262",
+        "w11-row002:6263-6292",
+        "w11-row002:6293-6322",
+        "w11-row003:9017-9046",
+        "w11-row003:9047-9076",
+        "w11-row003:9077-9106",
+        "w11-row003:9107-9136",
+        "w11-row022:50383-50412",
+        "w11-row022:50413-50442",
+        "w11-row022:50443-50472",
+        "w11-row022:50473-50502",
+        "w11-row023:52193-52222",
+        "w11-row023:52223-52252",
+        "w11-row023:52253-52282",
+        "w11-row023:52283-52312",
+        "w11-row024:53585-53614",
+        "w11-row024:53615-53644",
+        "w11-row024:53645-53674",
+        "w11-row024:53675-53704",
+        "w11-row028:61565-61594",
+        "w11-row028:61595-61624",
+        "w11-row028:61625-61654",
+        "w11-row028:61655-61684",
+        "w11-row029:62441-62470",
+        "w11-row029:62471-62500",
+        "w11-row029:62501-62530",
+        "w11-row029:62531-62560",
+        "w11-row030:64175-64204",
+        "w11-row030:64205-64234",
+        "w11-row030:64235-64264",
+        "w11-row030:64265-64294",
+        "w14-row001:1821-1850",
+        "w14-row001:1851-1880",
+        "w14-row001:1881-1910",
+        "w14-row001:1911-1940",
+        "w14-row002:3135-3164",
+        "w14-row002:3165-3194",
+        "w14-row002:3195-3224",
+        "w14-row002:3225-3254",
+        "w14-row003:4854-4883",
+        "w14-row003:4884-4913",
+        "w14-row003:4914-4943",
+        "w14-row003:4944-4973",
+        "w14-row019:33534-33563",
+        "w14-row019:33564-33593",
+        "w14-row019:33594-33623",
+        "w14-row019:33624-33653",
+        "w14-row020:34727-34756",
+        "w14-row020:34757-34786",
+        "w14-row020:34787-34816",
+        "w14-row020:34817-34846",
+        "w14-row021:36033-36062",
+        "w14-row021:36063-36092",
+        "w14-row021:36093-36122",
+        "w14-row028:47001-47030",
+        "w14-row028:47031-47060",
+        "w14-row028:47061-47090",
+        "w14-row028:47091-47120",
+        "w14-row029:47912-47941",
+        "w14-row029:47942-47971",
+        "w14-row029:47972-48001",
+        "w14-row029:48002-48031",
+        "w14-row030:49008-49037",
+        "w14-row030:49038-49067",
+        "w14-row030:49068-49097",
+        "w14-row030:49098-49127",
+        "w16-row001:4045-4074",
+        "w16-row001:4075-4104",
+        "w16-row001:4105-4134",
+        "w16-row001:4135-4164",
+        "w16-row002:6042-6071",
+        "w16-row002:6072-6101",
+        "w16-row002:6102-6131",
+        "w16-row002:6132-6161",
+        "w16-row003:7622-7651",
+        "w16-row003:7652-7681",
+        "w16-row003:7682-7711",
+        "w16-row003:7712-7741",
+        "w16-row024:61052-61081",
+        "w16-row024:61082-61111",
+        "w16-row024:61112-61141",
+        "w16-row024:61142-61171",
+        "w16-row025:63719-63748",
+        "w16-row025:63749-63778",
+        "w16-row025:63779-63808",
+        "w16-row025:63809-63838",
+        "w16-row026:66353-66382",
+        "w16-row026:66383-66412",
+        "w16-row026:66413-66442",
+        "w16-row026:66443-66472",
+        "w19-row001:1202-1231",
+        "w19-row001:1232-1261",
+        "w19-row001:1262-1291",
+        "w19-row001:1292-1321",
+        "w19-row002:2652-2681",
+        "w19-row002:2682-2711",
+        "w19-row002:2712-2741",
+        "w19-row002:2742-2771",
+        "w19-row003:4046-4075",
+        "w19-row003:4076-4105",
+        "w19-row003:4106-4135",
+        "w19-row003:4136-4165",
+        "w19-row022:44110-44139",
+        "w19-row022:44140-44169",
+        "w19-row022:44170-44199",
+        "w19-row022:44200-44229",
+        "w19-row023:45381-45410",
+        "w19-row023:45411-45440",
+        "w19-row023:45471-45500",
+        "w19-row024:48334-48363",
+        "w19-row024:48364-48393",
+        "w19-row024:48394-48423",
+        "w19-row024:48424-48453",
+        "w19-row025:49466-49495",
+        "w19-row025:49496-49525",
+        "w19-row025:49526-49555",
+        "w19-row025:49556-49585"
+      ],
+      "windows": 155,
+      "participants": [
+        0,
+        1,
+        2,
+        5,
+        8
+      ],
+      "segments": 40,
+      "by_class": {
+        "squats": {
+          "windows": 59,
+          "segments": 15,
+          "participants": [
+            0,
+            1,
+            2,
+            5,
+            8
+          ]
+        },
+        "bicep_curls": {
+          "windows": 62,
+          "segments": 16,
+          "participants": [
+            0,
+            1,
+            2,
+            5,
+            8
+          ]
+        },
+        "jumping_jacks": {
+          "windows": 34,
+          "segments": 9,
+          "participants": [
+            0,
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "validation": {
+      "path": "data/processed/experiments/stage5_1/v1/validation.npz",
+      "sha256": "6571460b8c1a1dfd1eba72cd5b21ed0436688a24d1229ff067657315adc20ac0",
+      "window_ids": [
+        "w17-row001:2589-2618",
+        "w17-row001:2619-2648",
+        "w17-row001:2649-2678",
+        "w17-row001:2679-2708",
+        "w17-row002:4174-4203",
+        "w17-row002:4204-4233",
+        "w17-row002:4234-4263",
+        "w17-row002:4264-4293",
+        "w17-row003:5550-5579",
+        "w17-row003:5580-5609",
+        "w17-row003:5610-5639",
+        "w17-row003:5640-5669",
+        "w17-row004:6846-6875",
+        "w17-row004:6876-6905",
+        "w17-row004:6906-6935",
+        "w17-row004:6936-6965",
+        "w17-row025:45508-45537",
+        "w17-row025:45538-45567",
+        "w17-row026:48290-48319",
+        "w17-row026:48320-48349",
+        "w17-row027:49616-49645",
+        "w17-row032:61578-61607",
+        "w17-row032:61608-61637",
+        "w17-row032:61638-61667",
+        "w17-row032:61668-61697",
+        "w17-row033:65379-65408",
+        "w17-row033:65409-65438",
+        "w17-row033:65439-65468",
+        "w17-row033:65469-65498",
+        "w12-row001:6026-6055",
+        "w12-row001:6056-6085",
+        "w12-row001:6086-6115",
+        "w12-row001:6116-6145",
+        "w12-row002:7414-7443",
+        "w12-row002:7444-7473",
+        "w12-row002:7474-7503",
+        "w12-row002:7504-7533",
+        "w12-row003:9175-9204",
+        "w12-row003:9205-9234",
+        "w12-row003:9235-9264",
+        "w12-row003:9265-9294",
+        "w12-row022:70225-70254",
+        "w12-row022:70255-70284",
+        "w12-row022:70285-70314",
+        "w12-row022:70315-70344"
+      ],
+      "windows": 45,
+      "participants": [
+        3,
+        6
+      ],
+      "segments": 13,
+      "by_class": {
+        "squats": {
+          "windows": 28,
+          "segments": 7,
+          "participants": [
+            3,
+            6
+          ]
+        },
+        "bicep_curls": {
+          "windows": 9,
+          "segments": 4,
+          "participants": [
+            3,
+            6
+          ]
+        },
+        "jumping_jacks": {
+          "windows": 8,
+          "segments": 2,
+          "participants": [
+            6
+          ]
+        }
+      }
+    },
+    "test": {
+      "path": "data/processed/experiments/stage5_1/v1/test.npz",
+      "sha256": "279da7820cc4771799c644cfa02816d444d634d64e541ddb0ea222ad2fcc5227",
+      "window_ids": [
+        "w18-row001:2083-2112",
+        "w18-row001:2113-2142",
+        "w18-row001:2143-2172",
+        "w18-row001:2173-2202",
+        "w18-row002:3886-3915",
+        "w18-row002:3916-3945",
+        "w18-row002:3946-3975",
+        "w18-row002:3976-4005",
+        "w18-row003:7975-8004",
+        "w18-row003:8005-8034",
+        "w18-row003:8035-8064",
+        "w18-row003:8065-8094",
+        "w18-row022:88957-88986",
+        "w18-row022:88987-89016",
+        "w18-row022:89017-89046",
+        "w18-row022:89047-89076",
+        "w18-row023:97215-97244",
+        "w18-row023:97245-97274",
+        "w18-row023:97275-97304",
+        "w18-row023:97305-97334",
+        "w18-row024:102363-102392",
+        "w18-row024:102393-102422",
+        "w18-row024:102423-102452",
+        "w18-row024:102453-102482",
+        "w20-row001:2517-2546",
+        "w20-row001:2547-2576",
+        "w20-row001:2577-2606",
+        "w20-row001:2607-2636",
+        "w20-row002:4363-4392",
+        "w20-row002:4393-4422",
+        "w20-row002:4423-4452",
+        "w20-row002:4453-4482",
+        "w20-row003:6964-6993",
+        "w20-row003:6994-7023",
+        "w20-row003:7024-7053",
+        "w20-row003:7054-7083",
+        "w20-row019:67423-67452",
+        "w20-row019:67453-67482",
+        "w20-row019:67483-67512",
+        "w20-row019:67513-67542",
+        "w20-row020:70049-70078",
+        "w20-row020:70079-70108",
+        "w20-row020:70109-70138",
+        "w20-row020:70139-70168",
+        "w20-row021:73056-73085",
+        "w20-row021:73086-73115",
+        "w20-row021:73116-73145",
+        "w20-row021:73146-73175",
+        "w20-row027:94624-94653",
+        "w20-row027:94654-94683",
+        "w20-row027:94684-94713",
+        "w20-row027:94714-94743",
+        "w13-row001:5701-5730",
+        "w13-row001:5731-5760",
+        "w13-row001:5761-5790",
+        "w13-row001:5791-5820",
+        "w13-row002:7138-7167",
+        "w13-row002:7168-7197",
+        "w13-row002:7198-7227",
+        "w13-row002:7228-7257",
+        "w13-row003:9431-9460",
+        "w13-row003:9461-9490",
+        "w13-row003:9491-9520",
+        "w13-row003:9521-9550",
+        "w13-row022:55930-55959",
+        "w13-row022:55960-55989",
+        "w13-row022:55990-56019",
+        "w13-row022:56020-56049",
+        "w13-row023:57210-57239",
+        "w13-row023:57240-57269",
+        "w13-row023:57270-57299",
+        "w13-row023:57300-57329",
+        "w13-row024:59023-59052",
+        "w13-row024:59053-59082",
+        "w13-row024:59083-59112",
+        "w13-row024:59113-59142",
+        "w13-row028:69491-69520",
+        "w13-row029:71345-71374",
+        "w13-row029:71405-71434",
+        "w13-row029:71435-71464",
+        "w13-row030:72797-72826",
+        "w13-row030:72827-72856"
+      ],
+      "windows": 82,
+      "participants": [
+        4,
+        7,
+        9
+      ],
+      "segments": 22,
+      "by_class": {
+        "squats": {
+          "windows": 36,
+          "segments": 9,
+          "participants": [
+            4,
+            7,
+            9
+          ]
+        },
+        "bicep_curls": {
+          "windows": 36,
+          "segments": 9,
+          "participants": [
+            4,
+            7,
+            9
+          ]
+        },
+        "jumping_jacks": {
+          "windows": 10,
+          "segments": 4,
+          "participants": [
+            4,
+            9
+          ]
+        }
+      }
+    }
+  },
+  "participant_overlap": false,
+  "split_decision": "Adopt p3 validation and p4 test for this experiment; all eight historical participant groups preserved.",
+  "feature_schema": {
+    "path": "models/stage5_1/rf_v1/feature_schema.json",
+    "sha256": "c36e522bd39c5e83683c20e8e7fe7f23e4e9696389731ba187cd414b231be321"
+  },
+  "eligibility": "all 36 features finite and valid; label_status != needs_review; no new criteria selected from validation/test outcomes",
+  "individual_overlay_status_counts": {
+    "pendente": 205,
+    "aprovado": 54,
+    "prior_user_review_preserved": 8,
+    "aprovado_com_ressalvas": 15
+  },
+  "rf_candidates_predeclared": [
+    {
+      "n_estimators": 200,
+      "max_depth": 5,
+      "min_samples_split": 6,
+      "min_samples_leaf": 3,
+      "max_features": "sqrt",
+      "class_weight": "balanced",
+      "bootstrap": true,
+      "random_state": 42,
+      "n_jobs": 1,
+      "criterion": "gini"
+    }
+  ],
+  "selection": "one conservative configuration, no search; no refit on validation",
+  "baseline": {
+    "strategy": "most_frequent"
+  },
+  "preprocessing": {
+    "imputation": false,
+    "scaling": false
+  },
+  "test_policy": "single final evaluation per estimator after selected_configuration.json; test_started.json forbids re-evaluation",
+  "python": "3.14.7",
+  "packages": {
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.0",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.6.0",
+    "narwhals": "2.28.0",
+    "cloudpickle": "3.1.2"
+  },
+  "offline_installation": {
+    "recorded_at_utc": "2026-11-17T02:06:31.675743+00:00",
+    "new_download_bytes": 0,
+    "packages": {
+      "joblib": {
+        "version": "1.6.0",
+        "wheel_path": ".local/stage5_1_offline_wheels/joblib-1.6.0-py3-none-any.whl",
+        "cache_source": "C:\\Users\\rafae\\AppData\\Local\\pip\\Cache\\http-v2\\e\\1\\3\\3\\6\\e133652aa63b050ce98b6df151cfb82e4a4a074936713c6324bddd5a.body",
+        "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba",
+        "size_bytes": 306115,
+        "record_hashes_verified": true,
+        "wheel_tags": [
+          "py3-none-any"
+        ]
+      },
+      "threadpoolctl": {
+        "version": "3.6.0",
+        "wheel_path": ".local/stage5_1_offline_wheels/threadpoolctl-3.6.0-py3-none-any.whl",
+        "cache_source": "C:\\Users\\rafae\\AppData\\Local\\pip\\Cache\\http-v2\\d\\f\\0\\b\\6\\df0b6bc126aae474f4f022058643b509b9ee1caa5f1bf3e4e4a4bd7c.body",
+        "sha256": "43a0b8fd5a2928500110039e43a5eed8480b918967083ea48dc3ab9f13c4a7fb",
+        "size_bytes": 18638,
+        "record_hashes_verified": true,
+        "wheel_tags": [
+          "py3-none-any"
+        ]
+      },
+      "scikit-learn": {
+        "version": "1.9.0",
+        "wheel_path": ".local/stage5_1_offline_wheels/scikit_learn-1.9.0-cp314-cp314-win_amd64.whl",
+        "cache_source": "C:\\Users\\rafae\\AppData\\Local\\pip\\Cache\\http-v2\\d\\e\\1\\f\\7\\de1f7084b2209739fc2de2a3166bc7383ee49b1b25ec2e45ce97d189.body",
+        "sha256": "64fa347efc1c839c487433e40c5144d38c336e8a2b59c81aa8660373945c2673",
+        "size_bytes": 8290674,
+        "record_hashes_verified": true,
+        "wheel_tags": [
+          "cp314-cp314-win_amd64"
+        ]
+      },
+      "scipy": {
+        "version": "1.18.1",
+        "wheel_path": ".local/stage5_1_offline_wheels/scipy-1.18.1-cp314-cp314-win_amd64.whl",
+        "cache_source": "C:\\Users\\rafae\\AppData\\Local\\pip\\Cache\\http-v2\\6\\9\\5\\2\\3\\69523cad41ff0a8f859aa6967a46ca52ae193d148ef567d8a76db740.body",
+        "sha256": "78a0d7c918e74a232394117160e7e3db503377572a45bcef8826e4ab8a35feba",
+        "size_bytes": 37362755,
+        "record_hashes_verified": true,
+        "wheel_tags": [
+          "cp314-cp314-win_amd64"
+        ]
+      },
+      "cloudpickle": {
+        "version": "3.1.2",
+        "wheel_path": ".local/stage5_1_offline_wheels/cloudpickle-3.1.2-py3-none-any.whl",
+        "cache_source": "C:\\Users\\rafae\\AppData\\Local\\pip\\Cache\\http-v2\\2\\0\\e\\1\\0\\20e10f4fc988909a746bf843c101fcfdd9ccd6c16c4cc28a5a0f489b.body",
+        "sha256": "9acb47f6afd73f60dc1df93bb801b472f05ff42fa6c84167d25cb206be1fbf4a",
+        "size_bytes": 22228,
+        "record_hashes_verified": true,
+        "wheel_tags": [
+          "py3-none-any"
+        ]
+      },
+      "narwhals": {
+        "version": "2.25.0",
+        "wheel_path": ".local/stage5_1_offline_wheels/narwhals-2.25.0-py3-none-any.whl",
+        "cache_source": "C:\\Users\\rafae\\AppData\\Local\\pip\\Cache\\http-v2\\0\\5\\2\\8\\0\\05280cda432a199e99befa1378983526a79ebfe8f09c7acb977a04c6.body",
+        "sha256": "1f0f403e8c7e4463cde9bfe78b12fdd809e3ae3dda6d9b2f802934fb9c7a6a8f",
+        "size_bytes": 467373,
+        "record_hashes_verified": true,
+        "wheel_tags": [
+          "py3-none-any"
+        ]
+      }
+    },
+    "installed_versions": {
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "joblib": "1.6.0",
+      "threadpoolctl": "3.6.0",
+      "narwhals": "2.28.0",
+      "cloudpickle": "3.1.2",
+      "numpy": "2.5.4"
+    },
+    "all_local_wheels": {
+      ".local\\stage5_1_offline_wheels\\cloudpickle-3.1.2-py3-none-any.whl": {
+        "size_bytes": 22228,
+        "sha256": "9acb47f6afd73f60dc1df93bb801b472f05ff42fa6c84167d25cb206be1fbf4a"
+      },
+      ".local\\stage5_1_offline_wheels\\joblib-1.6.0-py3-none-any.whl": {
+        "size_bytes": 306115,
+        "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba"
+      },
+      ".local\\stage5_1_offline_wheels\\narwhals-2.25.0-py3-none-any.whl": {
+        "size_bytes": 467373,
+        "sha256": "1f0f403e8c7e4463cde9bfe78b12fdd809e3ae3dda6d9b2f802934fb9c7a6a8f"
+      },
+      ".local\\stage5_1_offline_wheels\\narwhals-2.28.0-py3-none-any.whl": {
+        "size_bytes": 490591,
+        "sha256": "1f69d6385ec30e2fa6e1fdeb37c562ecabd0f713f6f3e3b58a668c5c9df9567f"
+      },
+      ".local\\stage5_1_offline_wheels\\scikit_learn-1.9.0-cp314-cp314-win_amd64.whl": {
+        "size_bytes": 8290674,
+        "sha256": "64fa347efc1c839c487433e40c5144d38c336e8a2b59c81aa8660373945c2673"
+      },
+      ".local\\stage5_1_offline_wheels\\scipy-1.18.1-cp314-cp314-win_amd64.whl": {
+        "size_bytes": 37362755,
+        "sha256": "78a0d7c918e74a232394117160e7e3db503377572a45bcef8826e4ab8a35feba"
+      },
+      ".local\\stage5_1_offline_wheels\\threadpoolctl-3.6.0-py3-none-any.whl": {
+        "size_bytes": 18638,
+        "sha256": "43a0b8fd5a2928500110039e43a5eed8480b918967083ea48dc3ab9f13c4a7fb"
+      }
+    },
+    "installation_command": "python -m pip --disable-pip-version-check install --no-index --find-links .local/stage5_1_offline_wheels scikit-learn==1.9.0 joblib==1.6.0"
+  },
+  "new_download_bytes": 0,
+  "limitations": [
+    "Only ten people; windows of one segment/person are dependent, not independent statistical replicates.",
+    "205 eligible windows retain pending individual overlay review; original clips approved and numerical masks passed; not automatically approved here.",
+    "Jumping-jack validation represents only participant 6; test jumping jacks only participants 4 and 9.",
+    "Hand cropping and the historical w20-row027 tracking caveat remain; scores are not biomechanical accuracy.",
+    "82 approved clips yield 75 segments in the complete-case experiment; 34 uncertain and 12 incomplete windows excluded.",
+    "Short annotated exercise interiors only; no rest/transition/unknown class and no continuous-video claim.",
+    "Causal torso anchor resets on annotated segment boundaries; deployment reset policy not yet validated."
+  ],
+  "code_sha256": {
+    "src/models/first_experiment.py": "4ecf43934342043a69358fed85d45837ae4df92730f702f8339b0455743fb95d",
+    "src/models/inference.py": "21e6bcb2e2a20b36f70fc5682c4babe9ee57c83508423a3073b6aa47ee8159cd",
+    "scripts/train_first_classifier.py": "016488025081ebd138039a3a260d14cf6db8fc050b2f03893ee977886506b8b2"
+  }
+}

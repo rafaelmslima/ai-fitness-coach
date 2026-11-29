@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "session": "w12",
+  "purpose": "Partial interior examples only; no full-series repetition targets.",
+  "video_frame_convention": "zero_based_inclusive",
+  "sources": {
+    "video": {
+      "path": "data/raw/mm-fit/w12/w12_rgb.mp4",
+      "md5": "e36092104fc685b87e4a53f5e35f151e",
+      "sha256": "73add1fcf36f3078056b7015c334da1ac13d8e635cbed0a624fc19750e241a40",
+      "size_bytes": 3090983399,
+      "fps": 30.0,
+      "frame_count": 102472,
+      "width": 1280,
+      "height": 720
+    },
+    "labels": {
+      "path": "data/raw/mm-fit/w12/w12_labels.csv",
+      "sha256": "dfa9dc4efe4a90672df15cafcd5d0ea441879b628a06fa673fb837020b17e641"
+    }
+  },
+  "mapping": {
+    "status": "unresolved",
+    "csv_origin": null,
+    "offset_frames": null,
+    "scale": null,
+    "inspection_hypothesis": "Identity used only to locate inspection neighborhoods; not calibrated."
+  },
+  "protocol": {
+    "window_frames": 120,
+    "context_frames": 60,
+    "step_frames": 30
+  },
+  "entries": [
+    {
+      "id": "w12-row001",
+      "session": "w12",
+      "exercise": "squats",
+      "source_csv_record": 1,
+      "original_frames": {
+        "start": 5812,
+        "end": 6360
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 6026,
+        "end": 6145
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "approved_human",
+      "usable_for_pose": true,
+      "assessment": "reliable_interior",
+      "justification": "Explicit user approval of the exact displayed partial clip.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": "User of this conversation; name not supplied",
+        "reviewed_at": "2026-11-17T01:07:55.533747+00:00",
+        "actual_viewing_time": null,
+        "timestamp_basis": "Recording time only; actual viewing time was not supplied.",
+        "reason": "Explicit user approval of the exact displayed partial clip.",
+        "outcome": "aprovado",
+        "notes_verbatim": "",
+        "notes_reference_segment_id": null,
+        "qualitative_caveat": null,
+        "decision_source": "Explicit user-reported visual clip review in this conversation.",
+        "review_report": "docs/reports/stage4_3_1_human_review_v1.json",
+        "scope": "Exact partial video interval only; no approval of future pose overlays, numerical landmark accuracy, full series, global alignment or classifier performance.",
+        "reviewed_material_frames": {
+          "start": 6026,
+          "end": 6145
+        },
+        "reported_video_frames": {
+          "start": 6026,
+          "end": 6145
+        },
+        "accepted_video_frames": {
+          "start": 6026,
+          "end": 6145
+        },
+        "partial_selection_repetitions": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/dataset_expansion/stage4_3_1/v1/w12/alignment/w12-row001_start_boundary.jpg",
+        "original_interior": "data/processed/dataset_expansion/stage4_3_1/v1/w12/alignment/w12-row001_original_interior.jpg",
+        "end_boundary": "data/processed/dataset_expansion/stage4_3_1/v1/w12/alignment/w12-row001_end_boundary.jpg",
+        "candidate_interior": "data/processed/dataset_expansion/stage4_3_1/v1/w12/alignment/w12-row001_candidate_interior.jpg",
+        "reviewed_candidate_webm": "data/processed/dataset_expansion/stage4_3_1/v1/w12/clips/w12-row001.webm",
+        "reviewed_candidate_poster": "data/processed/dataset_expansion/stage4_3_1/v1/w12/clips/w12-row001.jpg",
+        "reviewed_temporal_sheet": "data/processed/dataset_expansion/stage4_3_1/v1/w12/clips/w12-row001_temporal.jpg"
+      }
+    },
+    {
+      "id": "w12-row002",
+      "session": "w12",
+      "exercise": "squats",
+      "source_csv_record": 2,
+      "original_frames": {
+        "start": 7213,
+        "end": 7735
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 7414,
+        "end": 7533
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "approved_human",
+      "usable_for_pose": true,
+      "assessment": "reliable_interior",
+      "justification": "Explicit user approval of the exact displayed partial clip.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": "User of this conversation; name not supplied",
+        "reviewed_at": "2026-11-17T01:07:55.533747+00:00",
+        "actual_viewing_time": null,
+        "timestamp_basis": "Recording time only; actual viewing time was not supplied.",
+        "reason": "Explicit user approval of the exact displayed partial clip.",
+        "outcome": "aprovado",
+        "notes_verbatim": "",
+        "notes_reference_segment_id": null,
+        "qualitative_caveat": null,
+        "decision_source": "Explicit user-reported visual clip review in this conversation.",
+        "review_report": "docs/reports/stage4_3_1_human_review_v1.json",
+        "scope": "Exact partial video interval only; no approval of future pose overlays, numerical landmark accuracy, full series, global alignment or classifier performance.",
+        "reviewed_material_frames": {
+          "start": 7414,
+          "end": 7533
+        },
+        "reported_video_frames": {
+          "start": 7414,
+          "end": 7533
+        },
+        "accepted_video_frames": {
+          "start": 7414,
+          "end": 7533
+        },
+        "partial_selection_repetitions": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/dataset_expansion/stage4_3_1/v1/w12/alignment/w12-row002_start_boundary.jpg",
+        "original_interior": "data/processed/dataset_expansion/stage4_3_1/v1/w12/alignment/w12-row002_original_interior.jpg",
+        "end_boundary": "data/processed/dataset_expansion/stage4_3_1/v1/w12/alignment/w12-row002_end_boundary.jpg",
+        "candidate_interior": "data/processed/dataset_expansion/stage4_3_1/v1/w12/alignment/w12-row002_candidate_interior.jpg",
+        "reviewed_candidate_webm": "data/processed/dataset_expansion/stage4_3_1/v1/w12/clips/w12-row002.webm",
+        "reviewed_candidate_poster": "data/processed/dataset_expansion/stage4_3_1/v1/w12/clips/w12-row002.jpg",
+        "reviewed_temporal_sheet": "data/processed/dataset_expansion/stage4_3_1/v1/w12/clips/w12-row002_temporal.jpg"
+      }
+    },
+    {
+      "id": "w12-row003",
+      "session": "w12",
+      "exercise": "squats",
+      "source_csv_record": 3,
+      "original_frames": {
+        "start": 8965,
+        "end": 9505
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 9175,
+        "end": 9294
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "approved_human",
+      "usable_for_pose": true,
+      "assessment": "reliable_interior",
+      "justification": "Explicit user approval of the exact displayed partial clip.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": "User of this conversation; name not supplied",
+        "reviewed_at": "2026-11-17T01:07:55.533747+00:00",
+        "actual_viewing_time": null,
+        "timestamp_basis": "Recording time only; actual viewing time was not supplied.",
+        "reason": "Explicit user approval of the exact displayed partial clip.",
+        "outcome": "aprovado",
+        "notes_verbatim": "",
+        "notes_reference_segment_id": null,
+        "qualitative_caveat": null,
+        "decision_source": "Explicit user-reported visual clip review in this conversation.",
+        "review_report": "docs/reports/stage4_3_1_human_review_v1.json",
+        "scope": "Exact partial video interval only; no approval of future pose overlays, numerical landmark accuracy, full series, global alignment or classifier performance.",
+        "reviewed_material_frames": {
+          "start": 9175,
+          "end": 9294
+        },
+        "reported_video_frames": {
+          "start": 9175,
+          "end": 9294
+        },
+        "accepted_video_frames": {
+          "start": 9175,
+          "end": 9294
+        },
+        "partial_selection_repetitions": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/dataset_expansion/stage4_3_1/v1/w12/alignment/w12-row003_start_boundary.jpg",
+        "original_interior": "data/processed/dataset_expansion/stage4_3_1/v1/w12/alignment/w12-row003_original_interior.jpg",
+        "end_boundary": "data/processed/dataset_expansion/stage4_3_1/v1/w12/alignment/w12-row003_end_boundary.jpg",
+        "candidate_interior": "data/processed/dataset_expansion/stage4_3_1/v1/w12/alignment/w12-row003_candidate_interior.jpg",
+        "reviewed_candidate_webm": "data/processed/dataset_expansion/stage4_3_1/v1/w12/clips/w12-row003.webm",
+        "reviewed_candidate_poster": "data/processed/dataset_expansion/stage4_3_1/v1/w12/clips/w12-row003.jpg",
+        "reviewed_temporal_sheet": "data/processed/dataset_expansion/stage4_3_1/v1/w12/clips/w12-row003_temporal.jpg"
+      }
+    },
+    {
+      "id": "w12-row022",
+      "session": "w12",
+      "exercise": "bicep_curls",
+      "source_csv_record": 22,
+      "original_frames": {
+        "start": 70103,
+        "end": 70467
+      },
+      "original_repetitions": 10,
+      "candidate_video_frames": {
+        "start": 70225,
+        "end": 70344
+      },
+      "revised_video_frames": null,
+      "revision_justification": null,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "status": "approved_human",
+      "usable_for_pose": true,
+      "assessment": "reliable_interior",
+      "justification": "Explicit user approval of the exact displayed partial clip.",
+      "assistant_observation": null,
+      "human_review": {
+        "reviewer": "User of this conversation; name not supplied",
+        "reviewed_at": "2026-11-17T01:07:55.533747+00:00",
+        "actual_viewing_time": null,
+        "timestamp_basis": "Recording time only; actual viewing time was not supplied.",
+        "reason": "Explicit user approval of the exact displayed partial clip.",
+        "outcome": "aprovado",
+        "notes_verbatim": "",
+        "notes_reference_segment_id": null,
+        "qualitative_caveat": null,
+        "decision_source": "Explicit user-reported visual clip review in this conversation.",
+        "review_report": "docs/reports/stage4_3_1_human_review_v1.json",
+        "scope": "Exact partial video interval only; no approval of future pose overlays, numerical landmark accuracy, full series, global alignment or classifier performance.",
+        "reviewed_material_frames": {
+          "start": 70225,
+          "end": 70344
+        },
+        "reported_video_frames": {
+          "start": 70225,
+          "end": 70344
+        },
+        "accepted_video_frames": {
+          "start": 70225,
+          "end": 70344
+        },
+        "partial_selection_repetitions": null
+      },
+      "evidence": {
+        "start_boundary": "data/processed/dataset_expansion/stage4_3_1/v1/w12/alignment/w12-row022_start_boundary.jpg",
+        "original_interior": "data/processed/dataset_expansion/stage4_3_1/v1/w12/alignment/w12-row022_original_interior.jpg",
+        "end_boundary": "data/processed/dataset_expansion/stage4_3_1/v1/w12/alignment/w12-row022_end_boundary.jpg",
+        "candidate_interior": "data/processed/dataset_expansion/stage4_3_1/v1/w12/alignment/w12-row022_candidate_interior.jpg",
+        "reviewed_candidate_webm": "data/processed/dataset_expansion/stage4_3_1/v1/w12/clips/w12-row022.webm",
+        "reviewed_candidate_poster": "data/processed/dataset_expansion/stage4_3_1/v1/w12/clips/w12-row022.jpg",
+        "reviewed_temporal_sheet": "data/processed/dataset_expansion/stage4_3_1/v1/w12/clips/w12-row022_temporal.jpg"
+      }
+    }
+  ],
+  "revision": {
+    "version": 2,
+    "recorded_at_utc": "2026-11-17T01:07:55.533747+00:00",
+    "previous_manifest": "docs/manifests/stage4_3_1/w12_selection_pending_v1.json",
+    "previous_manifest_sha256": "d158ccfd8d875fb3747e6bb5222d2a7b736d5487ca48fdc2720552c94297689a",
+    "review_report": "docs/reports/stage4_3_1_human_review_v1.json",
+    "source_response": "docs/reports/stage4_3_1_human_review_v1_input.json",
+    "source_response_sha256": "3594aee8b9b63303753949939eb894771bc1d169c2aa17623917fd3ff0c25022"
+  }
+}

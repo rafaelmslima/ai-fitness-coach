@@ -254,6 +254,58 @@ def test_grid_uses_decoded_orientation(tmp_path, fake_runtime):
     assert (out.metadata["video"]["decoded_width"], out.metadata["video"]["decoded_height"]) == (240, 320)
 
 
+def test_fragmented_vfr_uses_video_count_with_longer_audio(tmp_path, fake_runtime, monkeypatch, caplog):
+    ffmpeg, ffprobe = which("ffmpeg"), which("ffprobe")
+    if not ffmpeg or not ffprobe:
+        pytest.skip("Requer FFmpeg e ffprobe somente para o MP4 fragmentado de teste.")
+    path = tmp_path / "fragmented.mp4"
+    subprocess.run([
+        ffmpeg, "-hide_banner", "-loglevel", "error",
+        "-f", "lavfi", "-i", "color=c=0x96501e:s=320x240:r=30:d=2",
+        "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono:d=4",
+        "-vf", "select='not(eq(mod(n,5),1))'", "-c:v", "libx264", "-bf", "0", "-g", "12",
+        "-c:a", "aac", "-fps_mode", "vfr", "-movflags", "frag_keyframe+empty_moov", str(path),
+    ], check=True)
+    streams = json.loads(subprocess.check_output([
+        ffprobe, "-v", "error", "-select_streams", "v:0",
+        "-show_entries", "stream=nb_frames", "-of", "json", str(path),
+    ]))["streams"]
+    assert streams[0].get("nb_frames") in (None, "N/A")
+    folder, _, _, _ = fake_runtime
+    out = engine.classify_video(str(path), model_dir=folder)
+    counts = out.metadata["video"]
+    assert counts["frame_count_decoded"] == 48
+    assert counts["frame_count_reported"] != counts["frame_count_decoded"]
+    assert out.metadata["resampling"]["constant"] is False
+    assert out.result.status == "success", out.result.message
+    assert "Contagem de quadros divergente" in caplog.text
+    assert not any("Contagem de quadros divergente" in warning for warning in out.result.warnings)
+
+    pytest.importorskip("fastapi")
+    pytest.importorskip("httpx2")
+    from fastapi.testclient import TestClient
+    from src.api import main
+
+    monkeypatch.setattr(main, "check_real_engine", lambda: True)
+    files = {"file": (path.name, path.read_bytes(), "video/mp4")}
+    with TestClient(main.create_app(main.Settings(max_video_seconds=3))) as client:
+        response = client.post("/api/v1/analyze", files=files)
+    assert response.status_code == 200 and response.json()["exercise"] == "squats", response.text
+    with TestClient(main.create_app(main.Settings(temporal_mode="strict"))) as client:
+        response = client.post("/api/v1/analyze", files=files)
+    assert response.status_code == 422 and response.json()["message"].startswith("[INVALID_VIDEO]")
+
+
+def test_grid_checks_the_same_pts_on_both_passes(tmp_path, fake_runtime):
+    path = small_video(tmp_path)
+    pts = engine.scan_pts(path)
+    pts[6] += .1
+    with pytest.raises(engine.VideoInputError, match="PTS mudou") as error:
+        engine.read_grid_poses(path, pts, engine.plan_grid(pts), Path("unused-test-model.task"))
+    assert error.value.code == "INVALID_VIDEO"
+    assert error.value.processed_frames == 6
+
+
 def test_missing_model_reports_error_without_changing_input(tmp_path):
     p = small_video(tmp_path)
     before = digest(p)

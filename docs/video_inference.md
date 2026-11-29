@@ -63,6 +63,12 @@ variável, com PTS finitos, não negativos e estritamente crescentes. O FPS
 medido vem da mediana dos intervalos entre quadros. O limite é de 30 s.
 O mínimo foi definido na [validação com MediaPipe real](reports/ra17_fps_validation_v1.md).
 
+Em `grid30`, a contagem vem da primeira decodificação. O metadata de vídeo
+registra `frame_count_reported` e `frame_count_decoded`. Uma divergência
+com a estimativa do contêiner gera diagnóstico no log. A segunda passagem
+confere a sequência de PTS para cada quadro da primeira. O modo `strict`
+continua exigindo concordância com a contagem declarada.
+
 Cada posição da grade usa o quadro real a até 0,5 ms, quando disponível. Em
 fontes acima de 40 FPS, também pode usar o quadro mais próximo a até 8,33 ms.
 Nas demais posições, o motor interpola as coordenadas entre duas poses

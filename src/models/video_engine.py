@@ -3,6 +3,7 @@
 from collections import Counter
 from dataclasses import asdict, dataclass, field
 from importlib.metadata import version
+import logging
 import math
 from pathlib import Path
 from time import perf_counter
@@ -31,6 +32,7 @@ FPS = GRID_FPS
 FPS_TOLERANCE = .001  # Tolerância de metadados, não limiar de acurácia.
 MAX_VIDEO_SECONDS = 30
 MAX_POSE_SIDE = 1280
+logger = logging.getLogger(__name__)
 
 
 class VideoInputError(ValueError):
@@ -125,13 +127,13 @@ def read_poses(path, metadata, pose_model, detector_factory=mediapipe_detector):
     return arrays
 
 
-def scan_pts(path, expected):
+def scan_pts(path):
     """Primeira passagem: valida a sequência e reúne os PTS sem materializar BGR."""
     pts = []
     with open_video(path) as capture:
         while capture.grab():
             i = len(pts)
-            if i >= expected or abs(capture.get(cv2.CAP_PROP_POS_FRAMES) - (i + 1)) > .1:
+            if abs(capture.get(cv2.CAP_PROP_POS_FRAMES) - (i + 1)) > .1:
                 raise VideoInputError("INVALID_VIDEO", "Decodificador não preservou a sequência de frames.", i)
             raw = float(capture.get(cv2.CAP_PROP_POS_MSEC))
             if not math.isfinite(raw) or raw < 0 or (pts and raw <= pts[-1]):
@@ -139,8 +141,8 @@ def scan_pts(path, expected):
             if pts and raw - pts[0] >= MAX_VIDEO_SECONDS * 1000:
                 raise VideoInputError("VIDEO_TOO_LONG", f"O vídeo deve ter até {MAX_VIDEO_SECONDS} segundos.", i)
             pts.append(raw)
-    if len(pts) != expected:
-        raise VideoInputError("INVALID_VIDEO", "Vídeo vazio/truncado ou contagem decodificada divergente.", len(pts))
+    if not pts:
+        raise VideoInputError("INVALID_VIDEO", "Nenhum quadro pôde ser decodificado.")
     return np.asarray(pts)
 
 
@@ -226,7 +228,8 @@ def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL, temporal_mode: T
     if path.suffix.lower() != ".mp4" or not path.is_file():
         return failure("INVALID_VIDEO", "MP4 local inexistente ou extensão incompatível.")
     try:
-        info = inspect_video(path, require_fps=temporal_mode == "strict")
+        strict = temporal_mode == "strict"
+        info = inspect_video(path, require_fps=strict, require_frame_count=strict)
     except (OSError, ValueError, cv2.error):
         return failure("INVALID_VIDEO", "Não foi possível abrir ou ler os metadados do MP4.")
     timings["video_validation"] = perf_counter() - started
@@ -237,7 +240,11 @@ def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL, temporal_mode: T
             return failure("UNSUPPORTED_FPS", f"Modelo exige 30 FPS CFR; entrada informa {info['fps_reported']:.6g} FPS. Não foi reamostrada.")
     else:
         try:
-            pts = scan_pts(path, info["frame_count_reported"])
+            pts = scan_pts(path)
+            metadata["video"]["frame_count_decoded"] = len(pts)
+            if len(pts) != info["frame_count_reported"]:
+                logger.warning("Contagem de quadros divergente no MP4: reportada=%s decodificada=%d.",
+                               info["frame_count_reported"], len(pts))
             plan = plan_grid(pts)
         except VideoInputError as error:
             return failure(error.code, str(error), error.processed_frames)
@@ -269,6 +276,7 @@ def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL, temporal_mode: T
     try:
         if plan is None:
             arrays = read_poses(path, info, pose_model)
+            metadata["video"]["frame_count_decoded"] = len(arrays["frame_index"])
         else:
             arrays, (height, width) = read_grid_poses(path, pts, plan, pose_model)
             metadata["video"].update(decoded_width=width, decoded_height=height)

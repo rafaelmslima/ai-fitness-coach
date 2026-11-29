@@ -59,11 +59,12 @@ O corpo recebido em blocos tem teto de 100 MiB + 64 KiB para o envelope multipar
 O campo `file` tem teto próprio de 100 MiB, verificado também durante a cópia em
 blocos. O parser aceita um arquivo. Nome e MIME são verificações iniciais.
 A API verifica o cabeçalho MP4 e a decodificação da trilha de vídeo em OpenCV/FFmpeg.
-Confere os frames reportados e os tempos observados, além da duração nominal
-frames/FPS. Arquivos com metadados ou timestamps insuficientes são recusados.
-Os 30 s se referem à trilha de vídeo. Em modo real, o pipeline exige **30 FPS
-constantes** e timestamps regulares. A resposta informa a incompatibilidade
-de FPS ou tempo como erro 422.
+Em `grid30`, a contagem decodificada e os PTS verificáveis determinam a
+duração da trilha de vídeo. A API aceita cadência constante ou variável
+a partir de 15 FPS medidos. Se a contagem declarada for diferente, o
+diagnóstico fica no log do motor. O modo `strict` exige 30 FPS constantes,
+PTS regulares e concordância com a contagem declarada. A resposta informa
+incompatibilidade de FPS ou tempo como erro 422.
 
 A API cria `video.mp4` em um diretório temporário aleatório, fecha a escrita
 antes de abrir o decodificador e libera o VideoCapture antes da limpeza.

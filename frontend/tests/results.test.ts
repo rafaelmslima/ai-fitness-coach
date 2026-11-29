@@ -77,3 +77,28 @@ test("demo provenance comes from mode, not from the message", () => {
   const realWithDemoText = buildResultView(real({ ...success, message: "DEMONSTRAÇÃO no texto" }));
   assert.equal(realWithDemoText.demo, false);
 });
+
+test("FPS and inconclusive codes from the real engine get specific guidance", () => {
+  const base = { ...success, status: "error" as const, exercise: null, repetitions: null, confidence: null };
+  const fps = buildResultView(real({ ...base,
+    message: "[UNSUPPORTED_FPS] Modelo exige 30 FPS CFR; entrada informa 25 FPS. Não foi reamostrada." }, 422));
+  assert.ok(fps.kind === "error");
+  assert.equal(fps.code, "UNSUPPORTED_FPS");
+  assert.match(fps.hint, /30 FPS/);
+  assert.equal(fps.retryable, false);
+  for (const code of ["UNSUPPORTED_TIMING", "UNRELIABLE_TIMESTAMPS", "NO_ELIGIBLE_WINDOWS", "NO_STRICT_MAJORITY", "TIED_VOTES"]) {
+    const view = buildResultView(real({ ...base, message: `[${code}] detalhe` }, 422));
+    assert.ok(view.kind === "error");
+    assert.doesNotMatch(view.title, /não foi concluída/, code);
+    assert.equal(view.retryable, false);
+  }
+  const pose = buildResultView(real({ ...base, message: "[POSE_FAILURE] Falha do SDK." }, 500));
+  assert.ok(pose.kind === "error" && pose.retryable);
+});
+
+test("warning code prefixes are hidden from the reader", () => {
+  const view = buildResultView(real({ ...success,
+    warnings: ["[WINDOWS_EXCLUDED] 2 janelas não receberam previsão.", "Sem código."] }));
+  assert.ok(view.kind === "success");
+  assert.deepEqual(view.warnings, ["2 janelas não receberam previsão.", "Sem código."]);
+});

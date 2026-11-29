@@ -142,3 +142,25 @@ Essa chamada não repete a pose e não usa os 36 agregados como sinal temporal. 
 Passaram **406 testes em 14,99 segundos**, incluindo 25 novos, e `pip check` sem conflitos. Os testes cobrem ciclos, repetição determinística, amplitude/projeção assimétrica, ruído pequeno, picos isolados, dois braços simultâneos/alternados, modalidades mistas, lacunas, máscaras, bordas, ordem das features, métricas condicionadas e carregamento somente do treino durante desenvolvimento.
 
 A v2 melhora os exemplos fornecidos e permite prosseguir com integração técnica controlada. **44,44% de contagens exatas nos nove exemplos não é aceite de precisão para produto.** Permanecem cinco divergências e cobertura reduzida em parte da validação sem referências. A avaliação final com vídeos próprios ainda será realizada pelo fluxo React/FastAPI, como planejado. Esta etapa encerra a rodada de refinamento, sem iniciar outra sequência de ajustes ou reapresentar estes nove recortes como avaliação externa independente.
+# Tolerância a observações inválidas isoladas
+
+A máquina de estados aguarda até dois quadros inválidos consecutivos
+entre observações válidas de um mesmo trecho. A pausa dura até cerca de
+67 ms a 30 Hz. O contador omite esses quadros da suavização, dos quantis
+e das transições. O relógio conserva os timestamps observados. Lacunas
+maiores, bordas sem observação em ambos os lados e quebras reais de
+tempo ou de sequência continuam interrompendo o trecho.
+`max_invalid_run_frames=0` restaura o comportamento original.
+
+| Controle | Antes | Com a regra |
+|---|---:|---:|
+| Nove referências humanas | 9/9 contagens numéricas, MAE 0,556 | Mesmas nove contagens e MAE |
+| 57 recortes RA-17 em `strict` | 44/57 contagens numéricas | 44/57, nenhuma contagem mudou |
+| Controle Android em `grid30` | Rosca, contagem indisponível, um reset | Rosca, três repetições bilaterais, uma pausa e zero resets |
+
+O comparativo RA-17 conferiu os hashes dos MP4 `ref30` e passou as mesmas
+features e máscaras aos dois contadores. Os participantes 4, 7 e 9
+ficaram fora. O modo de tolerância zero reproduziu contagens, eventos,
+modalidades e avisos do contador anterior nos recortes com classe.
+O controle Android já foi observado e permanece separado da avaliação
+externa cega. [Diagnóstico da gravação](reports/mvp_1_0_phone_smoke_v1.md)

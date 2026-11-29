@@ -27,9 +27,9 @@ from src.api.contracts import (
 )
 from src.api.settings import Settings
 from src.api.real_engine import check_real_engine
-from src.api.uploads import UploadError, check_video, temporary_mp4, uploaded_file
+from src.api.uploads import UploadError, check_video, temporary_video, uploaded_file
 from src.pipeline import analyze_video
-from src.pipeline.contract import AnalysisResult
+from src.pipeline.contract import AnalysisResult, VIDEO_MIME_TYPES
 
 Engine = Callable[[str], AnalysisResult]
 logger = logging.getLogger(__name__)
@@ -59,7 +59,7 @@ UPLOAD_BODY = {
                     "additionalProperties": False,
                     "properties": {"file": {"type": "string", "format": "binary"}},
                 },
-                "encoding": {"file": {"contentType": "video/mp4"}},
+                "encoding": {"file": {"contentType": ", ".join((*VIDEO_MIME_TYPES.values(), "application/octet-stream"))}},
             }
         },
     }
@@ -174,7 +174,7 @@ def build_api(settings: Settings, *, ready_engine: Engine | None = None) -> Fast
         return SUPPORTED_EXERCISES
 
     def process(upload: UploadFile) -> AnalysisResponse:
-        with temporary_mp4(upload, settings.max_upload_bytes) as path:
+        with temporary_video(upload, settings.max_upload_bytes) as path:
             check_video(path, settings.max_video_seconds, measured=settings.mode == "real" and settings.temporal_mode == "grid30")
             if settings.mode == "real" and not api.state.engine_available:
                 raise UploadError(503, "MODEL_UNAVAILABLE", "O motor científico local está indisponível.")
@@ -198,7 +198,7 @@ def build_api(settings: Settings, *, ready_engine: Engine | None = None) -> Fast
         openapi_extra=UPLOAD_BODY,
     )
     async def analyze(request: Request) -> JSONResponse:
-        """Valida um MP4 de até 100 MiB e 30 s em uma solicitação síncrona para o cliente."""
+        """Valida um vídeo MP4 ou MOV de até 100 MiB e 30 s em uma solicitação síncrona."""
         if not slot.acquire(blocking=False):
             raise UploadError(503, "SERVICE_BUSY", "Já existe uma análise em andamento. Tente novamente.")
         try:

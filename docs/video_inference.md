@@ -1,6 +1,6 @@
 # Motor de inferência de vídeos — Etapa 5.2 / RA-03
 
-O motor recebe um MP4 local e aplica o Random Forest da Etapa 5.1, sem CSV de rótulos, treinamento, contagem ou dependência de frontend/HTTP. O código está em `src/models/video_engine.py`; a CLI está em `scripts/classify_video.py`. As funções existentes de pose, qualidade, geometria, agregação e classificação são reutilizadas.
+O motor recebe um MP4 ou MOV local e aplica o Random Forest da Etapa 5.1, sem CSV de rótulos, treinamento, contagem ou dependência de frontend/HTTP. O código está em `src/models/video_engine.py`; a CLI está em `scripts/classify_video.py`. As funções existentes de pose, qualidade, geometria, agregação e classificação são reutilizadas.
 
 ## Arquitetura e função pública
 
@@ -58,7 +58,7 @@ A resolução real é usada para converter XY normalizado em pixels antes dos â
 
 ## FPS, timestamps e duração das janelas
 
-O padrão `grid30` aceita MP4 de **15 FPS medidos ou mais**, constante ou
+O padrão `grid30` aceita MP4 ou MOV de **15 FPS medidos ou mais**, constante ou
 variável, com PTS finitos, não negativos e estritamente crescentes. O FPS
 medido vem da mediana dos intervalos entre quadros. O limite é de 30 s.
 O mínimo foi definido na [validação com MediaPipe real](reports/ra17_fps_validation_v1.md).
@@ -77,7 +77,7 @@ e presença. A posição fica sem pose quando falta uma detecção ou o interval
 é maior que 70 ms. A cobertura mínima das janelas continua em 80%.
 
 O MediaPipe recebe só os quadros necessários e o tempo decorrido medido na
-fonte. O motor analisa o MP4 original e cria a grade no domínio da pose.
+fonte. O motor analisa o vídeo original e cria a grade no domínio da pose.
 `metadata["resampling"]` registra FPS, lacunas e quantidades por tipo de
 posição. `[FPS_RESAMPLED]` sinaliza posições ajustadas fora da tolerância de
 0,5 ms. Nos modos `grid30` e `strict`, se o maior lado passar de 1280 px,

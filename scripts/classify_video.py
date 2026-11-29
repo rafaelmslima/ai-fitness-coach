@@ -1,4 +1,4 @@
-"""Executar RA-03 em MP4 local, sem interface ou treinamento."""
+"""Executar RA-03 em MP4 ou MOV local, sem interface ou treinamento."""
 import argparse
 import json
 from pathlib import Path

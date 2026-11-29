@@ -4,7 +4,7 @@ import logging
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from src.pipeline.contract import AnalysisResult
+from src.pipeline.contract import AnalysisResult, VIDEO_MIME_TYPES
 
 if TYPE_CHECKING:
     from src.models.temporal_grid import TemporalMode
@@ -24,8 +24,8 @@ def analyze_video(video_path: str, *, temporal_mode: "TemporalMode" = "grid30") 
         return AnalysisResult(status="error", message="[INVALID_PATH] Informe um arquivo local, não uma URL.")
     try:
         path = Path(video_path)
-        if path.suffix.lower() != ".mp4" or not path.is_file():
-            return AnalysisResult(status="error", message="[INVALID_VIDEO] Informe um arquivo MP4 local existente e legível.")
+        if path.suffix.lower() not in VIDEO_MIME_TYPES or not path.is_file():
+            return AnalysisResult(status="error", message="[INVALID_VIDEO] Informe um vídeo MP4 ou MOV local e legível.")
     except OSError:
         return AnalysisResult(status="error", message="[INVALID_VIDEO] Não foi possível acessar o MP4 local.")
 

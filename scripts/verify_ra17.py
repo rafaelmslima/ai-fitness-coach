@@ -17,6 +17,7 @@ import numpy as np
 from src.data.acquisition import digest
 from src.models.video_engine import DEFAULT_MODEL, ROOT
 from src.pipeline.real_analysis import analyze_video_detailed
+from scripts.inspect_video import inspect_video
 
 EXCLUDED = {4, 7, 9}
 CFR = {"fps25": 25, "fps24": 24, "fps20": 20, "fps15": 15}
@@ -106,12 +107,20 @@ def make_variants(clip: Clip, folder: Path, ffmpeg: str):
     ]
     paths = {name: folder / f"{name}.mp4" for name, _, _ in filters}
     for name, expression, fps in filters:
-        timing = ["-r", str(fps), "-fps_mode", "cfr"] if fps else ["-fps_mode", "vfr"]
+        timing = (["-r", str(fps), "-fps_mode", "cfr"] if fps else
+                  ["-enc_time_base", "1:30000", "-fps_mode", "vfr"])
         subprocess.run([
             ffmpeg, "-hide_banner", "-loglevel", "error", "-n", "-threads", "1", "-i", str(lossless),
             "-an", "-vf", expression, "-filter_threads", "1", "-c:v", "mpeg4", "-threads", "1",
-            "-q:v", "3", "-pix_fmt", "yuv420p", "-enc_time_base", "1:30000", *timing, str(paths[name]),
+            "-q:v", "3", "-pix_fmt", "yuv420p", *timing, str(paths[name]),
         ], check=True, timeout=120)
+        info = inspect_video(paths[name])
+        expected = {
+            "ref30": count, "fps60dup": count * 2, "vfr": count - len(range(29, count, 50)),
+        }
+        frames = expected[name] if name in expected else (count - 1) * fps // 30 + 1
+        if info["frame_count_reported"] != frames:
+            raise ValueError(f"{clip.id}/{name}: esperado {frames}, recebido {info['frame_count_reported']} quadros.")
     lossless.unlink()
     return paths
 

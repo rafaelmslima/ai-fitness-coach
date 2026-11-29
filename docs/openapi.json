@@ -83,7 +83,7 @@
           "analysis"
         ],
         "summary": "Analyze",
-        "description": "Valida um MP4 de até 100 MiB e 30 s em uma solicitação síncrona para o cliente.",
+        "description": "Valida um vídeo MP4 ou MOV de até 100 MiB e 30 s em uma solicitação síncrona.",
         "operationId": "analyzeVideo",
         "requestBody": {
           "content": {
@@ -103,7 +103,7 @@
               },
               "encoding": {
                 "file": {
-                  "contentType": "video/mp4"
+                  "contentType": "video/mp4, video/quicktime, application/octet-stream"
                 }
               }
             }

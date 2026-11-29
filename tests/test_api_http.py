@@ -257,12 +257,69 @@ def test_http_demo_and_unavailable_pass_openapi_and_typescript(video, temp_files
     (b"", "v.mp4", "video/mp4", 400, "EMPTY_UPLOAD"),
     (b"video", "v.avi", "video/mp4", 415, "UNSUPPORTED_FORMAT"),
     (b"video", "../v.mp4", "video/mp4", 415, "UNSUPPORTED_FORMAT"),
-    (b"video", "v.mp4", "video/quicktime", 415, "UNSUPPORTED_FORMAT"),
+    (b"video", "v.mov", "image/jpeg", 415, "UNSUPPORTED_FORMAT"),
+    (b"video", "../v.mov", "video/quicktime", 415, "UNSUPPORTED_FORMAT"),
     (b"not mp4", "v.mp4", "video/mp4", 415, "UNSUPPORTED_FORMAT"),
     (b"\x00\x00\x00\x18ftypisom\x00\x00\x00\x00isommp42", "v.mp4", "video/mp4", 422, "INVALID_VIDEO"),
 ])
 def test_invalid_uploads_are_classified_before_readiness(data, name, mime, status, code, temp_files):
     error(post(TestClient(create_app(Settings())), data, name=name, mime=mime), status, code)
+
+
+@pytest.mark.parametrize("brand", [b"qt  ", b"hvc1", b"hev1"])
+def test_recognized_mov_brands_are_sent_to_the_decoder(brand, temp_files):
+    header = b"\x00\x00\x00\x14ftyp" + brand + b"\x00\x00\x00\x00" + brand
+    client = TestClient(create_app(Settings()))
+    error(post(client, header, name="treino.mov", mime="video/quicktime"), 422, "INVALID_VIDEO")
+
+
+@pytest.mark.parametrize(("fps", "pixels", "rotation"), [
+    (30, "yuv420p", False),
+    (30, "yuv420p10le", False),
+    (30, "yuv420p", True),
+    (60, "yuv420p", False),
+    (240, "yuv420p", False),
+])
+def test_hevc_mov_is_decoded_and_reaches_engine_with_mov_suffix(fps, pixels, rotation, tmp_path, temp_files):
+    ffmpeg = which("ffmpeg")
+    if not ffmpeg:
+        pytest.skip("Requer FFmpeg com libx265 para gerar o MOV sintético.")
+    original = tmp_path / "original.mov"
+    args = [ffmpeg, "-hide_banner", "-loglevel", "error"]
+    subprocess.run([
+        *args, "-f", "lavfi", "-i", f"testsrc2=s=320x240:r={fps}:d=1",
+        "-c:v", "libx265", "-preset", "ultrafast", "-pix_fmt", pixels, "-tag:v", "hvc1",
+        "-x265-params", "pools=2:frame-threads=1:log-level=error", str(original),
+    ], check=True, timeout=60)
+    if rotation:
+        path = tmp_path / "rotated.mov"
+        subprocess.run([*args, "-display_rotation", "90", "-i", str(original), "-c:v", "copy", str(path)],
+                       check=True, timeout=30)
+    else:
+        path = original
+    data = path.read_bytes()
+    paths = []
+
+    def inspect_engine_input(pathname):
+        uploaded = Path(pathname)
+        paths.append(uploaded)
+        assert uploaded.suffix == ".mov"
+        assert uploaded.read_bytes() == data
+        capture = cv2.VideoCapture(pathname, cv2.CAP_FFMPEG)
+        try:
+            decoded, frame = capture.read()
+            assert decoded
+            assert frame.shape == ((320, 240, 3) if rotation else (240, 320, 3))
+            assert capture.get(cv2.CAP_PROP_FPS) == pytest.approx(fps)
+        finally:
+            capture.release()
+        return AnalysisResult(status="success", message="Processado.", exercise="squats")
+
+    client = TestClient(create_app(Settings(), ready_engine=inspect_engine_input))
+    response = post(client, data, name="treino.MOV", mime="video/quicktime")
+    assert response.status_code == 200 and response.headers[HEADER] == "real", response.text
+    assert set(response.json()) == FIELDS
+    assert len(paths) == 1 and not paths[0].exists()
 
 
 def test_exact_file_size_and_oversized_file_have_distinct_responses(video, temp_files):

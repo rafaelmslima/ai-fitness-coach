@@ -54,7 +54,11 @@ def test_openapi_export_has_no_drift_and_explicit_upload_and_errors():
     spec = json.loads((ROOT / "docs/openapi.json").read_text(encoding="utf-8"))
     assert spec == build_openapi()
     post = spec["paths"]["/api/v1/analyze"]["post"]
-    assert "multipart/form-data" in post["requestBody"]["content"]
+    multipart = post["requestBody"]["content"]["multipart/form-data"]
+    types = multipart["encoding"]["file"]["contentType"]
+    assert {mime.strip() for mime in types.split(",")} == {
+        "video/mp4", "video/quicktime", "application/octet-stream",
+    }
     assert set(post["responses"]) == {"200", "400", "413", "415", "422", "500", "503"}
 
 

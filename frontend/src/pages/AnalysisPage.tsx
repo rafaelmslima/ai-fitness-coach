@@ -100,22 +100,24 @@ export function AnalysisPage() {
         <div className="viewfinder analysis__stage">
           {file && previewUrl ? (
             <>
-              <video
-                key={previewUrl}
-                className="analysis__video"
-                src={previewUrl}
-                controls
-                muted
-                playsInline
-                preload="metadata"
-                aria-label={`Prévia de ${file.name}`}
-                onLoadedMetadata={(event) =>
-                  dispatch({ type: "duration", id: selectionId, seconds: event.currentTarget.duration })}
-                onError={() => setPreviewFailed(true)}
-              />
+              {!previewFailed && (
+                <video
+                  key={previewUrl}
+                  className="analysis__video"
+                  src={previewUrl}
+                  controls
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-label={`Prévia de ${file.name}`}
+                  onLoadedMetadata={(event) =>
+                    dispatch({ type: "duration", id: selectionId, seconds: event.currentTarget.duration })}
+                  onError={() => setPreviewFailed(true)}
+                />
+              )}
               {previewFailed && (
-                <p className="analysis__stage-note">
-                  Este navegador não consegue exibir a prévia. Você ainda pode enviar o vídeo.
+                <p className="analysis__stage-note" role="status">
+                  A prévia não está disponível neste navegador. Você ainda pode analisar o vídeo.
                 </p>
               )}
             </>

@@ -5,6 +5,9 @@ Análise e Componentes. A estrutura organiza telas em `src/pages/`, o layout em 
 e estilos e tokens em `src/styles/`. As pastas `src/components/`, `src/hooks/` e
 `src/assets/` estão reservadas para componentes, hooks e recursos das próximas telas.
 
+Clone o repositório. Para analisar vídeos em modo real, inicie a [API](../src/api/README.md).
+Os modelos usados pela API já acompanham o clone.
+
 Node validado: 24.19.0; npm 11.17.0. Dependências diretas e lockfile fixam o conjunto
 resolvido. No PowerShell, use `npm.cmd` se a política bloquear npm.ps1; não altere a
 política global. Na raiz do repositório:

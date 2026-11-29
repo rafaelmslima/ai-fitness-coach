@@ -34,7 +34,7 @@ dist/
 !/data/processed/.gitkeep
 /datasets/
 
-# Artefatos treinados: o código em src/models/ permanece versionável
+# Artefatos de modelo: versionar apenas o bundle congelado e o extrator oficial
 /models/*
 !/models/.gitkeep
 *.pkl
@@ -49,6 +49,12 @@ dist/
 *.tflite
 *.ckpt
 *.task
+!/models/stage5_1/
+/models/stage5_1/*
+!/models/stage5_1/rf_v1/
+!/models/stage5_1/rf_v1/**
+!/models/pretrained/
+!/models/pretrained/**
 
 # Vídeos, inclusive quando colocados fora de data/
 *.[mM][pP]4

@@ -42,13 +42,21 @@ Todos os retornos de análise têm **os mesmos oito campos**, inclusive quando n
 | confidence | number ou null | Finito entre 0 e 1; manter null até existir medida definida/validada. |
 | duration_seconds | number ou null | Duração do vídeo, não tempo de processamento. |
 | processed_frames | integer / number ou null | Frames realmente processados, não total presumido. |
-| warnings | string[] | Avisos legíveis; lista vazia é válida. |
-| message | string | Mensagem não vazia; erro com prefixo `[CODE]`. |
+| warnings | string[] | No modo real, até três dicas em português, com prefixo `[TIP_...]` ou `[INFO_...]`. Lista vazia é válida. |
+| message | string | Mensagem em português. Erros preservam o prefixo `[CODE]`. |
 
 Não enviar NaN/infinito ou omitir campos. Erro não traz classe, contagem ou confiança.
 Sucesso com contagem indisponível tem `repetitions=null` e aviso. Confiança não é nota
 biomecânica nem probabilidade calibrada sem evidência. Nenhum gráfico temporal integra
 este contrato; uma extensão futura precisa de acordo/versionamento, sem inventar séries.
+
+As dicas descrevem apenas o que o pipeline observou no vídeo. A aplicação
+usa os códigos para escolher como exibi-las. Os votos, a concordância, os
+avisos técnicos e os tempos de processamento ficam no diagnóstico local.
+A API registra uma linha JSON por execução do motor no logger e em
+`.local/logs/analyses.jsonl`. Ao atingir 5 MiB, o arquivo gira para
+`analyses.jsonl.1`. O log registra duração, resoluções, reamostragem, janelas
+e diagnósticos da contagem, sem vídeo, nome do arquivo ou landmarks.
 
 ## Upload, validação e temporários — decisão para RA-07/08
 

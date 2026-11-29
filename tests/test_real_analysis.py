@@ -9,10 +9,11 @@ import pytest
 from src.pipeline.contract import AnalysisResult
 from src.pipeline import real_analysis
 from src.pipeline import analyze_video
+from src.models.video_engine import VideoClassification
 
 
 def fake_analysis():
-    return SimpleNamespace(result=AnalysisResult(status="success", exercise="bicep_curls", message="real",
+    return VideoClassification(result=AnalysisResult(status="success", exercise="bicep_curls", message="real",
         duration_seconds=2., processed_frames=60, warnings=["[CLOSED_SET] três classes"]),
         arrays={"frame_features":np.ones((60,9)),"frame_features_valid":np.ones((60,9),bool),
             "timestamp_msec_raw":np.arange(60)*1000/30,"frame_index":np.arange(60),
@@ -25,14 +26,17 @@ def test_real_pipeline_reuses_one_extraction_and_v2_features(monkeypatch):
     def counter(exercise,values,times,valid,**kwargs):
         assert exercise=="bicep_curls" and values is analysis.arrays["frame_features"]
         assert kwargs["temporal_valid"].shape==(60,9)
-        return SimpleNamespace(status="ok",repetitions=3,motion_mode="alternating",warnings=["[PRELIMINARY] contador"])
+        return SimpleNamespace(status="ok", repetitions=3, motion_mode="alternating",
+                               warnings=["[PRELIMINARY] contador"], diagnostics={}, per_arm={}, events=[])
     monkeypatch.setattr(real_analysis,"classify_video",classify)
     monkeypatch.setattr(real_analysis,"count_repetitions_v2",counter)
     details=real_analysis.analyze_video_detailed("a.mp4")
     result=details.result
     assert calls==[("a.mp4", "grid30")] and result.repetitions==3 and result.exercise=="bicep_curls"
     assert result.confidence is None and result.duration_seconds==2.
-    assert any("alternada" in w for w in result.warnings)
+    assert not result.warnings
+    assert any(w.startswith("[CURL_MODE]") and "alternada" in w for w in details.technical_warnings)
+    assert "[PRELIMINARY] contador" in details.technical_warnings
     assert json.loads(json.dumps(asdict(result),allow_nan=False))["repetitions"]==3
     assert details.classification is analysis and details.counting.repetitions == 3
     assert details.timings_seconds.keys() == {"classification", "counting", "total"}
@@ -44,7 +48,10 @@ def test_classification_error_never_forces_a_counter_or_demo(monkeypatch, code):
     failed=AnalysisResult(status="error",message=f"[{code}] Análise inconclusiva.")
     monkeypatch.setattr(real_analysis,"classify_video",lambda path, **kwargs:SimpleNamespace(result=failed, metadata={}))
     monkeypatch.setattr(real_analysis,"count_repetitions_v2",lambda *a,**k:pytest.fail("contador não deve executar"))
-    assert real_analysis.analyze_video_impl("a.mp4") is failed
+    observed = real_analysis.analyze_video_detailed("a.mp4")
+    assert observed.classification.result is failed
+    assert observed.result.message.startswith(f"[{code}]")
+    assert observed.result.message != failed.message
 
 
 def test_absence_of_pose_is_distinguished_from_insufficient_feature_coverage(monkeypatch):
@@ -61,16 +68,16 @@ def test_absence_of_pose_is_distinguished_from_insufficient_feature_coverage(mon
 def test_counting_inconclusive_keeps_class_and_never_invents_zero(monkeypatch):
     monkeypatch.setattr(real_analysis,"classify_video",lambda path, **kwargs:fake_analysis())
     monkeypatch.setattr(real_analysis,"count_repetitions_v2",lambda *a,**k:SimpleNamespace(status="inconclusive",repetitions=None,
-        motion_mode="mixed",warnings=["[INCONCLUSIVE] qualidade insuficiente"]))
+        motion_mode="mixed", warnings=["[INCONCLUSIVE] qualidade insuficiente"], diagnostics={}, per_arm={}, events=[]))
     r=real_analysis.analyze_video_impl("a.mp4")
     assert r.status=="success" and r.exercise=="bicep_curls" and r.repetitions is None
-    assert any("COUNTING_INCONCLUSIVE" in w for w in r.warnings)
+    assert any(w.startswith("[TIP_COUNT_UNAVAILABLE]") for w in r.warnings)
 
 
 def test_valid_observed_zero_is_preserved(monkeypatch):
     monkeypatch.setattr(real_analysis,"classify_video",lambda path, **kwargs:fake_analysis())
     monkeypatch.setattr(real_analysis,"count_repetitions_v2",lambda *a,**k:SimpleNamespace(status="ok",repetitions=0,
-        motion_mode="no_complete_cycle",warnings=[]))
+        motion_mode="no_complete_cycle", warnings=[], diagnostics={}, per_arm={}, events=[]))
     assert real_analysis.analyze_video_impl("a.mp4").repetitions==0
 
 

@@ -113,8 +113,9 @@ def test_default_real_composition_calls_facade_after_successful_startup(video, t
         events.append("check")
         return True
 
-    def analyze(path):
+    def analyze(path, *, temporal_mode):
         events.append(Path(path))
+        assert temporal_mode == "grid30"
         assert Path(path).read_bytes() == video
         return AnalysisResult(
             status="success", exercise="squats", repetitions=2,

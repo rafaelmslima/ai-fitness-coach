@@ -54,20 +54,21 @@ def annotation_to_video_index(frame: int, *, origin: int, offset_frames: int = 0
     return frame - origin + offset_frames
 
 
-def inspect_video(path: Path) -> dict:
+def inspect_video(path: Path, *, require_fps: bool = True) -> dict:
     with open_video(path) as capture:
         fps = float(capture.get(cv2.CAP_PROP_FPS))
         count = int(capture.get(cv2.CAP_PROP_FRAME_COUNT))
         width = int(capture.get(cv2.CAP_PROP_FRAME_WIDTH))
         height = int(capture.get(cv2.CAP_PROP_FRAME_HEIGHT))
-        if not math.isfinite(fps) or fps <= 0 or min(count, width, height) <= 0:
+        usable_fps = math.isfinite(fps) and fps > 0
+        if (require_fps and not usable_fps) or min(count, width, height) <= 0:
             raise ValueError("Metadados de vídeo ausentes ou inválidos.")
         return {
             **file_metadata(path), "opencv_version": cv2.__version__,
-            "backend": capture.getBackendName(), "fps_reported": fps,
+            "backend": capture.getBackendName(), "fps_reported": fps if usable_fps else None,
             "frame_count_reported": count, "width": width, "height": height,
-            "duration_nominal_seconds": count / fps,
-            "last_frame_nominal_seconds": (count - 1) / fps,
+            "duration_nominal_seconds": count / fps if usable_fps else None,
+            "last_frame_nominal_seconds": (count - 1) / fps if usable_fps else None,
             "duration_note": "count/FPS é duração nominal; timestamps são auditados separadamente.",
         }
 

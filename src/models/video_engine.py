@@ -1,4 +1,4 @@
-"""RA-03: inferência local em MP4 CFR/30 FPS, sem rótulos ou treinamento."""
+"""Inferência local em MP4, com grade de pose de 30 Hz e modo estrito RA-03."""
 
 from collections import Counter
 from dataclasses import asdict, dataclass, field
@@ -16,6 +16,10 @@ from src.data.processing_run import check_model
 from src.data.supervised_processing import motion_review
 from src.features.extraction import (GeometryPolicy, aggregate_windows, compute_frame_features)
 from src.models.inference import load_classifier, make_schema
+from src.models.temporal_grid import (
+    GRID_FPS, PTS_TOLERANCE_MS, GridError, TemporalMode,
+    assemble_grid, detector_timestamps, plan_grid,
+)
 from src.pipeline.contract import AnalysisResult
 from src.pose.extraction import VideoClock, mediapipe_detector, result_arrays, to_rgb
 from src.pose.quality import QualityPolicy, analyze_arrays
@@ -23,9 +27,9 @@ from src.pose.quality import QualityPolicy, analyze_arrays
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_MODEL = ROOT / "models/stage5_1/rf_v1"
 CLASSES = ("squats", "bicep_curls", "jumping_jacks")
-FPS = 30.0
+FPS = GRID_FPS
 FPS_TOLERANCE = .001  # Tolerância de metadados, não limiar de acurácia.
-PTS_TOLERANCE_MS = .5  # Quantização; não aceita VFR material ou PTS inventado.
+MAX_VIDEO_SECONDS = 30
 
 
 class VideoInputError(ValueError):
@@ -105,6 +109,54 @@ def read_poses(path, metadata, pose_model, detector_factory=mediapipe_detector):
     return arrays
 
 
+def scan_pts(path, expected):
+    """Primeira passagem: valida a sequência e reúne os PTS sem materializar BGR."""
+    pts = []
+    with open_video(path) as capture:
+        while capture.grab():
+            i = len(pts)
+            if i >= expected or abs(capture.get(cv2.CAP_PROP_POS_FRAMES) - (i + 1)) > .1:
+                raise VideoInputError("INVALID_VIDEO", "Decodificador não preservou a sequência de frames.", i)
+            raw = float(capture.get(cv2.CAP_PROP_POS_MSEC))
+            if not math.isfinite(raw) or raw < 0 or (pts and raw <= pts[-1]):
+                raise VideoInputError("UNRELIABLE_TIMESTAMPS", "PTS ausente, negativo, repetido ou regressivo.", i)
+            if pts and raw - pts[0] >= MAX_VIDEO_SECONDS * 1000:
+                raise VideoInputError("VIDEO_TOO_LONG", f"O vídeo deve ter até {MAX_VIDEO_SECONDS} segundos.", i)
+            pts.append(raw)
+    if len(pts) != expected:
+        raise VideoInputError("INVALID_VIDEO", "Vídeo vazio/truncado ou contagem decodificada divergente.", len(pts))
+    return np.asarray(pts)
+
+
+def read_grid_poses(path, pts, plan, pose_model, detector_factory=None):
+    """Segunda passagem: pose só nas imagens que sustentam a grade."""
+    if detector_factory is None:
+        detector_factory = mediapipe_detector
+    timestamps = dict(zip(plan.needed_frames, detector_timestamps(pts, plan.needed_frames)))
+    poses = {}
+    shape = None
+    count = 0
+    with open_video(path) as capture, detector_factory(pose_model) as detect:
+        while capture.grab():
+            i = count
+            count += 1
+            if (i >= len(pts) or abs(capture.get(cv2.CAP_PROP_POS_FRAMES) - count) > .1
+                    or capture.get(cv2.CAP_PROP_POS_MSEC) != pts[i]):
+                raise VideoInputError("INVALID_VIDEO", "Sequência ou PTS mudou entre passagens.", i)
+            ok, bgr = capture.retrieve()
+            if not ok or bgr is None:
+                raise VideoInputError("INVALID_VIDEO", "Falha ao decodificar quadro do vídeo.", i)
+            if shape is None:
+                shape = bgr.shape[:2]
+            if bgr.shape[:2] != shape:
+                raise VideoInputError("INVALID_VIDEO", "Resolução muda durante o vídeo.", i)
+            if i in timestamps:
+                poses[i] = result_arrays(detect(to_rgb(bgr), int(timestamps[i])))
+    if count != len(pts):
+        raise VideoInputError("INVALID_VIDEO", "Vídeo vazio/truncado ou contagem decodificada divergente.", count)
+    return assemble_grid(plan, poses), shape
+
+
 def build_features(arrays, width, height):
     quality, masks, motion = analyze_arrays(arrays, width, height, QualityPolicy())
     computed = compute_frame_features(arrays["landmarks"][..., :2], masks["valid_landmark"],
@@ -128,7 +180,7 @@ def load_assets(model_dir):
     return predictor, pose_receipt, pose_model
 
 
-def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL) -> VideoClassification:
+def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL, temporal_mode: TemporalMode = "grid30") -> VideoClassification:
     """MP4 local confiável -> diagnóstico por janela + AnalysisResult (sem contador).
 
     model_dir é configuração confiável do servidor, nunca parâmetro de upload.
@@ -136,6 +188,8 @@ def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL) -> VideoClassifi
     """
     if not isinstance(video_path, str):
         raise TypeError("video_path deve ser str")
+    if temporal_mode not in {"grid30", "strict"}:
+        raise ValueError("temporal_mode deve ser grid30 ou strict.")
     started = perf_counter()
     timings = {}
     metadata = {"engine": "RA-03-v1", "supported_classes": list(CLASSES),
@@ -155,13 +209,34 @@ def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL) -> VideoClassifi
     if path.suffix.lower() != ".mp4" or not path.is_file():
         return failure("INVALID_VIDEO", "MP4 local inexistente ou extensão incompatível.")
     try:
-        info = inspect_video(path)
+        info = inspect_video(path, require_fps=temporal_mode == "strict")
     except (OSError, ValueError, cv2.error):
         return failure("INVALID_VIDEO", "Não foi possível abrir ou ler os metadados do MP4.")
     timings["video_validation"] = perf_counter() - started
     metadata["video"] = {k: info[k] for k in ("fps_reported", "frame_count_reported", "width", "height", "duration_nominal_seconds")}
-    if not math.isclose(info["fps_reported"], FPS, rel_tol=0, abs_tol=FPS_TOLERANCE):
-        return failure("UNSUPPORTED_FPS", f"Modelo exige 30 FPS CFR; entrada informa {info['fps_reported']:.6g} FPS. Não foi reamostrada.")
+    plan = None
+    if temporal_mode == "strict":
+        if not math.isclose(info["fps_reported"], FPS, rel_tol=0, abs_tol=FPS_TOLERANCE):
+            return failure("UNSUPPORTED_FPS", f"Modelo exige 30 FPS CFR; entrada informa {info['fps_reported']:.6g} FPS. Não foi reamostrada.")
+    else:
+        try:
+            pts = scan_pts(path, info["frame_count_reported"])
+            plan = plan_grid(pts)
+        except VideoInputError as error:
+            return failure(error.code, str(error), error.processed_frames)
+        except GridError as error:
+            return failure(error.code, str(error))
+        except (OSError, ValueError, cv2.error):
+            return failure("INVALID_VIDEO", "Falha durante a leitura dos PTS do vídeo.")
+        if len(plan.slot_kind) / FPS > MAX_VIDEO_SECONDS:
+            return failure("VIDEO_TOO_LONG", f"O vídeo deve ter até {MAX_VIDEO_SECONDS} segundos.")
+        metadata["resampling"] = {
+            "mode": "grid30", "grid_fps": GRID_FPS, "measured_fps": plan.measured_fps,
+            "constant": plan.constant, "max_gap_ms": plan.max_gap_ms,
+            "planned_slots": plan.counts, "source_frames": len(pts),
+            "detector_frames": len(plan.needed_frames),
+        }
+        timings["scan_pts"] = perf_counter() - started - timings["video_validation"]
     assets_started = perf_counter()
     try:
         predictor, pose_receipt, pose_model = load_assets(Path(model_dir))
@@ -173,8 +248,13 @@ def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL) -> VideoClassifi
     metadata["packages"] = {p: version(p) for p in ("mediapipe", "numpy", "opencv-contrib-python", "scikit-learn", "joblib")}
     timings["artifacts"] = perf_counter() - assets_started
     poses_started = perf_counter()
+    width, height = info["width"], info["height"]
     try:
-        arrays = read_poses(path, info, pose_model)
+        if plan is None:
+            arrays = read_poses(path, info, pose_model)
+        else:
+            arrays, (height, width) = read_grid_poses(path, pts, plan, pose_model)
+            metadata["video"].update(decoded_width=width, decoded_height=height)
     except VideoInputError as error:
         return failure(error.code, str(error), error.processed_frames)
     except (OSError, cv2.error):
@@ -184,8 +264,13 @@ def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL) -> VideoClassifi
     timings["decode_and_pose"] = perf_counter() - poses_started
     features_started = perf_counter()
     n = len(arrays["frame_index"])
-    quality, masks, features, aggregate, label_review = build_features(arrays, info["width"], info["height"])
-    duration = float((arrays["timestamp_msec_raw"][-1] - arrays["timestamp_msec_raw"][0]) / 1000 + 1 / info["fps_reported"])
+    quality, masks, features, aggregate, label_review = build_features(arrays, width, height)
+    resampled = plan is not None and plan.counts["snap"] != n
+    if resampled:
+        duration = n / GRID_FPS
+    else:
+        period = 1 / (info["fps_reported"] if plan is None else GRID_FPS)
+        duration = float((arrays["timestamp_msec_raw"][-1] - arrays["timestamp_msec_raw"][0]) / 1000 + period)
     windows, eligible_offsets = [], []
     for i, (row, event) in enumerate(zip(aggregate["rows"], label_review["windows"])):
         reasons = list(event["reasons"])
@@ -213,6 +298,14 @@ def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL) -> VideoClassifi
     timings["prediction_and_voting"] = perf_counter() - voting_started
     warnings = ["[CLOSED_SET] Somente três exercícios; repouso e movimentos desconhecidos não são classes reconhecidas.",
                 "[QUALITATIVE_LIMIT] Previsão e concordância não comprovam execução correta ou precisão biomecânica."]
+    if plan is not None:
+        counts = {kind: int(np.count_nonzero(arrays["slot_kind"] == kind)) for kind in plan.counts}
+        metadata["resampling"]["slots"] = counts
+    if resampled:
+        rhythm = "constante" if plan.constant else "variável"
+        gap_count = plan.counts["empty"]
+        gaps = f", {gap_count} sem pose por intervalo longo" if gap_count else ""
+        warnings.append(f"[FPS_RESAMPLED] Vídeo de {plan.measured_fps:.1f} FPS medido ({rhythm}) ajustado à grade de 30 Hz do modelo: {counts['interp']} posições interpoladas entre quadros reais{gaps}.")
     if len(predictions) == 1:
         warnings.append("[SINGLE_WINDOW] Apenas uma janela elegível; evidência temporal limitada.")
     if len(predictions) < len(windows):
@@ -221,13 +314,15 @@ def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL) -> VideoClassifi
         warnings.append("[DIVERGENT_VOTES] Há previsões de classes diferentes; verificar possível mistura de exercícios/qualidade.")
     if aggregate["uncovered_frames"]:
         warnings.append("[PARTIAL_TAIL] Frames finais insuficientes para uma janela foram preservados sem previsão.")
-    metadata.update(frames_decoded=n, frames_with_pose=int(arrays["pose_detected"].sum()),
+    metadata.update(frames_decoded=n if plan is None else len(pts), frames_with_pose=int(arrays["pose_detected"].sum()),
         total_windows=len(windows), eligible_windows=len(predictions),
         eligible_fraction=len(predictions) / len(windows) if windows else 0.0,
         time_source="original OpenCV PTS; MediaPipe timestamps shifted by first PTS only; no FPS fallback",
         pts_origin_msec=float(arrays["timestamp_msec_raw"][0]),
         normalization=features["normalization"], uncovered_frames=aggregate["uncovered_frames"],
         quality=quality, voting_reason=vote["reason"])
+    if plan is not None:
+        metadata["time_source"] = "original OpenCV PTS and uniform 30 Hz pose slots; no FPS fallback"
     success = vote["exercise"] is not None
     result = AnalysisResult(status="success" if success else "error", exercise=vote["exercise"],
         message="Classe obtida por maioria estrita das janelas elegíveis." if success else f"[{vote['reason']}] Resultado inconclusivo; não foi atribuída uma classe ao vídeo.",

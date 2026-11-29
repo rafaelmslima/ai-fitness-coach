@@ -3,10 +3,13 @@
 from dataclasses import dataclass
 from ipaddress import IPv4Address, IPv4Network
 from os import environ
-from typing import Self
+from typing import TYPE_CHECKING, Self
 from urllib.parse import urlsplit
 
 from src.api.contracts import AnalysisMode
+
+if TYPE_CHECKING:
+    from src.models.temporal_grid import TemporalMode
 
 MAX_UPLOAD_BYTES = 50 * 1024**2
 MAX_VIDEO_SECONDS = 30
@@ -46,6 +49,7 @@ class Settings:
     mode: AnalysisMode = "real"
     max_upload_bytes: int = MAX_UPLOAD_BYTES
     max_video_seconds: int = MAX_VIDEO_SECONDS
+    temporal_mode: "TemporalMode" = "grid30"
 
     def __post_init__(self) -> None:
         if not local_host(self.host) or not 1 <= self.port <= 65535:
@@ -54,6 +58,8 @@ class Settings:
             raise ValueError("API_CORS_ORIGINS exige origens locais explícitas com porta.")
         if self.mode not in {"real", "demo"}:
             raise ValueError("ANALYSIS_MODE deve ser real ou demo.")
+        if self.temporal_mode not in {"grid30", "strict"}:
+            raise ValueError("TEMPORAL_MODE deve ser grid30 ou strict.")
         if not 0 < self.max_upload_bytes <= MAX_UPLOAD_BYTES:
             raise ValueError("MAX_UPLOAD_BYTES deve estar entre 1 byte e 50 MiB.")
         if not 0 < self.max_video_seconds <= MAX_VIDEO_SECONDS:
@@ -68,4 +74,5 @@ class Settings:
             mode=environ.get("ANALYSIS_MODE", "real"),
             max_upload_bytes=int(environ.get("MAX_UPLOAD_BYTES", str(MAX_UPLOAD_BYTES))),
             max_video_seconds=int(environ.get("MAX_VIDEO_SECONDS", str(MAX_VIDEO_SECONDS))),
+            temporal_mode=environ.get("TEMPORAL_MODE", "grid30"),
         )

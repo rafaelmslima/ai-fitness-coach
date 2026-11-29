@@ -3,6 +3,7 @@
 import asyncio
 from collections.abc import Callable
 from contextlib import asynccontextmanager
+from functools import partial
 import logging
 from threading import BoundedSemaphore
 from time import perf_counter
@@ -133,7 +134,7 @@ def build_api(settings: Settings, *, ready_engine: Engine | None = None) -> Fast
     # Um slot cobre upload e processamento para limitar uso simultâneo de disco e CPU.
     slot = BoundedSemaphore()
     api.state.engine_available = settings.mode == "real" and ready_engine is not None
-    engine = analyze_video if ready_engine is None else ready_engine
+    engine = partial(analyze_video, temporal_mode=settings.temporal_mode) if ready_engine is None else ready_engine
     if settings.mode == "demo":
         from src.pipeline.demo import analyze_video_demo
 
@@ -174,7 +175,7 @@ def build_api(settings: Settings, *, ready_engine: Engine | None = None) -> Fast
 
     def process(upload: UploadFile) -> AnalysisResponse:
         with temporary_mp4(upload, settings.max_upload_bytes) as path:
-            check_video(path, settings.max_video_seconds)
+            check_video(path, settings.max_video_seconds, measured=settings.mode == "real" and settings.temporal_mode == "grid30")
             if settings.mode == "real" and not api.state.engine_available:
                 raise UploadError(503, "MODEL_UNAVAILABLE", "O motor científico local está indisponível.")
             started = perf_counter()

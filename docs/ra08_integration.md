@@ -22,7 +22,7 @@ cada vídeo. Uma falha posterior de disponibilidade também desabilita o motor.
 | Falha interna ou falha do SDK de pose | 500 com mensagem pública |
 | Demonstração selecionada explicitamente | `X-Analysis-Mode: demo` e resultado rotulado |
 
-O limite continua em 50 MiB, 30 s e MP4. O motor real usa PTS verificáveis
+O upload aceita MP4 de até 100 MiB e 30 s. O motor real usa PTS verificáveis
 e uma grade de pose de 30 Hz. Aceita FPS constante ou variável a partir de
 15 FPS medidos. `TEMPORAL_MODE=strict` ativa a regra original de 30 FPS CFR.
 O multipart e a cópia temporária são fechados em
@@ -99,8 +99,9 @@ ignorados no ambiente científico e executados no ambiente combinado.
 ## Primeiro upload pelo celular
 
 A integração está pronta para um primeiro teste controlado em rede local.
-Use um MP4 de **15 FPS medidos ou mais**, constante ou variável, com uma
-pessoa, um exercício, até 30 s e 50 MiB. H.264 facilita a prévia no navegador.
+Grave de **5 a 20 segundos**, com uma pessoa e o corpo inteiro no quadro,
+fazendo um exercício. Use MP4 de **15 FPS medidos ou mais**, constante ou
+variável. O limite é de 30 s e 100 MiB. H.264 facilita a prévia no navegador.
 Registre o modelo do celular, a orientação e os avisos da análise.
 
 Para o teste, escolha o IP privado do computador na mesma rede Wi-Fi do

@@ -28,11 +28,12 @@ O React tem upload, prévia e resultados. A FastAPI valida o upload e,
 pela fachada Python, chama o mesmo motor que o Streamlit usa. O modo real
 carrega o Random Forest congelado e o Pose Landmarker versionados no Git.
 
-O upload aceita MP4 de até **30 s** e **50 MiB**, com FPS constante ou
+O upload aceita MP4 de até **30 s** e **100 MiB**, com FPS constante ou
 variável a partir de **15 FPS medidos**. O motor usa os timestamps do vídeo para
 ajustar as poses à grade de 30 Hz. A validação interna preservou exatamente os
 57 resultados de referência em 30 FPS. A variante de 25 FPS ficou abaixo do
-limiar de concordância de classe do estudo. [Validação RA-17](docs/reports/ra17_fps_validation_v1.md)
+limiar de classe após perder a janela final dos recortes. Nas janelas
+comparáveis, mudou uma previsão em 150. [Adendo RA-17](docs/reports/ra17_fps_validation_v1.md#adendo-janela-final-e-interpretação)
 
 ### Rodar em três passos
 

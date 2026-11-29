@@ -540,7 +540,7 @@ def test_cors_only_explicit_local_origins_and_exposes_mode():
 @pytest.mark.parametrize("settings", [
     {"host": "0.0.0.0"}, {"cors_origins": ("*",)},
     {"cors_origins": ("http://192.168.1.20:5173/path",)},
-    {"max_video_seconds": 31}, {"max_upload_bytes": 50 * 1024**2 + 1},
+    {"max_video_seconds": 31}, {"max_upload_bytes": 104_857_601},
 ])
 def test_refuses_open_binding_wildcards_and_limits_above_contract(settings):
     with pytest.raises(ValueError):
@@ -550,3 +550,8 @@ def test_refuses_open_binding_wildcards_and_limits_above_contract(settings):
 def test_local_lan_configuration_requires_specific_address_and_origin():
     settings = Settings(host="192.168.1.20", cors_origins=("http://192.168.1.20:5173",))
     assert settings.host == "192.168.1.20"
+
+
+def test_upload_limit_defaults_to_100_mib(monkeypatch):
+    monkeypatch.delenv("MAX_UPLOAD_BYTES", raising=False)
+    assert Settings.from_env().max_upload_bytes == 104_857_600

@@ -198,7 +198,7 @@ def build_api(settings: Settings, *, ready_engine: Engine | None = None) -> Fast
         openapi_extra=UPLOAD_BODY,
     )
     async def analyze(request: Request) -> JSONResponse:
-        """Valida um MP4 de até 50 MiB e 30 s em uma solicitação síncrona para o cliente."""
+        """Valida um MP4 de até 100 MiB e 30 s em uma solicitação síncrona para o cliente."""
         if not slot.acquire(blocking=False):
             raise UploadError(503, "SERVICE_BUSY", "Já existe uma análise em andamento. Tente novamente.")
         try:

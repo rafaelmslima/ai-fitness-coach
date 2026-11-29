@@ -3,6 +3,7 @@
 from collections import Counter
 from dataclasses import asdict, dataclass, field
 from importlib.metadata import version
+import logging
 import math
 from pathlib import Path
 from time import perf_counter
@@ -30,6 +31,8 @@ CLASSES = ("squats", "bicep_curls", "jumping_jacks")
 FPS = GRID_FPS
 FPS_TOLERANCE = .001  # Tolerância de metadados, não limiar de acurácia.
 MAX_VIDEO_SECONDS = 30
+MAX_POSE_SIDE = 1280
+logger = logging.getLogger(__name__)
 
 
 class VideoInputError(ValueError):
@@ -77,11 +80,26 @@ def check_timestamp(index, raw, first, previous, fps):
     return origin
 
 
+def pose_input_size(width, height):
+    longest = max(width, height)
+    if longest <= MAX_POSE_SIDE:
+        return width, height
+    scale = MAX_POSE_SIDE / longest
+    return max(1, round(width * scale)), max(1, round(height * scale))
+
+
+def pose_rgb(bgr, size):
+    if (bgr.shape[1], bgr.shape[0]) != size:
+        bgr = cv2.resize(bgr, size, interpolation=cv2.INTER_AREA)
+    return to_rgb(bgr)
+
+
 def read_poses(path, metadata, pose_model, detector_factory=mediapipe_detector):
     """Leitura sequencial; índice absoluto no MP4 recebido e PTS original preservados."""
     normalized, world, detected, raw_times, timestamps = [], [], [], [], []
     first, previous = None, None
     clock = VideoClock(metadata["fps_reported"])
+    size = pose_input_size(metadata["width"], metadata["height"])
     with open_video(path) as capture, detector_factory(pose_model) as detect:
         while True:
             ok, bgr = capture.read()
@@ -97,7 +115,7 @@ def read_poses(path, metadata, pose_model, detector_factory=mediapipe_detector):
             timestamp, source, _ = clock.next(i, raw - first)
             if source != "opencv_pos_msec":
                 raise VideoInputError("UNRELIABLE_TIMESTAMPS", "Fallback de tempo necessário; entrada recusada nesta versão.", i)
-            pose, lm, wlm = result_arrays(detect(to_rgb(bgr), timestamp))
+            pose, lm, wlm = result_arrays(detect(pose_rgb(bgr, size), timestamp))
             normalized.append(lm); world.append(wlm); detected.append(pose)
             raw_times.append(raw); timestamps.append(timestamp); previous = raw
     n = len(normalized)
@@ -109,13 +127,13 @@ def read_poses(path, metadata, pose_model, detector_factory=mediapipe_detector):
     return arrays
 
 
-def scan_pts(path, expected):
+def scan_pts(path):
     """Primeira passagem: valida a sequência e reúne os PTS sem materializar BGR."""
     pts = []
     with open_video(path) as capture:
         while capture.grab():
             i = len(pts)
-            if i >= expected or abs(capture.get(cv2.CAP_PROP_POS_FRAMES) - (i + 1)) > .1:
+            if abs(capture.get(cv2.CAP_PROP_POS_FRAMES) - (i + 1)) > .1:
                 raise VideoInputError("INVALID_VIDEO", "Decodificador não preservou a sequência de frames.", i)
             raw = float(capture.get(cv2.CAP_PROP_POS_MSEC))
             if not math.isfinite(raw) or raw < 0 or (pts and raw <= pts[-1]):
@@ -123,8 +141,8 @@ def scan_pts(path, expected):
             if pts and raw - pts[0] >= MAX_VIDEO_SECONDS * 1000:
                 raise VideoInputError("VIDEO_TOO_LONG", f"O vídeo deve ter até {MAX_VIDEO_SECONDS} segundos.", i)
             pts.append(raw)
-    if len(pts) != expected:
-        raise VideoInputError("INVALID_VIDEO", "Vídeo vazio/truncado ou contagem decodificada divergente.", len(pts))
+    if not pts:
+        raise VideoInputError("INVALID_VIDEO", "Nenhum quadro pôde ser decodificado.")
     return np.asarray(pts)
 
 
@@ -148,10 +166,11 @@ def read_grid_poses(path, pts, plan, pose_model, detector_factory=None):
                 raise VideoInputError("INVALID_VIDEO", "Falha ao decodificar quadro do vídeo.", i)
             if shape is None:
                 shape = bgr.shape[:2]
+                size = pose_input_size(shape[1], shape[0])
             if bgr.shape[:2] != shape:
                 raise VideoInputError("INVALID_VIDEO", "Resolução muda durante o vídeo.", i)
             if i in timestamps:
-                poses[i] = result_arrays(detect(to_rgb(bgr), int(timestamps[i])))
+                poses[i] = result_arrays(detect(pose_rgb(bgr, size), int(timestamps[i])))
     if count != len(pts):
         raise VideoInputError("INVALID_VIDEO", "Vídeo vazio/truncado ou contagem decodificada divergente.", count)
     return assemble_grid(plan, poses), shape
@@ -209,7 +228,8 @@ def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL, temporal_mode: T
     if path.suffix.lower() != ".mp4" or not path.is_file():
         return failure("INVALID_VIDEO", "MP4 local inexistente ou extensão incompatível.")
     try:
-        info = inspect_video(path, require_fps=temporal_mode == "strict")
+        strict = temporal_mode == "strict"
+        info = inspect_video(path, require_fps=strict, require_frame_count=strict)
     except (OSError, ValueError, cv2.error):
         return failure("INVALID_VIDEO", "Não foi possível abrir ou ler os metadados do MP4.")
     timings["video_validation"] = perf_counter() - started
@@ -220,7 +240,11 @@ def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL, temporal_mode: T
             return failure("UNSUPPORTED_FPS", f"Modelo exige 30 FPS CFR; entrada informa {info['fps_reported']:.6g} FPS. Não foi reamostrada.")
     else:
         try:
-            pts = scan_pts(path, info["frame_count_reported"])
+            pts = scan_pts(path)
+            metadata["video"]["frame_count_decoded"] = len(pts)
+            if len(pts) != info["frame_count_reported"]:
+                logger.warning("Contagem de quadros divergente no MP4: reportada=%s decodificada=%d.",
+                               info["frame_count_reported"], len(pts))
             plan = plan_grid(pts)
         except VideoInputError as error:
             return failure(error.code, str(error), error.processed_frames)
@@ -252,6 +276,7 @@ def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL, temporal_mode: T
     try:
         if plan is None:
             arrays = read_poses(path, info, pose_model)
+            metadata["video"]["frame_count_decoded"] = len(arrays["frame_index"])
         else:
             arrays, (height, width) = read_grid_poses(path, pts, plan, pose_model)
             metadata["video"].update(decoded_width=width, decoded_height=height)
@@ -264,6 +289,8 @@ def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL, temporal_mode: T
     timings["decode_and_pose"] = perf_counter() - poses_started
     features_started = perf_counter()
     n = len(arrays["frame_index"])
+    width, height = pose_input_size(width, height)
+    metadata["video"].update(pose_input_width=width, pose_input_height=height)
     quality, masks, features, aggregate, label_review = build_features(arrays, width, height)
     resampled = plan is not None and plan.counts["snap"] != n
     if resampled:

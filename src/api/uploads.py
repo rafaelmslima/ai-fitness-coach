@@ -138,10 +138,8 @@ def check_video(path: Path, max_seconds: int, *, measured: bool = False) -> None
                 raise invalid
             fps = capture.get(cv2.CAP_PROP_FPS)
             expected = capture.get(cv2.CAP_PROP_FRAME_COUNT)
-            if not expected.is_integer() or expected < 1:
-                raise invalid
             if not measured:
-                if not math.isfinite(fps) or fps <= 0:
+                if not expected.is_integer() or expected < 1 or not math.isfinite(fps) or fps <= 0:
                     raise invalid
                 if expected / fps > max_seconds:
                     raise too_long
@@ -153,7 +151,7 @@ def check_video(path: Path, max_seconds: int, *, measured: bool = False) -> None
             while capture.grab():
                 count += 1
                 timestamp = capture.get(cv2.CAP_PROP_POS_MSEC)
-                if count > expected:
+                if not measured and count > expected:
                     raise invalid
                 if not math.isfinite(timestamp) or timestamp < 0:
                     raise unreliable
@@ -167,7 +165,7 @@ def check_video(path: Path, max_seconds: int, *, measured: bool = False) -> None
                 if (timestamp - first) / 1000 + tail > max_seconds + 1e-9:
                     raise too_long
                 previous = timestamp
-            if count != expected:
+            if not count or (not measured and count != expected):
                 raise invalid
             if intervals and (previous - first + median(intervals)) / 1000 > max_seconds + 1e-9:
                 raise too_long

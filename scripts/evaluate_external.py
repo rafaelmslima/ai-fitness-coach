@@ -25,7 +25,7 @@ from src.pipeline.contract import AnalysisResult, Exercise
 
 EXERCISES = ("squats", "bicep_curls", "jumping_jacks")
 RESULT_FIELDS = {field.name for field in fields(AnalysisResult)}
-MAX_UPLOAD_BYTES = 50 * 1024 * 1024
+MAX_UPLOAD_BYTES = 100 * 1024 * 1024
 
 
 @dataclass(frozen=True)
@@ -168,7 +168,7 @@ def api_analyzer(url: str) -> Analyzer:
 
     def analyze(path: Path) -> tuple[AnalysisResult, int]:
         if path.stat().st_size > MAX_UPLOAD_BYTES:
-            raise ValueError("O vídeo supera o limite de 50 MiB da API.")
+            raise ValueError("O vídeo supera o limite de 100 MiB da API.")
         boundary = uuid4().hex
         form = (f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="video.mp4"\r\n'
                 "Content-Type: video/mp4\r\n\r\n").encode("ascii")

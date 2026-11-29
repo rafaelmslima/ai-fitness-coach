@@ -23,7 +23,8 @@ Em 15 FPS, a concordância de classe foi 96,23% e as 44 contagens comparáveis
 ficaram dentro de uma repetição. Isso confirma `MIN_FPS = 15` pela regra
 pré-registrada. Em 25 FPS, a concordância foi 94,34%, abaixo dos 95%
 exigidos para essa variante. O mínimo operacional segue a menor cadência
-aprovada e cada variante tem seu próprio resultado.
+aprovada e cada variante tem seu próprio resultado. A comparação por clipe
+inclui o efeito do recorte da última janela. [Adendo](#adendo-janela-final-e-interpretação)
 
 Os sete participantes da amostra são 0, 1, 2, 3, 5, 6 e 8. Os três
 recortes w16 de pose reutilizada foram localizados por seus recibos da
@@ -61,6 +62,47 @@ python -m scripts.verify_ra17 --data <raiz-com-dados>/data --output .local/ra17/
 
 Os resultados da tabela são todos de recortes regravados. A busca em
 `data/external/` e nas pastas acessíveis de `.local/` encontrou recortes e
-fixtures já conhecidos. Gravações nativas e o teste em celular físico
-seguem no [protocolo de avaliação externa](external_eval_protocol_v1.md)
-e no [checklist de aceite](../mvp_final_validation_checklist.md).
+fixtures já conhecidos. A auditoria posterior verificou o formato de três
+vídeos reais de celular. Os clipes ficam fora da avaliação externa cega.
+[Smoke de celular](mvp_1_0_phone_smoke_v1.md) · [Checklist de aceite](../mvp_final_validation_checklist.md)
+
+## Adendo: janela final e interpretação
+
+A análise abaixo usa as previsões do JSON original, com as janelas alinhadas
+pela posição. A variante perdeu a janela final em todos os 57 recortes CFR
+derivados abaixo de 30 FPS e em 55 dos 57 recortes VFR. Na referência, 55
+recortes têm 120 quadros e quatro janelas. Os outros dois, `w05-row029` e
+`w05-row030`, têm 90 quadros e três janelas. A 25 FPS, o último quadro do
+recorte de 120 quadros termina cerca de 6,7 ms antes do último ponto de 30 Hz.
+A grade termina em 119 posições, ou em 89 nos recortes mais curtos, e sobra
+uma janela incompleta (`PARTIAL_TAIL`).
+
+| Variante | Recortes com janela final perdida | Janelas alinhadas | Previsões trocadas / comparáveis | Perdeu elegibilidade | Ganhou elegibilidade | Votos da referência perdidos no fim |
+|---|---:|---:|---:|---:|---:|---:|
+| 30 FPS, identidade | 0/57 | 226 | 0/204 | 0 | 0 | 0 |
+| 25 FPS | 57/57 | 169 | 1/150 | 1 | 1 | 53 |
+| 24 FPS | 57/57 | 169 | 1/150 | 1 | 2 | 53 |
+| 20 FPS | 57/57 | 169 | 0/150 | 1 | 2 | 53 |
+| 15 FPS | 57/57 | 169 | 0/150 | 1 | 3 | 53 |
+| VFR | 55/57 | 171 | 0/153 | 0 | 1 | 51 |
+| 60 FPS sintético | 0/57 | 226 | 0/204 | 0 | 0 | 0 |
+
+Previsões comparáveis exigem voto nas duas versões. Ganhos e perdas de
+elegibilidade contam apenas janelas presentes nas duas.
+
+A 25 FPS, remover só a última janela explica três das cinco mudanças de
+resultado. `w16-row031` perde seu único voto. Em `w17-row002` e
+`w17-row004`, a remoção desfaz o empate, e esses dois recortes estavam
+fora do denominador de classe conclusiva. Em `w17-row001` uma previsão
+alinhada também muda, e em `w17-row026` a penúltima janela também perde
+elegibilidade. O critério pré-registrado continua abaixo do limiar a 25 FPS
+(50/53). A perda sistemática da última janela impede atribuir esse resultado
+ao efeito isolado da reamostragem. A evidência por janela sustenta
+`MIN_FPS = 15`, com 150/150 previsões coincidentes nas janelas comparáveis
+a 15 FPS e 44/44 contagens a até uma repetição da referência.
+
+```powershell
+python -m scripts.verify_ra17 --addendum docs/reports/ra17_fps_validation_v1.json --output docs/reports/ra17_fps_validation_v1_addendum.json
+```
+
+[JSON do adendo](ra17_fps_validation_v1_addendum.json)

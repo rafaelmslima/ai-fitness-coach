@@ -14,6 +14,8 @@ até cumprir os critérios de avaliação externa.
   foram verificados. [Resultados ponta a ponta](reports/mvp_1_0_smoke_2026_11_29.md)
 - [x] Regressões Python, React e estudo EM-13 registrados.
   [Comandos e resultados](reports/mvp_1_0_smoke_2026_11_29.md)
+- [x] Três gravações reais de celular foram aceitas por upload HTTP local
+  em `grid30` e recusadas em `strict`. [Smoke de formato](reports/mvp_1_0_phone_smoke_v1.md)
 
 ## Upload manual pelo celular
 
@@ -21,7 +23,7 @@ até cumprir os critérios de avaliação externa.
 - [ ] Usar a rede local e a configuração de API e React do
   [guia RA-08](ra08_integration.md#primeiro-upload-pelo-celular).
 - [ ] Registrar aparelho, navegador, codec, FPS, duração e tamanho. Testar
-  um MP4 de 30 FPS e uma gravação nativa com FPS variável, até 30 s e 50 MiB,
+  um MP4 de 30 FPS e uma gravação nativa com FPS variável, até 30 s e 100 MiB,
   com uma pessoa e um exercício completo no quadro.
 - [ ] Conferir seleção, prévia, envio, espera e exibição do exercício,
   contagem, confiança indisponível e avisos. Confirmar o modo `real`.

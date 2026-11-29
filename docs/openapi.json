@@ -391,12 +391,14 @@
               "type": "string"
             },
             "type": "array",
-            "title": "Warnings"
+            "title": "Warnings",
+            "description": "Até três dicas em português, com prefixo TIP_ ou INFO_ no modo real."
           },
           "message": {
             "type": "string",
             "minLength": 1,
-            "title": "Message"
+            "title": "Message",
+            "description": "Mensagem em português. Erros preservam o prefixo [CODIGO]."
           }
         },
         "additionalProperties": false,

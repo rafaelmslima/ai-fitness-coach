@@ -22,7 +22,7 @@ PHONE_FIXTURE = Path(__file__).parent / "fixtures" / "v2_phone_diagnostics.json"
 def sample(exercise="squats", *, repetitions=2):
     return VideoClassification(AnalysisResult(
         status="success", message="Interno", exercise=exercise,
-        duration_seconds=6, processed_frames=180,
+        duration_seconds=6.0, processed_frames=180,
     )), RefinedCountResult(
         exercise=exercise, status="ok", repetitions=repetitions,
         observed_complete_cycles=2, events=[], warnings=[],

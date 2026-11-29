@@ -1,14 +1,18 @@
 """Conexão local dos motores existentes; independente de Streamlit e HTTP."""
 
-from dataclasses import dataclass, replace
+from collections.abc import Callable
+from dataclasses import dataclass, field, replace
 from time import perf_counter
 
+import numpy as np
+
 from src.pipeline.contract import AnalysisResult
+from src.pipeline.user_messages import friendly_error, friendly_warnings
 from src.models.video_engine import VideoClassification, classify_video
 from src.models.temporal_grid import TemporalMode
 from src.counting.counter import temporal_feature_mask
 from src.counting.counter_v2 import RefinedCountResult, count_repetitions_v2
-from src.features.extraction import FEATURE_NAMES
+from src.features.extraction import ANGLE_SPECS, FEATURE_NAMES, GeometryPolicy
 
 
 @dataclass(slots=True)
@@ -19,10 +23,40 @@ class AnalysisDiagnostics:
     classification: VideoClassification
     counting: RefinedCountResult | None
     timings_seconds: dict[str, float]
+    technical_warnings: list[str] = field(default_factory=list)
+    short_curl_forearm: bool = False
 
 
-def analyze_video_impl(video_path: str, *, temporal_mode: TemporalMode = "grid30") -> AnalysisResult:
-    return analyze_video_detailed(video_path, temporal_mode=temporal_mode).result
+def analyze_video_impl(
+    video_path: str, *, temporal_mode: TemporalMode = "grid30",
+    on_diagnostics: Callable[[AnalysisDiagnostics], None] | None = None,
+) -> AnalysisResult:
+    details = analyze_video_detailed(video_path, temporal_mode=temporal_mode)
+    if on_diagnostics is not None:
+        on_diagnostics(details)
+    return details.result
+
+
+def _short_curl_forearm(analysis: VideoClassification, count: RefinedCountResult) -> bool:
+    """Diagnostica um vetor projetado curto em um ponto de reset do contador."""
+    if analysis.result.exercise != "bicep_curls" or count.repetitions is not None:
+        return False
+    resets = count.diagnostics.get("reset")
+    if resets is None or not np.any(resets):
+        return False
+    arrays = analysis.arrays
+    video = analysis.metadata["video"]
+    size = np.array([video["pose_input_width"], video["pose_input_height"]])
+    for column, arm in ((2, "left"), (3, "right")):
+        if count.per_arm[arm]["repetitions"] is not None:
+            continue
+        _, joints = ANGLE_SPECS[column]
+        frames = resets & ~arrays["frame_features_valid"][:, column]
+        frames &= arrays["mask_valid_landmark"][:, joints].all(axis=1)
+        xy = arrays["landmarks"][frames][:, joints, :2] * size
+        if np.any(np.linalg.norm(xy[:, 2] - xy[:, 1], axis=1) < GeometryPolicy().min_vector_length_px):
+            return True
+    return False
 
 
 def analyze_video_detailed(video_path: str, *, temporal_mode: TemporalMode = "grid30") -> AnalysisDiagnostics:
@@ -35,9 +69,10 @@ def analyze_video_detailed(video_path: str, *, temporal_mode: TemporalMode = "gr
     if classified.status == "error":
         if (classified.message.startswith("[NO_ELIGIBLE_WINDOWS]")
                 and analysis.metadata.get("frames_with_pose") == 0):
-            classified = replace(classified, message="[INSUFFICIENT_POSE] Nenhuma pose foi detectada no vídeo.")
+            classified = replace(classified, message="[INSUFFICIENT_POSE]")
+        result = replace(classified, warnings=[], message=friendly_error(classified.message, temporal_mode=temporal_mode))
         timings["total"] = perf_counter() - started
-        return AnalysisDiagnostics(classified, analysis, None, timings)
+        return AnalysisDiagnostics(result, analysis, None, timings, list(classified.warnings))
 
     arrays = analysis.arrays
     count = count_repetitions_v2(
@@ -68,15 +103,16 @@ def analyze_video_detailed(video_path: str, *, temporal_mode: TemporalMode = "gr
             "undetermined_pairing": "inconclusiva por pareamento",
         }
         warnings.append(f"[CURL_MODE] Modalidade estimada de rosca: {descriptions.get(count.motion_mode, count.motion_mode)}.")
+    short_forearm = _short_curl_forearm(analysis, count)
     result = AnalysisResult(
         status="success",
         exercise=classified.exercise,
         repetitions=count.repetitions if count.status == "ok" else None,
         confidence=None,
-        message="Análise real concluída com os modelos locais.",
-        warnings=list(dict.fromkeys(warnings)),
+        message="Encontramos o exercício no vídeo.",
+        warnings=friendly_warnings(analysis, count, short_curl_forearm=short_forearm),
         duration_seconds=classified.duration_seconds,
         processed_frames=classified.processed_frames,
     )
     timings["total"] = perf_counter() - started
-    return AnalysisDiagnostics(result, analysis, count, timings)
+    return AnalysisDiagnostics(result, analysis, count, timings, list(dict.fromkeys(warnings)), short_forearm)

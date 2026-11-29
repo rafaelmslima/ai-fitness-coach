@@ -20,7 +20,7 @@ pytest.importorskip("fastapi", reason="Instale requirements-api-dev.txt.")
 pytest.importorskip("httpx2", reason="Instale requirements-api-dev.txt.")
 from fastapi.testclient import TestClient
 
-from src.api import main as api_main
+from src.api import analysis_logging, main as api_main
 from src.api.main import build_api, create_app
 from src.api.settings import LOCAL_ORIGINS, Settings
 from src.api.uploads import MULTIPART_OVERHEAD_BYTES
@@ -113,9 +113,10 @@ def test_default_real_composition_calls_facade_after_successful_startup(video, t
         events.append("check")
         return True
 
-    def analyze(path, *, temporal_mode):
+    def analyze(path, *, temporal_mode, on_diagnostics):
         events.append(Path(path))
         assert temporal_mode == "grid30"
+        assert callable(on_diagnostics)
         assert Path(path).read_bytes() == video
         return AnalysisResult(
             status="success", exercise="squats", repetitions=2,
@@ -143,7 +144,10 @@ def real_reference_clip():
     return data
 
 
-def test_local_reference_clip_runs_real_pipeline(temp_files, real_reference_clip):
+def test_local_reference_clip_runs_real_pipeline(temp_files, real_reference_clip, tmp_path, monkeypatch, caplog):
+    log_path = tmp_path / "log" / "analyses.jsonl"
+    monkeypatch.setattr(analysis_logging, "LOG_PATH", log_path)
+    caplog.set_level("INFO", logger=api_main.logger.name)
     with TestClient(create_app(Settings())) as client:
         assert client.get("/api/v1/health").json()["engine_available"] is True
         spec = client.get("/openapi.json").json()
@@ -153,7 +157,16 @@ def test_local_reference_clip_runs_real_pipeline(temp_files, real_reference_clip
     assert set(body) == FIELDS
     assert (body["exercise"], body["repetitions"], body["processed_frames"]) == ("squats", 2, 120)
     assert body["confidence"] is None and body["duration_seconds"] == 4
-    assert any(w.startswith("[COUNTING_PRELIMINARY]") for w in body["warnings"])
+    assert len(body["warnings"]) <= 3
+    assert all(w.startswith(("[TIP_", "[INFO_")) for w in body["warnings"])
+    line, = log_path.read_text(encoding="utf-8").splitlines()
+    logged = json.loads(line)
+    assert logged["counting"]["repetitions"] == 2
+    assert logged["windows"]["votes"]["squats"] > 0 and logged["windows"]["agreement"] > 0
+    assert logged["input"]["measured_fps"] == pytest.approx(30)
+    assert any(w.startswith("[COUNTING_PRELIMINARY]") for w in logged["technical_warnings"])
+    assert "landmarks" not in line and "treino" not in line
+    assert any(record.getMessage() == line for record in caplog.records)
     assert_wire_contract(spec, [response])
 
 

@@ -29,8 +29,8 @@ class AnalysisResponse(BaseModel):
     confidence: float | None = Field(ge=0, le=1)
     duration_seconds: float | None = Field(ge=0)
     processed_frames: int | None = Field(ge=0)
-    warnings: list[str]
-    message: str = Field(min_length=1)
+    warnings: list[str] = Field(description="Até três dicas em português, com prefixo TIP_ ou INFO_ no modo real.")
+    message: str = Field(min_length=1, description="Mensagem em português. Erros preservam o prefixo [CODIGO].")
 
     @model_validator(mode="after")
     def obey_python_contract(self) -> Self:

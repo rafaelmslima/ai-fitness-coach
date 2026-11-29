@@ -6,12 +6,16 @@ export interface ApiConfig { baseUrl: string; mode: AnalysisMode; timeoutMs?: nu
 
 /** Uma única fronteira HTTP. Nenhuma importação de dados/modelos científicos. */
 export function createAnalysisClient(config: ApiConfig, http: typeof fetch = fetch) {
-  const base = new URL(config.baseUrl);
-  if (!["http:", "https:"].includes(base.protocol) || base.username || base.password || base.search || base.hash) {
-    throw new ApiTransportError("URL pública da API inválida.");
+  // Servido pela própria API (uma porta só), o caminho é relativo: "/api/v1".
+  const relative = /^\/(?!\/)[A-Za-z0-9_\-/]*$/.test(config.baseUrl);
+  if (!relative) {
+    const base = new URL(config.baseUrl);
+    if (!["http:", "https:"].includes(base.protocol) || base.username || base.password || base.search || base.hash) {
+      throw new ApiTransportError("URL pública da API inválida.");
+    }
   }
   if (config.mode !== "real" && config.mode !== "demo") throw new ApiTransportError("Modo inválido.");
-  const baseUrl = base.href.replace(/\/$/, "");
+  const baseUrl = (relative ? config.baseUrl : new URL(config.baseUrl).href).replace(/\/$/, "");
   return {
     async analyze(file: File, scenario: DemoScenario = "success"): Promise<AnalysisOutcome> {
       if (config.mode === "demo") {

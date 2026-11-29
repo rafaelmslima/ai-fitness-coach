@@ -56,3 +56,16 @@ test("network failures never fall back to demo", async () => {
     async () => { throw new Error("offline"); });
   await assert.rejects(client.analyze(new File(["test"], "example.mp4")), ApiTransportError);
 });
+
+test("a relative base URL keeps same-origin requests for the single-port demo", async () => {
+  let called = "";
+  const client = createAnalysisClient({ baseUrl: "/api/v1", mode: "real" }, async (url) => {
+    called = String(url);
+    return new Response(JSON.stringify(demoAnalysis("error")), {
+      status: 422, headers: { "X-Analysis-Mode": "real", "Content-Type": "application/json" },
+    });
+  });
+  await client.analyze(new File(["test"], "example.mp4"));
+  assert.equal(called, "/api/v1/analyze");
+  assert.throws(() => createAnalysisClient({ baseUrl: "//evil.example/api", mode: "real" }));
+});

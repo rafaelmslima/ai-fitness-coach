@@ -50,6 +50,7 @@ class Settings:
     max_upload_bytes: int = MAX_UPLOAD_BYTES
     max_video_seconds: int = MAX_VIDEO_SECONDS
     temporal_mode: "TemporalMode" = "grid30"
+    static_dir: str | None = None  # build do React servido em "/" (modo uma porta)
 
     def __post_init__(self) -> None:
         if not local_host(self.host) or not 1 <= self.port <= 65535:
@@ -75,4 +76,5 @@ class Settings:
             max_upload_bytes=int(environ.get("MAX_UPLOAD_BYTES", str(MAX_UPLOAD_BYTES))),
             max_video_seconds=int(environ.get("MAX_VIDEO_SECONDS", str(MAX_VIDEO_SECONDS))),
             temporal_mode=environ.get("TEMPORAL_MODE", "grid30"),
+            static_dir=environ.get("FRONTEND_DIST") or None,
         )

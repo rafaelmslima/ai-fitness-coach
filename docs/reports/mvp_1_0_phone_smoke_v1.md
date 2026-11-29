@@ -51,10 +51,22 @@ trechos válidos do braço esquerdo superaram o mínimo do contador.
 A maior lacuna da fonte está entre 33,333 e 99,978 ms. A posição 2
 foi interpolada nesse intervalo e passou pelas máscaras. A posição
 inválida aos 4,600 s também é interpolada, entre os quadros 137 e 138
-da fonte, em outro trecho. Os dados apontam para uma perda localizada
-da feature do cotovelo esquerdo, com evidência insuficiente para atribuir
-a falha à interpolação nesse ponto. O resultado da API preserva a
-contagem indisponível.
+da fonte, em outro trecho. No diagnóstico pós-merge do #51, as máscaras
+estáticas de ombro, cotovelo e punho estavam válidas nessa posição. A
+distância projetada entre cotovelo e punho esquerdos era **0,54 px** na
+grade, abaixo do mínimo geométrico de **1 px** para calcular o ângulo.
+Entre os quadros de origem, o quadro 137 já estava abaixo do mínimo
+(0,73 px) e o quadro 138 media 9,53 px. A grade usou 2,77% do segundo
+quadro. O reset decorre dessa degeneração geométrica aos 4,600 s.
+O resultado da API preserva a contagem indisponível.
+
+## Repetição após as correções
+
+No commit `06679c6`, os três corpos HTTP, diagnósticos de reamostragem e
+arrays disponíveis coincidiram com a análise anterior. Os tempos
+`grid30` / `strict` foram 14,408 / 0,779 s (Android), 9,519 / 0,239 s
+(WhatsApp 09.11.01) e 9,671 / 0,265 s (WhatsApp 09.12.43).
+[PR das correções](https://github.com/rafaelmslima/ai-fitness-coach/pull/51)
 
 O teste em celular físico pela rede local segue no
 [checklist de aceite](../mvp_final_validation_checklist.md).

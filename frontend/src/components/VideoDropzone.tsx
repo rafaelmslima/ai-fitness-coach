@@ -48,7 +48,7 @@ export function VideoDropzone({ onFile, onReject, disabled = false, autoFocus = 
         ref={input}
         className="sr-only"
         type="file"
-        accept="video/mp4,.mp4"
+        accept="video/mp4,video/quicktime,.mp4,.mov"
         disabled={disabled}
         aria-describedby={hintId}
         onChange={(event) => {
@@ -62,7 +62,7 @@ export function VideoDropzone({ onFile, onReject, disabled = false, autoFocus = 
       <span className="dropzone__title">Arraste o vídeo para cá</span>
       <span className="dropzone__action">ou escolha um arquivo</span>
       <span className="dropzone__hint" id={hintId}>
-        MP4 de até {MAX_VIDEO_MIB} MiB e {MAX_VIDEO_SECONDS} segundos
+        MP4 ou MOV de até {MAX_VIDEO_MIB} MiB e {MAX_VIDEO_SECONDS} segundos
       </span>
     </label>
   );

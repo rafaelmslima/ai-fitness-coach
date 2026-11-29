@@ -14,11 +14,15 @@ from starlette.datastructures import UploadFile
 from starlette.formparsers import MultiPartException, MultiPartParser
 from starlette.requests import ClientDisconnect, Request
 
+from src.pipeline.contract import VIDEO_MIME_TYPES
+
 CHUNK_BYTES = 64 * 1024
 MULTIPART_OVERHEAD_BYTES = CHUNK_BYTES
-MP4_BRANDS = {
+VIDEO_CONTENT_TYPES = {b"", b"application/octet-stream", *(mime.encode("ascii") for mime in VIDEO_MIME_TYPES.values())}
+VIDEO_BRANDS = {
     b"isom", b"iso2", b"iso3", b"iso4", b"iso5", b"iso6", b"iso7", b"iso8", b"iso9",
     b"mp41", b"mp42", b"avc1", b"M4V ", b"MSNV", b"dash", b"cmfc", b"cmfs",
+    b"qt  ", b"hvc1", b"hev1",
 }
 
 
@@ -40,7 +44,7 @@ def invalid_request() -> UploadError:
 async def uploaded_file(request: Request, max_bytes: int) -> AsyncIterator[UploadFile]:
     media_type, params = parse_options_header(request.headers.get("content-type"))
     if media_type != b"multipart/form-data":
-        raise UploadError(415, "UNSUPPORTED_FORMAT", "Use multipart/form-data para enviar o MP4.")
+        raise UploadError(415, "UNSUPPORTED_FORMAT", "Use multipart/form-data para enviar o vídeo.")
     if not 1 <= len(params.get(b"boundary", b"")) <= 70:
         raise invalid_request()
 
@@ -82,22 +86,23 @@ async def uploaded_file(request: Request, max_bytes: int) -> AsyncIterator[Uploa
 
 
 @contextmanager
-def temporary_mp4(upload: UploadFile, max_bytes: int) -> Iterator[Path]:
+def temporary_video(upload: UploadFile, max_bytes: int) -> Iterator[Path]:
     name = upload.filename or ""
+    suffix = PureWindowsPath(name).suffix.lower()
     if (
         not name or len(name) > 255 or name != PureWindowsPath(name).name
         or ":" in name or any(ord(char) < 32 or ord(char) == 127 for char in name)
-        or PureWindowsPath(name).suffix.lower() != ".mp4"
+        or suffix not in VIDEO_MIME_TYPES
     ):
-        raise UploadError(415, "UNSUPPORTED_FORMAT", "Selecione um arquivo MP4 com nome válido.")
+        raise UploadError(415, "UNSUPPORTED_FORMAT", "Escolha um vídeo MP4 ou MOV.")
     content_type, _ = parse_options_header(upload.content_type)
-    if content_type not in {b"", b"video/mp4", b"application/octet-stream"}:
-        raise UploadError(415, "UNSUPPORTED_FORMAT", "O tipo de arquivo informado não é MP4.")
+    if content_type.lower() not in VIDEO_CONTENT_TYPES:
+        raise UploadError(415, "UNSUPPORTED_FORMAT", "Escolha um vídeo MP4 ou MOV.")
     if upload.size is not None and upload.size > max_bytes:
         raise oversized()
 
     with TemporaryDirectory(prefix="fitness-api-") as directory:
-        path = Path(directory) / "video.mp4"
+        path = Path(directory) / f"video{suffix}"
         written = 0
         with path.open("xb") as target:
             while chunk := upload.file.read(CHUNK_BYTES):
@@ -110,25 +115,25 @@ def temporary_mp4(upload: UploadFile, max_bytes: int) -> Iterator[Path]:
         yield path
 
 
-def check_mp4_container(path: Path) -> None:
+def check_video_container(path: Path) -> None:
     with path.open("rb") as stream:
         header = stream.read(8)
         size = int.from_bytes(header[:4], "big")
         if header[4:] == b"ftyp" and 16 <= size <= CHUNK_BYTES and size % 4 == 0:
             brands = stream.read(size - 8)
             if len(brands) != size - 8:
-                raise UploadError(422, "INVALID_VIDEO", "O cabeçalho do MP4 está truncado.")
-            if brands[:4] != b"qt  " and (
-                brands[:4] in MP4_BRANDS
-                or any(brands[index:index + 4] in MP4_BRANDS for index in range(8, len(brands), 4))
+                raise UploadError(422, "INVALID_VIDEO", "O cabeçalho do vídeo está incompleto.")
+            if (
+                brands[:4] in VIDEO_BRANDS
+                or any(brands[index:index + 4] in VIDEO_BRANDS for index in range(8, len(brands), 4))
             ):
                 return
-    raise UploadError(415, "UNSUPPORTED_FORMAT", "O conteúdo não identifica um contêiner MP4 suportado.")
+    raise UploadError(415, "UNSUPPORTED_FORMAT", "O arquivo precisa ser um vídeo MP4 ou MOV compatível.")
 
 
 def check_video(path: Path, max_seconds: int, *, measured: bool = False) -> None:
-    check_mp4_container(path)
-    invalid = UploadError(422, "INVALID_VIDEO", "O MP4 não pôde ser decodificado por completo com duração verificável.")
+    check_video_container(path)
+    invalid = UploadError(422, "INVALID_VIDEO", "O vídeo não pôde ser lido por completo com duração verificável.")
     unreliable = UploadError(422, "UNRELIABLE_TIMESTAMPS", "PTS ausente, negativo, repetido ou regressivo.") if measured else invalid
     too_long = UploadError(422, "VIDEO_TOO_LONG", f"O vídeo deve ter até {max_seconds} segundos.")
     try:

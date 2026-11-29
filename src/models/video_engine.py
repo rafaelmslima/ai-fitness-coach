@@ -1,4 +1,4 @@
-"""Inferência local em MP4, com grade de pose de 30 Hz e modo estrito RA-03."""
+"""Inferência local em MP4 ou MOV, com grade de pose de 30 Hz e modo estrito RA-03."""
 
 from collections import Counter
 from dataclasses import asdict, dataclass, field
@@ -21,7 +21,7 @@ from src.models.temporal_grid import (
     GRID_FPS, PTS_TOLERANCE_MS, GridError, TemporalMode,
     assemble_grid, detector_timestamps, plan_grid,
 )
-from src.pipeline.contract import AnalysisResult
+from src.pipeline.contract import AnalysisResult, VIDEO_MIME_TYPES
 from src.pose.extraction import VideoClock, mediapipe_detector, result_arrays, to_rgb
 from src.pose.quality import QualityPolicy, analyze_arrays
 
@@ -200,7 +200,7 @@ def load_assets(model_dir):
 
 
 def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL, temporal_mode: TemporalMode = "grid30") -> VideoClassification:
-    """MP4 local confiável -> diagnóstico por janela + AnalysisResult (sem contador).
+    """Vídeo local confiável -> diagnóstico por janela + AnalysisResult (sem contador).
 
     model_dir é configuração confiável do servidor, nunca parâmetro de upload.
     Não modifica a entrada, não carrega CSV, não treina e não escreve arquivos.
@@ -223,15 +223,15 @@ def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL, temporal_mode: T
         return VideoClassification(AnalysisResult(status="error", message=f"[{code}] {message}",
                                    processed_frames=int(processed)), metadata=metadata)
     if not video_path.strip() or "://" in video_path:
-        return failure("INVALID_PATH", "Informe um caminho local de MP4, não uma URL.")
+        return failure("INVALID_PATH", "Selecione um vídeo MP4 ou MOV no seu dispositivo.")
     path = Path(video_path)
-    if path.suffix.lower() != ".mp4" or not path.is_file():
-        return failure("INVALID_VIDEO", "MP4 local inexistente ou extensão incompatível.")
+    if path.suffix.lower() not in VIDEO_MIME_TYPES or not path.is_file():
+        return failure("INVALID_VIDEO", "Selecione um vídeo MP4 ou MOV local e legível.")
     try:
         strict = temporal_mode == "strict"
         info = inspect_video(path, require_fps=strict, require_frame_count=strict)
     except (OSError, ValueError, cv2.error):
-        return failure("INVALID_VIDEO", "Não foi possível abrir ou ler os metadados do MP4.")
+        return failure("INVALID_VIDEO", "Não foi possível abrir ou ler os dados do vídeo.")
     timings["video_validation"] = perf_counter() - started
     metadata["video"] = {k: info[k] for k in ("fps_reported", "frame_count_reported", "width", "height", "duration_nominal_seconds")}
     plan = None
@@ -243,7 +243,7 @@ def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL, temporal_mode: T
             pts = scan_pts(path)
             metadata["video"]["frame_count_decoded"] = len(pts)
             if len(pts) != info["frame_count_reported"]:
-                logger.warning("Contagem de quadros divergente no MP4: reportada=%s decodificada=%d.",
+                logger.warning("Contagem de quadros divergente no vídeo: reportada=%s decodificada=%d.",
                                info["frame_count_reported"], len(pts))
             plan = plan_grid(pts)
         except VideoInputError as error:

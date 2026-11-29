@@ -15,7 +15,7 @@ Se a inicialização ou o carregamento posterior detectar um artefato ausente ou
 incompatível, a API mantém o health acessível e responde `503 MODEL_UNAVAILABLE`
 ao upload válido. Após corrigir o provisionamento, reinicie o servidor.
 
-Envie o arquivo por `POST /api/v1/analyze` ou pelo React. Use MP4 de **15 FPS
+Envie o arquivo por `POST /api/v1/analyze` ou pelo React. Use MP4 ou MOV de **15 FPS
 medidos ou mais**, constante ou variável, até **30 s** e **100 MiB**. A API
 valida decodificação, duração e proveniência do motor. `TEMPORAL_MODE=grid30`
 é o padrão e ajusta as poses à grade de 30 Hz. Configure `TEMPORAL_MODE=strict`

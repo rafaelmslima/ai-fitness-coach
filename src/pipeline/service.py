@@ -5,7 +5,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from src.pipeline.contract import AnalysisResult
+from src.pipeline.contract import AnalysisResult, VIDEO_MIME_TYPES
 from src.pipeline.user_messages import friendly_error
 
 if TYPE_CHECKING:
@@ -30,7 +30,7 @@ def analyze_video(
         return AnalysisResult(status="error", message=friendly_error("[INVALID_PATH]"))
     try:
         path = Path(video_path)
-        if path.suffix.lower() != ".mp4" or not path.is_file():
+        if path.suffix.lower() not in VIDEO_MIME_TYPES or not path.is_file():
             return AnalysisResult(status="error", message=friendly_error("[INVALID_VIDEO]"))
     except OSError:
         return AnalysisResult(status="error", message=friendly_error("[INVALID_VIDEO]"))

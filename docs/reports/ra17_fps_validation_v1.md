@@ -62,9 +62,9 @@ python -m scripts.verify_ra17 --data <raiz-com-dados>/data --output .local/ra17/
 
 Os resultados da tabela são todos de recortes regravados. A busca em
 `data/external/` e nas pastas acessíveis de `.local/` encontrou recortes e
-fixtures já conhecidos. Gravações nativas e o teste em celular físico
-seguem no [protocolo de avaliação externa](external_eval_protocol_v1.md)
-e no [checklist de aceite](../mvp_final_validation_checklist.md).
+fixtures já conhecidos. A auditoria posterior verificou o formato de três
+vídeos reais de celular. Os clipes ficam fora da avaliação externa cega.
+[Smoke de celular](mvp_1_0_phone_smoke_v1.md) · [Checklist de aceite](../mvp_final_validation_checklist.md)
 
 ## Adendo: janela final e interpretação
 

@@ -19,6 +19,9 @@ os resultados sejam conhecidos.
 - Use MP4 de 5 a 20 segundos, com uma pessoa e um único exercício por vídeo.
   Enquadre o corpo inteiro. Guarde os arquivos em `data/external/`, ignorado
   pelo Git, e mantenha os registros de consentimento fora do repositório.
+- Reserve o conjunto cego para vídeos cuja saída ainda será observada pela
+  primeira vez após a anotação. Exclua os três clipes já analisados no
+  [smoke de formato](mvp_1_0_phone_smoke_v1.md).
 
 ## Referência humana
 

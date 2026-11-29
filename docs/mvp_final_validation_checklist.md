@@ -14,6 +14,8 @@ até cumprir os critérios de avaliação externa.
   foram verificados. [Resultados ponta a ponta](reports/mvp_1_0_smoke_2026_11_29.md)
 - [x] Regressões Python, React e estudo EM-13 registrados.
   [Comandos e resultados](reports/mvp_1_0_smoke_2026_11_29.md)
+- [x] Três gravações reais de celular foram aceitas por upload HTTP local
+  em `grid30` e recusadas em `strict`. [Smoke de formato](reports/mvp_1_0_phone_smoke_v1.md)
 
 ## Upload manual pelo celular
 

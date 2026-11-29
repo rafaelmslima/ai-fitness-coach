@@ -1,15 +1,14 @@
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
-import { CircleAlert, CircleCheck, Film, LoaderCircle, Play, RotateCcw, X } from "lucide-react";
+import { CircleAlert, CirclePause, Film, LoaderCircle, Play, RotateCcw, ScanLine, Sun, UserRound, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ResultPanel } from "@/components/ResultPanel";
 import { VideoDropzone } from "@/components/VideoDropzone";
 import {
-  analysisReducer, canAnalyze, createPreviewUrls, formatBytes, formatSeconds,
+  analysisReducer, canAnalyze, createPreviewUrls, estimateAnalysisSeconds, formatBytes, formatSeconds,
   initialAnalysisState,
 } from "@/hooks/analysisState";
 import { buildResultView } from "@/hooks/resultView";
 import type { DemoScenario } from "@/mocks/analysis";
-import { ApiTransportError } from "@/services/api";
 import { analysisClient } from "@/services/config";
 
 const isDemo = import.meta.env.VITE_ANALYSIS_MODE === "demo";
@@ -18,6 +17,13 @@ const SCENARIOS: { id: DemoScenario; label: string }[] = [
   { id: "success", label: "Sucesso" },
   { id: "low_quality", label: "Baixa qualidade" },
   { id: "error", label: "Vídeo inválido" },
+];
+
+const recordingTips = [
+  { icon: ScanLine, text: "Mostre o corpo inteiro, de frente ou de lado. Na rosca, prefira gravar de lado." },
+  { icon: CirclePause, text: "Comece e termine parado na posição inicial." },
+  { icon: UserRound, text: "Grave uma pessoa e um exercício por vídeo, de 5 a 20 segundos." },
+  { icon: Sun, text: "Use boa luz e apoie o celular para ele ficar parado." },
 ];
 
 export function AnalysisPage() {
@@ -39,6 +45,7 @@ export function AnalysisPage() {
   const selectionId = "id" in state ? state.id : 0;
   const duration = "duration" in state ? state.duration : null;
   const processing = state.phase === "processing";
+  const estimatedSeconds = estimateAnalysisSeconds(duration);
 
   // Uma URL de objeto por arquivo; revogada ao trocar, remover ou sair da tela.
   useEffect(() => {
@@ -57,11 +64,11 @@ export function AnalysisPage() {
     try {
       const outcome = await analysisClient.analyze(video, scenario);
       dispatch({ type: "succeed", id, outcome });
-    } catch (error) {
-      const message = error instanceof ApiTransportError
-        ? `${error.message} Confira se a API está rodando e tente de novo.`
-        : "A análise falhou por um erro inesperado. Tente de novo.";
-      dispatch({ type: "fail", id, error: message });
+    } catch {
+      dispatch({
+        type: "fail", id,
+        error: "Tente de novo. Se o problema continuar, recarregue a página.",
+      });
     } finally {
       busy.current = false;
     }
@@ -84,10 +91,6 @@ export function AnalysisPage() {
     <div className="analysis">
       <header className="analysis__intro">
         <h1>Análise de vídeo</h1>
-        <p>
-          Grave de 5 a 20 segundos de um exercício, com uma pessoa e o corpo inteiro no quadro.
-          Use MP4 a partir de 15 FPS, constante ou variável.
-        </p>
       </header>
 
       {showDemoBanner && (
@@ -96,7 +99,18 @@ export function AnalysisPage() {
         </p>
       )}
 
-      <div className="analysis__grid">
+      {!file && (
+        <section className="recording-guide" aria-labelledby="recording-guide-title">
+          <h2 id="recording-guide-title">Como gravar</h2>
+          <ul role="list">
+            {recordingTips.map(({ icon: Icon, text }) => (
+              <li key={text}><Icon aria-hidden="true" /><span>{text}</span></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <div className="analysis__grid" data-empty={state.phase === "empty" || undefined}>
         <div className="viewfinder analysis__stage">
           {file && previewUrl ? (
             <>
@@ -133,10 +147,6 @@ export function AnalysisPage() {
         </div>
 
         <aside className="analysis__panel" aria-label="Envio">
-          {state.phase === "empty" && (
-            <p className="panel-empty">Nenhum vídeo escolhido. Arraste um arquivo ou use o botão da área ao lado.</p>
-          )}
-
           {state.phase === "rejected" && (
             <div className="notice notice--error" role="alert">
               <CircleAlert aria-hidden="true" />
@@ -222,14 +232,15 @@ export function AnalysisPage() {
           <div role="status" aria-live="polite" className="analysis__live">
             {processing && (
               <p className="panel-progress">
-                Analisando o vídeo. Isso pode levar até 2 minutos; mantenha esta página aberta.
+                <strong>Analisando seus movimentos…</strong>
+                {estimatedSeconds === null
+                  ? "A análise costuma levar de 10 a 60 segundos."
+                  : `A análise costuma levar cerca de ${estimatedSeconds} segundos com um vídeo desse tamanho.`}
               </p>
             )}
             {resultView && (
-              <p className="panel-done" data-kind={resultView.kind}>
-                {resultView.kind === "success"
-                  ? <CircleCheck aria-hidden="true" /> : <CircleAlert aria-hidden="true" />}
-                {resultView.kind === "success" ? "Análise concluída. Resultado abaixo." : "A análise não foi concluída. Detalhes abaixo."}
+              <p className="sr-only">
+                {resultView.kind === "success" ? "Análise concluída." : "A análise não foi concluída."}
               </p>
             )}
           </div>
@@ -238,7 +249,7 @@ export function AnalysisPage() {
             <div className="notice notice--error" role="alert">
               <CircleAlert aria-hidden="true" />
               <div>
-                <p className="notice__title">Não foi possível falar com a API</p>
+                <p className="notice__title">Não conseguimos concluir a análise</p>
                 <p>{state.error}</p>
               </div>
             </div>

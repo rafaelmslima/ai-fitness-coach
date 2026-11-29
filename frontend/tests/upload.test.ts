@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   analysisReducer, canAnalyze, checkVideoDuration, checkVideoFile, createPreviewUrls,
-  describeApiError, initialAnalysisState, MAX_VIDEO_BYTES, type AnalysisState,
+  describeApiError, estimateAnalysisSeconds, initialAnalysisState, MAX_VIDEO_BYTES, type AnalysisState,
 } from "../src/hooks/analysisState.ts";
 import { demoAnalysis } from "../src/mocks/analysis.ts";
 import type { AnalysisOutcome } from "../src/types/api.ts";
@@ -110,9 +110,19 @@ test("preview URLs are revoked on swap and on removal", () => {
 test("API error codes become a title and a next step", () => {
   const known = describeApiError("[VIDEO_TOO_LONG] Duração acima do limite.");
   assert.equal(known.code, "VIDEO_TOO_LONG");
-  assert.equal(known.text, "Duração acima do limite.");
-  assert.match(known.hint, /30 s/);
+  assert.match(known.hint, /30 segundos/);
   const unknown = describeApiError("Falha sem código.");
   assert.equal(unknown.code, null);
-  assert.equal(unknown.text, "Falha sem código.");
+  assert.match(unknown.hint, /Tente de novo/);
+  assert.doesNotMatch(JSON.stringify(unknown), /Falha sem código/);
+});
+
+test("wait estimate scales with the video, bounds extremes, and allows unknown metadata", () => {
+  assert.equal(estimateAnalysisSeconds(3), 10);
+  assert.equal(estimateAnalysisSeconds(12), 25);
+  assert.equal(estimateAnalysisSeconds(29), 60);
+  assert.equal(estimateAnalysisSeconds(90), 60);
+  assert.equal(estimateAnalysisSeconds(null), null);
+  assert.equal(estimateAnalysisSeconds(Number.NaN), null);
+  assert.equal(estimateAnalysisSeconds(0), null);
 });

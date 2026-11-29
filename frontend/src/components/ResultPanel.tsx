@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { CircleAlert, RotateCcw, Upload } from "lucide-react";
+import { CircleAlert, Lightbulb, RotateCcw, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { POSES, PoseFigure } from "@/components/PoseFigure";
 import type { ResultView } from "@/hooks/resultView";
@@ -24,12 +24,12 @@ export function ResultPanel({ view, onNewVideo, onRetry }: ResultPanelProps) {
 
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
-    heading.current?.closest("section")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [view]);
+    heading.current?.closest("section")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  }, [view, reduced]);
 
   const demoBand = view.demo && (
     <p className="result__demo" role="note">
-      <strong>Demonstração.</strong> Valores fixos de exemplo; o vídeo não foi analisado.
+      <strong>Demonstração.</strong> Resultado de exemplo.
     </p>
   );
 
@@ -41,16 +41,10 @@ export function ResultPanel({ view, onNewVideo, onRetry }: ResultPanelProps) {
           <CircleAlert aria-hidden="true" className="result__error-icon" />
           <div>
             <h2 id="result-title" ref={heading} tabIndex={-1}>{view.title}</h2>
-            <p className="result__error-text">{view.text}</p>
             <p>{view.hint}</p>
-            {view.code && (
-              <p className="result__code">
-                Código <code>{view.code}</code> (HTTP {view.httpStatus})
-              </p>
-            )}
           </div>
         </div>
-        <Warnings items={view.warnings} />
+        <Tips items={view.tips} />
         <div className="result__actions">
           {view.retryable && (
             <Button type="button" onClick={onRetry}><RotateCcw aria-hidden="true" /> Tentar de novo</Button>
@@ -72,43 +66,22 @@ export function ResultPanel({ view, onNewVideo, onRetry }: ResultPanelProps) {
             <PoseFigure pose={POSES[view.exercise]} />
           </div>
           <div>
-            <p className="result__kicker">Exercício identificado</p>
             <h2 id="result-title" ref={heading} tabIndex={-1}>{view.exerciseName}</h2>
           </div>
         </div>
-        <div className="result__count" data-available={view.repetitions.available || undefined}>
-          {view.repetitions.available ? (
+        <div className="result__count">
+          {view.repetitions ? (
             <>
               <span className="result__count-value">{view.repetitions.value}</span>
               <span className="result__count-unit">{view.repetitions.unit}</span>
             </>
           ) : (
-            <>
-              <span className="result__count-unit">Repetições</span>
-              <span className="result__count-missing">{view.repetitions.value}</span>
-              <span className="result__count-note">Veja os avisos abaixo.</span>
-            </>
+            <span className="result__count-missing">Não foi possível contar</span>
           )}
         </div>
       </div>
 
-      <dl className="result__metrics">
-        {view.metrics.map((metric) => (
-          <div key={metric.id} data-available={metric.available || undefined}>
-            <dt>{metric.label}</dt>
-            <dd className="result__metric-value">{metric.value}</dd>
-            {metric.fraction !== undefined && (
-              <dd className="result__meter" aria-hidden="true">
-                <span style={{ inlineSize: `${metric.fraction * 100}%` }} />
-              </dd>
-            )}
-            <dd className="result__metric-note">{metric.note}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <Warnings items={view.warnings} />
-      <p className="result__message">{view.message}</p>
+      <Tips items={view.tips} />
 
       <div className="result__actions">
         <Button type="button" onClick={onNewVideo}><Upload aria-hidden="true" /> Analisar outro vídeo</Button>
@@ -117,13 +90,15 @@ export function ResultPanel({ view, onNewVideo, onRetry }: ResultPanelProps) {
   );
 }
 
-function Warnings({ items }: { items: string[] }) {
+function Tips({ items }: { items: string[] }) {
   if (items.length === 0) return null;
   return (
-    <div className="result__warnings">
-      <h3>{items.length === 1 ? "Aviso" : "Avisos"}</h3>
-      <ul>
-        {items.map((item, index) => <li key={`${index}-${item}`}>{item}</li>)}
+    <div className="result__tips">
+      <h3>Para o próximo vídeo</h3>
+      <ul role="list">
+        {items.map((item, index) => (
+          <li key={`${index}-${item}`}><Lightbulb aria-hidden="true" /><span>{item}</span></li>
+        ))}
       </ul>
     </div>
   );

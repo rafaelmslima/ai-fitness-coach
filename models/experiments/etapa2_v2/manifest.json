@@ -1,0 +1,64 @@
+{
+  "name": "Etapa 2: RF v2 e CNN v2 com mais pessoas (experimento; o produto usa o RF v1)",
+  "report": "docs/reports/etapa2_modelos_v2.md",
+  "protocol": "docs/experiments/etapa2_v2.json",
+  "manifest_commit": "651781fbbac4e3ccf4866a07fe1a41da6795af63",
+  "code": "src/models/etapa2_experiment.py, scripts/train_etapa2.py",
+  "models": {
+    "rf_v2.joblib": "RF, hiperparâmetros do v1, treino MM-Fit inteiro + Mendeley (16 pessoas)",
+    "rf_v2_mmfit.joblib": "RF, hiperparâmetros do v1, só MM-Fit inteiro",
+    "cnn_v2_{0..4}.pt": "CNN 1D (receita CNN-A), sementes 0-4, MM-Fit + Mendeley (requirements-cnn.txt)",
+    "cnn_v2_mmfit_{0..4}.pt": "CNN 1D, sementes 0-4, só MM-Fit"
+  },
+  "note": "A normalização da CNN e o mapeamento de classes estão no código do experimento; dados de treino não são versionados.",
+  "files": {
+    "cnn_v2_0.pt": {
+      "sha256": "3d715ad6960a40e6dfe2328d63725527383111c8b6d14b033982efd8d70d2517",
+      "matches_results_json": true
+    },
+    "cnn_v2_1.pt": {
+      "sha256": "d332c9a059c3dbe8cc8eb08294aa5866ac987a1c3c84b09747e29d41bf6ff072",
+      "matches_results_json": true
+    },
+    "cnn_v2_2.pt": {
+      "sha256": "887a6b95b85aff7fbe0012c45f517a9f883a11091554981c191b1d45fa2be2aa",
+      "matches_results_json": true
+    },
+    "cnn_v2_3.pt": {
+      "sha256": "105cd732a3127081c4ef6e936d9216ccefd208c1e7883bb9fbdd7a302e3206b6",
+      "matches_results_json": true
+    },
+    "cnn_v2_4.pt": {
+      "sha256": "958cde89f7eec33a6779c8fc1697ffa5f4b692d47951af0be2d7a1fc680c1286",
+      "matches_results_json": true
+    },
+    "cnn_v2_mmfit_0.pt": {
+      "sha256": "ba27883c66e9f8da43d64988d58485e3bcfcf27f4e24562212ed2ea78293276f",
+      "matches_results_json": true
+    },
+    "cnn_v2_mmfit_1.pt": {
+      "sha256": "cc765793a424177e7b84f5869b737cb9b8605c8b7ff087f8b75054d840fac900",
+      "matches_results_json": true
+    },
+    "cnn_v2_mmfit_2.pt": {
+      "sha256": "52c696e6d0ed4890523f97bc2c9c6df672b6e0ac3df6d2ff51c2bfef140a2efe",
+      "matches_results_json": true
+    },
+    "cnn_v2_mmfit_3.pt": {
+      "sha256": "5b8ca8c62ed69a7683404efdefb6f95c5d5ef40ece7c4f3ec005a3b63d2c185b",
+      "matches_results_json": true
+    },
+    "cnn_v2_mmfit_4.pt": {
+      "sha256": "22d71ea46c9cb64242c3d7635265666392ab2ac95ed6667f0512148d3397b043",
+      "matches_results_json": true
+    },
+    "rf_v2.joblib": {
+      "sha256": "f806fe9d18a60ea0fc61de7636cfbd39e719a2d26252daab1c9e183f81ec5215",
+      "matches_results_json": true
+    },
+    "rf_v2_mmfit.joblib": {
+      "sha256": "646e61793bd5a187a557904e1a47a0875a6cfea9852dccba1faf5e418424ad8d",
+      "matches_results_json": true
+    }
+  }
+}

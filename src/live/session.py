@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import logging
 import math
+import os
 import time
 from collections import deque
 from collections.abc import Callable
@@ -29,12 +30,15 @@ MAX_SESSION_MS = 15 * 60 * 1000
 MAX_SET_MS = 120 * 1000
 MIN_SET_SECONDS = 2.0
 NO_PERSON_MS = 1000.0
+NO_OBSERVATION_MS = 3000.0  # pose sem articulações suficientes por 3 s: fecha a série (como sem pessoa)
 PRE_ROLL_MS = 4000.0  # quadros mantidos fora de série para começar a série um pouco antes do movimento
 REANALYSIS_SECONDS = 1.0
 STATE_INTERVAL_SECONDS = 1.0
 MAX_POSE_SIDE = 960
 FPS_WINDOW_MS = 3000.0
 TIP_STEP_BACK = "TIP_STEP_BACK"
+WINDOW_MARGIN_MS = 100.0  # quadros extras antes da janela de 1 s do segmentador (usa as 30 últimas posições)
+DEBUG_SEGMENTER = os.environ.get("LIVE_DEBUG") == "1"  # diagnóstico: uma linha por passo do segmentador
 
 EMPTY_LANDMARKS = np.full((33, 5), np.nan)
 
@@ -45,7 +49,8 @@ def _error(code: str, message: str) -> dict:
 
 class LiveSession:
     def __init__(self, detector: Callable, predictor, config: RestConfig, clock: Callable[[], float] = time.monotonic,
-                 analyze: Callable = analyze_pose_sequence, executor=None, gate=None, segmenter=None):
+                 analyze: Callable = analyze_pose_sequence, executor=None, gate=None, segmenter=None,
+                 require_count: bool = False):
         """`executor` (um worker) roda a reanálise de 1 s fora da thread da pose, para os quadros não
         enfileirarem durante a análise; sem ele a reanálise é síncrona (testes, replay em processo).
         `gate` (ExerciseGate) descarta, ao fechar, séries que não foram um dos 3 exercícios (andar,
@@ -56,6 +61,7 @@ class LiveSession:
         self.detector, self.predictor, self.config, self.clock, self.analyze = detector, predictor, config, clock, analyze
         self.executor = executor
         self.gate = gate
+        self.require_count = require_count  # descarta séries sem repetição contada (padrão no ao vivo real)
         self.segmenter = segmenter if gate is not None else None
         self._ema, self._pending_steps, self._boundary, self._next_sample = 0.0, 0, None, None
         self._pending = None  # (futuro, geração da série)
@@ -74,6 +80,7 @@ class LiveSession:
         self._analysis: LiveAnalysis | None = None
         self._next_analysis = 0.0
         self._sets: list[dict] = []
+        self._unobserved_since = None
         self._emitted = None  # (relógio, estado, nº de séries)
         self._recent: deque = deque()  # instantes de captura processados, para o FPS medido
 
@@ -152,6 +159,25 @@ class LiveSession:
             self._tick(t)
             return
         score = self._score(t)
+        if score is None and self._frames[0][0] <= t - window_ms:
+            if self._unobserved_since is None:
+                self._unobserved_since = t
+            if t - self._unobserved_since >= NO_OBSERVATION_MS:
+                # pose existe, mas sem articulações suficientes para medir movimento (corpo saiu do
+                # quadro, foi até o PC): não fica preso no último estado
+                if self._state == "active":
+                    self._close_set(self._unobserved_since)
+                if self._state != "no_person":
+                    self._state, self._rest_start = "no_person", None
+                    self._low_since = self._high_since = None
+                self._trim(t)
+                return
+        else:
+            self._unobserved_since = None
+        if DEBUG_SEGMENTER and t - getattr(self, "_debug_t", -1e9) >= 500:
+            self._debug_t = t
+            logger.info("live-mov: t=%.1f movimento=%s limiar=%.3f estado=%s", t / 1000,
+                        None if score is None else round(score, 3), self.config.threshold, self._state)
         if score is None:
             self._low_since = self._high_since = None
         elif score < self.config.threshold:
@@ -208,15 +234,29 @@ class LiveSession:
         center = t - window / 2
         score = self._score(t)
         if score is not None and score < self.config.threshold:  # parado: repouso na hora
+            if DEBUG_SEGMENTER:
+                logger.info("live-seg: t=%.1f parado (movimento=%.3f)", t / 1000, score)
             if self._state == "active":
                 self._close_set(center)
             self._to_rest(center)
             self._ema, self._pending_steps = 0.0, 0
             return
-        times, poses = self._frames_between(t - window, t)
-        probability = self.gate.probability(window_features(times, poses, *self._shape, self.predictor))
+        # margem: com FPS irregular, o 1º quadro de "1 s" cai depois do início e a grade teria 29 posições
+        times, poses = self._frames_between(t - window - WINDOW_MARGIN_MS, t)
+        row = window_features(times, poses, *self._shape, self.predictor)
+        probability = self.gate.probability(row)
         alpha = 2 / (params.smooth + 1)
-        self._ema = alpha * probability + (1 - alpha) * self._ema
+        if row is not None:
+            self._ema = alpha * probability + (1 - alpha) * self._ema
+        if DEBUG_SEGMENTER:
+            logger.info("live-seg: t=%.1f quadros=%d movimento=%s janela_valida=%s p=%.2f media=%.2f estado=%s",
+                        t / 1000, len(times), None if score is None else round(score, 3), row is not None,
+                        probability, self._ema, self._state)
+        if row is None:
+            # Janela inválida (articulação não vista ou buraco de quadros, comuns no celular) é "sem
+            # informação": a média e a contagem de passos ficam paradas, em vez de tratar como "não é
+            # exercício". Antes, isso atrasava o início e fechava séries no meio por um engasgo de rede.
+            return
         active = self._state == "active"
         if not (self._ema < params.off if active else self._ema >= params.on):
             self._pending_steps = 0
@@ -317,6 +357,13 @@ class LiveSession:
         times, poses = self._frames_between(start, end_t)
         final = self._run_analysis(times, poses)
         if final.exercise is None:
+            return
+        if self.require_count and not final.repetitions:
+            # Sem nenhuma repetição contada: quase sempre andar/ajustar posição (o RF sempre escolhe
+            # uma das 3 classes). Na webcam o contador acerta as séries reais; um engasgo forte de
+            # rede que deixe uma série real inconclusiva também a tiraria da lista.
+            self.stats["no_count_rejected"] = self.stats.get("no_count_rejected", 0) + 1
+            logger.info("live: trecho de %.1f s sem repetições contadas descartado", duration)
             return
         if self.gate is not None and not self.gate.accepts(final.features):
             self.stats["gate_rejected"] += 1

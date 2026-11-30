@@ -13,6 +13,8 @@ import os
 import struct
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
+from pathlib import Path
 from threading import Lock
 
 from fastapi import APIRouter, WebSocket
@@ -34,6 +36,10 @@ MESSAGES = {
     "INTERNAL": "Algo deu errado na análise ao vivo. Tente começar de novo.",
 }
 _assets_lock = Lock()
+# Limiar de "parado" do ao vivo. O calibrado no MM-Fit (0,018, models/rest_detector_v1.json) fica abaixo
+# do ruído da pose com a webcam perto: parado na frente do PC, o movimento medido foi 0,018-0,038
+# (teste de 30/11), então a série não fechava. Exercício fica em 0,10-0,50. LIVE_REST_THRESHOLD muda.
+LIVE_REST_THRESHOLD = 0.045
 
 
 def real_session_factory(app):
@@ -47,9 +53,16 @@ def real_session_factory(app):
         assets = getattr(app.state, "live_assets", None)
         if assets is None:
             predictor, _, model = load_assets(DEFAULT_MODEL)
-            # LIVE_SEGMENTER=0 volta à regra "parado × se mexendo" (o filtro de exercício continua).
-            segmenter = None if os.environ.get("LIVE_SEGMENTER", "1") == "0" else load_segmenter()
-            assets = app.state.live_assets = (predictor, model, load_gate(), segmenter)
+            # Padrão: regra "parado × se mexendo" (a série começa no início do movimento e conta desde ali).
+            # O filtro e o segmentador funcionam no MM-Fit, mas no teste com a câmera do celular não
+            # generalizaram (probabilidade oscilando no agachamento, séries reais seriam apagadas):
+            # ficam opcionais, com LIVE_GATE=1 e LIVE_SEGMENTER=1 (este exige o filtro).
+            # LIVE_GATE_MODEL=caminho/gate_vN.joblib troca o modelo do filtro (ex.: models/exercise_gate_v2/gate_v2.joblib).
+            model_path = os.environ.get("LIVE_GATE_MODEL")
+            gate = ((load_gate(Path(model_path)) if model_path else load_gate())
+                    if os.environ.get("LIVE_GATE", "0") == "1" else None)
+            segmenter = load_segmenter() if gate is not None and os.environ.get("LIVE_SEGMENTER", "0") == "1" else None
+            assets = app.state.live_assets = (predictor, model, gate, segmenter)
     predictor, model, gate, segmenter = assets
     context = mediapipe_detector(model)
     detect = context.__enter__()
@@ -59,7 +72,10 @@ def real_session_factory(app):
         analysis.shutdown(wait=False, cancel_futures=True)
         context.__exit__(None, None, None)
 
-    return LiveSession(detect, predictor, load_config(), executor=analysis, gate=gate, segmenter=segmenter), release
+    config = replace(load_config(), threshold=float(os.environ.get("LIVE_REST_THRESHOLD", LIVE_REST_THRESHOLD)))
+    require_count = os.environ.get("LIVE_REQUIRE_COUNT", "1") == "1"
+    return LiveSession(detect, predictor, config, executor=analysis, gate=gate, segmenter=segmenter,
+                       require_count=require_count), release
 
 
 async def _send(websocket: WebSocket, message: dict) -> bool:

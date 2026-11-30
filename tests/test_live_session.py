@@ -298,3 +298,76 @@ def test_segmenter_requires_gate():
 
     session = LiveSession(lambda *a: None, None, RestConfig(), segmenter=SegmenterParams())
     assert session.segmenter is None
+
+
+def test_segmenter_invalid_windows_before_set_do_not_reset_the_average():
+    """Celular: janelas inválidas no meio do movimento não podem zerar a média antes da série começar."""
+    from src.live.exercise_gate import SegmenterParams
+    import src.live.session as live_session
+
+    h = Harness()
+    h.session.gate = ProbGate()
+    h.session.segmenter = SegmenterParams()
+    calls = {"n": 0}
+
+    def flaky(times, poses, w, hgt, predictor):
+        calls["n"] += 1
+        return None if calls["n"] % 2 == 0 else np.full(36, 0.85)  # metade das janelas inválida
+
+    patch = pytest.MonkeyPatch()
+    patch.setattr(live_session, "window_features", flaky)
+    h.run(0, 6, lambda ts: "move")
+    patch.undo()
+    assert any(s["state"] == "active" for s in h.states())
+
+
+def test_segmenter_window_includes_margin_for_irregular_fps():
+    """A janela pedida ao motor cobre mais de 1 s, para a grade ter 30 posições com FPS irregular."""
+    from src.live.exercise_gate import SegmenterParams
+    import src.live.session as live_session
+
+    h = Harness()
+    h.session.gate = ProbGate()
+    h.session.segmenter = SegmenterParams()
+    spans = []
+
+    def record(times, poses, w, hgt, predictor):
+        spans.append(times[-1] - times[0])
+        return None
+
+    patch = pytest.MonkeyPatch()
+    patch.setattr(live_session, "window_features", record)
+    h.run(0, 4, lambda ts: "move")
+    patch.undo()
+    assert len(spans) > 2 and min(spans[1:]) > 1000  # o 1º passo só tem 1 s de quadros (início da sessão)
+
+
+def test_require_count_discards_set_without_repetitions():
+    h = Harness(analyze=lambda *args: LiveAnalysis("bicep_curls", None, 5, None))
+    h.session.require_count = True
+    h.run(0, 3, lambda ts: "move")
+    h.run(3, 6, lambda ts: "still")
+    assert h.states()[-1]["sets"] == []
+    assert h.session.stats["no_count_rejected"] == 1
+
+
+def test_require_count_keeps_counted_set():
+    h = Harness()
+    h.session.require_count = True
+    h.run(0, 3, lambda ts: "move")
+    h.run(3, 6, lambda ts: "still")
+    assert len(h.states()[-1]["sets"]) == 1
+
+
+def test_unobserved_motion_for_3s_closes_set():
+    """Pose sem articulações suficientes (corpo fora do quadro) não deixa a série presa em active."""
+    h = Harness()
+    h.run(0, 3, lambda ts: "move")
+    import src.live.session as live_session
+
+    patch = pytest.MonkeyPatch()
+    patch.setattr(live_session, "motion_score", lambda *a, **k: None)
+    h.run(3, 8, lambda ts: "move")
+    patch.undo()
+    last = h.states()[-1]
+    assert last["state"] == "no_person" and len(last["sets"]) == 1

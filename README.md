@@ -22,6 +22,37 @@ py -3.14 -m venv .venv-api
 Passo a passo para o dia da apresentação, firewall do Windows e plano B com hotspot:
 [docs/demo.md](docs/demo.md).
 
+## Treino ao vivo (beta)
+
+A página **Ao vivo** (`#/ao-vivo`) usa a câmera do notebook ou do celular: reconhece o exercício,
+conta as repetições durante a série e lista as séries ao final.
+
+```powershell
+.\.venv-api\Scripts\python.exe -X utf8 scripts\run_demo.py --https
+```
+
+- `--https` é necessário para o celular liberar a câmera (certificado próprio: toque em
+  "Avançado" e continue). No próprio notebook, `http://localhost` também funciona.
+- **Como usar:** de frente para a câmera, corpo inteiro no quadro. Fique **parado ~2 s entre as
+  séries**: é assim que o sistema separa uma série da outra.
+- **Como funciona:** a série começa quando você se mexe e é reanalisada a cada 1 s com o mesmo
+  pós-pose do upload (RF v1 e contador v2). A contagem vale desde o início do movimento. Séries sem
+  nenhuma repetição contada (ex.: andar) não entram na lista. Detalhes: [docs/live_contract_v1.md](docs/live_contract_v1.md).
+- **Variáveis de ambiente (opcionais):**
+
+| Variável | Padrão | Efeito |
+|---|---|---|
+| `LIVE_REST_THRESHOLD` | `0.045` | limiar de "parado" (ruído da webcam parada: 0,018–0,038) |
+| `LIVE_REQUIRE_COUNT` | `1` | `0` mantém séries sem repetição contada |
+| `LIVE_GATE` | `0` | `1` liga o filtro de exercício ao fechar a série (`models/exercise_gate_v1/`) |
+| `LIVE_SEGMENTER` | `0` | `1` (com `LIVE_GATE=1`) liga o segmentador exercício × repouso |
+| `LIVE_GATE_MODEL` | — | caminho de outro modelo de filtro (ex.: um gate v2) |
+| `LIVE_DEBUG` | `0` | `1` registra, a cada 0,5 s, movimento, estado e a decisão do contador |
+
+O filtro e o segmentador funcionam nos vídeos do MM-Fit (12 de 15 séries certas e 5 falsas em
+w17 + w12), mas **não generalizaram para a webcam** no teste de 30/11: a probabilidade oscilou no
+agachamento. Por isso ficam desligados por padrão. Retreiná-los com mais pessoas é um próximo passo.
+
 ## Como funciona
 
 ```mermaid
@@ -60,12 +91,34 @@ desempenho em vídeos de celular; por isso a avaliação externa ainda é necess
 
 - Só reconhece três exercícios. Qualquer outro movimento será classificado como um deles ou recusado.
 - Funciona melhor com **o corpo inteiro no quadro, uma pessoa, um exercício por vídeo, de 5 a 20 s**,
-  começando e terminando parado. Na rosca, grave de lado.
+  começando e terminando parado. Grave de frente ou na diagonal: de perfil, a Etapa 2 mostrou que
+  quase nenhuma janela é válida.
 - Não diz se a técnica está certa ou errada; só reconhece o exercício e conta repetições.
 - Vídeos de celular ainda não foram avaliados de forma cega: o teste externo está em andamento.
 - A contagem pode não ser possível em alguns vídeos; nesse caso o app avisa e explica o que ajustar.
 - Aceita MP4 e MOV de até 100 MB e 30 s, a partir de 15 imagens por segundo. A análise leva de
   alguns segundos a cerca de 1 minuto, no notebook.
+
+## Experimentos e modelos treinados
+
+| Experimento | Relatório | Modelos |
+|---|---|---|
+| CNN 1D × Random Forest | [cnn_vs_rf_v1](docs/reports/cnn_vs_rf_v1.md), [rf_overlap_v1](docs/reports/rf_overlap_v1.md) | regeneráveis com `scripts/train_cnn.py` e `scripts/train_rf_overlap.py` |
+| Filtro de exercício e segmentador (ao vivo) | [exercise_gate_v1](docs/reports/exercise_gate_v1.md), [exercise_segmenter_v1](docs/reports/exercise_segmenter_v1.md) | `models/exercise_gate_v1/` |
+| Etapa 1: dados (teste grande do MM-Fit, Mendeley com 26 pessoas) | [etapa1_dados_v2](docs/reports/etapa1_dados_v2.md) | — |
+| Etapa 2: RF v2 e CNN v2 com mais pessoas | [etapa2_modelos_v2](docs/reports/etapa2_modelos_v2.md) | `models/experiments/etapa2_v2/` (com `manifest.json` e sha256) |
+
+- **O produto continua com o RF v1** (`models/stage5_1/rf_v1`), pelo critério congelado da Etapa 2.
+  Achado da Etapa 2: **de perfil, praticamente nenhuma janela é válida** (os sinais usam os dois
+  lados do corpo); grave de frente ou na diagonal.
+- **Dados não são versionados** (vários GB e licenças próprias). Para reproduzir: baixe o MM-Fit e o
+  Mendeley ("A Multi-View Raw Video Dataset of Seven Fitness Exercises", DOI 10.17632/kgbb3yn47p.2,
+  CC BY 4.0) e rode os scripts de extração (`scripts/extract_full_workouts.py`,
+  `scripts/extract_mmfit_test_reserved.py`, `scripts/download_mendeley_v2.py`,
+  `scripts/prepare_mendeley_v2.py`). Os protocolos congelados ficam em `docs/experiments/`.
+- **CNN:** ambiente separado, `py -3.14 -m venv .venv-cnn` e `pip install -r requirements-cnn.txt` (torch CPU).
+- **Regra dos testes reservados:** os participantes 4, 7 e 9 do MM-Fit e as 6 pessoas de teste do
+  Mendeley (`split.json`) só são usados na fase de teste, uma vez, com tudo congelado antes.
 
 ## Estrutura do repositório
 
@@ -75,7 +128,7 @@ desempenho em vídeos de celular; por isso a avaliação externa ainda é necess
 | `src/api/` | API FastAPI (`/api/v1`) e envio de vídeos. |
 | `src/pipeline/`, `src/models/`, `src/pose/`, `src/features/`, `src/counting/` | Análise: poses, medidas, classificação e contagem. |
 | `scripts/` | Utilitários, incluindo `run_demo.py`. |
-| `models/` | Random Forest congelado e modelo de pose. |
+| `models/` | Random Forest congelado (produto), modelo de pose, filtro/segmentador do ao vivo e modelos da Etapa 2. |
 | `app/` | Protótipo Streamlit preservado. |
 | `docs/` | Documentação e relatórios. `data/` e vídeos ficam só no computador local. |
 | `tests/` | Testes automatizados. |
@@ -83,6 +136,7 @@ desempenho em vídeos de celular; por isso a avaliação externa ainda é necess
 ## Documentos
 
 - [Demonstração no notebook e celulares](docs/demo.md)
+- [Treino ao vivo: contrato e regras](docs/live_contract_v1.md)
 - [Contrato da API](docs/api_contract.md) e [OpenAPI](docs/openapi.json)
 - [Arquitetura](docs/architecture.md) e [guia da API](src/api/README.md)
 - [Contagem de repetições](docs/counting_refinement_v2.md) e [inferência em vídeo](docs/video_inference.md)

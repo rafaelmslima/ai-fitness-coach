@@ -211,7 +211,9 @@ acima do limiar de repouso. Janelas de séries rotuladas entraram se elegíveis.
 
 ## Leitura e limites
 
-A extração somou 386.1 minutos entre os processos.
+A extração processou 483.593 quadros em 2 h 44 min 36 s de tempo de parede entre as duas fases
+e somou 386,1 minutos entre os processos. Da abertura do primeiro vídeo ao último cache,
+incluindo a calibração entre as fases, passaram 2 h 58 min.
 
 O ensaio anterior tinha até 12 séries e 12 intervalos limitados a 20 s por treino e cinco minutos
 contínuos de w17. Naquela amostra segmentada, D reteve 9/9 séries e deixou 1 das 39 falsas de F0.
@@ -226,10 +228,23 @@ Na extração contínua, o início do vídeo usa o mesmo detector dos recortes p
 mantido pelo treino inteiro. A checagem de paridade usa XY visível em comum e exclui o primeiro segundo
 de aquecimento de cada controle independente. As medianas e os P95 por treino estão no JSON.
 
-D ficou abaixo do critério de recomendação. A alternativa pelo critério de retenção é F0.
+D preservou as nove séries que F0 encontrou nas sessões contínuas, todas com o exercício correto.
+F0 alcançou 9 de 15 séries rotuladas e definiu o teto de retenção para todos os filtros. Nos
+segmentos integrais, F0 e D chegaram a 14 de 15. A diferença de cinco séries entre os dois
+replays mostra a influência da segmentação contínua sobre a retenção.
+
+Nos vídeos de calibração, F0 alcançou 9 de 44 séries rotuladas. Em `w14`, uma candidata
+de agachamento cobriu os quadros 1492 a 2626, com 511 de 1135 quadros dentro da série
+rotulada. Os 45,0% de sobreposição ficaram abaixo dos 50% exigidos. O recorte da sessão
+contínua incluiu movimento anterior e posterior ao rótulo.
+
+A recomendação é manter F0 no produto por ora. D removeu 94,6% das séries falsas e
+alcançou 60,0% de retenção absoluta, abaixo dos 95% exigidos para integração.
 
 Tabelas geradas de `data/processed/exercise_gate/results.json`.
 
 ## Testes
 
-`python -m pytest tests -q -ra` no checkout isolado. 616 passed, 6 skipped in 69.84s (0:01:09)
+`python -m pytest tests -q -ra` no checkout isolado obteve 616 aprovados e seis casos pulados.
+O módulo Streamlit, pulado nessa execução, passou seus cinco testes no ambiente de frontend.
+Cinco casos científicos condicionados a artefatos locais ficaram pulados.

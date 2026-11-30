@@ -1,0 +1,13 @@
+{
+  "session": "w16",
+  "segment": "w16-row024",
+  "participant": 5,
+  "group": "train",
+  "exercise": "bicep_curls",
+  "source_frames": [
+    61052,
+    61171
+  ],
+  "video_sha256": "5e48b429c2937d66f86c66a9afe5e805f49ae36c518aa0d56067fbd9ca1fbd08",
+  "provenance": "Local human-review clip (resized, recompressed, with text); clips_manifest.json in data/processed/w16_temporal_audit/v1/human_review_clips. Approval in docs/manifests/w16_selection_v2.json and reference in docs/manifests/counting_human_reference_v1.json."
+}

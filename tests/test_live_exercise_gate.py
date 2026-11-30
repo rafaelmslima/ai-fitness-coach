@@ -49,3 +49,16 @@ def test_checksum_mismatch_is_refused(tmp_path):
 
 def test_missing_gate_returns_none(tmp_path):
     assert load_gate(tmp_path / "nao_existe.joblib") is None
+
+
+def test_frozen_segmenter_parameters():
+    from src.live.exercise_gate import SegmenterParams, load_segmenter
+
+    assert load_segmenter() == SegmenterParams(smooth=3, on=0.8, off=0.3, on_steps=1, off_steps=2,
+                                               window_ms=1000.0, step_ms=500.0)
+
+
+def test_probability_of_missing_window_is_zero():
+    gate = load_gate()
+    assert gate.probability(None) == 0.0
+    assert 0.0 <= gate.probability(np.zeros(36)) <= 1.0

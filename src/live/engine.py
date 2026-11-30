@@ -11,9 +11,12 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from src.data.supervised_processing import motion_review
+from src.features.extraction import aggregate_windows, compute_frame_features
 from src.models.temporal_grid import GridError, assemble_grid, plan_grid
 from src.models.video_engine import classify_pose_arrays
 from src.pipeline.real_analysis import _short_curl_forearm, count_classification
+from src.pose.quality import landmark_masks, temporal_analysis
 
 MIN_GRID_SLOTS = 30  # uma janela de 1 s a 30 Hz
 TIP_CURL_SIDE_VIEW = "TIP_CURL_SIDE_VIEW"
@@ -90,6 +93,63 @@ def bridge_gaps(times_ms: np.ndarray, poses: list) -> tuple[np.ndarray, list]:
     return np.asarray(out_times), out_poses
 
 
+def _classify(times: np.ndarray, poses: list, width: int, height: int, predictor):
+    """Grade de 30 Hz + features + RF (o mesmo pós-pose do upload); None quando não há grade utilizável."""
+    times, poses = bridge_gaps(times, poses)
+    try:
+        plan = plan_grid(times)
+    except GridError:
+        return None  # FPS medido abaixo do mínimo, PTS repetido etc.: sem resultado, sem inventar
+    if len(plan.slot_kind) < MIN_GRID_SLOTS:
+        return None
+    arrays = assemble_grid(plan, {int(i): poses[int(i)] for i in plan.needed_frames})
+    metadata = {"video": {"pose_input_width": width, "pose_input_height": height}}
+    return classify_pose_arrays(arrays, width, height, predictor, metadata=metadata)
+
+
+def window_features(times_ms: np.ndarray, poses: list, width: int, height: int, predictor=None) -> np.ndarray | None:
+    """Atributos (36,) da última janela de 1 s (30 posições da grade); None se ela não for elegível.
+
+    Usado pelo segmentador a cada 0,5 s. Mesmos atributos e mesma elegibilidade do RF, pelo caminho
+    enxuto medido offline (`scripts/evaluate_exercise_segmenter.py::window_features`): sem o relatório
+    descritivo de qualidade e sem o RF, que custam ~80% do tempo e não entram na decisão."""
+    times = np.asarray(times_ms, dtype=np.float64)
+    if len(times) < 2 or len(times) != len(poses):
+        return None
+    times, poses = bridge_gaps(times, poses)
+    try:
+        plan = plan_grid(times)
+    except GridError:
+        return None
+    n = len(plan.slot_kind)
+    if n < MIN_GRID_SLOTS:
+        return None
+    arrays = assemble_grid(plan, {int(i): poses[int(i)] for i in plan.needed_frames})
+    last = slice(n - MIN_GRID_SLOTS, n)
+    selected = {k: arrays[k][last] for k in ("landmarks", "world_landmarks", "pose_detected", "timestamp_msec_raw")}
+    raw = selected["timestamp_msec_raw"]
+    selected["frame_index"] = np.arange(MIN_GRID_SLOTS)
+    selected["timestamp_ms"] = np.rint(raw - raw[0]).astype(np.int64)
+    masks = landmark_masks(selected["landmarks"], selected["pose_detected"])
+    motion = temporal_analysis(selected, width, height)
+    static = masks["valid_landmark"]
+    temporal_xy = np.zeros_like(static)
+    temporal_xy[1:] = static[:-1] & static[1:]
+    temporal_xy &= motion["observed_pair"] & ~motion["candidate_jump_xy"]
+    index, stamps = selected["frame_index"], motion["time_ms"]
+    computed = compute_frame_features(selected["landmarks"][..., :2], static, temporal_xy, index, stamps, width, height)
+    rows = aggregate_windows(computed["values"], computed["valid"], index, stamps, MIN_GRID_SLOTS, MIN_GRID_SLOTS, .8)["rows"]
+    if len(rows) != 1:
+        return None
+    row = rows[0]
+    table = {k: np.asarray([row[k]]) for k in ("values", "frame_start", "frame_end")}
+    mark, = motion_review(selected, {"valid_temporal_pair_xy": temporal_xy}, stamps,
+                          computed["normalization"], width, height, table)["windows"]
+    if not row["valid"].all() or mark["reasons"] or not np.isfinite(row["values"]).all():
+        return None
+    return np.asarray(row["values"], dtype=float)
+
+
 def analyze_pose_sequence(times_ms: np.ndarray, poses: list[tuple[bool, np.ndarray, np.ndarray]],
                           width: int, height: int, predictor) -> LiveAnalysis:
     """Reanalisa uma série: `poses[i]` = (detectada, landmarks (33, 5), mundo (33, 5)) no instante `times_ms[i]`."""
@@ -98,16 +158,9 @@ def analyze_pose_sequence(times_ms: np.ndarray, poses: list[tuple[bool, np.ndarr
         raise ValueError("times_ms e poses devem ter o mesmo tamanho.")
     if len(times) < 2:
         return NO_RESULT
-    times, poses = bridge_gaps(times, poses)
-    try:
-        plan = plan_grid(times)
-    except GridError:
-        return NO_RESULT  # FPS medido abaixo do mínimo, PTS repetido etc.: sem resultado, sem inventar
-    if len(plan.slot_kind) < MIN_GRID_SLOTS:
+    analysis = _classify(times, poses, width, height, predictor)
+    if analysis is None:
         return NO_RESULT
-    arrays = assemble_grid(plan, {int(i): poses[int(i)] for i in plan.needed_frames})
-    metadata = {"video": {"pose_input_width": width, "pose_input_height": height}}
-    analysis = classify_pose_arrays(arrays, width, height, predictor, metadata=metadata)
     eligible = int(analysis.metadata.get("eligible_windows", 0))
     if analysis.result.status != "success":
         return LiveAnalysis(None, None, eligible, None)

@@ -57,8 +57,18 @@ elegíveis, ou o líder com menos de 2/3 dos votos). Isso vale só para a tela; 
 
 - **waiting:** início da sessão, antes da primeira decisão.
 - **no_person:** nenhuma pose detectada no último 1,0 s. Não é repouso.
-- **rest:** `motion_score` abaixo do limiar por `enter_rest_seconds` (2,0 s) seguidos.
-- **active:** `motion_score` acima do limiar por `exit_rest_seconds` (0,7 s) seguidos.
+- **Segmentador exercício × repouso (padrão; `models/exercise_gate_v1/segmenter_v1.json`):** a cada
+  0,5 s, o filtro de exercício dá a probabilidade de a última janela de 1 s ser um dos 3 exercícios.
+  Ela é suavizada por média exponencial de 3 passos.
+  - **active:** a probabilidade suavizada fica ≥ 0,80.
+  - **rest:** fica < 0,30 por 2 passos, ou a janela está parada (`motion_score` abaixo do limiar).
+    Andar e pegar peso viram repouso "em movimento".
+  - Antes da primeira série, o estado é `waiting`.
+  - Para desligar e voltar à regra de movimento abaixo, inicie a API com `LIVE_SEGMENTER=0`.
+  - Medição offline em w17 + w12: 12 de 15 séries corretas, contra 10 sem filtro; 5 falsas, contra 162; nenhuma série juntada.
+- **Regra de movimento (`LIVE_SEGMENTER=0`):**
+  - **rest:** `motion_score` abaixo do limiar por `enter_rest_seconds` (2,0 s) seguidos.
+  - **active:** `motion_score` acima do limiar por `exit_rest_seconds` (0,7 s) seguidos.
 - **Série:** trecho ativo contínuo. Enquanto dura, o servidor reanalisa a série inteira com o
   pipeline do upload a cada 1,0 s. Ao entrar em `rest`/`no_person` faz a análise final.
   Séries com menos de 2,0 s ou sem exercício reconhecido são descartadas, não contadas.

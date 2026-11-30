@@ -17,7 +17,7 @@ from time import perf_counter
 import cv2
 import numpy as np
 
-from src.live.engine import LiveAnalysis, analyze_pose_sequence
+from src.live.engine import LiveAnalysis, analyze_pose_sequence, window_features
 from src.live.rest_detector import RestConfig, motion_score
 from src.pose.extraction import result_arrays, to_rgb
 
@@ -45,14 +45,19 @@ def _error(code: str, message: str) -> dict:
 
 class LiveSession:
     def __init__(self, detector: Callable, predictor, config: RestConfig, clock: Callable[[], float] = time.monotonic,
-                 analyze: Callable = analyze_pose_sequence, executor=None, gate=None):
+                 analyze: Callable = analyze_pose_sequence, executor=None, gate=None, segmenter=None):
         """`executor` (um worker) roda a reanálise de 1 s fora da thread da pose, para os quadros não
         enfileirarem durante a análise; sem ele a reanálise é síncrona (testes, replay em processo).
         `gate` (ExerciseGate) descarta, ao fechar, séries que não foram um dos 3 exercícios (andar,
-        pegar peso); sem ele, nenhuma série é filtrada."""
+        pegar peso); sem ele, nenhuma série é filtrada. `segmenter` (SegmenterParams, exige `gate`)
+        troca a regra "parado × se mexendo" pelo segmentador exercício × repouso: a cada 0,5 s o filtro
+        avalia a última janela de 1 s e a série é o trecho contínuo em exercício (andar e pegar peso
+        viram repouso). Sem ele, vale a regra de movimento."""
         self.detector, self.predictor, self.config, self.clock, self.analyze = detector, predictor, config, clock, analyze
         self.executor = executor
         self.gate = gate
+        self.segmenter = segmenter if gate is not None else None
+        self._ema, self._pending_steps, self._boundary, self._next_sample = 0.0, 0, None, None
         self._pending = None  # (futuro, geração da série)
         self._generation = 0
         self.finished = False
@@ -139,6 +144,13 @@ class LiveSession:
         if self._state == "no_person":  # pessoa voltou: decidir de novo, sem herdar contadores
             self._state = "waiting"
             self._low_since = self._high_since = None
+            self._reset_segmenter()
+        if self.segmenter is not None:
+            if self._next_sample is None or t >= self._next_sample:
+                self._next_sample = t + self.segmenter.step_ms
+                self._sample(t)
+            self._tick(t)
+            return
         score = self._score(t)
         if score is None:
             self._low_since = self._high_since = None
@@ -165,6 +177,10 @@ class LiveSession:
             if self._state == "active":
                 self._close_set(self._rest_start)
             self._state = "rest"
+        self._tick(t)
+
+    def _tick(self, t: float) -> None:
+        """Série ativa: corte em 120 s, memória limitada e reanálise de ~1 s; fora dela, só apara."""
         if self._state == "active":
             if t - self._set_start >= MAX_SET_MS:
                 self._close_set(t)
@@ -178,6 +194,57 @@ class LiveSession:
                     self._reanalyze(t)
         else:
             self._trim(t)
+
+    # ---- segmentador exercício × repouso (S) -------------------------------------------------
+    def _reset_segmenter(self) -> None:
+        self._ema, self._pending_steps, self._boundary, self._next_sample = 0.0, 0, None, None
+
+    def _sample(self, t: float) -> None:
+        """Um passo de 0,5 s do segmentador, idêntico ao medido offline (relatório exercise_segmenter_v1)."""
+        params = self.segmenter
+        window = params.window_ms
+        if self._frames[0][0] > t - window:
+            return  # ainda sem 1 s de quadros
+        center = t - window / 2
+        score = self._score(t)
+        if score is not None and score < self.config.threshold:  # parado: repouso na hora
+            if self._state == "active":
+                self._close_set(center)
+            self._to_rest(center)
+            self._ema, self._pending_steps = 0.0, 0
+            return
+        times, poses = self._frames_between(t - window, t)
+        probability = self.gate.probability(window_features(times, poses, *self._shape, self.predictor))
+        alpha = 2 / (params.smooth + 1)
+        self._ema = alpha * probability + (1 - alpha) * self._ema
+        active = self._state == "active"
+        if not (self._ema < params.off if active else self._ema >= params.on):
+            self._pending_steps = 0
+            if not active:
+                self._to_rest(center)
+            return
+        if not self._pending_steps:
+            self._boundary = center
+        self._pending_steps += 1
+        if active and self._pending_steps >= params.off_steps:
+            self._pending_steps = 0
+            self._close_set(self._boundary)
+            self._to_rest(self._boundary)
+        elif not active and self._pending_steps >= params.on_steps:
+            self._pending_steps = 0
+            self._state, self._rest_start = "active", None
+            self._set_start = max(self._boundary, self._frames[0][0])
+            self._moving_since = self._boundary
+            self._generation += 1
+            self._analysis, self._next_analysis = None, 0.0
+        elif not active:
+            self._to_rest(center)
+
+    def _to_rest(self, at: float) -> None:
+        """Fora de exercício vira `rest` (parado ou em movimento); antes da primeira série fica `waiting`."""
+        if self._state == "rest" or (self._state == "waiting" and self._generation == 0):
+            return
+        self._state, self._rest_start = "rest", at
 
     def _score(self, t: float) -> float | None:
         """motion_score da última janela; None até haver quadros suficientes cobrindo a janela."""
@@ -266,6 +333,7 @@ class LiveSession:
         self._state, self._low_since, self._high_since, self._rest_start = "waiting", None, None, None
         self._last_pose_t = None
         self._first_t = t
+        self._reset_segmenter()
 
     def _trim(self, t: float) -> None:
         while len(self._frames) > 1 and self._frames[0][0] < t - PRE_ROLL_MS:

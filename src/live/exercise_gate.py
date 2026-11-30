@@ -39,9 +39,43 @@ class ExerciseGate:
             return None
         return float(np.mean(np.asarray(self.model.predict(X)) == 1))
 
+    def probability(self, row) -> float:
+        """Probabilidade de "exercício do produto" para uma janela (36,); 0 quando não há janela válida."""
+        if row is None:
+            return 0.0
+        x = np.asarray(row, dtype=float).reshape(1, -1)
+        if x.shape[1] == 0 or not np.isfinite(x).all():
+            return 0.0
+        classes = list(self.model.classes_)
+        return float(self.model.predict_proba(x)[0, classes.index(1)])
+
     def accepts(self, features) -> bool:
         score = self.score(features)
         return score is not None and score >= self.tau
+
+
+@dataclass(frozen=True)
+class SegmenterParams:
+    """Segmentador exercício × repouso (congelado em `models/exercise_gate_v1/segmenter_v1.json`)."""
+    smooth: int = 3  # média exponencial de `smooth` janelas
+    on: float = 0.80  # entra em exercício com a probabilidade suavizada >= on ...
+    off: float = 0.30  # ... e sai com < off
+    on_steps: int = 1  # passos seguidos para entrar
+    off_steps: int = 2  # passos seguidos para sair
+    window_ms: float = 1000.0
+    step_ms: float = 500.0
+
+
+DEFAULT_SEGMENTER = DEFAULT_GATE.parent / "segmenter_v1.json"
+
+
+def load_segmenter(path: Path = DEFAULT_SEGMENTER) -> SegmenterParams | None:
+    """Parâmetros congelados do segmentador; sem arquivo, None (ao vivo volta à regra de movimento)."""
+    path = Path(path)
+    if not path.is_file():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))["parameters"]
+    return SegmenterParams(**data)
 
 
 def load_gate(path: Path = DEFAULT_GATE) -> ExerciseGate | None:

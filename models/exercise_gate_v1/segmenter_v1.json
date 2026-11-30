@@ -1,0 +1,29 @@
+{
+  "name": "segmenter_v1",
+  "description": "Segmentador exercício × repouso do ao vivo: a cada 0,5 s, a probabilidade do gate_v1 na última janela de 1 s, suavizada por média exponencial; histerese de entrada/saída. Janela parada (motion_score < limiar) fecha a série na hora. Série = trecho contínuo em exercício; o gate_v1 por fração (tau) ainda filtra ao fechar (S+D).",
+  "parameters": {
+    "smooth": 3,
+    "on": 0.8,
+    "off": 0.3,
+    "on_steps": 1,
+    "off_steps": 2,
+    "window_ms": 1000.0,
+    "step_ms": 500.0
+  },
+  "gate_sha256": "84079aa85e934f4294be15122eda7c1619ee0d3c7df623226600e560362280c4",
+  "frozen_parameters_sha256": "cca4e90fcfba4258255b4d4bf897a16925a95780450045516e8ebfac45e1aa50",
+  "calibration_workouts": [
+    "w05",
+    "w11",
+    "w14",
+    "w16",
+    "w19"
+  ],
+  "measurement_workouts": [
+    "w17",
+    "w12"
+  ],
+  "source": "exp/exercise-gate dd72fd0, data/processed/exercise_gate/segmenter_v1/parameters.json",
+  "report": "docs/reports/exercise_segmenter_v1.md",
+  "measured": "w17+w12 contínuos, critério (ii): S+D 12/15 corretas, 5 falsas, 0 juntadas; F0 10/15 e 162 falsas; D 9/15 e 7 falsas"
+}

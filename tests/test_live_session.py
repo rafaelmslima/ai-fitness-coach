@@ -221,3 +221,80 @@ def test_without_gate_behaviour_is_unchanged():
     h.run(0, 3, lambda ts: "move")
     h.run(3, 6, lambda ts: "still")
     assert len(h.states()[-1]["sets"]) == 1
+
+
+class ProbGate:
+    """Filtro falso para o segmentador: probabilidade = 1ª coluna da janela; aceita tudo ao fechar."""
+
+    def probability(self, row):
+        return 0.0 if row is None else float(row[0])
+
+    def accepts(self, features):
+        return True
+
+
+def _segmented_harness(kind_to_prob):
+    from src.live.exercise_gate import SegmenterParams
+
+    h = Harness()
+    h.session.gate = ProbGate()
+    h.session.segmenter = SegmenterParams()
+    # a probabilidade da janela depende do roteiro no instante final da janela
+    import src.live.session as live_session
+
+    def fake_window(times, poses, w, hgt, predictor):
+        return np.full(36, kind_to_prob(times[-1]))
+
+    h._patch = pytest.MonkeyPatch()
+    h._patch.setattr(live_session, "window_features", fake_window)
+    return h
+
+
+def test_segmenter_walking_is_rest_not_a_set():
+    h = _segmented_harness(lambda t: 0.1)  # se mexendo, mas não é exercício (andar)
+    h.run(0, 10, lambda ts: "move")
+    h._patch.undo()
+    assert all(s["state"] != "active" for s in h.states())
+    assert h.session.stop()["sets"] == []
+
+
+def test_segmenter_exercise_then_walking_closes_set_without_stopping():
+    t0 = 5000.0
+    h = _segmented_harness(lambda t: 0.95 if t - t0 < 6000 else 0.05)
+    h.run(0, 12, lambda ts: "move")  # exercício 6 s e depois anda, sem nunca ficar parado
+    h._patch.undo()
+    states = h.states()
+    assert any(s["state"] == "active" for s in states)
+    last = states[-1]
+    assert last["state"] == "rest" and len(last["sets"]) == 1
+    assert 4.0 <= last["sets"][0]["duration_s"] <= 7.0
+
+
+def test_segmenter_two_sets_separated_by_walking_are_not_merged():
+    t0 = 5000.0
+
+    def prob(t):
+        x = t - t0
+        return 0.95 if x < 5000 or 9000 <= x < 14000 else 0.05
+
+    h = _segmented_harness(prob)
+    h.run(0, 18, lambda ts: "move")
+    h._patch.undo()
+    assert len(h.session.stop()["sets"]) == 2
+
+
+def test_segmenter_still_closes_set_immediately():
+    t0 = 5000.0
+    h = _segmented_harness(lambda t: 0.95)
+    h.run(0, 5, lambda ts: "move")
+    h.run(5, 7, lambda ts: "still")
+    h._patch.undo()
+    last = h.states()[-1]
+    assert last["state"] == "rest" and len(last["sets"]) == 1
+
+
+def test_segmenter_requires_gate():
+    from src.live.exercise_gate import SegmenterParams
+
+    session = LiveSession(lambda *a: None, None, RestConfig(), segmenter=SegmenterParams())
+    assert session.segmenter is None

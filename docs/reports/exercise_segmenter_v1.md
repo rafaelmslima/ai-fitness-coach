@@ -26,6 +26,10 @@ de estado ativo em relação ao início rotulado. Valores negativos indicam esta
 inclusive quando a sessão já estava ativa por um trecho anterior. O atraso mede tempo de vídeo
 e estado de exercício. A classificação do nome na tela e a latência de rede estão fora desse cálculo.
 
+O critério (i) reproduziu os 9/15 de F0 e D e as 9 falsas de D da medição anterior.
+Pelo critério (ii), F0 cobriu metade do rótulo em 13 séries e acertou a classe em 10.
+S cobriu 12 e acertou todas elas. Aplicar D depois de S preservou essas 12 e reduziu as falsas de 7 para 5.
+
 ## Como funciona
 
 S usa janelas causais de 1 s com passo de 0,5 s. Os 36 atributos e a elegibilidade vêm do
@@ -40,6 +44,7 @@ o RF e o contador do ao vivo, com mínimo de 2 s, classe obrigatória e corte em
 
 **Parâmetros congelados.** N = 3, τ_on = 0,80, τ_off = 0,30, T_on = 0,5 s e T_off = 1,0 s.
 D usa a fração de classes positivas no trecho com τ = 0,512821.
+Na grade discreta, 0,5 s corresponde a um passo de evidência e 1 s a dois passos consecutivos.
 
 A calibração treinou cinco regressões logísticas padronizadas e balanceadas, cada uma em
 quatro treinos. O quinto treino recebe probabilidades fora da dobra. Em w17 e w12, o
@@ -308,6 +313,10 @@ exercícios diferentes. Leia a diferença de MAE como descritiva.
 | Segmentos | sim | 4/5 | 2,00 | 9 |
 | Segmentos | não | 0/0 | n/d | 0 |
 
+S forneceu contagem numérica em 7 das 12 séries corretas. Uma foi exata, com MAE de 2,29
+repetições no conjunto de sete. A única série de S com ambas as bordas a até 1 s ficou
+sem contagem, o que deixou sem estimativa o efeito de um corte mais preciso sobre o contador.
+
 ## Decisão e limites
 
 A medição sustenta recomendar S pelo critério congelado.
@@ -318,6 +327,9 @@ de exercício. Caminhar e pegar peso podem aparecer nos intervalos sem anotaçã
 O replay usa pose de arquivo e fica fora das condições de entrega pela rede do ao vivo.
 
 Calibração em 349,8 s e medição em 295,4 s. Os parâmetros e a grade completa estão no JSON local.
+Os tempos são da rodada final. Ela reutilizou os caches de pose e calculou atributos sem montar
+o relatório descritivo a cada janela. Em 16 janelas de calibração, atributos e elegibilidade
+coincidiram com o pipeline completo.
 
 ## Verificação
 

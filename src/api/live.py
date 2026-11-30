@@ -37,6 +37,7 @@ _assets_lock = Lock()
 
 def real_session_factory(app):
     """Cria (sessão, encerrar) com o detector MediaPipe em modo VIDEO; roda na thread dedicada."""
+    from src.live.exercise_gate import load_gate
     from src.live.rest_detector import load_config
     from src.models.video_engine import DEFAULT_MODEL, load_assets
     from src.pose.extraction import mediapipe_detector
@@ -45,8 +46,8 @@ def real_session_factory(app):
         assets = getattr(app.state, "live_assets", None)
         if assets is None:
             predictor, _, model = load_assets(DEFAULT_MODEL)
-            assets = app.state.live_assets = (predictor, model)
-    predictor, model = assets
+            assets = app.state.live_assets = (predictor, model, load_gate())
+    predictor, model, gate = assets
     context = mediapipe_detector(model)
     detect = context.__enter__()
     analysis = ThreadPoolExecutor(max_workers=1, thread_name_prefix="live-analysis")
@@ -55,7 +56,7 @@ def real_session_factory(app):
         analysis.shutdown(wait=False, cancel_futures=True)
         context.__exit__(None, None, None)
 
-    return LiveSession(detect, predictor, load_config(), executor=analysis), release
+    return LiveSession(detect, predictor, load_config(), executor=analysis, gate=gate), release
 
 
 async def _send(websocket: WebSocket, message: dict) -> bool:

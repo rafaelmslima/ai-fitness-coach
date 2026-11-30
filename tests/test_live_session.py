@@ -176,3 +176,48 @@ def test_display_follows_analysis_when_decided():
     h = Harness(analyze=lambda *args: LiveAnalysis("squats", 3, 3, None, "squats"))
     h.run(0, 4, lambda ts: "move")
     assert [s["exercise"] for s in h.states() if s["state"] == "active"][-1] == "squats"
+
+
+class FixedGate:
+    """Filtro falso: aceita quando a 1ª coluna das features é positiva (como o ExerciseGate)."""
+
+    def __init__(self):
+        self.seen = []
+
+    def accepts(self, features):
+        self.seen.append(features)
+        return features is not None and len(features) > 0 and float(features[0][0]) > 0
+
+
+def _gated_harness(sign):
+    features = np.full((4, 36), sign, dtype=float)
+    h = Harness(analyze=lambda *args: LiveAnalysis("bicep_curls", 2, 4, None, features=features))
+    gate = FixedGate()
+    h.session.gate = gate
+    return h, gate
+
+
+def test_gate_discards_set_that_is_not_a_product_exercise():
+    h, gate = _gated_harness(-1.0)
+    h.run(0, 3, lambda ts: "move")
+    h.run(3, 6, lambda ts: "still")
+    assert gate.seen, "o filtro deve ser consultado ao fechar a série"
+    assert h.states()[-1]["sets"] == []
+    assert h.session.stats["gate_rejected"] == 1
+
+
+def test_gate_keeps_real_set():
+    h, _ = _gated_harness(1.0)
+    h.run(0, 3, lambda ts: "move")
+    h.run(3, 6, lambda ts: "still")
+    sets = h.states()[-1]["sets"]
+    assert len(sets) == 1 and sets[0]["exercise"] == "bicep_curls"
+    assert h.session.stats["gate_rejected"] == 0
+
+
+def test_without_gate_behaviour_is_unchanged():
+    h = Harness(analyze=lambda *args: LiveAnalysis("bicep_curls", 2, 4, None, features=np.full((4, 36), -1.0)))
+    assert h.session.gate is None
+    h.run(0, 3, lambda ts: "move")
+    h.run(3, 6, lambda ts: "still")
+    assert len(h.states()[-1]["sets"]) == 1

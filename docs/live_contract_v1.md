@@ -62,6 +62,11 @@ elegíveis, ou o líder com menos de 2/3 dos votos). Isso vale só para a tela; 
 - **Série:** trecho ativo contínuo. Enquanto dura, o servidor reanalisa a série inteira com o
   pipeline do upload a cada 1,0 s. Ao entrar em `rest`/`no_person` faz a análise final.
   Séries com menos de 2,0 s ou sem exercício reconhecido são descartadas, não contadas.
+- **Filtro de exercício** (`src/live/exercise_gate.py`, modelo `models/exercise_gate_v1/`): na análise
+  final, cada janela elegível é marcada como "exercício do produto" ou "outra coisa" (andar, pegar
+  peso, outros exercícios). A série é descartada quando a fração de janelas "exercício" fica abaixo
+  de `tau` (0,513). Não muda as mensagens nem a tela durante a série; só tira da lista `sets` os
+  trechos que não foram um dos 3 exercícios. Medição offline em w17 + w12: séries falsas 166 → 9.
 - O resultado final de uma série é o que o upload daria para aquele trecho de poses.
 
 ## Limites

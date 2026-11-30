@@ -7,7 +7,7 @@ reescreve nenhuma etapa científica e não grava nada em disco.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 
@@ -30,6 +30,8 @@ class LiveAnalysis:
     tip: str | None = None
     # Só para a tela: exercício mostrado ao vivo. Não altera `exercise` (resultado final da série).
     display_exercise: str | None = _FROM_EXERCISE
+    # Atributos (n, 36) das janelas elegíveis, para o filtro de exercício ao fechar a série.
+    features: np.ndarray | None = field(default=None, compare=False, repr=False)
 
     def __post_init__(self) -> None:
         if self.display_exercise == _FROM_EXERCISE:
@@ -113,5 +115,6 @@ def analyze_pose_sequence(times_ms: np.ndarray, poses: list[tuple[bool, np.ndarr
     repetitions = count.repetitions if count.status == "ok" else None
     tip = TIP_CURL_SIDE_VIEW if _short_curl_forearm(analysis, count) else None
     exercise = analysis.result.exercise
+    features = np.asarray([w["features"] for w in analysis.windows if w["eligible"]], dtype=float)
     return LiveAnalysis(exercise, repetitions, eligible, tip,
-                        display_exercise_for(exercise, analysis.votes, eligible))
+                        display_exercise_for(exercise, analysis.votes, eligible), features)

@@ -56,6 +56,8 @@ dist/
 !/models/stage5_1/rf_v1/**
 !/models/pretrained/
 !/models/pretrained/**
+!/models/exercise_gate_v1/
+!/models/exercise_gate_v1/**
 
 # Vídeos, inclusive quando colocados fora de data/
 *.[mM][pP]4

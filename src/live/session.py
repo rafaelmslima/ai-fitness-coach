@@ -45,16 +45,19 @@ def _error(code: str, message: str) -> dict:
 
 class LiveSession:
     def __init__(self, detector: Callable, predictor, config: RestConfig, clock: Callable[[], float] = time.monotonic,
-                 analyze: Callable = analyze_pose_sequence, executor=None):
+                 analyze: Callable = analyze_pose_sequence, executor=None, gate=None):
         """`executor` (um worker) roda a reanálise de 1 s fora da thread da pose, para os quadros não
-        enfileirarem durante a análise; sem ele a reanálise é síncrona (testes, replay em processo)."""
+        enfileirarem durante a análise; sem ele a reanálise é síncrona (testes, replay em processo).
+        `gate` (ExerciseGate) descarta, ao fechar, séries que não foram um dos 3 exercícios (andar,
+        pegar peso); sem ele, nenhuma série é filtrada."""
         self.detector, self.predictor, self.config, self.clock, self.analyze = detector, predictor, config, clock, analyze
         self.executor = executor
+        self.gate = gate
         self._pending = None  # (futuro, geração da série)
         self._generation = 0
         self.finished = False
         self.stats = {"frames": 0, "analyses": 0, "analysis_seconds": 0.0, "analysis_max_seconds": 0.0,
-                      "frame_seconds": 0.0, "frame_max_seconds": 0.0}
+                      "frame_seconds": 0.0, "frame_max_seconds": 0.0, "gate_rejected": 0}
         self._frames: deque = deque()  # (t_ms, pose); só quadros do tamanho atual
         self._shape: tuple[int, int] | None = None  # (largura, altura)
         self._first_t = self._last_t = self._last_pose_t = None
@@ -235,7 +238,7 @@ class LiveSession:
         return self.analyze(times, poses, *(shape or self._shape), self.predictor)
 
     def _close_set(self, end_t: float) -> None:
-        """Análise final da série; descarta séries curtas ou sem exercício reconhecido."""
+        """Análise final da série; descarta séries curtas, sem exercício reconhecido ou recusadas pelo filtro."""
         start, moving = self._set_start, self._moving_since
         self._set_start = self._moving_since = None
         self._analysis = None
@@ -247,6 +250,10 @@ class LiveSession:
         times, poses = self._frames_between(start, end_t)
         final = self._run_analysis(times, poses)
         if final.exercise is None:
+            return
+        if self.gate is not None and not self.gate.accepts(final.features):
+            self.stats["gate_rejected"] += 1
+            logger.info("live: trecho de %.1f s descartado pelo filtro de exercício", duration)
             return
         self._sets.append({"index": len(self._sets) + 1, "exercise": final.exercise,
                            "repetitions": final.repetitions, "duration_s": round(duration, 1)})

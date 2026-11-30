@@ -143,3 +143,11 @@ def test_display_exercise_requires_two_windows_and_two_thirds():
     assert display_exercise_for("squats", {"squats": 2, "curl": 0}, 2) == "squats"
     assert display_exercise_for(None, {"squats": 1, "curl": 1}, 2) is None
     assert LiveAnalysis("squats", 1, 5, None).display_exercise == "squats"
+
+
+def test_live_analysis_features_default_and_not_compared():
+    from src.live.engine import LiveAnalysis
+
+    a = LiveAnalysis("squats", 1, 5, None)
+    b = LiveAnalysis("squats", 1, 5, None, features=np.zeros((5, 36)))
+    assert a.features is None and a == b

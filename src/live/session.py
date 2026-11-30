@@ -223,14 +223,17 @@ class LiveSession:
         row = window_features(times, poses, *self._shape, self.predictor)
         probability = self.gate.probability(row)
         alpha = 2 / (params.smooth + 1)
-        if row is not None or self._state == "active":
+        if row is not None:
             self._ema = alpha * probability + (1 - alpha) * self._ema
-        # Fora de série, janela inválida (alguma articulação não vista) é "sem informação": a média fica
-        # parada em vez de cair para 0. Na câmera do celular isso é comum e atrasava o início da série.
         if DEBUG_SEGMENTER:
             logger.info("live-seg: t=%.1f quadros=%d movimento=%s janela_valida=%s p=%.2f media=%.2f estado=%s",
                         t / 1000, len(times), None if score is None else round(score, 3), row is not None,
                         probability, self._ema, self._state)
+        if row is None:
+            # Janela inválida (articulação não vista ou buraco de quadros, comuns no celular) é "sem
+            # informação": a média e a contagem de passos ficam paradas, em vez de tratar como "não é
+            # exercício". Antes, isso atrasava o início e fechava séries no meio por um engasgo de rede.
+            return
         active = self._state == "active"
         if not (self._ema < params.off if active else self._ema >= params.on):
             self._pending_steps = 0

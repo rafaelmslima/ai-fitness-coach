@@ -37,6 +37,7 @@ dist/
 # Artefatos de modelo: versionar apenas o bundle congelado e o extrator oficial
 /models/*
 !/models/.gitkeep
+!/models/rest_detector_v1.json
 *.pkl
 *.pickle
 *.joblib

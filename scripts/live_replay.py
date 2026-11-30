@@ -53,17 +53,22 @@ def read_video(path: str) -> tuple[list[float], list[np.ndarray]]:
 
 
 def build_timeline(pts: list[float], fps: float, jitter_ms: float, drop: float, pause_seconds: float,
-                   pause_at: float, rng: random.Random) -> list[tuple[float, int]]:
+                   pause_at: float, rng: random.Random, repeat: int = 1) -> list[tuple[float, int]]:
     """Lista (instante de captura em ms, índice do quadro de origem)."""
     origin = pts[0]
     duration = pts[-1] - origin
-    pause_t = pause_at * duration
     pause_ms = pause_seconds * 1000
-    total = duration + pause_ms
+    # repeat > 1: vídeo, pausa (quadro final congelado), vídeo...; senão a pausa entra em `pause_at`
+    pause_t = duration if repeat > 1 else pause_at * duration
+    total = repeat * duration + (repeat - 1) * pause_ms if repeat > 1 else duration + pause_ms
     step = 1000 / fps
 
     def source_index(virtual: float) -> int:
-        if virtual < pause_t or pause_ms == 0:
+        if repeat > 1:
+            cycle = duration + pause_ms
+            n, offset = divmod(virtual, cycle)
+            src = min(offset, duration) if n < repeat else duration
+        elif virtual < pause_t or pause_ms == 0:
             src = virtual
         elif virtual < pause_t + pause_ms:
             src = pause_t  # quadro congelado
@@ -218,12 +223,14 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--url", default=None, help="ws://host:porta/api/v1/live; sem isso, em processo")
     parser.add_argument("--pause-seconds", type=float, default=0.0)
     parser.add_argument("--pause-at", type=float, default=0.5, help="fração do vídeo em que a pausa começa")
+    parser.add_argument("--repeat", type=int, default=1, help="toca o vídeo N vezes, com a pausa entre as vezes")
     parser.add_argument("--seed", type=int, default=1)
     args = parser.parse_args(argv)
     rng = random.Random(args.seed)
     pts, frames = read_video(args.video)
-    timeline = build_timeline(pts, args.fps, args.jitter_ms, args.drop, args.pause_seconds, args.pause_at, rng)
-    expected = int((pts[-1] - pts[0] + args.pause_seconds * 1000) / (1000 / args.fps)) + 1
+    timeline = build_timeline(pts, args.fps, args.jitter_ms, args.drop, args.pause_seconds, args.pause_at, rng, args.repeat)
+    total_ms = ((pts[-1] - pts[0]) * args.repeat + args.pause_seconds * 1000 * max(1, args.repeat - 1)) if args.repeat > 1 else (pts[-1] - pts[0] + args.pause_seconds * 1000)
+    expected = int(total_ms / (1000 / args.fps)) + 1
     runner = (lambda: run_websocket(args.url, timeline, frames)) if args.url else (lambda: run_in_process(timeline, frames))
     states, closed, lat_pose, lat_state, wall, stats = runner()
     summary = summarize(states, lat_pose, lat_state, len(timeline), wall, expected - len(timeline))

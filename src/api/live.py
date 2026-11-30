@@ -13,6 +13,7 @@ import os
 import struct
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from threading import Lock
 
 from fastapi import APIRouter, WebSocket
@@ -51,7 +52,10 @@ def real_session_factory(app):
             # O filtro e o segmentador funcionam no MM-Fit, mas no teste com a câmera do celular não
             # generalizaram (probabilidade oscilando no agachamento, séries reais seriam apagadas):
             # ficam opcionais, com LIVE_GATE=1 e LIVE_SEGMENTER=1 (este exige o filtro).
-            gate = load_gate() if os.environ.get("LIVE_GATE", "0") == "1" else None
+            # LIVE_GATE_MODEL=caminho/gate_vN.joblib troca o modelo do filtro (ex.: models/exercise_gate_v2/gate_v2.joblib).
+            model_path = os.environ.get("LIVE_GATE_MODEL")
+            gate = ((load_gate(Path(model_path)) if model_path else load_gate())
+                    if os.environ.get("LIVE_GATE", "0") == "1" else None)
             segmenter = load_segmenter() if gate is not None and os.environ.get("LIVE_SEGMENTER", "0") == "1" else None
             assets = app.state.live_assets = (predictor, model, gate, segmenter)
     predictor, model, gate, segmenter = assets

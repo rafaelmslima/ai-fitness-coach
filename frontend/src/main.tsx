@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useRef, useSyncExternalStore } from "react";
+import { StrictMode, type ComponentType, useEffect, useRef, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import { AppLayout } from "./layouts/AppLayout";
 import { AnalysisPage } from "./pages/AnalysisPage";
@@ -8,11 +8,17 @@ import "@fontsource-variable/inter";
 import "./styles/tokens.css";
 import "./styles/app.css";
 
-const routes = {
+type Route = { label: string; Page: ComponentType };
+
+const routes: Record<string, Route> = {
   "/": { label: "Início", Page: HomePage },
   "/analise": { label: "Análise", Page: AnalysisPage },
-  "/componentes": { label: "Componentes", Page: ComponentsPage },
-} as const;
+};
+
+// Catálogo do design system: rota acessível só em desenvolvimento e fora do menu.
+const hiddenRoutes: Record<string, Route> = import.meta.env.DEV
+  ? { "/componentes": { label: "Componentes", Page: ComponentsPage } }
+  : {};
 
 function subscribeToHash(onChange: () => void) {
   window.addEventListener("hashchange", onChange);
@@ -26,7 +32,7 @@ function readHash() {
 function App() {
   const hash = useSyncExternalStore(subscribeToHash, readHash);
   const [activePath, { label, Page }] =
-    Object.entries(routes).find(([route]) => `#${route}` === hash) ?? ["/", routes["/"]];
+    Object.entries({ ...routes, ...hiddenRoutes }).find(([route]) => `#${route}` === hash) ?? ["/", routes["/"]];
   const content = useRef<HTMLElement>(null);
   const previousPath = useRef(activePath);
 

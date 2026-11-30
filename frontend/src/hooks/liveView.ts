@@ -1,4 +1,4 @@
-import type { ExerciseId, LiveConnectionState, LiveStateMessage } from "../services/liveClient.ts";
+import type { ExerciseId, LiveConnectionState, LiveSet, LiveStateMessage } from "../services/liveClient.ts";
 
 /** Textos da tela ao vivo. Puro: só traduz o que o servidor já decidiu. */
 
@@ -31,15 +31,19 @@ function exerciseName(id: ExerciseId | null): string {
 }
 
 function repsText(reps: number | null): string {
-  if (reps === null) return "Sem contagem";
+  if (reps === null) return "Contagem indisponível";
   return `${reps} ${reps === 1 ? "repetição" : "repetições"}`;
 }
 
-export function liveView(state: LiveStateMessage | null, conn: LiveConnectionState): LiveView {
-  const sets = (state?.sets ?? []).map((set) => ({
+export function setsView(list: LiveSet[]): LiveView["sets"] {
+  return list.map((set) => ({
     label: `Série ${set.index} · ${exerciseName(set.exercise)}`,
     reps: repsText(set.repetitions),
   }));
+}
+
+export function liveView(state: LiveStateMessage | null, conn: LiveConnectionState): LiveView {
+  const sets = setsView(state?.sets ?? []);
   const view = (headline: string, detail: string, count: number | null = null): LiveView => ({
     headline, detail, count, sets, tip: null,
   });

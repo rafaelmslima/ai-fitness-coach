@@ -2,11 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { Camera, CircleAlert, Play, Square, SwitchCamera } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PoseOverlay, type PoseSnapshot } from "@/components/PoseOverlay";
-import { liveView } from "@/hooks/liveView";
+import { liveView, setsView } from "@/hooks/liveView";
 import { CAMERA_MESSAGES, useCamera } from "@/hooks/useCamera";
 import {
   connectLive, liveUrl,
-  type Facing, type LiveConnection, type LiveConnectionState, type LiveReadyMessage, type LiveStateMessage,
+  type Facing, type LiveConnection, type LiveSet, type LiveConnectionState, type LiveReadyMessage, type LiveStateMessage,
 } from "@/services/liveClient";
 
 const BUSY_MESSAGE = "Outra pessoa está usando o treino ao vivo agora. Tente em instantes.";
@@ -20,6 +20,10 @@ export function LivePage() {
   const [serverError, setServerError] = useState<string | null>(null);
   const [config, setConfig] = useState<LiveReadyMessage | null>(null);
   const [aspect, setAspect] = useState(3 / 4);
+  const [stopping, setStopping] = useState(false);
+  const [finalSets, setFinalSets] = useState<LiveSet[] | null>(null);
+  const stoppingRef = useRef(false);
+  const lastSets = useRef<LiveSet[]>([]);
 
   const insecure = typeof window !== "undefined" && !window.isSecureContext;
   const { stream, error: cameraError } = useCamera(facing, running);
@@ -34,23 +38,30 @@ export function LivePage() {
     setLiveState(null);
     setServerError(null);
     setConfig(null);
+    setFinalSets(null);
+    lastSets.current = [];
     poseRef.current = null;
     const live = connectLive(liveUrl(window.location), {
       onOpen: () => setConn("open"),
       onMessage: (message) => {
         if (message.type === "ready") setConfig(message);
         else if (message.type === "pose") poseRef.current = { landmarks: message.landmarks, receivedAt: performance.now() };
-        else if (message.type === "state") setLiveState(message);
+        else if (message.type === "state") {
+          lastSets.current = message.sets;
+          setLiveState(message);
+        }
         else if (message.type === "error") {
           setServerError(message.code === "BUSY" ? BUSY_MESSAGE : message.message);
           setRunning(false);
         }
       },
       onClose: () => {
+        if (stoppingRef.current) return;
         setConn((current) => (current === "error" ? current : "closed"));
         setRunning(false);
       },
       onError: () => {
+        if (stoppingRef.current) return;
         setConn("error");
         setRunning(false);
       },
@@ -81,7 +92,7 @@ export function LivePage() {
   // Captura: um quadro JPEG por vez, limitado ao ritmo pedido pelo servidor.
   useEffect(() => {
     const element = video.current;
-    if (!stream || !config || !element) return;
+    if (!stream || !config || !element || stopping) return;
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("2d");
     if (!context) return;
@@ -138,10 +149,22 @@ export function LivePage() {
       withCallback.cancelVideoFrameCallback?.(handle);
       window.clearInterval(timer);
     };
-  }, [stream, config]);
+  }, [stream, config, stopping]);
 
   const start = useCallback(() => setRunning(true), []);
-  const stop = useCallback(() => {
+  // Parar: pede o fechamento da série ao servidor e espera o resumo (até ~3 s).
+  const stop = useCallback(async () => {
+    const live = connection.current;
+    if (!live || stoppingRef.current) {
+      setRunning(false);
+      return;
+    }
+    stoppingRef.current = true;
+    setStopping(true);
+    const closed = await live.finish(3000);
+    setFinalSets(closed ? closed.sets : lastSets.current);
+    stoppingRef.current = false;
+    setStopping(false);
     setRunning(false);
     setConn("idle");
     setLiveState(null);
@@ -153,8 +176,9 @@ export function LivePage() {
     [liveState, conn],
   );
   const problem = serverError ?? (insecure ? CAMERA_MESSAGES.insecure : cameraError ? CAMERA_MESSAGES[cameraError] : null);
+  const shownSets = finalSets ? setsView(finalSets) : view.sets;
   const connectionFailed = !serverError && (conn === "error" || conn === "closed");
-  const idle = conn === "idle" || !running && !connectionFailed && !serverError;
+  const idle = !stopping && conn === "idle" || !running && !connectionFailed && !serverError;
 
   return (
     <div className="live">
@@ -200,11 +224,25 @@ export function LivePage() {
 
         <aside className="live__panel" aria-label="Treino">
           <div className="live__status" role="status" aria-live="polite">
-            {idle && !problem ? (
+            {stopping ? (
               <>
-                <p className="live__headline">Pronto para começar</p>
-                <p className="live__detail">Apoie o aparelho e fique de corpo inteiro no quadro.</p>
+                <p className="live__headline">Finalizando…</p>
+                <p className="live__detail">Fechando a sua última série</p>
               </>
+            ) : idle && !problem ? (
+              finalSets ? (
+                <>
+                  <p className="live__headline">Treino encerrado</p>
+                  <p className="live__detail">
+                    {finalSets.length > 0 ? "Veja as suas séries abaixo." : "Nenhuma série foi registrada."}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="live__headline">Pronto para começar</p>
+                  <p className="live__detail">Apoie o aparelho e fique de corpo inteiro no quadro.</p>
+                </>
+              )
             ) : !problem || connectionFailed ? (
               <>
                 <p className="live__headline">{view.headline}</p>
@@ -219,7 +257,7 @@ export function LivePage() {
 
           <div className="live__actions">
             {running ? (
-              <Button type="button" variant="outline" size="lg" onClick={stop}>
+              <Button type="button" variant="outline" size="lg" onClick={() => void stop()} disabled={stopping}>
                 <Square aria-hidden="true" /> Parar
               </Button>
             ) : (
@@ -237,11 +275,11 @@ export function LivePage() {
             </Button>
           </div>
 
-          {view.sets.length > 0 && (
+          {shownSets.length > 0 && (
             <section className="live__sets" aria-labelledby="live-sets-title">
               <h2 id="live-sets-title">Séries</h2>
               <ul role="list">
-                {view.sets.map((set) => (
+                {shownSets.map((set) => (
                   <li key={set.label}><span>{set.label}</span><strong>{set.reps}</strong></li>
                 ))}
               </ul>

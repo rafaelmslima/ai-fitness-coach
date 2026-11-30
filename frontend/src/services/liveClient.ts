@@ -76,6 +76,8 @@ export interface LiveConnection {
   start(facing: Facing): void;
   /** Devolve false quando o quadro foi pulado (fila cheia ou conexão fechada). */
   sendFrame(tMs: number, jpeg: Blob): Promise<boolean>;
+  /** Pede o fim da sessão e espera o `closed` do servidor (ou o limite de tempo). */
+  finish(timeoutMs?: number): Promise<LiveClosedMessage | null>;
   stop(): void;
 }
 
@@ -88,6 +90,7 @@ export function connectLive(
   socket.binaryType = "arraybuffer";
   let pendingStart: string | null = null;
   let released = false;
+  let waiting: ((closed: LiveClosedMessage | null) => void) | null = null;
 
   const OPEN = 1;
   socket.onopen = () => {
@@ -101,9 +104,11 @@ export function connectLive(
   socket.onmessage = (event) => {
     if (released || typeof event.data !== "string") return;
     const message = parseServerMessage(event.data);
+    if (message?.type === "closed" && waiting) waiting(message);
     if (message) handlers.onMessage(message);
   };
   socket.onclose = () => {
+    if (waiting) waiting(null);
     if (!released) handlers.onClose();
   };
   socket.onerror = () => {
@@ -122,6 +127,23 @@ export function connectLive(
       if (released || socket.readyState !== OPEN || socket.bufferedAmount > MAX_BUFFERED_BYTES) return false;
       socket.send(encodeFrame(tMs, bytes));
       return true;
+    },
+    finish(timeoutMs = 3000) {
+      if (released) return Promise.resolve(null);
+      return new Promise<LiveClosedMessage | null>((resolve) => {
+        const done = (closed: LiveClosedMessage | null) => {
+          if (!waiting) return;
+          waiting = null;
+          clearTimeout(timer);
+          released = true;
+          socket.close();
+          resolve(closed);
+        };
+        const timer = setTimeout(() => done(null), timeoutMs);
+        waiting = done;
+        if (socket.readyState === OPEN) socket.send(JSON.stringify({ type: "stop" }));
+        else done(null);
+      });
     },
     stop() {
       if (released) return;

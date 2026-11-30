@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { liveView } from "../src/hooks/liveView.ts";
+import { liveView, setsView } from "../src/hooks/liveView.ts";
 import type { LiveStateMessage } from "../src/services/liveClient.ts";
 
 const base: LiveStateMessage = {
@@ -66,11 +66,17 @@ test("sets are listed with friendly labels", () => {
   assert.deepEqual(v.sets, [
     { label: "Série 1 · Agachamento", reps: "10 repetições" },
     { label: "Série 2 · Rosca bíceps", reps: "1 repetição" },
-    { label: "Série 3 · Polichinelo", reps: "Sem contagem" },
+    { label: "Série 3 · Polichinelo", reps: "Contagem indisponível" },
   ]);
 });
 
 test("connecting and no state yet", () => {
   assert.equal(liveView(null, "connecting").headline, "Conectando…");
   assert.equal(liveView(null, "open").headline, "Posicione o aparelho");
+});
+
+test("setsView shows an unavailable count as text, never as zero", () => {
+  const [row] = setsView([{ index: 1, exercise: "squats", repetitions: null, duration_s: 6 }]);
+  assert.equal(row.reps, "Contagem indisponível");
+  assert.ok(!row.reps.includes("0"));
 });

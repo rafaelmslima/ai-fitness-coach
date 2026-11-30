@@ -179,9 +179,12 @@ const ERROR_TEXT: Record<string, { title: string; hint: string }> = {
 };
 
 /** Usa o código da API para escolher o texto e a próxima ação. */
-export function describeApiError(message: string) {
+export function describeApiError(message: string, fileName?: string) {
   const code = /^\[([A-Z][A-Z0-9_]*)\]/.exec(message)?.[1] ?? null;
-  const known = code ? ERROR_TEXT[code] : undefined;
+  // A API usa UNSUPPORTED_FORMAT também quando um .mp4/.mov não tem contêiner legível.
+  // Como a extensão já foi aceita aqui, o problema é o conteúdo do arquivo.
+  const corrupted = code === "UNSUPPORTED_FORMAT" && fileName !== undefined && /\.(mp4|mov)$/i.test(fileName);
+  const known = corrupted ? unreadableVideo : code ? ERROR_TEXT[code] : undefined;
   return {
     code,
     title: known?.title ?? "A análise não foi concluída",

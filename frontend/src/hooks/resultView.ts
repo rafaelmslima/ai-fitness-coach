@@ -47,11 +47,11 @@ export type ResultView =
       tips: string[];
     };
 
-export function buildResultView({ result, mode }: AnalysisOutcome): ResultView {
+export function buildResultView({ result, mode }: AnalysisOutcome, fileName?: string): ResultView {
   const demo = mode === "demo";
 
   if (result.status === "error" || result.exercise === null) {
-    const error = describeApiError(result.message);
+    const error = describeApiError(result.message, fileName);
     return {
       kind: "error", demo, title: error.title, hint: error.hint,
       retryable: error.code !== null && RETRYABLE_CODES.has(error.code),

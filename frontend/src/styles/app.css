@@ -447,8 +447,17 @@
   object-fit: contain;
 }
 
+/* Prévia indisponível: caixa compacta só com o texto, sem os cantos de câmera. */
+.analysis__stage[data-preview-failed] {
+  min-height: 0;
+  align-content: center;
+}
+
+.analysis__stage[data-preview-failed]::before { display: none; }
+
 .app-content .analysis__stage-note {
-  padding: 0.75rem 1rem;
+  margin: 0;
+  padding: 1.25rem 1.5rem;
   font-size: 0.875rem;
 }
 

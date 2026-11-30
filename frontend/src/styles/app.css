@@ -872,7 +872,7 @@
 .live__intro { display: grid; gap: 0.75rem; }
 .live__intro h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
 
-.live__beta {
+.live .live__beta {
   margin: 0;
   inline-size: fit-content;
   padding: 0.3rem 0.8rem;
@@ -922,13 +922,14 @@
   text-align: center;
 }
 .live__placeholder svg { inline-size: 2.5rem; block-size: 2.5rem; }
-.live__placeholder p { margin: 0; }
+.live .live__placeholder p { margin: 0; }
 
 .live__panel { display: grid; gap: 1.25rem; align-content: start; }
 .live__status { display: grid; gap: 0.35rem; min-block-size: 6.5rem; align-content: start; }
-.live__status p { margin: 0; }
-.live__headline { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
-.live__count {
+.live .live__status p { margin: 0; }
+.live .live__headline {
+  color: var(--text); font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.live .live__count {
   font-size: clamp(4.5rem, 16vw, 7.5rem);
   font-weight: 800;
   letter-spacing: -0.05em;
@@ -936,8 +937,9 @@
   font-variant-numeric: tabular-nums;
   color: var(--accent-ink);
 }
-.live__detail { color: var(--muted); font-size: 1.0625rem; }
-.live__tip { margin-top: 0.5rem; padding: 0.6rem 0.85rem; border-radius: 0.75rem; background: var(--surface-raised); font-size: 0.9375rem; }
+.live .live__detail { color: var(--muted); font-size: 1.0625rem; }
+.live .live__tip {
+  color: var(--text); margin-top: 0.5rem; padding: 0.6rem 0.85rem; border-radius: 0.75rem; background: var(--surface-raised); font-size: 0.9375rem; }
 
 .live__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .live__actions .inline-flex { min-block-size: 3rem; }

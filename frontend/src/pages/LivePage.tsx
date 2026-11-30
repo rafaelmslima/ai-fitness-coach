@@ -163,6 +163,13 @@ export function LivePage() {
         <p className="live__beta" role="note"><strong>Beta.</strong> Em teste: a contagem ao vivo ainda pode errar.</p>
       </header>
 
+      {problem && (
+        <div className="notice notice--error" role="alert">
+          <CircleAlert aria-hidden="true" />
+          <div><p>{problem}</p></div>
+        </div>
+      )}
+
       <div className="live__grid">
         <div className="live__stage viewfinder">
           <div
@@ -192,13 +199,6 @@ export function LivePage() {
         </div>
 
         <aside className="live__panel" aria-label="Treino">
-          {problem && (
-            <div className="notice notice--error" role="alert">
-              <CircleAlert aria-hidden="true" />
-              <div><p>{problem}</p></div>
-            </div>
-          )}
-
           <div className="live__status" role="status" aria-live="polite">
             {idle && !problem ? (
               <>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EN-01 — Câmera e pose</title>
+  <style>
+    body { margin: 0; padding: 1.25rem; background: #0e1117; color: #e8edf7; font-family: system-ui, sans-serif; }
+    main { max-width: 950px; margin: auto; }
+    h1 { font-size: 1.35rem; margin: 0 0 .5rem; }
+    fieldset { border: 1px solid #344058; border-radius: .4rem; margin: 0 0 .75rem; padding: .75rem; }
+    .controls { display: flex; flex-wrap: wrap; align-items: end; gap: .55rem; }
+    label { display: grid; gap: .25rem; }
+    button, select, input { font: inherit; max-width: 100%; }
+    button, select { min-height: 2.5rem; padding: .35rem .65rem; color: white; background: #27477a;
+      border: 1px solid #6689bd; border-radius: .4rem; }
+    button:enabled { cursor: pointer; }
+    button:disabled { opacity: .5; }
+    #status, .metrics output { padding: .65rem; border: 1px solid #344058; border-radius: .4rem; background: #172033; }
+    #status[data-kind="error"] { background: #54242f; }
+    #status[data-kind="success"] { background: #17372b; }
+    .stage { display: grid; place-items: center; overflow: hidden; border-radius: .4rem; background: black; }
+    video, canvas { grid-area: 1/1; display: block; max-width: 100%; max-height: 42vh; object-fit: contain; }
+    canvas { pointer-events: none; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .5rem; margin-block: .75rem; }
+    .metrics strong { display: block; color: #b2cdfa; font-size: .8rem; }
+    #presence-summary { color: #b2cdfa; margin-block: .75rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>EN-01 — Câmera e pose</h1>
+    <fieldset class="controls">
+      <legend>MediaPipe Web</legend>
+      <label>Pose Landmarker Full float16 <input id="pose-model" type="file" accept=".task"></label>
+      <label>Delegate <select id="delegate">
+        <option value="CPU">CPU · referência</option><option value="GPU">GPU · experimento separado</option>
+      </select></label>
+    </fieldset>
+    <fieldset class="controls">
+      <legend>Câmera</legend>
+      <label>Fonte <select id="camera-select">
+        <option value="">Câmera padrão</option><option value="rear">Preferir câmera traseira</option>
+      </select></label>
+      <button id="btn-start" type="button" disabled>Iniciar câmera</button>
+    </fieldset>
+    <fieldset class="controls">
+      <legend>Ensaio offline RA-13</legend>
+      <label>Referência Python <input id="python-reference" type="file" accept=".json,application/json"></label>
+      <label>Quadros de referência <input id="png-frames" type="file" accept=".png,image/png" multiple></label>
+      <button id="btn-offline" type="button" disabled>Processar PNGs</button>
+    </fieldset>
+    <div class="controls">
+      <button id="btn-stop" type="button" disabled>Encerrar</button>
+      <button id="btn-export" type="button" disabled>Salvar live-pose/1</button>
+      <button id="btn-diagnostics" type="button" disabled>Salvar diagnóstico</button>
+    </div>
+    <p id="status" role="status">Selecione o modelo local para começar.</p>
+    <div class="stage">
+      <video id="video-preview" playsinline muted aria-label="Prévia da câmera"></video>
+      <canvas id="canvas-overlay" aria-hidden="true"></canvas>
+    </div>
+    <div class="metrics">
+      <output><strong>FPS da fonte observado</strong><span id="m-fps">—</span></output>
+      <output><strong>Inferência mediana / P95</strong><span id="m-latency">—</span></output>
+      <output><strong>Frames processados</strong><span id="m-samples">0</span></output>
+      <output><strong>Perdidos / não observáveis</strong><span id="m-dropped">0 / 0</span></output>
+      <output><strong>Cadência para RA-13</strong><span id="m-cadence">Indeterminada</span></output>
+    </div>
+    <p id="presence-summary"></p>
+  </main>
+  <script type="module" src="./camera_session.mjs"></script>
+</body>
+</html>

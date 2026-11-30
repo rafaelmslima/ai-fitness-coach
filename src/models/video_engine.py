@@ -199,6 +199,72 @@ def load_assets(model_dir):
     return predictor, pose_receipt, pose_model
 
 
+def classify_pose_arrays(arrays, width, height, predictor, *, duration_seconds=None, metadata=None, timings=None):
+    """Pós-pose compartilhado por upload e ao vivo: features, janelas, votos e AnalysisResult.
+
+    `arrays` segue o formato de `read_grid_poses`/`read_poses`; width/height são as dimensões de
+    entrada da pose (já reduzidas). Sem contador. Metadados e tempos genéricos são acrescentados a
+    `metadata`/`timings` quando fornecidos; os específicos de arquivo ficam em `classify_video`.
+    """
+    metadata = {} if metadata is None else metadata
+    timings = {} if timings is None else timings
+    features_started = perf_counter()
+    n = len(arrays["frame_index"])
+    quality, masks, features, aggregate, label_review = build_features(arrays, width, height)
+    duration = n / GRID_FPS if duration_seconds is None else duration_seconds
+    windows, eligible_offsets = [], []
+    for i, (row, event) in enumerate(zip(aggregate["rows"], label_review["windows"])):
+        reasons = list(event["reasons"])
+        if not row["valid"].all() or not np.isfinite(row["values"]).all():
+            reasons.append("incomplete_features")
+        eligible = not reasons
+        if eligible:
+            eligible_offsets.append(i)
+        windows.append({"frame_start": row["frame_start"], "frame_end": row["frame_end"],
+            "timestamp_start_msec": row["timestamp_start_msec"], "timestamp_end_msec": row["timestamp_end_msec"],
+            "observed_span_seconds": (row["timestamp_end_msec"] - row["timestamp_start_msec"]) / 1000,
+            "nominal_duration_seconds": 1.0, "eligible": eligible, "prediction": None, "reasons": reasons,
+            "coverage": row["coverage"].tolist(), "valid_counts": row["valid_count"].tolist(),
+            "features": [float(x) if math.isfinite(x) else None for x in row["values"]], "valid": row["valid"].tolist()})
+    timings["quality_and_features"] = perf_counter() - features_started
+    voting_started = perf_counter()
+    if eligible_offsets:
+        X = np.stack([aggregate["rows"][i]["values"] for i in eligible_offsets])
+        predictions = predictor.predict(X, feature_names=aggregate["feature_names"]).tolist()
+        for i, predicted in zip(eligible_offsets, predictions):
+            windows[i]["prediction"] = predicted
+    else:
+        predictions = []
+    vote = majority_vote(predictions)
+    timings["prediction_and_voting"] = perf_counter() - voting_started
+    warnings = ["[CLOSED_SET] Somente três exercícios; repouso e movimentos desconhecidos não são classes reconhecidas.",
+                "[QUALITATIVE_LIMIT] Previsão e concordância não comprovam execução correta ou precisão biomecânica."]
+    if len(predictions) == 1:
+        warnings.append("[SINGLE_WINDOW] Apenas uma janela elegível; evidência temporal limitada.")
+    if len(predictions) < len(windows):
+        warnings.append(f"[WINDOWS_EXCLUDED] {len(windows) - len(predictions)} janelas não receberam previsão; consulte os motivos.")
+    if vote["divergent"]:
+        warnings.append("[DIVERGENT_VOTES] Há previsões de classes diferentes; verificar possível mistura de exercícios/qualidade.")
+    if aggregate["uncovered_frames"]:
+        warnings.append("[PARTIAL_TAIL] Frames finais insuficientes para uma janela foram preservados sem previsão.")
+    metadata.update(frames_with_pose=int(arrays["pose_detected"].sum()),
+        total_windows=len(windows), eligible_windows=len(predictions),
+        eligible_fraction=len(predictions) / len(windows) if windows else 0.0,
+        pts_origin_msec=float(arrays["timestamp_msec_raw"][0]),
+        normalization=features["normalization"], uncovered_frames=aggregate["uncovered_frames"],
+        quality=quality, voting_reason=vote["reason"])
+    success = vote["exercise"] is not None
+    result = AnalysisResult(status="success" if success else "error", exercise=vote["exercise"],
+        message="Classe obtida por maioria estrita das janelas elegíveis." if success else f"[{vote['reason']}] Resultado inconclusivo; não foi atribuída uma classe ao vídeo.",
+        repetitions=None, confidence=None, warnings=warnings, duration_seconds=duration, processed_frames=n)
+    diagnostic_arrays = {**arrays, **{f"mask_{k}": v for k, v in masks.items()},
+        "frame_features": features["values"], "frame_features_valid": features["valid"],
+        "window_features": np.asarray([r["values"] for r in aggregate["rows"]]).reshape(-1, 36),
+        "window_features_valid": np.asarray([r["valid"] for r in aggregate["rows"]], dtype=bool).reshape(-1, 36),
+        "feature_names": np.asarray(aggregate["feature_names"])}
+    return VideoClassification(result, windows, vote["votes"], vote["agreement"], metadata, diagnostic_arrays)
+
+
 def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL, temporal_mode: TemporalMode = "grid30") -> VideoClassification:
     """Vídeo local confiável -> diagnóstico por janela + AnalysisResult (sem contador).
 
@@ -291,40 +357,14 @@ def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL, temporal_mode: T
     n = len(arrays["frame_index"])
     width, height = pose_input_size(width, height)
     metadata["video"].update(pose_input_width=width, pose_input_height=height)
-    quality, masks, features, aggregate, label_review = build_features(arrays, width, height)
     resampled = plan is not None and plan.counts["snap"] != n
     if resampled:
         duration = n / GRID_FPS
     else:
         period = 1 / (info["fps_reported"] if plan is None else GRID_FPS)
         duration = float((arrays["timestamp_msec_raw"][-1] - arrays["timestamp_msec_raw"][0]) / 1000 + period)
-    windows, eligible_offsets = [], []
-    for i, (row, event) in enumerate(zip(aggregate["rows"], label_review["windows"])):
-        reasons = list(event["reasons"])
-        if not row["valid"].all() or not np.isfinite(row["values"]).all():
-            reasons.append("incomplete_features")
-        eligible = not reasons
-        if eligible:
-            eligible_offsets.append(i)
-        windows.append({"frame_start": row["frame_start"], "frame_end": row["frame_end"],
-            "timestamp_start_msec": row["timestamp_start_msec"], "timestamp_end_msec": row["timestamp_end_msec"],
-            "observed_span_seconds": (row["timestamp_end_msec"] - row["timestamp_start_msec"]) / 1000,
-            "nominal_duration_seconds": 1.0, "eligible": eligible, "prediction": None, "reasons": reasons,
-            "coverage": row["coverage"].tolist(), "valid_counts": row["valid_count"].tolist(),
-            "features": [float(x) if math.isfinite(x) else None for x in row["values"]], "valid": row["valid"].tolist()})
-    timings["quality_and_features"] = perf_counter() - features_started
-    voting_started = perf_counter()
-    if eligible_offsets:
-        X = np.stack([aggregate["rows"][i]["values"] for i in eligible_offsets])
-        predictions = predictor.predict(X, feature_names=aggregate["feature_names"]).tolist()
-        for i, predicted in zip(eligible_offsets, predictions):
-            windows[i]["prediction"] = predicted
-    else:
-        predictions = []
-    vote = majority_vote(predictions)
-    timings["prediction_and_voting"] = perf_counter() - voting_started
-    warnings = ["[CLOSED_SET] Somente três exercícios; repouso e movimentos desconhecidos não são classes reconhecidas.",
-                "[QUALITATIVE_LIMIT] Previsão e concordância não comprovam execução correta ou precisão biomecânica."]
+    analysis = classify_pose_arrays(arrays, width, height, predictor, duration_seconds=duration,
+                                    metadata=metadata, timings=timings)
     if plan is not None:
         counts = {kind: int(np.count_nonzero(arrays["slot_kind"] == kind)) for kind in plan.counts}
         metadata["resampling"]["slots"] = counts
@@ -332,32 +372,10 @@ def classify_video(video_path: str, *, model_dir=DEFAULT_MODEL, temporal_mode: T
         rhythm = "constante" if plan.constant else "variável"
         gap_count = plan.counts["empty"]
         gaps = f", {gap_count} sem pose por intervalo longo" if gap_count else ""
-        warnings.append(f"[FPS_RESAMPLED] Vídeo de {plan.measured_fps:.1f} FPS medido ({rhythm}) ajustado à grade de 30 Hz do modelo: {counts['interp']} posições interpoladas entre quadros reais{gaps}.")
-    if len(predictions) == 1:
-        warnings.append("[SINGLE_WINDOW] Apenas uma janela elegível; evidência temporal limitada.")
-    if len(predictions) < len(windows):
-        warnings.append(f"[WINDOWS_EXCLUDED] {len(windows) - len(predictions)} janelas não receberam previsão; consulte os motivos.")
-    if vote["divergent"]:
-        warnings.append("[DIVERGENT_VOTES] Há previsões de classes diferentes; verificar possível mistura de exercícios/qualidade.")
-    if aggregate["uncovered_frames"]:
-        warnings.append("[PARTIAL_TAIL] Frames finais insuficientes para uma janela foram preservados sem previsão.")
-    metadata.update(frames_decoded=n if plan is None else len(pts), frames_with_pose=int(arrays["pose_detected"].sum()),
-        total_windows=len(windows), eligible_windows=len(predictions),
-        eligible_fraction=len(predictions) / len(windows) if windows else 0.0,
-        time_source="original OpenCV PTS; MediaPipe timestamps shifted by first PTS only; no FPS fallback",
-        pts_origin_msec=float(arrays["timestamp_msec_raw"][0]),
-        normalization=features["normalization"], uncovered_frames=aggregate["uncovered_frames"],
-        quality=quality, voting_reason=vote["reason"])
+        analysis.result.warnings.insert(2, f"[FPS_RESAMPLED] Vídeo de {plan.measured_fps:.1f} FPS medido ({rhythm}) ajustado à grade de 30 Hz do modelo: {counts['interp']} posições interpoladas entre quadros reais{gaps}.")
+    metadata.update(frames_decoded=n if plan is None else len(pts),
+        time_source="original OpenCV PTS; MediaPipe timestamps shifted by first PTS only; no FPS fallback")
     if plan is not None:
         metadata["time_source"] = "original OpenCV PTS and uniform 30 Hz pose slots; no FPS fallback"
-    success = vote["exercise"] is not None
-    result = AnalysisResult(status="success" if success else "error", exercise=vote["exercise"],
-        message="Classe obtida por maioria estrita das janelas elegíveis." if success else f"[{vote['reason']}] Resultado inconclusivo; não foi atribuída uma classe ao vídeo.",
-        repetitions=None, confidence=None, warnings=warnings, duration_seconds=duration, processed_frames=n)
-    diagnostic_arrays = {**arrays, **{f"mask_{k}": v for k, v in masks.items()},
-        "frame_features": features["values"], "frame_features_valid": features["valid"],
-        "window_features": np.asarray([r["values"] for r in aggregate["rows"]]).reshape(-1, 36),
-        "window_features_valid": np.asarray([r["valid"] for r in aggregate["rows"]], dtype=bool).reshape(-1, 36),
-        "feature_names": np.asarray(aggregate["feature_names"])}
     timings["total"] = perf_counter() - started
-    return VideoClassification(result, windows, vote["votes"], vote["agreement"], metadata, diagnostic_arrays)
+    return analysis

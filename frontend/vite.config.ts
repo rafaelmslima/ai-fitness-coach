@@ -6,5 +6,9 @@ import { fileURLToPath } from "node:url";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
-  server: { host: "127.0.0.1", port: 5173, strictPort: true },
+  server: {
+    host: "127.0.0.1", port: 5173, strictPort: true,
+    // O treino ao vivo usa a mesma origem da página; em desenvolvimento encaminha ao servidor local.
+    proxy: { "/api/v1/live": { target: "http://127.0.0.1:8000", ws: true } },
+  },
 });

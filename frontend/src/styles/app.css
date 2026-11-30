@@ -865,3 +865,97 @@
   .app-theme { margin-inline-start: auto; }
   .app-nav { margin-inline-start: -0.75rem; }
 }
+
+/* Treino ao vivo (beta) */
+
+.live { display: grid; gap: clamp(1rem, 3vw, 1.75rem); }
+.live__intro { display: grid; gap: 0.75rem; }
+.live__intro h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+
+.live .live__beta {
+  margin: 0;
+  inline-size: fit-content;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.live__beta strong { color: var(--text); }
+
+.live__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2rem);
+  align-items: start;
+}
+
+.live__stage { display: grid; place-items: center; padding: 0.9rem; overflow: hidden; }
+
+.live__frame {
+  --ar: 0.75;
+  position: relative;
+  inline-size: min(100%, calc(68dvh * var(--ar)));
+  aspect-ratio: var(--ar);
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: var(--surface-raised);
+}
+/* Espelho só na exibição (câmera frontal); o quadro enviado não é espelhado. */
+.live__frame[data-mirrored] .live__video,
+.live__frame[data-mirrored] .live__overlay { transform: scaleX(-1); }
+
+.live__video,
+.live__overlay { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.live__video { object-fit: fill; background: var(--surface-raised); }
+.live__overlay { pointer-events: none; }
+
+.live__placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  color: var(--muted);
+  text-align: center;
+}
+.live__placeholder svg { inline-size: 2.5rem; block-size: 2.5rem; }
+.live .live__placeholder p { margin: 0; }
+
+.live__panel { display: grid; gap: 1.25rem; align-content: start; }
+.live__status { display: grid; gap: 0.35rem; min-block-size: 6.5rem; align-content: start; }
+.live .live__status p { margin: 0; }
+.live .live__headline {
+  color: var(--text); font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.live .live__count {
+  font-size: clamp(4.5rem, 16vw, 7.5rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-ink);
+}
+.live .live__detail { color: var(--muted); font-size: 1.0625rem; }
+.live .live__tip {
+  color: var(--text); margin-top: 0.5rem; padding: 0.6rem 0.85rem; border-radius: 0.75rem; background: var(--surface-raised); font-size: 0.9375rem; }
+
+.live__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.live__actions .inline-flex { min-block-size: 3rem; }
+
+.live__sets h2 { margin: 0 0 0.5rem; font-size: 1rem; }
+.live__sets ul { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.live__sets li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+@media (max-width: 56rem) {
+  .live__grid { grid-template-columns: minmax(0, 1fr); }
+  .live__frame { inline-size: min(100%, calc(60dvh * var(--ar))); }
+}

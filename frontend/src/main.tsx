@@ -4,6 +4,7 @@ import { AppLayout } from "./layouts/AppLayout";
 import { AnalysisPage } from "./pages/AnalysisPage";
 import { ComponentsPage } from "./pages/ComponentsPage";
 import { HomePage } from "./pages/HomePage";
+import { LivePage } from "./pages/LivePage";
 import "@fontsource-variable/inter";
 import "./styles/tokens.css";
 import "./styles/app.css";
@@ -11,6 +12,7 @@ import "./styles/app.css";
 const routes = {
   "/": { label: "Início", Page: HomePage },
   "/analise": { label: "Análise", Page: AnalysisPage },
+  "/ao-vivo": { label: "Ao vivo (beta)", Page: LivePage },
   "/componentes": { label: "Componentes", Page: ComponentsPage },
 } as const;
 

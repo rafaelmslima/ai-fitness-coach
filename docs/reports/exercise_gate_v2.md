@@ -126,6 +126,9 @@ sem janela válida fica barrado. As contagens dessa situação aparecem separada
 | Teste v1 | 0,512821 | 34/72 | 34 | 165/180 | 104 |
 | Teste v2 | 0,512821 | 36/72 | 34 | 171/180 | 104 |
 
+Entre vídeos com pelo menos uma janela válida no teste, v2 aceitou 36/38 positivos e
+barrou 67/76 negativos. V1 aceitou 34/38 e barrou 61/76.
+
 ## Sessões contínuas MM-Fit
 
 Os dois gates foram medidos na LiveSession de 5e93c14. Ela usa margem para formar a
@@ -195,11 +198,17 @@ S+D com v2 teve 15 corretas e 7 falsas pelo critério (ii).
 O corte de aceitação exigia pelo menos 12 corretas e até 10 falsas no MM-Fit, além de queda
 na fração p+ < 0,30 e AUC preservada no teste do Mendeley.
 
-O Mendeley tem seis pessoas no teste. A vista lateral tem pouca cobertura de janelas válidas.
+Na sessão atual, os dois gates empataram em 15/15 séries corretas. S+D com v1 teve seis falsas,
+e S+D com v2 teve sete. O ensaio histórico de 12/15 usava a política anterior de janelas.
+
+O Mendeley tem seis pessoas no teste. Dos 84 vídeos de cada vista, 66 frontais, 48 diagonais
+e zero laterais tiveram janela válida. A vista lateral ficou sem estimativa de desempenho.
 O conjunto avalia outros exercícios como negativos. Caminhar e pegar peso ficam fora dos
 rótulos do Mendeley. O passo final é uma medição com a webcam do Rafael.
 
 Congelamento em 728,3 s, validação em 367,9 s e teste em 36,3 s.
+O log de validação mostrou tempos inválidos por treino por reutilizar a variável do cronômetro.
+Os tempos de parede de cada fase foram medidos separadamente e são os registrados acima.
 Manifesto local `7d13729ebb15b34130e41a9b5f7d5f85ae8f7f6c`. Números derivados de `data/processed/exercise_gate/gate_v2/results.json`.
 
 Emenda de avaliação `2329ab425ffa1838e893b0aed0e145cc89d564d4` registrada antes de abrir o teste.
@@ -208,4 +217,6 @@ A correção representa recortes vazios com contagens zero e taxas n/d.
 
 ## Verificação
 
-Suíte Python na worktree experimental. 691 passed, 9 skipped in 87.44s (0:01:27)
+Suíte Python na worktree experimental com 691 aprovados e 9 pulados em 87,44 s.
+Os 6 testes CNN passaram no ambiente CPU de Torch e os 5 Streamlit passaram no
+ambiente de frontend. Cinco casos dependentes de artefatos científicos locais ficaram pulados.

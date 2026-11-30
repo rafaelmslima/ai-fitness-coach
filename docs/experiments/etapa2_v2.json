@@ -1,0 +1,246 @@
+{
+  "experiment": "etapa2_v2",
+  "frozen_at_utc": "2026-11-30T18:52:23.057863+00:00",
+  "base_commit": "77acc87694c0531253d6078a8f2350f99389eb87",
+  "mmfit_label_parsing_origin": "6230e35:scripts/evaluate_exercise_gate.py::load_workout",
+  "code_sha256": {
+    "src/models/etapa2_experiment.py": "741238060902eebd61662c8c93b26c40274b8bed81cfa20c9bdeaba8e143f26f",
+    "scripts/train_etapa2.py": "4c5ebe56feb33e707e96b46d182b6061712b5611bb0b1cc21b4a690597b9f8c7",
+    "src/models/etapa2_report.py": "bd0c9aace05320da4f120ec58f787d732f18d61171009acce018be5ca388ee47",
+    "src/models/cnn_experiment.py": "36ee4434146cd243fbc9613b15f5dc5208271364992283a5d4070ee39e66b055",
+    "src/features/extraction.py": "eaf1e4ac3167968e3f74c73ae5b4a91d70911c29e0df6bcaaf6c75ac9f5a94f9",
+    "src/features/geometry.py": "8b83ed80ab669406c5aeb0a9f98ae94795fc0376ca10570b4c9ab85fcf6a7d69",
+    "src/models/video_engine.py": "5fe773e21df0a686278a0caece1350094b8296fde150558fa8025cf6293e7a4f",
+    "src/models/temporal_grid.py": "a60a96b1002d193ff6888b88ae32d52d589da395f4c45ad49db9424634ff409b",
+    "src/pose/quality.py": "a689de4c5549900e913d4b3fa70331990140a5bd5c9b93a77f0b11f085f3ed37",
+    "src/data/supervised_processing.py": "5dcfa02d15146df1dc6d73b838f830fa36ed423ff53a0618b9e20b2618d512c7",
+    "src/models/inference.py": "21e6bcb2e2a20b36f70fc5682c4babe9ee57c83508423a3073b6aa47ee8159cd"
+  },
+  "public_inputs_sha256": {
+    "data/processed/mendeley_v2/inventory.csv": "094a004a880e37bedd1f518667b5af49dc5924b9689f49bd68e4f983d483c1c7",
+    "data/processed/mendeley_v2/split.json": "b610c09127e212e3f1d17b84c1216d2383c69abeff5c068578db49a39c764e5e"
+  },
+  "rf_v1_sha256": {
+    "models/stage5_1/rf_v1/artifact_receipt.json": "e0e5c124cb449ad0ff37f500c941ed2a5fb4c601b661f53e55f71ff12a9bac44",
+    "models/stage5_1/rf_v1/feature_schema.json": "c36e522bd39c5e83683c20e8e7fe7f23e4e9696389731ba187cd414b231be321",
+    "models/stage5_1/rf_v1/random_forest.joblib": "fe74bece36c79d29e397fe7344f0977b40aa88d27f283a41c6991fabfc35e359"
+  },
+  "mmfit": {
+    "train": {
+      "w05": 2,
+      "w11": 1,
+      "w14": 0,
+      "w16": 5,
+      "w19": 8
+    },
+    "validate": {
+      "w12": 3,
+      "w17": 6
+    },
+    "test": {
+      "w13": 4,
+      "w18": 7,
+      "w20": 9
+    }
+  },
+  "mendeley": {
+    "seed": 42,
+    "order": "IDs ordenados antes de default_rng(42).permutation",
+    "train": [
+      "subject_008",
+      "subject_016",
+      "subject_022",
+      "subject_021",
+      "subject_018",
+      "subject_006",
+      "subject_019",
+      "subject_026",
+      "subject_011",
+      "subject_010",
+      "subject_007",
+      "subject_017",
+      "subject_004",
+      "subject_001",
+      "subject_023",
+      "subject_020"
+    ],
+    "validation": [
+      "subject_013",
+      "subject_012",
+      "subject_015",
+      "subject_025"
+    ],
+    "test": [
+      "subject_003",
+      "subject_005",
+      "subject_024",
+      "subject_002",
+      "subject_014",
+      "subject_009"
+    ]
+  },
+  "historical_T1": {
+    "windows": 82,
+    "source": "docs/experiments/cnn1d_v1.json",
+    "artifact": ".local/worktrees/cnn-exp/data/processed/experiments/cnn1d/v1/sequences_test.npz",
+    "sha256": "ab13a230623e93bd38c3401bc2d45a54a27ae3cceaa5e295777c553ab5e22628",
+    "reference_data_sha256": "279da7820cc4771799c644cfa02816d444d634d64e541ddb0ea222ad2fcc5227",
+    "frame_features_sha256": "058398cd725d7ea3f9cb4684cc5b0e11bb717773ad1de9149f5bb8427d3e72c5",
+    "maximum_feature_delta_exclusive": 1e-09
+  },
+  "windows": {
+    "grid_hz": 30,
+    "frames": 30,
+    "train_and_validation_stride": 15,
+    "test_stride": 30,
+    "mmfit_edge_frames": 30,
+    "mendeley_edge_frames": 15,
+    "features": [
+      "left_knee_angle_deg__mean",
+      "left_knee_angle_deg__std",
+      "left_knee_angle_deg__min",
+      "left_knee_angle_deg__max",
+      "right_knee_angle_deg__mean",
+      "right_knee_angle_deg__std",
+      "right_knee_angle_deg__min",
+      "right_knee_angle_deg__max",
+      "left_elbow_angle_deg__mean",
+      "left_elbow_angle_deg__std",
+      "left_elbow_angle_deg__min",
+      "left_elbow_angle_deg__max",
+      "right_elbow_angle_deg__mean",
+      "right_elbow_angle_deg__std",
+      "right_elbow_angle_deg__min",
+      "right_elbow_angle_deg__max",
+      "left_shoulder_angle_deg__mean",
+      "left_shoulder_angle_deg__std",
+      "left_shoulder_angle_deg__min",
+      "left_shoulder_angle_deg__max",
+      "right_shoulder_angle_deg__mean",
+      "right_shoulder_angle_deg__std",
+      "right_shoulder_angle_deg__min",
+      "right_shoulder_angle_deg__max",
+      "ankle_distance_body__mean",
+      "ankle_distance_body__std",
+      "ankle_distance_body__min",
+      "ankle_distance_body__max",
+      "hip_vertical_displacement_body__mean",
+      "hip_vertical_displacement_body__std",
+      "hip_vertical_displacement_body__min",
+      "hip_vertical_displacement_body__max",
+      "hip_vertical_velocity_body_per_s__mean",
+      "hip_vertical_velocity_body_per_s__std",
+      "hip_vertical_velocity_body_per_s__min",
+      "hip_vertical_velocity_body_per_s__max"
+    ],
+    "minimum_valid_fraction": 0.8,
+    "eligibility": "product motion_review plus all 36 valid and finite; T1 unchanged",
+    "stage1_label_policy": "dataset labels; quality flags are descriptive",
+    "grid": "product plan_grid/assemble_grid; 30 Hz CFR audited MM-Fit, actual PTS Mendeley"
+  },
+  "recipes": {
+    "rf": {
+      "n_estimators": 200,
+      "max_depth": 5,
+      "min_samples_split": 6,
+      "min_samples_leaf": 3,
+      "max_features": "sqrt",
+      "class_weight": "balanced",
+      "bootstrap": true,
+      "random_state": 42,
+      "n_jobs": -1,
+      "criterion": "gini"
+    },
+    "cnn": {
+      "input": {
+        "channels": 9,
+        "frames": 30,
+        "standardization": "per channel, mean/std of the training frames of each variant"
+      },
+      "network": "Conv1d(9,32,k5,p2)-BN-ReLU-Conv1d(32,32,k5,p2)-BN-ReLU-GlobalAvgPool(time)-Dropout(0.3)-Linear(32,3)",
+      "optimizer": {
+        "name": "Adam",
+        "lr": 0.001,
+        "weight_decay": 0.0001
+      },
+      "batch_size": 32,
+      "epochs": 150,
+      "loss": "cross_entropy with balanced class weights n/(k*count) from the variant training set",
+      "augmentation_train_only": {
+        "gaussian_noise_sigma": 0.05,
+        "amplitude_scale": [
+          0.9,
+          1.1
+        ],
+        "time_warp_speed": [
+          0.9,
+          1.1
+        ],
+        "time_warp_note": "resample at speed s (positions o+k*s, linear), random crop offset when s<1, edge-replicate padding when s>1"
+      },
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "train_variants": {
+      "mmfit": [
+        "mmfit"
+      ],
+      "combined": [
+        "mmfit",
+        "mendeley"
+      ]
+    },
+    "rf_parity": "serial comparison; use serial decision for numerical ties to 1e-13",
+    "cnn_threads": 1,
+    "cnn_deterministic_algorithms": true,
+    "cnn_standalone_equivalence": "one full repeat of seed 0 per variant",
+    "selection": "final epoch, training-only normalization, validation for reporting"
+  },
+  "evaluation": {
+    "T1": "82 reviewed historical windows",
+    "T2": "reserved MM-Fit by window and labeled series",
+    "T3": "reserved Mendeley by window and video, with form and view breakdown",
+    "metrics": [
+      "macro F1",
+      "accuracy",
+      "confusion matrices",
+      "false jumping jacks on T3"
+    ],
+    "class_order": [
+      "squats",
+      "bicep_curls",
+      "jumping_jacks"
+    ],
+    "f1_classes_T3": [
+      "squats",
+      "bicep_curls"
+    ],
+    "group_vote": "largest vote count; ties by mean probability among tied classes, then fixed class order",
+    "groups_without_valid_windows": "reported separately; group scores condition on at least one valid window",
+    "cnn_report": "per-seed metrics and population mean/std; mean-softmax ensemble for paired tests",
+    "paired": [
+      "rf_v2-vs-rf_v1",
+      "cnn_v2-vs-rf_v2",
+      "rf_v2-vs-rf_v2_mmfit"
+    ],
+    "bootstrap": {
+      "draws": 10000,
+      "seed": 0,
+      "interval": 0.95,
+      "unit": "person then series or video within person"
+    },
+    "mcnemar": "exact two-sided paired disagreement, window and group when available"
+  },
+  "acceptance": {
+    "T3_video_min_delta_exclusive": 0,
+    "T1_window_min_delta": -0.02,
+    "T2_window_min_delta": -0.02,
+    "T2_series_min_delta": -0.02
+  },
+  "test_access": "committed pre-training protocol, artifact hashes and exclusive first-open receipt"
+}

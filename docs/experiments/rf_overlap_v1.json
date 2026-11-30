@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "experiment_id": "rf_overlap_v1",
+  "frozen_at_utc": "2026-11-30T11:36:07.513801+00:00",
+  "stage": "protocol_frozen_before_any_new_training",
+  "classes_in_metric_order": [
+    "squats",
+    "bicep_curls",
+    "jumping_jacks"
+  ],
+  "selection_note": "Esta variante (RF treinada em janelas sobrepostas) foi escolhida DEPOIS de ver o resultado exploratório na validação (macro F1 0,976 contra 0,877). Seleção pela validação é permitida; o teste nunca foi usado para isso. É a terceira abertura do teste no total (RF v1, CNN v1 e esta), cada uma com configuração congelada antes.",
+  "rf_params_primary": {
+    "n_estimators": 200,
+    "max_depth": 5,
+    "min_samples_split": 6,
+    "min_samples_leaf": 3,
+    "max_features": "sqrt",
+    "class_weight": "balanced",
+    "bootstrap": true,
+    "random_state": 42,
+    "n_jobs": 1,
+    "criterion": "gini"
+  },
+  "rf_params_identical_to_frozen_rf": true,
+  "secondary_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "training_data": {
+    "path": "data/processed/experiments/cnn1d/v1/sequences_train_overlap.npz",
+    "sha256": "8e97b5eb2d41e072a8b6c444fedea91184e7a861eeb2be57a6e19ac69813052a",
+    "windows": 734,
+    "participants": [
+      0,
+      1,
+      2,
+      5,
+      8
+    ],
+    "features": 36,
+    "description": "janelas sobrepostas (passo 5 frames) dos mesmos segmentos de treino; contém as 155 originais"
+  },
+  "validation_data": {
+    "path": "data/processed/experiments/stage5_1/v1/validation.npz",
+    "sha256": "6571460b8c1a1dfd1eba72cd5b21ed0436688a24d1229ff067657315adc20ac0"
+  },
+  "test_data": {
+    "path": "data/processed/experiments/stage5_1/v1/test.npz",
+    "sha256": "279da7820cc4771799c644cfa02816d444d634d64e541ddb0ea222ad2fcc5227",
+    "windows": 82
+  },
+  "sources_sha256": {
+    "train_overlap": "8e97b5eb2d41e072a8b6c444fedea91184e7a861eeb2be57a6e19ac69813052a",
+    "exploratory_validation": "00247b435e62206fdac7753757131325393dcdf019b71602b627f8bedbc6b764",
+    "validation": "6571460b8c1a1dfd1eba72cd5b21ed0436688a24d1229ff067657315adc20ac0",
+    "test": "279da7820cc4771799c644cfa02816d444d634d64e541ddb0ea222ad2fcc5227",
+    "frozen_rf_test_predictions": "6147ac81ad10e8984f46668324465786fa2b5ca5d9a5d94d905f47754359b197",
+    "frozen_rf_test_metrics": "d7c193279bbedd80cba28abcd4e5483d468e3d05bbb214e05b61df2ddc5fc839",
+    "cnn_test_predictions": "5be61c2098c5a12c25294a1b7b022d340ff0eb94fbaa860e7f71e41b2c4c21f3"
+  },
+  "primary_metric": "macro F1 no teste da RF-overlap com random_state 42 (acurácia e matriz de confusão como apoio)",
+  "secondary": "random_state 0 a 4: média e desvio padrão no teste (variabilidade da floresta)",
+  "exploratory_validation_reference": {
+    "macro_f1": 0.9763955342902711,
+    "accuracy": 0.9777777777777777
+  },
+  "validation_reproduction_rule": "a validação retreinada deve reproduzir o resultado exploratório; qualquer diferença é relatada",
+  "comparisons": {
+    "mcnemar": "exato, bilateral, nas 82 janelas de teste",
+    "bootstrap": "por segmento, 10000 repetições, seed 0, IC 95% percentil, diferença em macro F1 e acurácia",
+    "pairs": [
+      "RF-overlap (42) vs RF congelada",
+      "RF-overlap (42) vs CNN-A semente 0",
+      "RF-overlap (42) vs CNN-A voto majoritário das 5 sementes (empate -> semente 0)"
+    ]
+  },
+  "test_policy": "uma única avaliação; test_started.json impede repetir; sem refit com a validação",
+  "production_rf_untouched": "models/stage5_1/rf_v1 não é lido para treino nem modificado",
+  "python": "3.14.7",
+  "packages": {
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.0",
+    "joblib": "1.6.0"
+  },
+  "code_sha256": {
+    "src/models/rf_overlap_experiment.py": "9a3c971310eee0ec6c1cebadc16e8288ac3207121984d1d72e22cfbe8077234c",
+    "scripts/train_rf_overlap.py": "f254618e36f5da67218737581d2f27cbb3258c501c83dfd97823b18b4adb05db",
+    "src/models/cnn_experiment.py": "9f15ad29ac10ce1989ab848dbdda4910b43f7f880af7308ad3df5c79032a626d",
+    "src/models/first_experiment.py": "4ecf43934342043a69358fed85d45837ae4df92730f702f8339b0455743fb95d"
+  }
+}

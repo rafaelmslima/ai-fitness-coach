@@ -1,0 +1,76 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { liveView } from "../src/hooks/liveView.ts";
+import type { LiveStateMessage } from "../src/services/liveClient.ts";
+
+const base: LiveStateMessage = {
+  type: "state", t: 1, state: "waiting", exercise: null, repetitions: null,
+  current_set: null, rest_elapsed_s: null, sets: [], tip: null, measured_fps: null,
+};
+const st = (patch: Partial<LiveStateMessage>): LiveStateMessage => ({ ...base, ...patch });
+
+test("waiting asks to position the device", () => {
+  const v = liveView(st({}), "open");
+  assert.equal(v.headline, "Posicione o aparelho");
+  assert.equal(v.detail, "Fique de corpo inteiro no quadro");
+  assert.equal(v.count, null);
+});
+
+test("active without exercise says it is recognizing", () => {
+  assert.equal(liveView(st({ state: "active" }), "open").headline, "Reconhecendo o exercício…");
+});
+
+test("active with squats shows name and count", () => {
+  const v = liveView(st({ state: "active", exercise: "squats", repetitions: 7 }), "open");
+  assert.equal(v.headline, "Agachamento");
+  assert.equal(v.count, 7);
+});
+
+test("null repetitions is unavailable, not zero", () => {
+  const v = liveView(st({ state: "active", exercise: "squats", repetitions: null }), "open");
+  assert.equal(v.count, null);
+  assert.equal(v.detail, "Contando…");
+});
+
+test("zero repetitions stays zero", () => {
+  assert.equal(liveView(st({ state: "active", exercise: "squats", repetitions: 0 }), "open").count, 0);
+});
+
+test("rest shows elapsed time", () => {
+  const v = liveView(st({ state: "rest", rest_elapsed_s: 32 }), "open");
+  assert.equal(v.headline, "Descansando");
+  assert.equal(v.detail, "0:32");
+});
+
+test("no_person is not rest", () => {
+  const v = liveView(st({ state: "no_person" }), "open");
+  assert.equal(v.headline, "Não estou te vendo");
+  assert.equal(v.detail, "Fique de corpo inteiro na frente da câmera");
+});
+
+test("connection error and exercise names", () => {
+  assert.equal(liveView(null, "error").headline, "A análise ao vivo está indisponível agora");
+  assert.equal(liveView(st({ state: "active", exercise: "bicep_curls", repetitions: 1 }), "open").headline, "Rosca bíceps");
+  assert.equal(liveView(st({ state: "active", exercise: "jumping_jacks", repetitions: 1 }), "open").headline, "Polichinelo");
+});
+
+test("sets are listed with friendly labels", () => {
+  const v = liveView(st({
+    state: "rest", rest_elapsed_s: 3,
+    sets: [
+      { index: 1, exercise: "squats", repetitions: 10, duration_s: 28.4 },
+      { index: 2, exercise: "bicep_curls", repetitions: 1, duration_s: 5 },
+      { index: 3, exercise: "jumping_jacks", repetitions: null, duration_s: 5 },
+    ],
+  }), "open");
+  assert.deepEqual(v.sets, [
+    { label: "Série 1 · Agachamento", reps: "10 repetições" },
+    { label: "Série 2 · Rosca bíceps", reps: "1 repetição" },
+    { label: "Série 3 · Polichinelo", reps: "Sem contagem" },
+  ]);
+});
+
+test("connecting and no state yet", () => {
+  assert.equal(liveView(null, "connecting").headline, "Conectando…");
+  assert.equal(liveView(null, "open").headline, "Posicione o aparelho");
+});

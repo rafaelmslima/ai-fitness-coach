@@ -17,6 +17,9 @@ from src.pipeline.real_analysis import _short_curl_forearm, count_classification
 
 MIN_GRID_SLOTS = 30  # uma janela de 1 s a 30 Hz
 TIP_CURL_SIDE_VIEW = "TIP_CURL_SIDE_VIEW"
+DISPLAY_MIN_WINDOWS = 2  # só mostra o nome com ao menos 2 janelas elegíveis...
+DISPLAY_MIN_AGREEMENT = 2 / 3  # ...e o líder com >= 2/3 dos votos (evita piscar no início da série)
+_FROM_EXERCISE = "__from_exercise__"
 
 
 @dataclass(frozen=True, slots=True)
@@ -25,6 +28,20 @@ class LiveAnalysis:
     repetitions: int | None  # None: indisponível (nunca zero por falta de dado)
     eligible_windows: int
     tip: str | None = None
+    # Só para a tela: exercício mostrado ao vivo. Não altera `exercise` (resultado final da série).
+    display_exercise: str | None = _FROM_EXERCISE
+
+    def __post_init__(self) -> None:
+        if self.display_exercise == _FROM_EXERCISE:
+            object.__setattr__(self, "display_exercise", self.exercise)
+
+
+def display_exercise_for(exercise: str | None, votes: dict, eligible_windows: int) -> str | None:
+    """Exercício a mostrar na tela: só quando o voto está claramente decidido."""
+    total = sum(votes.values())
+    if exercise is None or eligible_windows < DISPLAY_MIN_WINDOWS or total <= 0:
+        return None
+    return exercise if max(votes.values()) / total >= DISPLAY_MIN_AGREEMENT else None
 
 
 NO_RESULT = LiveAnalysis(None, None, 0, None)
@@ -95,4 +112,6 @@ def analyze_pose_sequence(times_ms: np.ndarray, poses: list[tuple[bool, np.ndarr
     count = count_classification(analysis)
     repetitions = count.repetitions if count.status == "ok" else None
     tip = TIP_CURL_SIDE_VIEW if _short_curl_forearm(analysis, count) else None
-    return LiveAnalysis(analysis.result.exercise, repetitions, eligible, tip)
+    exercise = analysis.result.exercise
+    return LiveAnalysis(exercise, repetitions, eligible, tip,
+                        display_exercise_for(exercise, analysis.votes, eligible))

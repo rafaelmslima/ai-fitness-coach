@@ -49,7 +49,9 @@ mandar 20 FPS gerava intervalos irregulares de 33/67 ms na borda do mínimo da g
 `bufferedAmount` do socket estiver alto, o quadro é descartado; só um quadro fica em andamento.
 
 `null` significa indisponível, nunca zero. `exercise: null` com `state: "active"` quer dizer
-"reconhecendo o exercício" (ainda sem janela elegível ou sem maioria estrita).
+"reconhecendo o exercício": ainda sem janela elegível ou sem maioria clara (menos de 2 janelas
+elegíveis, ou o líder com menos de 2/3 dos votos). Isso vale só para a tela; as séries em
+`sets`/`closed` continuam usando a maioria estrita do upload.
 
 ## Semântica
 

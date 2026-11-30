@@ -132,3 +132,14 @@ def test_bridged_jitter_and_losses_leave_few_empty_slots_at_15_and_20_fps():
         plan = plan_grid(new_times)
         assert plan.counts["empty"] == 0, (fps, plan.counts)
         assert plan.measured_fps >= 15
+
+
+def test_display_exercise_requires_two_windows_and_two_thirds():
+    from src.live.engine import LiveAnalysis, display_exercise_for
+
+    assert display_exercise_for("curl", {"curl": 1, "squats": 0}, 1) is None
+    assert display_exercise_for("squats", {"squats": 2, "curl": 1}, 3) == "squats"
+    assert display_exercise_for("squats", {"squats": 3, "curl": 2}, 5) is None
+    assert display_exercise_for("squats", {"squats": 2, "curl": 0}, 2) == "squats"
+    assert display_exercise_for(None, {"squats": 1, "curl": 1}, 2) is None
+    assert LiveAnalysis("squats", 1, 5, None).display_exercise == "squats"

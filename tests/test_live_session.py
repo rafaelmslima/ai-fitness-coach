@@ -161,3 +161,18 @@ def test_async_reanalysis_updates_current_set_without_blocking_frames():
         assert last["state"] == "active" and last["exercise"] == "squats" and last["repetitions"] == 3
         h.run(5, 9, lambda ts: "still")
         assert h.states()[-1]["state"] == "rest" and len(h.states()[-1]["sets"]) == 1
+
+
+def test_display_hidden_but_closed_set_keeps_strict_majority_exercise():
+    h = Harness(analyze=lambda *args: LiveAnalysis("squats", 3, 1, None, None))
+    h.run(0, 4, lambda ts: "move")
+    active = [s for s in h.states() if s["state"] == "active"]
+    assert active and all(s["exercise"] is None for s in active)
+    closed = h.session.stop()
+    assert [s["exercise"] for s in closed["sets"]] == ["squats"]
+
+
+def test_display_follows_analysis_when_decided():
+    h = Harness(analyze=lambda *args: LiveAnalysis("squats", 3, 3, None, "squats"))
+    h.run(0, 4, lambda ts: "move")
+    assert [s["exercise"] for s in h.states() if s["state"] == "active"][-1] == "squats"

@@ -294,7 +294,7 @@ class LiveSession:
         analysis = self._analysis if active else None
         tip = TIP_STEP_BACK if self._state == "no_person" else (analysis.tip if analysis else None)
         return {"type": "state", "t": t, "state": self._state,
-                "exercise": analysis.exercise if analysis else None,
+                "exercise": analysis.display_exercise if analysis else None,
                 "repetitions": analysis.repetitions if analysis else None,
                 "current_set": ({"index": len(self._sets) + 1, "elapsed_s": round((t - self._moving_since) / 1000, 1)}
                                 if active else None),

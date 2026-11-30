@@ -357,15 +357,20 @@ def render(result):
     def percent(value):
         return "n/d" if value is None else f"{100*value:.1f}%".replace(".", ",")
 
+    main = result["measurement"]["continuous"]["total"]
+    d = main["D"]
+    baseline = main["F0"]
+    d_false = d["false_other"] + d["false_interval"]
+    f0_false = baseline["false_other"] + baseline["false_interval"]
     lines = [
         "# Medição do gate de exercício ao vivo", "",
         "Experimento offline com o Random Forest, as features, o contador e o detector de repouso do produto.",
         "Os participantes 4, 7 e 9 ficaram reservados. A calibração usou w05, w11, w14, w16 e w19.",
         "O modelo logístico padronizado foi congelado antes de extrair w17 e w12.", "",
-        f"- Limiar do gate: **{result['frozen']['tau']:.6f}**.",
-        f"- Janelas para treino: **{result['frozen']['training_windows']['total']}**.",
-        f"- Retenção absoluta de D na sessão contínua: **{percent(result['decision']['retention'])}**.",
-        f"- Remoção de séries falsas de D sobre F0: **{percent(result['decision']['false_reduction'])}**.", "",
+        f"- O limiar do gate é **{result['frozen']['tau']:.6f}**.",
+        f"- O treino usou **{result['frozen']['training_windows']['total']}** janelas.",
+        f"- D reteve **{percent(result['decision']['retention'])}** das séries reais na sessão contínua.",
+        f"- D removeu **{percent(result['decision']['false_reduction'])}** das séries falsas de F0.", "",
         "A sessão usa o motor real com poses de arquivo a 30 Hz e mantém o corte de série de 120 s.",
         "Apenas o limite de sessão foi ampliado em memória para replay integral, e a prévia periódica foi desativada.",
         "A candidata recebe o rótulo com maior interseção se cobrir pelo menos metade de seus quadros.",
@@ -397,9 +402,11 @@ def render(result):
                 lines.append("")
     lines.extend([
         "## Leitura e limites", "",
-        f"- Extração total acumulada nos processos: {sum(result[s]['continuous']['extraction_seconds_sum'] for s in ('calibration', 'measurement')) / 60:.1f} min.",
+        f"A extração somou {sum(result[s]['continuous']['extraction_seconds_sum'] for s in ('calibration', 'measurement')) / 60:.1f} minutos entre os processos.", "",
         "O ensaio anterior tinha até 12 séries e 12 intervalos limitados a 20 s por treino e cinco minutos",
-        "contínuos de w17. Esta medição usa os vídeos, séries e intervalos inteiros de w17 e w12.", "",
+        "contínuos de w17. Naquela amostra segmentada, D reteve 9/9 séries e deixou 1 das 39 falsas de F0.",
+        f"Nas sessões inteiras de w17 e w12, D reteve {d['product_kept']}/{d['product_total']} séries",
+        f"e deixou {d_false} das {f0_false} falsas de F0. Esses resultados usam amostras e modos de replay diferentes.", "",
         "Os intervalos misturam repouso, caminhada e manuseio de peso. Os outros sete exercícios representam",
         "apenas uma aproximação de movimentos desconhecidos. O replay de pose de arquivo não mede falhas de rede.",
         "As repetições do CSV descrevem séries inteiras. Um trecho parcial pode ter a classe certa com menos ciclos.", "",
@@ -408,7 +415,7 @@ def render(result):
         "de aquecimento de cada controle independente. As medianas e os P95 por treino estão no JSON.", "",
         ("D atingiu os dois critérios de recomendação na sessão contínua."
          if result["decision"]["recommend_D"] else
-         f"D não atingiu os dois critérios. Alternativa conservadora pelo critério de retenção: {result['decision']['alternative']}."), "",
+         f"D ficou abaixo do critério de recomendação. A alternativa pelo critério de retenção é {result['decision']['alternative']}."), "",
         "Tabelas geradas de `data/processed/exercise_gate/results.json`.", "",
     ])
     return "\n".join(lines)

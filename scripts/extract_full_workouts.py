@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser, SUPPRESS
 from concurrent.futures import ThreadPoolExecutor
+import errno
 from pathlib import Path
 import hashlib
 import json
@@ -54,6 +55,23 @@ def publish_npz(path, **arrays):
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)
+
+
+def claim_workout(stream):
+    try:
+        if os.name == "nt":
+            import msvcrt
+
+            msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError as error:
+        if error.errno not in (errno.EACCES, errno.EAGAIN):
+            raise
+        return False
+    return True
 
 
 def extract(root, workout):
@@ -146,7 +164,7 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--split", choices=("calibration", "measurement"))
     mode.add_argument("--worker", help=SUPPRESS)
-    parser.add_argument("--workers", type=int, choices=(1, 2, 3), default=3)
+    parser.add_argument("--workers", type=int, choices=(1, 2, 3, 4), default=3)
     args = parser.parse_args()
     root = args.data_root.resolve()
     workouts = (args.worker,) if args.worker else CALIBRATION if args.split == "calibration" else MEASUREMENT
@@ -172,7 +190,16 @@ def main():
     if args.worker:
         if os.name != "nt":
             os.nice(5)
-        extract(root, args.worker)
+        locks = output / "locks"
+        claim = locks / f"{args.worker}.lock"
+        if claim.resolve() != claim:
+            parser.error("Trava de extração redirecionada.")
+        locks.mkdir(parents=True, exist_ok=True)
+        with claim.open("ab") as stream:
+            if claim_workout(stream):
+                extract(root, args.worker)
+            else:
+                print(f"{args.worker}: outro processo já está extraindo este treino", flush=True)
     else:
         run(root, workouts, args.workers)
 

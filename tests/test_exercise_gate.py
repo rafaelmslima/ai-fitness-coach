@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from scripts.evaluate_exercise_gate import Candidate, Span, decision, labeled_span, metrics, pick_tau
-from scripts.extract_full_workouts import input_path
+from scripts.extract_full_workouts import claim_workout, input_path
 
 
 def candidate(start, stop, exercise="squats", repetitions=2):
@@ -15,6 +15,15 @@ def candidate(start, stop, exercise="squats", repetitions=2):
 def test_disallowed_workout_stops_before_building_input_path(tmp_path, workout):
     with pytest.raises(ValueError, match="reservado"):
         input_path(tmp_path, workout, "rgb.mp4")
+
+
+def test_concurrent_worker_skips_claimed_workout_and_can_resume_later(tmp_path):
+    claim = tmp_path / "w16.lock"
+    with claim.open("ab") as active, claim.open("ab") as queued:
+        assert claim_workout(active)
+        assert not claim_workout(queued)
+    with claim.open("ab") as queued:
+        assert claim_workout(queued)
 
 
 def test_label_uses_half_of_the_candidate_in_frames():

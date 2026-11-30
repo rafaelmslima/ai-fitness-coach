@@ -21,7 +21,7 @@ No celular a página precisa de contexto seguro (HTTPS); veja `docs/demo.md`.
 
 ## Servidor → cliente
 
-- `{"type": "ready", "protocol": "live/1", "max_side": 960, "target_fps": 20, "jpeg_quality": 0.6}`
+- `{"type": "ready", "protocol": "live/1", "max_side": 960, "target_fps": 30, "jpeg_quality": 0.6}`
 - `{"type": "pose", "t": <ms>, "landmarks": [[x, y, visibility], ... 33] | null}`, após cada
   quadro processado. Coordenadas normalizadas (0–1) no quadro enviado, sem espelhamento.
 - `state`, no máximo uma vez por segundo e a cada mudança de estado:
@@ -41,7 +41,12 @@ No celular a página precisa de contexto seguro (HTTPS); veja `docs/demo.md`.
 - `{"type": "error", "code": "...", "message": "<texto amigável em pt-BR>"}`, seguido do
   fechamento. Códigos: `BUSY`, `BAD_MESSAGE`, `FRAME_TOO_LARGE`, `SESSION_TOO_LONG`,
   `ENGINE_UNAVAILABLE`, `INTERNAL`.
-- `{"type": "closed", "sets": [...]}`, resposta a `stop`.
+- `{"type": "closed", "sets": [...]}`, resposta a `stop`. A página espera o `closed` por até ~3 s para
+  mostrar as séries finais; se não vier, mostra as últimas séries conhecidas e encerra.
+
+`target_fps: 30`: o cliente envia todo quadro da câmera até esse ritmo (câmeras entregam ~30 FPS;
+mandar 20 FPS gerava intervalos irregulares de 33/67 ms na borda do mínimo da grade). Se o
+`bufferedAmount` do socket estiver alto, o quadro é descartado; só um quadro fica em andamento.
 
 `null` significa indisponível, nunca zero. `exercise: null` com `state: "active"` quer dizer
 "reconhecendo o exercício" (ainda sem janela elegível ou sem maioria estrita).

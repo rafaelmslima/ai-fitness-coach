@@ -11,7 +11,7 @@ test("encodeFrame prepends the capture time as float64 little-endian", () => {
 });
 
 test("parseServerMessage accepts the five message types", () => {
-  const ready = parseServerMessage(JSON.stringify({ type: "ready", protocol: "live/1", max_side: 960, target_fps: 20, jpeg_quality: 0.6 }));
+  const ready = parseServerMessage(JSON.stringify({ type: "ready", protocol: "live/1", max_side: 960, target_fps: 30, jpeg_quality: 0.6 }));
   assert.equal(ready?.type, "ready");
   assert.equal(parseServerMessage(JSON.stringify({ type: "pose", t: 1, landmarks: null }))?.type, "pose");
   assert.equal(parseServerMessage(JSON.stringify({
@@ -76,4 +76,24 @@ test("start is sent after open and frames are skipped under back-pressure", asyn
   assert.deepEqual(events, ["open", "closed"]);
   conn.stop();
   assert.deepEqual(JSON.parse(String(socket.sent.at(-1))), { type: "stop" });
+});
+
+test("finish sends stop and resolves with the closed message", async () => {
+  const conn = connectLive("ws://x/api/v1/live", { onMessage: () => undefined, onClose: () => undefined, onError: () => undefined }, FakeSocket as unknown as typeof WebSocket);
+  const socket = FakeSocket.last;
+  socket.open();
+  const pending = conn.finish(3000);
+  assert.deepEqual(JSON.parse(String(socket.sent.at(-1))), { type: "stop" });
+  const sets = [{ index: 1, exercise: "squats", repetitions: 5, duration_s: 9 }];
+  socket.onmessage?.({ data: JSON.stringify({ type: "closed", sets }) });
+  assert.deepEqual(await pending, { type: "closed", sets });
+  assert.equal(socket.readyState, 3);
+});
+
+test("finish gives up after the timeout when the server never answers", async () => {
+  const conn = connectLive("ws://x/api/v1/live", { onMessage: () => undefined, onClose: () => undefined, onError: () => undefined }, FakeSocket as unknown as typeof WebSocket);
+  const socket = FakeSocket.last;
+  socket.open();
+  assert.equal(await conn.finish(30), null);
+  assert.equal(socket.readyState, 3);
 });

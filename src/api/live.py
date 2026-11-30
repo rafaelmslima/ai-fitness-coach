@@ -24,7 +24,7 @@ router = APIRouter()
 
 MAX_QUEUE = 3
 START_TIMEOUT_SECONDS = 15.0
-READY = {"type": "ready", "protocol": PROTOCOL, "max_side": 960, "target_fps": 20, "jpeg_quality": 0.6}
+READY = {"type": "ready", "protocol": PROTOCOL, "max_side": 960, "target_fps": 30, "jpeg_quality": 0.6}
 FACINGS = {"user", "environment"}
 MESSAGES = {
     "BUSY": "Outra pessoa está usando o treino ao vivo agora. Tente em instantes.",

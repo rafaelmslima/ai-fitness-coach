@@ -56,7 +56,7 @@ def test_ws_start_ready_frames_stop_closed():
     with client.websocket_connect("/api/v1/live") as ws:
         ws.send_text(START)
         ready = ws.receive_json()
-        assert ready == {"type": "ready", "protocol": "live/1", "max_side": 960, "target_fps": 20, "jpeg_quality": 0.6}
+        assert ready == {"type": "ready", "protocol": "live/1", "max_side": 960, "target_fps": 30, "jpeg_quality": 0.6}
         ws.send_bytes(frame(1234.5))
         assert ws.receive_json()["type"] == "pose"
         assert ws.receive_json()["type"] == "state"

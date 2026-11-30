@@ -30,7 +30,7 @@ export async function openCamera(facing: Facing, env: CameraEnvironment): Promis
   if (!env.mediaDevices?.getUserMedia) return { stream: null, error: "unknown" };
   try {
     const stream = await env.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 720 } },
+      video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } },
       audio: false,
     });
     return { stream, error: null };

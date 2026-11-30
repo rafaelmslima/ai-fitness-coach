@@ -45,8 +45,13 @@ def _error(code: str, message: str) -> dict:
 
 class LiveSession:
     def __init__(self, detector: Callable, predictor, config: RestConfig, clock: Callable[[], float] = time.monotonic,
-                 analyze: Callable = analyze_pose_sequence):
+                 analyze: Callable = analyze_pose_sequence, executor=None):
+        """`executor` (um worker) roda a reanálise de 1 s fora da thread da pose, para os quadros não
+        enfileirarem durante a análise; sem ele a reanálise é síncrona (testes, replay em processo)."""
         self.detector, self.predictor, self.config, self.clock, self.analyze = detector, predictor, config, clock, analyze
+        self.executor = executor
+        self._pending = None  # (futuro, geração da série)
+        self._generation = 0
         self.finished = False
         self.stats = {"frames": 0, "analyses": 0, "analysis_seconds": 0.0, "analysis_max_seconds": 0.0,
                       "frame_seconds": 0.0, "frame_max_seconds": 0.0}
@@ -117,6 +122,7 @@ class LiveSession:
 
     # ---- máquina de estados ------------------------------------------------------------------
     def _advance(self, t: float) -> None:
+        self._collect_analysis()
         window_ms = self.config.window_seconds * 1000
         reference = self._last_pose_t if self._last_pose_t is not None else self._first_t
         if t - reference >= NO_PERSON_MS:
@@ -147,6 +153,7 @@ class LiveSession:
             self._set_start = max(self._high_since - window_ms, self._frames[0][0])
             # o primeiro score alto cai em algum ponto da janela: o início do movimento fica no meio dela
             self._moving_since = self._high_since - window_ms / 2
+            self._generation += 1
             self._analysis, self._next_analysis = None, 0.0
         elif (self._state != "rest" and self._low_since is not None
               and t - self._low_since + window_ms >= enter_ms):
@@ -159,6 +166,7 @@ class LiveSession:
             if t - self._set_start >= MAX_SET_MS:
                 self._close_set(t)
                 self._set_start = self._moving_since = t
+                self._generation += 1
                 self._analysis, self._next_analysis = None, 0.0
             else:
                 while len(self._frames) > 1 and self._frames[0][0] < self._set_start - PRE_ROLL_MS:
@@ -184,20 +192,47 @@ class LiveSession:
         return np.asarray([ft for ft, _ in chosen], dtype=np.float64), [pose for _, pose in chosen]
 
     def _reanalyze(self, t: float) -> None:
+        if self._pending is not None:
+            return  # a anterior ainda está rodando; tenta no próximo quadro
         times, poses = self._frames_between(self._set_start, t)
+        shape = self._shape
+        if self.executor is None:
+            self._apply_analysis(*self._timed_analysis(times, poses, shape))
+        else:
+            self._pending = (self.executor.submit(self._timed_analysis, times, poses, shape), self._generation)
+
+    def _timed_analysis(self, times, poses, shape):
         started = perf_counter()
-        self._analysis = self._run_analysis(times, poses)
-        cost = perf_counter() - started
+        analysis = self._run_analysis(times, poses, shape)
+        return analysis, perf_counter() - started
+
+    def _apply_analysis(self, analysis: LiveAnalysis, cost: float) -> None:
+        self._analysis = analysis
         self.stats["analyses"] += 1
         self.stats["analysis_seconds"] += cost
         self.stats["analysis_max_seconds"] = max(self.stats["analysis_max_seconds"], cost)
         # Quando a reanálise fica cara (séries longas), espaça mais para não atrasar os quadros.
         self._next_analysis = self.clock() + max(REANALYSIS_SECONDS, 2.0 * cost)
 
-    def _run_analysis(self, times: np.ndarray, poses: list) -> LiveAnalysis:
+    def _collect_analysis(self) -> None:
+        """Recolhe a reanálise assíncrona pronta; descarta a de uma série que já terminou."""
+        if self._pending is None or not self._pending[0].done():
+            return
+        future, generation = self._pending
+        self._pending = None
+        try:
+            analysis, cost = future.result()
+        except Exception:
+            logger.exception("live: falha na reanálise da série")
+            self._next_analysis = self.clock() + REANALYSIS_SECONDS
+            return
+        if generation == self._generation and self._state == "active":
+            self._apply_analysis(analysis, cost)
+
+    def _run_analysis(self, times: np.ndarray, poses: list, shape=None) -> LiveAnalysis:
         if len(times) < 2:
             return LiveAnalysis(None, None, 0, None)
-        return self.analyze(times, poses, *self._shape, self.predictor)
+        return self.analyze(times, poses, *(shape or self._shape), self.predictor)
 
     def _close_set(self, end_t: float) -> None:
         """Análise final da série; descarta séries curtas ou sem exercício reconhecido."""

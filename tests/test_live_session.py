@@ -145,3 +145,19 @@ def test_frame_size_change_closes_set_without_mixing_geometry():
     ok, buf = cv2.imencode(".jpg", np.full((96, 128, 3), 90, np.uint8))
     h.session.on_frame(5000.0 + 4100, buf.tobytes())
     assert len(h.session.stop()["sets"]) == 1
+
+
+def test_async_reanalysis_updates_current_set_without_blocking_frames():
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        h = Harness()
+        h.session.executor = executor
+        h.run(0, 3, lambda ts: "move")
+        time.sleep(0.3)
+        h.run(3, 5, lambda ts: "move")
+        last = h.states()[-1]
+        assert last["state"] == "active" and last["exercise"] == "squats" and last["repetitions"] == 3
+        h.run(5, 9, lambda ts: "still")
+        assert h.states()[-1]["state"] == "rest" and len(h.states()[-1]["sets"]) == 1

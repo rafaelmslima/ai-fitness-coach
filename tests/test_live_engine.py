@@ -89,3 +89,46 @@ def test_pose_sequence_matches_upload():
     assert result.exercise == "squats"
     assert result.repetitions == 2
     assert result.eligible_windows > 0
+
+
+def pose_at(value, detected=True):
+    landmarks = np.full((33, 5), np.nan)
+    landmarks[:] = value
+    return detected, landmarks, landmarks.copy()
+
+
+def test_bridge_gaps_interpolates_short_gaps_on_the_linear_segment():
+    from src.live.engine import bridge_gaps
+
+    times = np.array([0.0, 50.0, 150.0, 200.0])  # um quadro perdido entre 50 e 150
+    new_times, new_poses = bridge_gaps(times, [pose_at(0.0), pose_at(10.0), pose_at(30.0), pose_at(40.0)])
+    assert list(new_times) == [0.0, 50.0, 100.0, 150.0, 200.0]
+    assert new_poses[2][0] and new_poses[2][1][0, 0] == pytest.approx(20.0) and new_poses[2][2][5, 1] == pytest.approx(20.0)
+
+
+def test_bridge_gaps_leaves_regular_long_and_undetected_gaps_alone():
+    from src.live.engine import bridge_gaps
+
+    regular = np.arange(0.0, 1000.0, 50.0)
+    same, _ = bridge_gaps(regular, [pose_at(1.0)] * len(regular))
+    assert same is regular
+    long_gap = np.array([0.0, 50.0, 400.0])  # 350 ms: câmera travou, fica vazia
+    assert bridge_gaps(long_gap, [pose_at(1.0)] * 3)[0] is long_gap
+    times = np.array([0.0, 100.0])
+    _, poses = bridge_gaps(times, [pose_at(1.0), pose_at(np.nan, detected=False)])
+    assert [p[0] for p in poses] == [True, False, False]
+
+
+def test_bridged_jitter_and_losses_leave_few_empty_slots_at_15_and_20_fps():
+    from src.live.engine import bridge_gaps
+    from src.models.temporal_grid import plan_grid
+
+    rng = np.random.default_rng(1)
+    for fps in (20, 15):
+        nominal = 1000 + np.arange(0, 8000, 1000 / fps)
+        times = nominal + rng.uniform(-15, 15, len(nominal))
+        times = times[rng.random(len(times)) > 0.03]
+        new_times, _ = bridge_gaps(times, [pose_at(1.0)] * len(times))
+        plan = plan_grid(new_times)
+        assert plan.counts["empty"] == 0, (fps, plan.counts)
+        assert plan.measured_fps >= 15

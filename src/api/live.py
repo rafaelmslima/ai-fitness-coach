@@ -49,7 +49,13 @@ def real_session_factory(app):
     predictor, model = assets
     context = mediapipe_detector(model)
     detect = context.__enter__()
-    return LiveSession(detect, predictor, load_config()), lambda: context.__exit__(None, None, None)
+    analysis = ThreadPoolExecutor(max_workers=1, thread_name_prefix="live-analysis")
+
+    def release() -> None:
+        analysis.shutdown(wait=False, cancel_futures=True)
+        context.__exit__(None, None, None)
+
+    return LiveSession(detect, predictor, load_config(), executor=analysis), release
 
 
 async def _send(websocket: WebSocket, message: dict) -> bool:

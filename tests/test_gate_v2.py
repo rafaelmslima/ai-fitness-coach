@@ -70,3 +70,10 @@ def test_video_without_eligible_windows_is_counted_separately():
     result = exp.video_metrics(rows, np.asarray([], dtype=str), np.asarray([], dtype=int), .5)
     assert result["positive_no_windows"] == result["negative_no_windows"] == 1
     assert result["positive_pass"] == 0 and result["negative_blocked"] == 1
+
+
+def test_empty_stratum_has_no_rates_and_zero_confusion_counts():
+    empty = np.asarray([], dtype=int)
+    result = exp.window_metrics(empty, empty.astype(float), empty)
+    assert result["total"] == 0 and result["confusion"] == [[0, 0], [0, 0]]
+    assert all(result[key] is None for key in ("auc", "accuracy", "positive_p_below_030"))

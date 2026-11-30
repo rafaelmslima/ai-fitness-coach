@@ -1,0 +1,8 @@
+{
+  "kind": "empty_validation_stratum_before_holdout",
+  "frozen_manifest_sha256": "939f5415459e742fd28d77e2558e48b97af35f41cd2639abbaea7c21569b9028",
+  "script": "scripts/train_gate_v2.py",
+  "previous_sha256": "73d494fd94d4d3addbb671b2335bc925a10a05cc9ae4a913dce8ef25ecadff2a",
+  "corrected_sha256": "dc3ab10d57c292ea92699286f223bdc4873b787680ae5c37f24c5bf7bc790c33",
+  "change": "Recortes sem janela eleg?vel t?m matriz zero e taxas n/d. O treino, os dados, os par?metros e o crit?rio permanecem vinculados ao manifesto original."
+}

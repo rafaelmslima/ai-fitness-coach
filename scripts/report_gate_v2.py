@@ -144,6 +144,12 @@ def render(r):
         f"Congelamento em {v(f['wall_seconds'], 1)} s, validação em {v(val['wall_seconds'], 1)} s e teste em {v(r['test_seconds'], 1)} s.",
         f"Manifesto local `{r['manifest_commit']}`. Números derivados de `{OUTPUT.as_posix()}/results.json`.", "",
     ])
+    if "evaluation_commit" in r:
+        lines.extend([
+            f"Emenda de avaliação `{r['evaluation_commit']}` registrada antes de abrir o teste.",
+            "A primeira validação parou em uma vista vazia ao montar a matriz de confusão.",
+            "A correção representa recortes vazios com contagens zero e taxas n/d.", "",
+        ])
     return "\n".join(lines)
 
 

@@ -32,6 +32,7 @@ from src.models import etapa2_experiment as etapa
 
 OUTPUT = Path("data/processed/exercise_gate/gate_v2")
 MANIFEST = Path("docs/experiments/gate_v2.json")
+AMENDMENT = Path("docs/experiments/gate_v2_evaluation_fix.json")
 MODEL_DIR = Path("models/exercise_gate_v2")
 MODEL = REPO / MODEL_DIR / "gate_v2.joblib"
 HISTORICAL = Path("data/processed/exercise_gate/segmenter_v1/results.json")
@@ -75,6 +76,8 @@ def input_file(root, path, phase):
         marker = result_folder(root) / "test_started.json"
         if (not marker.is_file() or read(marker).get("manifest_sha256") != fingerprint(REPO / MANIFEST)):
             raise PermissionError("Abertura do Mendeley exige recibo do manifesto congelado.")
+        if (REPO / AMENDMENT).is_file() and read(marker).get("evaluation_amendment_sha256") != fingerprint(REPO / AMENDMENT):
+            raise PermissionError("Recibo de teste sem a emenda de avaliação commitada.")
     return etapa.readonly_path(root, relative, phase)
 
 
@@ -366,20 +369,33 @@ def verify_frozen(root):
     if (etapa.git("branch", "--show-current") != "exp/gate-v2"
             or read(local) != body or json.loads(etapa.git("show", f"HEAD:{MANIFEST.as_posix()}")) != body):
         raise PermissionError("A fase exige o manifesto congelado e commitado em exp/gate-v2.")
-    for folder, key in ((REPO, "code_sha256"), (REPO, "protected_sha256"), (root, "public_data_sha256")):
+    expected_code = dict(body["code_sha256"])
+    receipt = {"manifest_commit": etapa.git("log", "-1", "--format=%H", "--", MANIFEST.as_posix()),
+               "manifest_sha256": fingerprint(tracked)}
+    if (REPO / AMENDMENT).is_file():
+        amendment = read(REPO / AMENDMENT)
+        committed = json.loads(etapa.git("show", f"HEAD:{AMENDMENT.as_posix()}"))
+        if (amendment != committed or amendment["frozen_manifest_sha256"] != receipt["manifest_sha256"]
+                or amendment["script"] != SCRIPT or amendment["previous_sha256"] != expected_code[SCRIPT]):
+            raise PermissionError("A emenda de avaliação não corresponde ao manifesto commitado.")
+        expected_code[SCRIPT] = amendment["corrected_sha256"]
+        receipt["evaluation_amendment_sha256"] = fingerprint(REPO / AMENDMENT)
+        receipt["evaluation_commit"] = etapa.git("log", "-1", "--format=%H", "--", AMENDMENT.as_posix())
+    if hashes(REPO, expected_code) != expected_code:
+        raise PermissionError("Os hashes congelados divergem no pipeline.")
+    for folder, key in ((REPO, "protected_sha256"), (root, "public_data_sha256")):
         if hashes(folder, body[key]) != body[key]:
             raise PermissionError(f"Os hashes congelados divergem em {key}.")
     if (fingerprint(MODEL) != body["model_sha256"] or fingerprint(MODEL.with_suffix(".json")) != body["bundle_metadata_sha256"]):
         raise PermissionError("O bundle treinado diverge do manifesto.")
-    return body, {"manifest_commit": etapa.git("log", "-1", "--format=%H", "--", MANIFEST.as_posix()),
-                  "manifest_sha256": fingerprint(tracked)}
+    return body, receipt
 
 
 def window_metrics(y, p, pred):
     positive = p[y == 1]
     return {**counts(y), "auc": float(roc_auc_score(y, p)) if len(set(y)) == 2 else None,
             "accuracy": float(np.mean(y == pred)) if len(y) else None,
-            "confusion": confusion_matrix(y, pred, labels=[0, 1]).tolist(),
+            "confusion": confusion_matrix(y, pred, labels=[0, 1]).tolist() if len(y) else [[0, 0], [0, 0]],
             "positive_p_median": float(np.median(positive)) if len(positive) else None,
             "positive_p10": float(np.quantile(positive, .1)) if len(positive) else None,
             "positive_p_below_030": float(np.mean(positive < .3)) if len(positive) else None}

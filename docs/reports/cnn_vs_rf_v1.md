@@ -97,3 +97,7 @@ A RF com as mesmas 36 features, treinada nas 734 janelas sobrepostas, deu na val
 ```
 
 Saídas (fora do Git): `data/processed/experiments/cnn1d/v1/`. As fases `train` e `test` recusam rodar de novo. Ambiente: `requirements-cnn.txt` (torch 2.10.0 CPU, numpy 2.5.5, scikit-learn 1.9.0).
+
+## 7. Seguimento: RF com janelas sobrepostas
+
+O resultado exploratório da seção 3 foi avaliado de forma formal em `docs/reports/rf_overlap_v1.md` (protocolo congelado antes, teste aberto uma vez). Números principais: a RF-overlap (seed 42) tem validação macro F1 0,976 (a RF congelada tem 0,877) e **teste macro F1 0,960, idêntico ao da RF congelada** (mesmas 3 janelas erradas; McNemar p = 1,0). Com as seeds 0 a 4, teste 0,944 ± 0,032. Contra a CNN-A, McNemar p = 1,0 e os ICs 95% por segmento incluem zero. É empate; a RF de produção continua a congelada.

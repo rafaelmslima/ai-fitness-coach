@@ -111,6 +111,7 @@ Branch `feat/rest-detector`, worktree `.local/worktrees/rest-detector`.
 - Create: `scripts/calibrate_rest_detector.py`, `models/rest_detector_v1.json`, `docs/reports/rest_detector_v1.md`
 - Modify (só se os dados pedirem): `src/live/rest_detector.py` mantendo as assinaturas; `tests/test_rest_detector.py`
 - Saídas intermediárias em `data/processed/rest_detector/` (não versionar)
+- Modify: `.gitignore` — acrescentar `!/models/rest_detector_v1.json` logo após `!/models/.gitkeep` (hoje `/models/*` ignora o arquivo)
 
 **Interfaces:**
 - Consumes: `motion_score`, `RestConfig`, `load_config` da base; `src/pose/extraction.py` para criar o detector (mesmo modelo, modo VIDEO, CPU); rótulos `data/raw/mm-fit/wXX/wXX_labels.csv` (`start_frame,end_frame,reps,exercise`, 30 FPS).

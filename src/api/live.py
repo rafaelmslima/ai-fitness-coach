@@ -73,7 +73,9 @@ def real_session_factory(app):
         context.__exit__(None, None, None)
 
     config = replace(load_config(), threshold=float(os.environ.get("LIVE_REST_THRESHOLD", LIVE_REST_THRESHOLD)))
-    return LiveSession(detect, predictor, config, executor=analysis, gate=gate, segmenter=segmenter), release
+    require_count = os.environ.get("LIVE_REQUIRE_COUNT", "1") == "1"
+    return LiveSession(detect, predictor, config, executor=analysis, gate=gate, segmenter=segmenter,
+                       require_count=require_count), release
 
 
 async def _send(websocket: WebSocket, message: dict) -> bool:

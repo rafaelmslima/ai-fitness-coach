@@ -25,7 +25,8 @@ logger = logging.getLogger(__name__)
 MIN_GRID_SLOTS = 30  # uma janela de 1 s a 30 Hz
 TIP_CURL_SIDE_VIEW = "TIP_CURL_SIDE_VIEW"
 DISPLAY_MIN_WINDOWS = 2  # só mostra o nome com ao menos 2 janelas elegíveis...
-DISPLAY_MIN_AGREEMENT = 2 / 3  # ...e o líder com >= 2/3 dos votos (evita piscar no início da série)
+DISPLAY_MIN_AGREEMENT = 2 / 3
+DISPLAY_RECENT_WINDOWS = 4  # a tela vota só nas últimas ~4 s de janelas elegíveis  # ...e o líder com >= 2/3 dos votos (evita piscar no início da série)
 _FROM_EXERCISE = "__from_exercise__"
 
 
@@ -179,5 +180,10 @@ def analyze_pose_sequence(times_ms: np.ndarray, poses: list[tuple[bool, np.ndarr
     tip = TIP_CURL_SIDE_VIEW if _short_curl_forearm(analysis, count) else None
     exercise = analysis.result.exercise
     features = np.asarray([w["features"] for w in analysis.windows if w["eligible"]], dtype=float)
+    # Tela: voto só das últimas janelas, para trocar logo de exercício quando a série começou com
+    # outro movimento (ex.: andando, que o RF chama de rosca). O resultado final usa a série inteira.
+    recent = [w["prediction"] for w in analysis.windows if w["eligible"] and w.get("prediction")][-DISPLAY_RECENT_WINDOWS:]
+    recent_votes = {c: recent.count(c) for c in set(recent)}
+    recent_leader = max(recent_votes, key=recent_votes.get) if recent_votes else None
     return LiveAnalysis(exercise, repetitions, eligible, tip,
-                        display_exercise_for(exercise, analysis.votes, eligible), features)
+                        display_exercise_for(recent_leader, recent_votes, len(recent)), features)

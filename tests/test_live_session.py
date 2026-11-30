@@ -340,3 +340,20 @@ def test_segmenter_window_includes_margin_for_irregular_fps():
     h.run(0, 4, lambda ts: "move")
     patch.undo()
     assert len(spans) > 2 and min(spans[1:]) > 1000  # o 1º passo só tem 1 s de quadros (início da sessão)
+
+
+def test_require_count_discards_set_without_repetitions():
+    h = Harness(analyze=lambda *args: LiveAnalysis("bicep_curls", None, 5, None))
+    h.session.require_count = True
+    h.run(0, 3, lambda ts: "move")
+    h.run(3, 6, lambda ts: "still")
+    assert h.states()[-1]["sets"] == []
+    assert h.session.stats["no_count_rejected"] == 1
+
+
+def test_require_count_keeps_counted_set():
+    h = Harness()
+    h.session.require_count = True
+    h.run(0, 3, lambda ts: "move")
+    h.run(3, 6, lambda ts: "still")
+    assert len(h.states()[-1]["sets"]) == 1

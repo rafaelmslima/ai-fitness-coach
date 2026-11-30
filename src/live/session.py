@@ -48,7 +48,8 @@ def _error(code: str, message: str) -> dict:
 
 class LiveSession:
     def __init__(self, detector: Callable, predictor, config: RestConfig, clock: Callable[[], float] = time.monotonic,
-                 analyze: Callable = analyze_pose_sequence, executor=None, gate=None, segmenter=None):
+                 analyze: Callable = analyze_pose_sequence, executor=None, gate=None, segmenter=None,
+                 require_count: bool = False):
         """`executor` (um worker) roda a reanálise de 1 s fora da thread da pose, para os quadros não
         enfileirarem durante a análise; sem ele a reanálise é síncrona (testes, replay em processo).
         `gate` (ExerciseGate) descarta, ao fechar, séries que não foram um dos 3 exercícios (andar,
@@ -59,6 +60,7 @@ class LiveSession:
         self.detector, self.predictor, self.config, self.clock, self.analyze = detector, predictor, config, clock, analyze
         self.executor = executor
         self.gate = gate
+        self.require_count = require_count  # descarta séries sem repetição contada (padrão no ao vivo real)
         self.segmenter = segmenter if gate is not None else None
         self._ema, self._pending_steps, self._boundary, self._next_sample = 0.0, 0, None, None
         self._pending = None  # (futuro, geração da série)
@@ -338,6 +340,13 @@ class LiveSession:
         times, poses = self._frames_between(start, end_t)
         final = self._run_analysis(times, poses)
         if final.exercise is None:
+            return
+        if self.require_count and not final.repetitions:
+            # Sem nenhuma repetição contada: quase sempre andar/ajustar posição (o RF sempre escolhe
+            # uma das 3 classes). Na webcam o contador acerta as séries reais; um engasgo forte de
+            # rede que deixe uma série real inconclusiva também a tiraria da lista.
+            self.stats["no_count_rejected"] = self.stats.get("no_count_rejected", 0) + 1
+            logger.info("live: trecho de %.1f s sem repetições contadas descartado", duration)
             return
         if self.gate is not None and not self.gate.accepts(final.features):
             self.stats["gate_rejected"] += 1

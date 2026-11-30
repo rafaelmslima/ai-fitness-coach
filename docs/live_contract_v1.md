@@ -1,0 +1,65 @@
+# Contrato do Treino ao vivo (beta), `live/1`
+
+Rota **experimental e aditiva**. O contrato REST v1 (`/api/v1/analyze`, oito campos)
+não muda. O navegador envia quadros JPEG; o servidor roda o mesmo pipeline do upload
+(MediaPipe Python, grade de 30 Hz, 36 features, Random Forest congelado, contador v2)
+e o detector de repouso (`src/live/rest_detector.py`), que não é classe do RF.
+
+## Conexão
+
+`GET /api/v1/live`, upgrade para WebSocket, na mesma origem da interface.
+No celular a página precisa de contexto seguro (HTTPS); veja `docs/demo.md`.
+
+## Cliente → servidor
+
+1. Texto, primeira mensagem: `{"type": "start", "protocol": "live/1", "facing": "user" | "environment"}`.
+2. Binário, um por quadro:
+   - bytes 0–7: `float64` little-endian, instante de captura em ms, monotônico
+     (`requestVideoFrameCallback` → `metadata.mediaTime*1000`, ou `performance.now()`);
+   - bytes 8 em diante: imagem JPEG **sem espelhamento**, lado maior ≤ `max_side`.
+3. Texto: `{"type": "stop"}`. O servidor fecha a série atual, envia `closed` e encerra.
+
+## Servidor → cliente
+
+- `{"type": "ready", "protocol": "live/1", "max_side": 960, "target_fps": 20, "jpeg_quality": 0.6}`
+- `{"type": "pose", "t": <ms>, "landmarks": [[x, y, visibility], ... 33] | null}`, após cada
+  quadro processado. Coordenadas normalizadas (0–1) no quadro enviado, sem espelhamento.
+- `state`, no máximo uma vez por segundo e a cada mudança de estado:
+
+```json
+{"type": "state", "t": 12345.6,
+ "state": "waiting" | "active" | "rest" | "no_person",
+ "exercise": "squats" | "bicep_curls" | "jumping_jacks" | null,
+ "repetitions": 7 | null,
+ "current_set": {"index": 2, "elapsed_s": 14.2} | null,
+ "rest_elapsed_s": 31.0 | null,
+ "sets": [{"index": 1, "exercise": "squats", "repetitions": 10, "duration_s": 28.4}],
+ "tip": "TIP_STEP_BACK" | "TIP_CURL_SIDE_VIEW" | null,
+ "measured_fps": 19.6 | null}
+```
+
+- `{"type": "error", "code": "...", "message": "<texto amigável em pt-BR>"}`, seguido do
+  fechamento. Códigos: `BUSY`, `BAD_MESSAGE`, `FRAME_TOO_LARGE`, `SESSION_TOO_LONG`,
+  `ENGINE_UNAVAILABLE`, `INTERNAL`.
+- `{"type": "closed", "sets": [...]}`, resposta a `stop`.
+
+`null` significa indisponível, nunca zero. `exercise: null` com `state: "active"` quer dizer
+"reconhecendo o exercício" (ainda sem janela elegível ou sem maioria estrita).
+
+## Semântica
+
+- **waiting:** início da sessão, antes da primeira decisão.
+- **no_person:** nenhuma pose detectada no último 1,0 s. Não é repouso.
+- **rest:** `motion_score` abaixo do limiar por `enter_rest_seconds` (2,0 s) seguidos.
+- **active:** `motion_score` acima do limiar por `exit_rest_seconds` (0,7 s) seguidos.
+- **Série:** trecho ativo contínuo. Enquanto dura, o servidor reanalisa a série inteira com o
+  pipeline do upload a cada 1,0 s. Ao entrar em `rest`/`no_person` faz a análise final.
+  Séries com menos de 2,0 s ou sem exercício reconhecido são descartadas, não contadas.
+- O resultado final de uma série é o que o upload daria para aquele trecho de poses.
+
+## Limites
+
+Uma sessão por vez (a segunda recebe `BUSY`). Sessão de até 15 min; série de até 120 s
+(depois disso a série é fechada e outra começa). Mensagem binária de até 1 MiB.
+Quadro com `t` menor ou igual ao anterior é descartado. Com mais de 3 quadros na fila,
+o servidor descarta os mais antigos e conta as perdas. Nada é gravado em disco.

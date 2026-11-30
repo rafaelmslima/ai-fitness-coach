@@ -1,0 +1,147 @@
+"""LiveSession com detector falso: estados, séries, limites e cadência."""
+
+from types import SimpleNamespace
+
+import cv2
+import numpy as np
+import pytest
+
+from src.live.engine import LiveAnalysis
+from src.live.rest_detector import RestConfig
+from src.live.session import MAX_MESSAGE_BYTES, LiveSession
+
+FPS = 20
+STEP = 1000 / FPS
+SQUAT = LiveAnalysis("squats", 3, 5, None)
+JOINTS = {11: (.4, .3), 12: (.6, .3), 23: (.4, .6), 24: (.6, .6), 25: (.4, .75), 26: (.6, .75),
+          27: (.4, .9), 28: (.6, .9), 13: (.3, .3), 14: (.7, .3), 15: (.3, .5), 16: (.7, .5)}
+
+
+def standing(ts, moving):
+    """Pessoa de pé; em movimento oscila 15% da altura a 1 Hz (muito acima do limiar provisório)."""
+    lm = np.full((33, 5), .5)
+    lm[:, 2] = 0
+    lm[:, 3:] = .99
+    for joint, point in JOINTS.items():
+        lm[joint, :2] = point
+    if moving:
+        lm[:, 1] += .15 * np.sin(2 * np.pi * ts / 1000)
+    return lm
+
+
+def to_result(lm):
+    if lm is None:
+        return SimpleNamespace(pose_landmarks=[], pose_world_landmarks=[])
+    marks = [SimpleNamespace(**dict(zip(("x", "y", "z", "visibility", "presence"), row))) for row in lm]
+    return SimpleNamespace(pose_landmarks=[marks], pose_world_landmarks=[marks])
+
+
+class Harness:
+    """Alimenta a sessão com um roteiro (ts em ms -> 'move' | 'still' | 'none')."""
+
+    def __init__(self, analyze=lambda *args: SQUAT, jpeg_size=(64, 48)):
+        self.now = 0.0
+        self.script = lambda ts: "still"
+        self.session = LiveSession(self.detect, None, RestConfig(), clock=lambda: self.now, analyze=analyze)
+        self.messages = []
+        ok, buf = cv2.imencode(".jpg", np.full((jpeg_size[1], jpeg_size[0], 3), 90, np.uint8))
+        self.jpeg = buf.tobytes()
+
+    def detect(self, rgb, ts):
+        kind = self.script(ts)
+        return to_result(None if kind == "none" else standing(ts, kind == "move"))
+
+    def run(self, start_s, end_s, script, t0=5000.0):
+        self.script = script
+        t = start_s * 1000
+        while t < end_s * 1000:
+            self.now = t / 1000
+            self.messages += self.session.on_frame(t0 + t, self.jpeg)
+            t += STEP
+
+    def states(self):
+        return [m for m in self.messages if m["type"] == "state"]
+
+
+def test_states_waiting_active_rest():
+    h = Harness()
+    h.run(0, 3, lambda ts: "move")
+    assert h.states()[0]["state"] == "waiting"
+    assert h.states()[-1]["state"] == "active"
+    assert h.states()[-1]["current_set"]["index"] == 1
+    assert h.states()[-1]["exercise"] == "squats" and h.states()[-1]["repetitions"] == 3
+    h.run(3, 6, lambda ts: "still")
+    last = h.states()[-1]
+    assert last["state"] == "rest"
+    assert len(last["sets"]) == 1 and last["sets"][0]["exercise"] == "squats"
+    assert last["rest_elapsed_s"] is not None and last["current_set"] is None
+
+
+def test_no_person_is_not_rest():
+    h = Harness()
+    h.run(0, 3, lambda ts: "move")
+    h.run(3, 4.5, lambda ts: "none")
+    last = h.states()[-1]
+    assert last["state"] == "no_person"
+    assert last["rest_elapsed_s"] is None and last["current_set"] is None
+    assert last["tip"] == "TIP_STEP_BACK"
+    assert len(last["sets"]) == 1  # série fechada com o que foi feito até ali
+
+
+def test_short_set_discarded():
+    h = Harness()
+    h.run(0, 3, lambda ts: "still")
+    h.run(3, 4.5, lambda ts: "move")
+    h.run(4.5, 9, lambda ts: "still")
+    assert h.states()[-1]["state"] == "rest"
+    assert h.states()[-1]["sets"] == []
+
+
+def test_out_of_order_and_oversize_frames_dropped():
+    h = Harness()
+    assert [m["type"] for m in h.session.on_frame(1000.0, h.jpeg)] == ["pose", "state"]
+    assert h.session.on_frame(1000.0, h.jpeg) == []
+    assert h.session.on_frame(900.0, h.jpeg) == []
+    out = h.session.on_frame(1100.0, b"\xff" * MAX_MESSAGE_BYTES)
+    assert out[0]["type"] == "error" and out[0]["code"] == "FRAME_TOO_LARGE"
+    assert out[0]["message"].startswith("O quadro")
+    assert h.session.finished and h.session.on_frame(1200.0, h.jpeg) == []
+
+
+def test_state_throttled_to_1hz():
+    h = Harness()
+    h.run(0, 2, lambda ts: "still")
+    assert len([m for m in h.messages if m["type"] == "pose"]) == 40
+    assert len(h.states()) <= 3
+
+
+def test_set_capped_at_120s():
+    h = Harness()
+    h.run(0, 125, lambda ts: "move")
+    last = h.states()[-1]
+    assert last["state"] == "active"
+    assert len(last["sets"]) == 1 and last["sets"][0]["duration_s"] <= 120.5
+    assert last["current_set"]["index"] == 2 and last["current_set"]["elapsed_s"] < 10
+    assert h.session.stop()["sets"][1]["index"] == 2
+
+
+def test_stop_closes_current_set_and_reports_closed():
+    h = Harness()
+    h.run(0, 4, lambda ts: "move")
+    closed = h.session.stop()
+    assert closed["type"] == "closed" and len(closed["sets"]) == 1
+
+
+def test_unknown_exercise_discards_set():
+    h = Harness(analyze=lambda *args: LiveAnalysis(None, None, 0, None))
+    h.run(0, 3, lambda ts: "move")
+    h.run(3, 6, lambda ts: "still")
+    assert h.states()[-1]["sets"] == []
+
+
+def test_frame_size_change_closes_set_without_mixing_geometry():
+    h = Harness()
+    h.run(0, 4, lambda ts: "move")
+    ok, buf = cv2.imencode(".jpg", np.full((96, 128, 3), 90, np.uint8))
+    h.session.on_frame(5000.0 + 4100, buf.tobytes())
+    assert len(h.session.stop()["sets"]) == 1

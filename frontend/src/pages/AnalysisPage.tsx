@@ -111,7 +111,7 @@ export function AnalysisPage() {
       )}
 
       <div className="analysis__grid" data-empty={state.phase === "empty" || undefined}>
-        <div className="viewfinder analysis__stage">
+        <div className="viewfinder analysis__stage" data-preview-failed={previewFailed || undefined}>
           {file && previewUrl ? (
             <>
               {!previewFailed && (

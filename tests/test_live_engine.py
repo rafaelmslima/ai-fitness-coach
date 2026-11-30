@@ -45,3 +45,47 @@ def test_classify_video_unchanged_after_refactor(tmp_path, fake_runtime, case, f
     install_detector(**options)
     analysis = engine.classify_video(str(small_video(tmp_path, frames=frames)), model_dir=folder)
     assert classification_digest(analysis) == GOLDEN[case]
+
+
+MAIN_REPO = Path(__file__).resolve().parents[1].parents[2]  # worktree em <repo>/.local/worktrees/<nome>
+W12 = MAIN_REPO / ".local" / "ra03_functional" / "v1" / "w12_reviewed_squat.mp4"
+
+
+def extract_frame_poses(path, side=960):
+    """Pose quadro a quadro com o detector real, em JPEG q=60 de lado maior 960, como o navegador envia."""
+    import cv2
+    from src.data.processing_run import check_model
+    from src.pose.extraction import mediapipe_detector, result_arrays, to_rgb
+
+    root = Path(__file__).resolve().parents[1]
+    _, model = check_model(root)
+    capture = cv2.VideoCapture(str(path))
+    times, poses, shape = [], [], None
+    with mediapipe_detector(model) as detect:
+        while capture.grab():
+            raw = capture.get(cv2.CAP_PROP_POS_MSEC)
+            _, bgr = capture.retrieve()
+            height, width = bgr.shape[:2]
+            scale = side / max(height, width)
+            if scale < 1:
+                bgr = cv2.resize(bgr, (round(width * scale), round(height * scale)), interpolation=cv2.INTER_AREA)
+            _, buffer = cv2.imencode(".jpg", bgr, [cv2.IMWRITE_JPEG_QUALITY, 60])
+            bgr = cv2.imdecode(buffer, cv2.IMREAD_COLOR)
+            shape = bgr.shape[:2]
+            times.append(raw)
+            poses.append(result_arrays(detect(to_rgb(bgr), int(round(raw - times[0])))))
+    capture.release()
+    return np.asarray(times), poses, shape[1], shape[0]
+
+
+@pytest.mark.skipif(not W12.is_file(), reason="Requer o recorte w12 local.")
+def test_pose_sequence_matches_upload():
+    from src.live.engine import analyze_pose_sequence
+    from src.models.inference import load_classifier
+
+    times, poses, width, height = extract_frame_poses(W12)
+    predictor = load_classifier(Path(__file__).resolve().parents[1] / "models/stage5_1/rf_v1")
+    result = analyze_pose_sequence(times, poses, width, height, predictor)
+    assert result.exercise == "squats"
+    assert result.repetitions == 2
+    assert result.eligible_windows > 0

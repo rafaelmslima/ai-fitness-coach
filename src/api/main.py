@@ -29,6 +29,7 @@ from src.api.contracts import (
     HealthResponse,
 )
 from src.api.settings import Settings
+from src.api.live import router as live_router
 from src.api.real_engine import check_real_engine
 from src.api.uploads import UploadError, check_video, temporary_video, uploaded_file
 from src.pipeline import analyze_video
@@ -219,6 +220,8 @@ def build_api(settings: Settings, *, ready_engine: Engine | None = None) -> Fast
             return error_response(500, "[INTERNAL_ERROR] Não foi possível concluir a análise.")
         finally:
             slot.release()
+
+    api.include_router(live_router)  # WebSocket beta /api/v1/live; antes dos arquivos estáticos
 
     if settings.static_dir and (Path(settings.static_dir) / "index.html").is_file():
         # Registrado por último: as rotas /api/v1 têm prioridade sobre os arquivos estáticos.

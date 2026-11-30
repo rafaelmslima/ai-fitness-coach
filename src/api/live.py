@@ -47,9 +47,13 @@ def real_session_factory(app):
         assets = getattr(app.state, "live_assets", None)
         if assets is None:
             predictor, _, model = load_assets(DEFAULT_MODEL)
-            # LIVE_SEGMENTER=0 volta à regra "parado × se mexendo" (o filtro de exercício continua).
-            segmenter = None if os.environ.get("LIVE_SEGMENTER", "1") == "0" else load_segmenter()
-            assets = app.state.live_assets = (predictor, model, load_gate(), segmenter)
+            # Padrão: regra "parado × se mexendo" (a série começa no início do movimento e conta desde ali).
+            # O filtro e o segmentador funcionam no MM-Fit, mas no teste com a câmera do celular não
+            # generalizaram (probabilidade oscilando no agachamento, séries reais seriam apagadas):
+            # ficam opcionais, com LIVE_GATE=1 e LIVE_SEGMENTER=1 (este exige o filtro).
+            gate = load_gate() if os.environ.get("LIVE_GATE", "0") == "1" else None
+            segmenter = load_segmenter() if gate is not None and os.environ.get("LIVE_SEGMENTER", "0") == "1" else None
+            assets = app.state.live_assets = (predictor, model, gate, segmenter)
     predictor, model, gate, segmenter = assets
     context = mediapipe_detector(model)
     detect = context.__enter__()

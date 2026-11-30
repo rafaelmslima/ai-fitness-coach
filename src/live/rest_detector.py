@@ -2,7 +2,7 @@
 
 Uma janela curta de poses é "parada" quando quase nenhuma articulação principal se move.
 O Random Forest de exercícios não é alterado; ele só é consultado nos trechos em movimento.
-O limiar é provisório até a calibração em `models/rest_detector_v1.json` (participantes de
+O limiar vem da calibração em `models/rest_detector_v1.json` (participantes de
 treino do MM-Fit; nunca os participantes 4, 7 e 9).
 """
 
@@ -23,7 +23,7 @@ MAIN_JOINTS = (11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28)
 
 @dataclass(frozen=True)
 class RestConfig:
-    threshold: float = 0.05  # provisório, em comprimentos de tronco
+    threshold: float = 0.018  # calibrado (models/rest_detector_v1.json), em comprimentos de tronco
     window_seconds: float = 1.0
     enter_rest_seconds: float = 2.0
     exit_rest_seconds: float = 0.7

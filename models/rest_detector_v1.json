@@ -1,0 +1,66 @@
+{
+  "threshold": 0.01798,
+  "window_seconds": 1.0,
+  "enter_rest_seconds": 2.0,
+  "exit_rest_seconds": 0.7,
+  "min_visibility": 0.5,
+  "min_valid_fraction": 0.5,
+  "min_joints": 4,
+  "statistic": "segundo maior desvio-padrao 2D entre 12 articulacoes principais, em comprimentos de tronco",
+  "calibration": {
+    "workouts": [
+      "w05",
+      "w11",
+      "w14",
+      "w16",
+      "w19"
+    ],
+    "forbidden_never_opened": [
+      "w13",
+      "w18",
+      "w20"
+    ],
+    "windows": 4315,
+    "product_active_recall": 0.9805352798053528,
+    "balanced_accuracy": 0.6108870412360307,
+    "interval_rest_rate": 0.2353202846975089,
+    "min_product_recall_constraint": 0.98
+  },
+  "measurement": {
+    "workouts": [
+      "w17",
+      "w12"
+    ],
+    "windows": 1627,
+    "confusion": {
+      "active_as_active": 704,
+      "active_as_rest": 4,
+      "interval_as_rest": 306,
+      "interval_as_active": 613,
+      "windows_without_score_active": 0,
+      "windows_without_score_interval": 0
+    },
+    "recall_by_exercise": {
+      "bicep_curls": 0.9696969696969697,
+      "dumbbell_rows": 1.0,
+      "dumbbell_shoulder_press": 1.0,
+      "jumping_jacks": 1.0,
+      "lateral_shoulder_raises": 1.0,
+      "lunges": 1.0,
+      "pushups": 1.0,
+      "situps": 1.0,
+      "squats": 1.0,
+      "tricep_extensions": 0.9827586206896551
+    },
+    "interval_mean_rest_fraction": 0.33844326360773724,
+    "state_machine": {
+      "labelled_series": 6,
+      "detected_periods": 16,
+      "labelled_matched": 6,
+      "labelled_split_in_several": 0,
+      "extra_periods_without_label": 10
+    }
+  },
+  "generated": "2026-11-30T00:39:32",
+  "script": "scripts/calibrate_rest_detector.py"
+}

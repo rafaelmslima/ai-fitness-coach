@@ -84,7 +84,7 @@ export function AnalysisPage() {
 
   const durationError = state.phase === "ready" ? state.error : null;
   const outcome = state.phase === "done" ? state.outcome : null;
-  const resultView = useMemo(() => (outcome ? buildResultView(outcome) : null), [outcome]);
+  const resultView = useMemo(() => (outcome ? buildResultView(outcome, file?.name) : null), [outcome, file?.name]);
   const showDemoBanner = isDemo || outcome?.mode === "demo";
 
   return (

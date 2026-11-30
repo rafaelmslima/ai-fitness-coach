@@ -121,6 +121,22 @@ test("API error codes become a title and a next step", () => {
   assert.doesNotMatch(JSON.stringify(unknown), /Falha sem código/);
 });
 
+test("UNSUPPORTED_FORMAT keeps the format message, except for an unreadable .mp4/.mov", () => {
+  const message = "[UNSUPPORTED_FORMAT] O arquivo precisa ser um vídeo MP4 ou MOV compatível.";
+  for (const name of ["a.avi", "a.webm", "a.txt"]) {
+    const error = describeApiError(message, name);
+    assert.equal(error.title, "Este formato de vídeo não abre aqui");
+    assert.match(error.hint, /MP4 ou MOV/);
+  }
+  assert.equal(describeApiError(message).title, "Este formato de vídeo não abre aqui");
+  for (const name of ["a.mov", "A.MP4"]) {
+    const error = describeApiError(message, name);
+    assert.equal(error.code, "UNSUPPORTED_FORMAT");
+    assert.equal(error.title, "Não conseguimos abrir o vídeo");
+    assert.match(error.hint, /grave de novo pela câmera/);
+  }
+});
+
 test("wait estimate scales with the video, bounds extremes, and allows unknown metadata", () => {
   assert.equal(estimateAnalysisSeconds(3), 10);
   assert.equal(estimateAnalysisSeconds(12), 25);

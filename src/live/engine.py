@@ -7,6 +7,8 @@ reescreve nenhuma etapa científica e não grava nada em disco.
 
 from __future__ import annotations
 
+import logging
+import os
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -17,6 +19,8 @@ from src.models.temporal_grid import GridError, assemble_grid, plan_grid
 from src.models.video_engine import classify_pose_arrays
 from src.pipeline.real_analysis import _short_curl_forearm, count_classification
 from src.pose.quality import landmark_masks, temporal_analysis
+
+logger = logging.getLogger(__name__)
 
 MIN_GRID_SLOTS = 30  # uma janela de 1 s a 30 Hz
 TIP_CURL_SIDE_VIEW = "TIP_CURL_SIDE_VIEW"
@@ -166,6 +170,12 @@ def analyze_pose_sequence(times_ms: np.ndarray, poses: list[tuple[bool, np.ndarr
         return LiveAnalysis(None, None, eligible, None)
     count = count_classification(analysis)
     repetitions = count.repetitions if count.status == "ok" else None
+    if os.environ.get("LIVE_DEBUG") == "1":
+        arms = {side: [round(e["target_timestamp_msec"] / 1000, 2) for e in info.get("events", [])]
+                for side, info in (count.per_arm or {}).items()}
+        logger.info("live-count: exercicio=%s status=%s reps=%s modo=%s picos_por_braco=%s avisos=%s",
+                    analysis.result.exercise, count.status, count.repetitions, count.motion_mode, arms,
+                    [w for w in (count.warnings or [])][:3])
     tip = TIP_CURL_SIDE_VIEW if _short_curl_forearm(analysis, count) else None
     exercise = analysis.result.exercise
     features = np.asarray([w["features"] for w in analysis.windows if w["eligible"]], dtype=float)

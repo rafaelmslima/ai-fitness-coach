@@ -298,3 +298,45 @@ def test_segmenter_requires_gate():
 
     session = LiveSession(lambda *a: None, None, RestConfig(), segmenter=SegmenterParams())
     assert session.segmenter is None
+
+
+def test_segmenter_invalid_windows_before_set_do_not_reset_the_average():
+    """Celular: janelas inválidas no meio do movimento não podem zerar a média antes da série começar."""
+    from src.live.exercise_gate import SegmenterParams
+    import src.live.session as live_session
+
+    h = Harness()
+    h.session.gate = ProbGate()
+    h.session.segmenter = SegmenterParams()
+    calls = {"n": 0}
+
+    def flaky(times, poses, w, hgt, predictor):
+        calls["n"] += 1
+        return None if calls["n"] % 2 == 0 else np.full(36, 0.85)  # metade das janelas inválida
+
+    patch = pytest.MonkeyPatch()
+    patch.setattr(live_session, "window_features", flaky)
+    h.run(0, 6, lambda ts: "move")
+    patch.undo()
+    assert any(s["state"] == "active" for s in h.states())
+
+
+def test_segmenter_window_includes_margin_for_irregular_fps():
+    """A janela pedida ao motor cobre mais de 1 s, para a grade ter 30 posições com FPS irregular."""
+    from src.live.exercise_gate import SegmenterParams
+    import src.live.session as live_session
+
+    h = Harness()
+    h.session.gate = ProbGate()
+    h.session.segmenter = SegmenterParams()
+    spans = []
+
+    def record(times, poses, w, hgt, predictor):
+        spans.append(times[-1] - times[0])
+        return None
+
+    patch = pytest.MonkeyPatch()
+    patch.setattr(live_session, "window_features", record)
+    h.run(0, 4, lambda ts: "move")
+    patch.undo()
+    assert len(spans) > 2 and min(spans[1:]) > 1000  # o 1º passo só tem 1 s de quadros (início da sessão)

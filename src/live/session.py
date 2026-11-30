@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import logging
 import math
+import os
 import time
 from collections import deque
 from collections.abc import Callable
@@ -35,6 +36,8 @@ STATE_INTERVAL_SECONDS = 1.0
 MAX_POSE_SIDE = 960
 FPS_WINDOW_MS = 3000.0
 TIP_STEP_BACK = "TIP_STEP_BACK"
+WINDOW_MARGIN_MS = 100.0  # quadros extras antes da janela de 1 s do segmentador (usa as 30 últimas posições)
+DEBUG_SEGMENTER = os.environ.get("LIVE_DEBUG") == "1"  # diagnóstico: uma linha por passo do segmentador
 
 EMPTY_LANDMARKS = np.full((33, 5), np.nan)
 
@@ -208,15 +211,26 @@ class LiveSession:
         center = t - window / 2
         score = self._score(t)
         if score is not None and score < self.config.threshold:  # parado: repouso na hora
+            if DEBUG_SEGMENTER:
+                logger.info("live-seg: t=%.1f parado (movimento=%.3f)", t / 1000, score)
             if self._state == "active":
                 self._close_set(center)
             self._to_rest(center)
             self._ema, self._pending_steps = 0.0, 0
             return
-        times, poses = self._frames_between(t - window, t)
-        probability = self.gate.probability(window_features(times, poses, *self._shape, self.predictor))
+        # margem: com FPS irregular, o 1º quadro de "1 s" cai depois do início e a grade teria 29 posições
+        times, poses = self._frames_between(t - window - WINDOW_MARGIN_MS, t)
+        row = window_features(times, poses, *self._shape, self.predictor)
+        probability = self.gate.probability(row)
         alpha = 2 / (params.smooth + 1)
-        self._ema = alpha * probability + (1 - alpha) * self._ema
+        if row is not None or self._state == "active":
+            self._ema = alpha * probability + (1 - alpha) * self._ema
+        # Fora de série, janela inválida (alguma articulação não vista) é "sem informação": a média fica
+        # parada em vez de cair para 0. Na câmera do celular isso é comum e atrasava o início da série.
+        if DEBUG_SEGMENTER:
+            logger.info("live-seg: t=%.1f quadros=%d movimento=%s janela_valida=%s p=%.2f media=%.2f estado=%s",
+                        t / 1000, len(times), None if score is None else round(score, 3), row is not None,
+                        probability, self._ema, self._state)
         active = self._state == "active"
         if not (self._ema < params.off if active else self._ema >= params.on):
             self._pending_steps = 0

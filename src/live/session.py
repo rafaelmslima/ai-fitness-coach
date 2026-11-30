@@ -155,6 +155,10 @@ class LiveSession:
             self._tick(t)
             return
         score = self._score(t)
+        if DEBUG_SEGMENTER and t - getattr(self, "_debug_t", -1e9) >= 500:
+            self._debug_t = t
+            logger.info("live-mov: t=%.1f movimento=%s limiar=%.3f estado=%s", t / 1000,
+                        None if score is None else round(score, 3), self.config.threshold, self._state)
         if score is None:
             self._low_since = self._high_since = None
         elif score < self.config.threshold:

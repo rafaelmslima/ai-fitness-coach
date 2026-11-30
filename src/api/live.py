@@ -13,6 +13,7 @@ import os
 import struct
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from pathlib import Path
 from threading import Lock
 
@@ -35,6 +36,10 @@ MESSAGES = {
     "INTERNAL": "Algo deu errado na análise ao vivo. Tente começar de novo.",
 }
 _assets_lock = Lock()
+# Limiar de "parado" do ao vivo. O calibrado no MM-Fit (0,018, models/rest_detector_v1.json) fica abaixo
+# do ruído da pose com a webcam perto: parado na frente do PC, o movimento medido foi 0,018-0,038
+# (teste de 30/11), então a série não fechava. Exercício fica em 0,10-0,50. LIVE_REST_THRESHOLD muda.
+LIVE_REST_THRESHOLD = 0.045
 
 
 def real_session_factory(app):
@@ -67,7 +72,8 @@ def real_session_factory(app):
         analysis.shutdown(wait=False, cancel_futures=True)
         context.__exit__(None, None, None)
 
-    return LiveSession(detect, predictor, load_config(), executor=analysis, gate=gate, segmenter=segmenter), release
+    config = replace(load_config(), threshold=float(os.environ.get("LIVE_REST_THRESHOLD", LIVE_REST_THRESHOLD)))
+    return LiveSession(detect, predictor, config, executor=analysis, gate=gate, segmenter=segmenter), release
 
 
 async def _send(websocket: WebSocket, message: dict) -> bool:

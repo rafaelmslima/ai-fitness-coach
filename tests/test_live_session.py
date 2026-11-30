@@ -357,3 +357,17 @@ def test_require_count_keeps_counted_set():
     h.run(0, 3, lambda ts: "move")
     h.run(3, 6, lambda ts: "still")
     assert len(h.states()[-1]["sets"]) == 1
+
+
+def test_unobserved_motion_for_3s_closes_set():
+    """Pose sem articulações suficientes (corpo fora do quadro) não deixa a série presa em active."""
+    h = Harness()
+    h.run(0, 3, lambda ts: "move")
+    import src.live.session as live_session
+
+    patch = pytest.MonkeyPatch()
+    patch.setattr(live_session, "motion_score", lambda *a, **k: None)
+    h.run(3, 8, lambda ts: "move")
+    patch.undo()
+    last = h.states()[-1]
+    assert last["state"] == "no_person" and len(last["sets"]) == 1

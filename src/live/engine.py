@@ -17,6 +17,7 @@ from src.data.supervised_processing import motion_review
 from src.features.extraction import aggregate_windows, compute_frame_features
 from src.models.temporal_grid import GridError, assemble_grid, plan_grid
 from src.models.video_engine import classify_pose_arrays
+from src.counting.counter_v2 import AdaptiveConfig, pair_arm_events
 from src.pipeline.real_analysis import _short_curl_forearm, count_classification
 from src.pose.quality import landmark_masks, temporal_analysis
 
@@ -26,7 +27,9 @@ MIN_GRID_SLOTS = 30  # uma janela de 1 s a 30 Hz
 TIP_CURL_SIDE_VIEW = "TIP_CURL_SIDE_VIEW"
 DISPLAY_MIN_WINDOWS = 2  # só mostra o nome com ao menos 2 janelas elegíveis...
 DISPLAY_MIN_AGREEMENT = 2 / 3
-DISPLAY_RECENT_WINDOWS = 4  # a tela vota só nas últimas ~4 s de janelas elegíveis  # ...e o líder com >= 2/3 dos votos (evita piscar no início da série)
+DISPLAY_RECENT_WINDOWS = 4  # a tela vota só nas últimas ~4 s de janelas elegíveis...
+DISPLAY_RECENT_MIN_WINDOWS = 3  # ...com pelo menos 3 delas...
+DISPLAY_RECENT_MIN_AGREEMENT = 0.75  # ...e 3 de 4 concordando (transição de postura pisca menos)  # ...e o líder com >= 2/3 dos votos (evita piscar no início da série)
 _FROM_EXERCISE = "__from_exercise__"
 
 
@@ -46,12 +49,13 @@ class LiveAnalysis:
             object.__setattr__(self, "display_exercise", self.exercise)
 
 
-def display_exercise_for(exercise: str | None, votes: dict, eligible_windows: int) -> str | None:
+def display_exercise_for(exercise: str | None, votes: dict, eligible_windows: int,
+                         min_windows: int = DISPLAY_MIN_WINDOWS, min_agreement: float = DISPLAY_MIN_AGREEMENT) -> str | None:
     """Exercício a mostrar na tela: só quando o voto está claramente decidido."""
     total = sum(votes.values())
-    if exercise is None or eligible_windows < DISPLAY_MIN_WINDOWS or total <= 0:
+    if exercise is None or eligible_windows < min_windows or total <= 0:
         return None
-    return exercise if max(votes.values()) / total >= DISPLAY_MIN_AGREEMENT else None
+    return exercise if max(votes.values()) / total >= min_agreement else None
 
 
 NO_RESULT = LiveAnalysis(None, None, 0, None)
@@ -155,6 +159,27 @@ def window_features(times_ms: np.ndarray, poses: list, width: int, height: int, 
     return np.asarray(row["values"], dtype=float)
 
 
+def observed_repetitions(count) -> int | None:
+    """Ao vivo: repetições observadas quando o contador v2 (conservador) se abstém por qualidade.
+
+    O contador v2 recusa o número diante de qualquer falha de observação (buraco de quadros da rede,
+    articulação perdida), mesmo com os ciclos completos detectados. No ao vivo isso apagava séries
+    reais (11 roscas pareadas, status inconclusivo). Aqui contamos os ciclos completos detectados:
+    rosca = pares sincronizados dos dois braços (ou os soltos, se não houver pares); demais = eventos.
+    O upload continua usando só o número confirmado."""
+    if count.exercise == "bicep_curls":
+        arms = count.per_arm or {}
+        left, right = arms.get("left", {}).get("events", []), arms.get("right", {}).get("events", [])
+        if not left and not right:
+            return None
+        paired = pair_arm_events({"events": left}, {"events": right}, AdaptiveConfig())
+        if paired is None:
+            return max(len(left), len(right)) or None
+        pairs, singles = paired
+        return (len(pairs) if pairs else len(singles)) or None
+    return len(count.events) or None
+
+
 def analyze_pose_sequence(times_ms: np.ndarray, poses: list[tuple[bool, np.ndarray, np.ndarray]],
                           width: int, height: int, predictor) -> LiveAnalysis:
     """Reanalisa uma série: `poses[i]` = (detectada, landmarks (33, 5), mundo (33, 5)) no instante `times_ms[i]`."""
@@ -170,7 +195,7 @@ def analyze_pose_sequence(times_ms: np.ndarray, poses: list[tuple[bool, np.ndarr
     if analysis.result.status != "success":
         return LiveAnalysis(None, None, eligible, None)
     count = count_classification(analysis)
-    repetitions = count.repetitions if count.status == "ok" else None
+    repetitions = count.repetitions if count.status == "ok" else observed_repetitions(count)
     if os.environ.get("LIVE_DEBUG") == "1":
         arms = {side: [round(e["target_timestamp_msec"] / 1000, 2) for e in info.get("events", [])]
                 for side, info in (count.per_arm or {}).items()}
@@ -186,4 +211,5 @@ def analyze_pose_sequence(times_ms: np.ndarray, poses: list[tuple[bool, np.ndarr
     recent_votes = {c: recent.count(c) for c in set(recent)}
     recent_leader = max(recent_votes, key=recent_votes.get) if recent_votes else None
     return LiveAnalysis(exercise, repetitions, eligible, tip,
-                        display_exercise_for(recent_leader, recent_votes, len(recent)), features)
+                        display_exercise_for(recent_leader, recent_votes, len(recent), DISPLAY_RECENT_MIN_WINDOWS,
+                                             DISPLAY_RECENT_MIN_AGREEMENT), features)

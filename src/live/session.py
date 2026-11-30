@@ -30,6 +30,7 @@ MAX_SESSION_MS = 15 * 60 * 1000
 MAX_SET_MS = 120 * 1000
 MIN_SET_SECONDS = 2.0
 NO_PERSON_MS = 1000.0
+NO_OBSERVATION_MS = 3000.0  # pose sem articulações suficientes por 3 s: fecha a série (como sem pessoa)
 PRE_ROLL_MS = 4000.0  # quadros mantidos fora de série para começar a série um pouco antes do movimento
 REANALYSIS_SECONDS = 1.0
 STATE_INTERVAL_SECONDS = 1.0
@@ -79,6 +80,7 @@ class LiveSession:
         self._analysis: LiveAnalysis | None = None
         self._next_analysis = 0.0
         self._sets: list[dict] = []
+        self._unobserved_since = None
         self._emitted = None  # (relógio, estado, nº de séries)
         self._recent: deque = deque()  # instantes de captura processados, para o FPS medido
 
@@ -157,6 +159,21 @@ class LiveSession:
             self._tick(t)
             return
         score = self._score(t)
+        if score is None and self._frames[0][0] <= t - window_ms:
+            if self._unobserved_since is None:
+                self._unobserved_since = t
+            if t - self._unobserved_since >= NO_OBSERVATION_MS:
+                # pose existe, mas sem articulações suficientes para medir movimento (corpo saiu do
+                # quadro, foi até o PC): não fica preso no último estado
+                if self._state == "active":
+                    self._close_set(self._unobserved_since)
+                if self._state != "no_person":
+                    self._state, self._rest_start = "no_person", None
+                    self._low_since = self._high_since = None
+                self._trim(t)
+                return
+        else:
+            self._unobserved_since = None
         if DEBUG_SEGMENTER and t - getattr(self, "_debug_t", -1e9) >= 500:
             self._debug_t = t
             logger.info("live-mov: t=%.1f movimento=%s limiar=%.3f estado=%s", t / 1000,

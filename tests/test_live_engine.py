@@ -151,3 +151,18 @@ def test_live_analysis_features_default_and_not_compared():
     a = LiveAnalysis("squats", 1, 5, None)
     b = LiveAnalysis("squats", 1, 5, None, features=np.zeros((5, 36)))
     assert a.features is None and a == b
+
+
+def test_observed_repetitions_when_counter_abstains():
+    from types import SimpleNamespace
+
+    from src.live.engine import observed_repetitions
+
+    ev = lambda t: {"target_timestamp_msec": t, "start_timestamp_msec": t - 400, "completion_timestamp_msec": t + 400,
+                    "start_frame": 0, "end_frame": 1}
+    curls = SimpleNamespace(exercise="bicep_curls", events=[],
+                            per_arm={"left": {"events": [ev(1000), ev(3000)]}, "right": {"events": [ev(1010), ev(3005)]}})
+    assert observed_repetitions(curls) == 2
+    squats = SimpleNamespace(exercise="squats", events=[{}, {}, {}], per_arm={})
+    assert observed_repetitions(squats) == 3
+    assert observed_repetitions(SimpleNamespace(exercise="squats", events=[], per_arm={})) is None

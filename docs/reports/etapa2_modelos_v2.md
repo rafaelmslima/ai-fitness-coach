@@ -34,6 +34,18 @@ T2 teve 0 séries sem janela válida. T3 teve 34 vídeos nessa condição.
 As métricas por série/vídeo usam as unidades com pelo menos uma janela válida.
 Cada unidade recebe a classe com mais votos. Empates usam a maior probabilidade média entre as empatadas.
 
+**Cobertura em T3.** O motor emitiu decisão para 38 de 72 vídeos, ou 52,8%.
+As seis pessoas contribuíram com pelo menos um vídeo. Os 34 vídeos sem decisão registraram
+atributos incompletos. O desempenho lateral ficou sem estimativa.
+
+| Recorte | Vídeos com decisão / total |
+|---|---:|
+| Frente | 22 / 24 |
+| Diagonal | 16 / 24 |
+| Lado | 0 / 24 |
+| Forma boa | 19 / 36 |
+| Forma ruim | 19 / 36 |
+
 ## Modelos
 
 RF v1 é o artefato congelado do produto. Os dois RF v2 usam 200 árvores, profundidade máxima 5 e pesos balanceados.
@@ -189,11 +201,15 @@ As árvores dos RF v2 bateram com n_jobs=1. O maior delta de probabilidade foi 2
 ## Respostas para a apresentação
 
 1. RF v2 e CNN v2 empataram em T3 por vídeo, com F1 de 1,000.
-2. Adicionar Mendeley mudou o F1 de 1,000 para 1,000 no RF e de 0,967 para 1,000 na CNN em T3 por vídeo.
-3. O RF v1 obteve F1 1,000 em T3 por vídeo e 0,960 em T1 por janela. No conjunto externo, 0 de 38 vídeos foram classificados como polichinelo.
+2. Adicionar Mendeley elevou o F1 por janela em T3 nos dois modelos. Por vídeo, o RF ficou em 1,000 e a CNN subiu de 0,967 para 1,000.
+3. O RF v1 acertou os 38 vídeos externos com decisão e obteve F1 0,960 em T1 por janela. A capacidade de reconhecer o exercício em vista lateral ficou sem estimativa.
 
 **Decisão.** Recomendo manter o RF v1 pelo critério congelado. Δ RF v2 − RF v1 em T3 vídeo 0,000, T1 0,018, T2 janela 0,006 e T2 série 0,038.
 O protocolo exige ganho em T3 por vídeo e perda máxima de 0,02 em T1 e nas duas leituras de T2.
+
+Em T3 por janela, o RF v2 ganhou 0,020 em F1. O IC95% hierárquico de −0,012 a 0,074
+cruza zero. McNemar por janela deu p = 0,0019, um resultado que trata janelas como pares
+e deve ser lido junto com o intervalo que leva em conta pessoa e vídeo.
 
 T3 tem seis pessoas. Os vídeos têm um rótulo por arquivo, agachamento sem peso e rosca alternada
 com halter. O Mendeley foi gravado a 15 FPS, interpolado para 30 Hz e contém agachamento e rosca
@@ -203,4 +219,7 @@ Números derivados de `data/processed/experiments/etapa2/v2/results.json`.
 
 ## Verificação
 
-Suíte Python na worktree experimental. 599 passed, 9 skipped in 59.08s
+Suíte Python na worktree experimental com 599 aprovados e 9 pulados em 59,08 s.
+Os seis testes CNN passaram no ambiente CPU de Torch, incluindo os três pulados na
+suíte principal. Os cinco testes Streamlit passaram no ambiente de frontend.
+Cinco casos dependentes de artefatos científicos locais ficaram pulados.

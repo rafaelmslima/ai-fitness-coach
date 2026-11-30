@@ -1,0 +1,575 @@
+{
+  "experiment": "exercise_gate_v2",
+  "frozen_at_utc": "2026-11-30T21:21:29.461707+00:00",
+  "name": "exercise_gate_v2",
+  "description": "Regressão logística sobre os 36 atributos do RF, com MM-Fit e Mendeley.",
+  "tau": 0.5128205128205128,
+  "model_sha256": "86c9aa0800b5c5cfd6da72f383061d06fd2781c96a5b19954178063b6af5c339",
+  "feature_names": [
+    "left_knee_angle_deg__mean",
+    "left_knee_angle_deg__std",
+    "left_knee_angle_deg__min",
+    "left_knee_angle_deg__max",
+    "right_knee_angle_deg__mean",
+    "right_knee_angle_deg__std",
+    "right_knee_angle_deg__min",
+    "right_knee_angle_deg__max",
+    "left_elbow_angle_deg__mean",
+    "left_elbow_angle_deg__std",
+    "left_elbow_angle_deg__min",
+    "left_elbow_angle_deg__max",
+    "right_elbow_angle_deg__mean",
+    "right_elbow_angle_deg__std",
+    "right_elbow_angle_deg__min",
+    "right_elbow_angle_deg__max",
+    "left_shoulder_angle_deg__mean",
+    "left_shoulder_angle_deg__std",
+    "left_shoulder_angle_deg__min",
+    "left_shoulder_angle_deg__max",
+    "right_shoulder_angle_deg__mean",
+    "right_shoulder_angle_deg__std",
+    "right_shoulder_angle_deg__min",
+    "right_shoulder_angle_deg__max",
+    "ankle_distance_body__mean",
+    "ankle_distance_body__std",
+    "ankle_distance_body__min",
+    "ankle_distance_body__max",
+    "hip_vertical_displacement_body__mean",
+    "hip_vertical_displacement_body__std",
+    "hip_vertical_displacement_body__min",
+    "hip_vertical_displacement_body__max",
+    "hip_vertical_velocity_body_per_s__mean",
+    "hip_vertical_velocity_body_per_s__std",
+    "hip_vertical_velocity_body_per_s__min",
+    "hip_vertical_velocity_body_per_s__max"
+  ],
+  "calibration_workouts": [
+    "w05",
+    "w11",
+    "w14",
+    "w16",
+    "w19"
+  ],
+  "measurement_workouts": [
+    "w17",
+    "w12"
+  ],
+  "training_windows": {
+    "total": 18731,
+    "positive": 5702,
+    "negative": 13029
+  },
+  "rest_threshold": 0.01798,
+  "frozen_rf_sha256": "fe74bece36c79d29e397fe7344f0977b40aa88d27f283a41c6991fabfc35e359",
+  "source": "MM-Fit de calibração + Mendeley V2 de treino, pesos iguais por fonte antes do balanceamento",
+  "report": "docs/reports/exercise_gate_v2.md",
+  "recipe": {
+    "scaler": "StandardScaler",
+    "model": "LogisticRegression",
+    "class_weight": "balanced",
+    "max_iter": 3000,
+    "weights": "n/(2*n_fonte) por janela no StandardScaler e na regressão; class_weight balanced aplicado pela regressão"
+  },
+  "source_counts": {
+    "mmfit": {
+      "total": 4654,
+      "positive": 675,
+      "negative": 3979
+    },
+    "mendeley": {
+      "total": 14077,
+      "positive": 5027,
+      "negative": 9050
+    },
+    "each_source_weight_sum_before_class_weighting": 9365.5
+  },
+  "mmfit_per_workout": {
+    "w05": {
+      "total": 1080,
+      "positive": 125,
+      "negative": 955
+    },
+    "w11": {
+      "total": 1099,
+      "positive": 159,
+      "negative": 940
+    },
+    "w14": {
+      "total": 788,
+      "positive": 134,
+      "negative": 654
+    },
+    "w16": {
+      "total": 1056,
+      "positive": 135,
+      "negative": 921
+    },
+    "w19": {
+      "total": 631,
+      "positive": 122,
+      "negative": 509
+    }
+  },
+  "mendeley_split": {
+    "seed": 42,
+    "order": "IDs ordenados antes de default_rng(42).permutation",
+    "train": [
+      "subject_008",
+      "subject_016",
+      "subject_022",
+      "subject_021",
+      "subject_018",
+      "subject_006",
+      "subject_019",
+      "subject_026",
+      "subject_011",
+      "subject_010",
+      "subject_007",
+      "subject_017",
+      "subject_004",
+      "subject_001",
+      "subject_023",
+      "subject_020"
+    ],
+    "validation": [
+      "subject_013",
+      "subject_012",
+      "subject_015",
+      "subject_025"
+    ],
+    "test": [
+      "subject_003",
+      "subject_005",
+      "subject_024",
+      "subject_002",
+      "subject_014",
+      "subject_009"
+    ]
+  },
+  "mendeley_train": {
+    "parity": {
+      "windows": 5027,
+      "features": 36,
+      "maximum_absolute_delta": 0.0,
+      "identical": true,
+      "reference_sha256": "1eb342329abfedd7694f1a4767e5e26bc2b431cd9af5bc88c2e1601f2bcc2148"
+    },
+    "workers": 1,
+    "seconds": 172.83384609996574,
+    "counts": {
+      "total": 14077,
+      "positive": 5027,
+      "negative": 9050
+    },
+    "videos": 660,
+    "eligible_by_exercise": {
+      "bicep_curl": 2388,
+      "squat": 2639,
+      "abs": 2118,
+      "back": 1953,
+      "shoulder": 3216,
+      "tricep": 1763
+    }
+  },
+  "tau_selection": {
+    "method": "pick_tau (F0 real, critério i, retenção de pelo menos 95% das alcançadas por F0)",
+    "tau": 0.5128205128205128,
+    "tpr": 1.0,
+    "tnr": 0.8826530612244898,
+    "balanced_accuracy": 0.9413265306122449,
+    "positives": 9,
+    "negatives": 196
+  },
+  "folds": {
+    "w05": {
+      "mmfit_train": [
+        "w11",
+        "w14",
+        "w16",
+        "w19"
+      ],
+      "source_counts": {
+        "mmfit": {
+          "total": 3574,
+          "positive": 550,
+          "negative": 3024
+        },
+        "mendeley": {
+          "total": 14077,
+          "positive": 5027,
+          "negative": 9050
+        },
+        "each_source_weight_sum_before_class_weighting": 8825.5
+      },
+      "file": "loo_w05.joblib",
+      "sha256": "3c35969fc6e3e8060c7344b4e0cf0d59022f8a05fcaadf991c7b397f8b05d214",
+      "positive_scores": [
+        0.7058823529411765
+      ],
+      "negative_scores": [
+        0.4,
+        0.5466666666666666,
+        0.16666666666666666,
+        0.022727272727272728,
+        0.0,
+        0.0,
+        0.125,
+        0.09523809523809523,
+        0.0,
+        0.2911392405063291,
+        0.15151515151515152,
+        0.2773109243697479,
+        0.3380281690140845,
+        0.4247787610619469,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.40425531914893614,
+        0.02564102564102564,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.16091954022988506,
+        0.25,
+        0.42857142857142855
+      ]
+    },
+    "w11": {
+      "mmfit_train": [
+        "w05",
+        "w14",
+        "w16",
+        "w19"
+      ],
+      "source_counts": {
+        "mmfit": {
+          "total": 3555,
+          "positive": 516,
+          "negative": 3039
+        },
+        "mendeley": {
+          "total": 14077,
+          "positive": 5027,
+          "negative": 9050
+        },
+        "each_source_weight_sum_before_class_weighting": 8816.0
+      },
+      "file": "loo_w11.joblib",
+      "sha256": "0f3fdd73f2d15cf46425e7a103fa91b48682ca4c5154b57e796d6c43fb5362aa",
+      "positive_scores": [
+        0.5128205128205128,
+        0.7317073170731707
+      ],
+      "negative_scores": [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.8571428571428571,
+        1.0,
+        0.7272727272727273,
+        0.625,
+        0.2830188679245283,
+        0.19444444444444445,
+        0.0,
+        0.07017543859649122,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.15384615384615385,
+        0.21739130434782608,
+        0.2,
+        0.16666666666666666,
+        0.42857142857142855,
+        1.0,
+        0.18461538461538463,
+        0.1794871794871795,
+        0.0,
+        0.0,
+        0.09523809523809523,
+        0.0,
+        0.631578947368421,
+        0.5277777777777778,
+        0.6216216216216216,
+        0.0,
+        0.125,
+        0.0,
+        0.022727272727272728,
+        0.0,
+        0.03076923076923077,
+        0.42,
+        0.14285714285714285
+      ]
+    },
+    "w14": {
+      "mmfit_train": [
+        "w05",
+        "w11",
+        "w16",
+        "w19"
+      ],
+      "source_counts": {
+        "mmfit": {
+          "total": 3866,
+          "positive": 541,
+          "negative": 3325
+        },
+        "mendeley": {
+          "total": 14077,
+          "positive": 5027,
+          "negative": 9050
+        },
+        "each_source_weight_sum_before_class_weighting": 8971.5
+      },
+      "file": "loo_w14.joblib",
+      "sha256": "5bf2fe7cd385e33b428fc1edc2789ea39db4dc3c5c3e56b43dbd50dde5e46542",
+      "positive_scores": [],
+      "negative_scores": [
+        0.0,
+        0.5,
+        0.5151515151515151,
+        0.6153846153846154,
+        0.3508771929824561,
+        0.022988505747126436,
+        0.375,
+        0.5,
+        0.14285714285714285,
+        0.03225806451612903,
+        0.0,
+        0.14634146341463414,
+        0.6,
+        0.5538461538461539,
+        0.875,
+        0.04,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5125,
+        0.24285714285714285,
+        0.0,
+        0.029411764705882353,
+        0.23076923076923078,
+        0.3235294117647059
+      ]
+    },
+    "w16": {
+      "mmfit_train": [
+        "w05",
+        "w11",
+        "w14",
+        "w19"
+      ],
+      "source_counts": {
+        "mmfit": {
+          "total": 3598,
+          "positive": 540,
+          "negative": 3058
+        },
+        "mendeley": {
+          "total": 14077,
+          "positive": 5027,
+          "negative": 9050
+        },
+        "each_source_weight_sum_before_class_weighting": 8837.5
+      },
+      "file": "loo_w16.joblib",
+      "sha256": "f32bf20f710416ec6e291396df5436c48c0fe4b409cde2112df2e9055efa3acd",
+      "positive_scores": [
+        0.9545454545454546,
+        0.76,
+        0.6285714285714286,
+        0.6944444444444444,
+        0.6764705882352942
+      ],
+      "negative_scores": [
+        0.5,
+        0.0,
+        0.2857142857142857,
+        0.2222222222222222,
+        0.0,
+        0.25,
+        0.75,
+        1.0,
+        0.14285714285714285,
+        0.06896551724137931,
+        0.0,
+        0.0,
+        0.09523809523809523,
+        0.08888888888888889,
+        0.2,
+        0.0,
+        0.2,
+        0.0,
+        0.0,
+        0.3333333333333333,
+        0.16666666666666666,
+        0.5,
+        0.08823529411764706,
+        0.02040816326530612,
+        0.10909090909090909,
+        0.034482758620689655,
+        0.0,
+        0.038461538461538464,
+        0.0,
+        0.0,
+        0.05263157894736842,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.09090909090909091,
+        0.5,
+        0.3333333333333333,
+        0.25,
+        0.5,
+        0.0,
+        0.057692307692307696,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.02127659574468085,
+        0.2222222222222222,
+        0.0,
+        0.0,
+        0.0,
+        0.375
+      ]
+    },
+    "w19": {
+      "mmfit_train": [
+        "w05",
+        "w11",
+        "w14",
+        "w16"
+      ],
+      "source_counts": {
+        "mmfit": {
+          "total": 4023,
+          "positive": 553,
+          "negative": 3470
+        },
+        "mendeley": {
+          "total": 14077,
+          "positive": 5027,
+          "negative": 9050
+        },
+        "each_source_weight_sum_before_class_weighting": 9050.0
+      },
+      "file": "loo_w19.joblib",
+      "sha256": "c64d6fcb32c945bb77f65a1ab80e12f9d9eeecf66304444d930a71359e98d45d",
+      "positive_scores": [
+        0.8235294117647058
+      ],
+      "negative_scores": [
+        0.5,
+        0.0,
+        0.125,
+        0.35,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.06451612903225806,
+        0.03125,
+        0.0,
+        0.034482758620689655,
+        0.25,
+        0.25,
+        0.18181818181818182,
+        0.0,
+        0.0,
+        0.0,
+        0.07692307692307693,
+        0.0,
+        0.0625,
+        0.0,
+        0.11764705882352941,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.14285714285714285,
+        0.6610169491525424,
+        0.3333333333333333,
+        0.6,
+        0.4,
+        0.7115384615384616,
+        0.0
+      ]
+    }
+  },
+  "segmenter": {
+    "smooth": 3,
+    "on": 0.8,
+    "off": 0.3,
+    "on_steps": 1,
+    "off_steps": 2,
+    "window_ms": 1000.0,
+    "step_ms": 500.0
+  },
+  "test_policy": "Mendeley test opens once, only with committed freeze; MM-Fit w13/w18/w20 excluded",
+  "criteria": {
+    "positive_low_threshold": 0.3,
+    "window_threshold": 0.5,
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 0,
+    "auc_must_not_decrease": true,
+    "low_positive_fraction_must_decrease": true,
+    "mmfit_v2_S_plus_D_min_correct_ii": 12,
+    "mmfit_v2_S_plus_D_max_false_ii": 10
+  },
+  "code_sha256": {
+    "src/live/session.py": "ef867aff791a3ef80728d1fc1e2cec5b6abe6c0f3c9fb8eb6c6f102d92c76baf",
+    "src/live/engine.py": "b4d4398a4c65643edb0a64ef37d90cbb2ca9c2dbb01bd46753d5b8279b236e02",
+    "src/live/rest_detector.py": "5e685805498b6ff79701d3263c530c2e83283d1d7c9470f6e0ca819f6ed86d8d",
+    "src/models/video_engine.py": "670b3e98ce7caf80fd34584c1aab4580c0172d21a113846b79317cd895df5a4a",
+    "src/models/temporal_grid.py": "a60a96b1002d193ff6888b88ae32d52d589da395f4c45ad49db9424634ff409b",
+    "src/features/extraction.py": "eaf1e4ac3167968e3f74c73ae5b4a91d70911c29e0df6bcaaf6c75ac9f5a94f9",
+    "src/pose/quality.py": "a689de4c5549900e913d4b3fa70331990140a5bd5c9b93a77f0b11f085f3ed37",
+    "src/counting/counter_v2.py": "a53bbd46c64e49b8f1fc3f9dde5d0a75d52118bf65e28621ad032b355f42029d",
+    "models/rest_detector_v1.json": "07387cdb44b45bcd0321bcc72ccf641b22a8c2c1998700e15ed5ad3bd00a9460",
+    "scripts/evaluate_exercise_gate.py": "4498d02316e62210cad0ebc091781a07a2b6b748e174b20170e9337170737402",
+    "scripts/extract_full_workouts.py": "b8097bfbd425a5f55a28048ea66db7d7e5c1662c54cb236496b8fb401350c1ad",
+    "src/live/exercise_gate.py": "d5441e191f7c230efc4314d3fc3d6bcbbd8446f598bba47085622bed358dabf7",
+    "scripts/evaluate_exercise_segmenter.py": "92ba91cf9cc8007ac1c6423412c8129471aaf4fafbbd492f665c595412d1dbde",
+    "src/models/etapa2_experiment.py": "077f70dc3cb03b909df5794787484b4c70f470eff326ce5702f6c00d6402b555",
+    "src/models/cnn_experiment.py": "36ee4434146cd243fbc9613b15f5dc5208271364992283a5d4070ee39e66b055",
+    "scripts/train_gate_v2.py": "73d494fd94d4d3addbb671b2335bc925a10a05cc9ae4a913dce8ef25ecadff2a"
+  },
+  "public_data_sha256": {
+    "data/processed/mendeley_v2/split.json": "b610c09127e212e3f1d17b84c1216d2383c69abeff5c068578db49a39c764e5e",
+    "data/processed/mendeley_v2/inventory.csv": "094a004a880e37bedd1f518667b5af49dc5924b9689f49bd68e4f983d483c1c7"
+  },
+  "protected_sha256": {
+    "models/exercise_gate_v1/gate_v1.joblib": "84079aa85e934f4294be15122eda7c1619ee0d3c7df623226600e560362280c4",
+    "models/exercise_gate_v1/gate_v1.json": "ea6b5674cc2eca13f81356b9de13bf46a0782d37daf883a02c3fae07fba4e899",
+    "models/exercise_gate_v1/segmenter_v1.json": "9017bf798b5ac9abcf2b3b956ce2195734e59b1297a80423a02ebf28693f1af2",
+    "models/stage5_1/rf_v1/random_forest.joblib": "fe74bece36c79d29e397fe7344f0977b40aa88d27f283a41c6991fabfc35e359"
+  },
+  "bundle_metadata_sha256": "f11662332fb19d372aa7d6bd9227b5681ad7a083dd26f1e3a7f2091ed4daf0d9",
+  "workers_mmfit": 1,
+  "wall_seconds": 728.265433499997
+}

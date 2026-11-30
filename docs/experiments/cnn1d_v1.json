@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "experiment_id": "cnn1d_v1",
+  "frozen_at_utc": "2026-11-30T11:19:46.663098+00:00",
+  "stage": "protocol_frozen_before_any_training",
+  "classes_in_metric_order": [
+    "squats",
+    "bicep_curls",
+    "jumping_jacks"
+  ],
+  "config": {
+    "input": {
+      "channels": 9,
+      "frames": 30,
+      "standardization": "per channel, mean/std of the training frames of each variant"
+    },
+    "network": "Conv1d(9,32,k5,p2)-BN-ReLU-Conv1d(32,32,k5,p2)-BN-ReLU-GlobalAvgPool(time)-Dropout(0.3)-Linear(32,3)",
+    "optimizer": {
+      "name": "Adam",
+      "lr": 0.001,
+      "weight_decay": 0.0001
+    },
+    "batch_size": 32,
+    "epochs": 150,
+    "early_stopping": false,
+    "loss": "cross_entropy with balanced class weights n/(k*count) from the variant training set",
+    "augmentation_train_only": {
+      "gaussian_noise_sigma": 0.05,
+      "amplitude_scale": [
+        0.9,
+        1.1
+      ],
+      "time_warp_speed": [
+        0.9,
+        1.1
+      ],
+      "time_warp_note": "resample at speed s (positions o+k*s, linear), random crop offset when s<1, edge-replicate padding when s>1"
+    },
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "primary_metric": "test macro F1, mean and std over seeds",
+    "variants": {
+      "CNN-A": "overlapping training windows (step 5) from the same reviewed training segments",
+      "CNN-B": "exactly the original 155 training windows"
+    },
+    "overlap_step": 5,
+    "min_coverage": 0.8,
+    "missing_frames_for_cnn_input": "linear interpolation inside the window (edge values held); the project itself does not interpolate: it aggregates only valid frames and requires coverage >= 0.8",
+    "validation_exception": "if a variant is at or below the dummy macro F1 on validation, ONE documented fix is allowed before test; otherwise no change after validation"
+  },
+  "network_trainable_parameters": 6851,
+  "rf_reference": {
+    "note": "RF frozen; numbers read from its own metric files, never retrained here",
+    "rf_params": {
+      "n_estimators": 200,
+      "max_depth": 5,
+      "min_samples_split": 6,
+      "min_samples_leaf": 3,
+      "max_features": "sqrt",
+      "class_weight": "balanced",
+      "bootstrap": true,
+      "random_state": 42,
+      "n_jobs": 1,
+      "criterion": "gini"
+    },
+    "files_sha256": {
+      "data/processed/experiments/stage5_1/v1/selected_configuration.json": "f53f06cbce3442ba62f0fef37803a56c506524f7740ac4126793b4eb7263945f",
+      "data/processed/experiments/stage5_1/v1/validation_metrics.json": "fd1b47e1f0d73123a1f9da1486e6b2ab4fd3b21e0c4c25f1b9d88902485fd0bc",
+      "data/processed/experiments/stage5_1/v1/test_metrics.json": "d7c193279bbedd80cba28abcd4e5483d468e3d05bbb214e05b61df2ddc5fc839",
+      "data/processed/experiments/stage5_1/v1/train.npz": "cb72f9a02c1e10dfe95eeebf6e756e2e726b855c3ead9f29836c404e722e0e38",
+      "data/processed/experiments/stage5_1/v1/validation.npz": "6571460b8c1a1dfd1eba72cd5b21ed0436688a24d1229ff067657315adc20ac0",
+      "data/processed/experiments/stage5_1/v1/test.npz": "279da7820cc4771799c644cfa02816d444d634d64e541ddb0ea222ad2fcc5227",
+      "data/processed/experiments/stage5_1/v1/freeze_receipt.json": "45330e5756e63914eff9359be4a02554e14ec7a5639caf0a462edd4ec81ab40b",
+      "models/stage5_1/rf_v1/random_forest.joblib": "fe74bece36c79d29e397fe7344f0977b40aa88d27f283a41c6991fabfc35e359",
+      "docs/experiments/stage5_1_v1.json": "40079661ac14ff48fca69a3aa8883e06d59f7618fc46042109d65517eb44a899"
+    }
+  },
+  "sources_sha256": {
+    "frame_features": "058398cd725d7ea3f9cb4684cc5b0e11bb717773ad1de9149f5bb8427d3e72c5",
+    "all_windows": "46616d8b815bd1ece62f9d22001cca5e3ace1af57079f3bd812d3723556e0158",
+    "train": "cb72f9a02c1e10dfe95eeebf6e756e2e726b855c3ead9f29836c404e722e0e38",
+    "validation": "6571460b8c1a1dfd1eba72cd5b21ed0436688a24d1229ff067657315adc20ac0",
+    "test": "279da7820cc4771799c644cfa02816d444d634d64e541ddb0ea222ad2fcc5227"
+  },
+  "sources_relative": {
+    "frame_features": "data/processed/supervised_preparation/stage4_3_2/v1/dataset/frame_features.npz",
+    "all_windows": "data/processed/supervised_preparation/stage4_3_2/human_overlay_review_v1/window_features.npz",
+    "train": "data/processed/experiments/stage5_1/v1/train.npz",
+    "validation": "data/processed/experiments/stage5_1/v1/validation.npz",
+    "test": "data/processed/experiments/stage5_1/v1/test.npz"
+  },
+  "feature_names": [
+    "left_knee_angle_deg",
+    "right_knee_angle_deg",
+    "left_elbow_angle_deg",
+    "right_elbow_angle_deg",
+    "left_shoulder_angle_deg",
+    "right_shoulder_angle_deg",
+    "ankle_distance_body",
+    "hip_vertical_displacement_body",
+    "hip_vertical_velocity_body_per_s"
+  ],
+  "aggregations": [
+    "mean",
+    "std",
+    "min",
+    "max"
+  ],
+  "sequence_files": {
+    "train_original": {
+      "file": "sequences_train_original.npz",
+      "sha256": "4f2aa7f7cd06781aa897a7721e53bd9c3fb30b3cd36f2508407e5cdc06389945",
+      "windows": 155
+    },
+    "train_overlap": {
+      "file": "sequences_train_overlap.npz",
+      "sha256": "8e97b5eb2d41e072a8b6c444fedea91184e7a861eeb2be57a6e19ac69813052a",
+      "windows": 734
+    },
+    "validation": {
+      "file": "sequences_validation.npz",
+      "sha256": "4f199f525fd37ff8bc0f6b5865cfb826de7304391089b31b32d7961980035ab9",
+      "windows": 45
+    },
+    "test": {
+      "file": "sequences_test.npz",
+      "sha256": "ab13a230623e93bd38c3401bc2d45a54a27ae3cceaa5e295777c553ab5e22628",
+      "windows": 82
+    }
+  },
+  "consistency_proof": {
+    "train": {
+      "windows": 155,
+      "max_abs_diff": 0.0,
+      "windows_over_1e-6": [],
+      "exceptions": []
+    },
+    "validation": {
+      "windows": 45,
+      "max_abs_diff": 0.0,
+      "windows_over_1e-6": [],
+      "exceptions": []
+    },
+    "test": {
+      "windows": 82,
+      "max_abs_diff": 0.0,
+      "windows_over_1e-6": [],
+      "exceptions": []
+    }
+  },
+  "overlap_build": {
+    "candidate_windows": 748,
+    "dropped_incomplete": 14,
+    "dropped_overlaps_needs_review": 0,
+    "kept": 734,
+    "originals_included": 155,
+    "original_total": 155,
+    "max_diff_original_windows_vs_stored_X": 0.0
+  },
+  "test_policy": "test sequences were rebuilt and checked against stored X at freeze (features only, no model, no labels used for any decision); they are loaded again only by the test phase, once",
+  "splits_windows": {
+    "train": 155,
+    "validation": 45,
+    "test": 82
+  },
+  "python": "3.14.7",
+  "packages": {
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.0",
+    "torch": "2.10.0+cpu",
+    "joblib": "1.6.0"
+  },
+  "code_sha256": {
+    "src/models/cnn_experiment.py": "9f15ad29ac10ce1989ab848dbdda4910b43f7f880af7308ad3df5c79032a626d",
+    "scripts/train_cnn.py": "03626b7ef4ddebb18a2366c3a72155a329d0f23e80270fa9923cd0bee9066e8d",
+    "src/features/extraction.py": "eaf1e4ac3167968e3f74c73ae5b4a91d70911c29e0df6bcaaf6c75ac9f5a94f9",
+    "src/models/first_experiment.py": "4ecf43934342043a69358fed85d45837ae4df92730f702f8339b0455743fb95d"
+  }
+}

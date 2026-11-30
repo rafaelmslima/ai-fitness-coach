@@ -1,0 +1,10 @@
+# Experimento 1 (CNN 1D vs Random Forest). Ambiente separado: .venv-cnn
+# Nao instala mediapipe/opencv (extracao de pose nao e necessaria; sequencias vem de dados ja extraidos).
+# Mesmas versoes do experimento RF (requirements.txt / .venv-api):
+pytest
+numpy==2.5.5
+scikit-learn==1.9.0
+joblib==1.6.0
+psutil
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.10.0+cpu

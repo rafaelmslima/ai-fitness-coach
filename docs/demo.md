@@ -75,3 +75,43 @@ análise funciona normalmente.
 
 Continua valendo: `npm run dev` em `frontend/` (porta 5173) e a API em 8000
 (`python -m src.api.main`). O app servido pela API usa `/api/v1` relativo e não precisa de CORS.
+
+## Câmera ao vivo no celular (https)
+
+O navegador do celular só libera a câmera em endereço seguro (`https://`). Por `http://IP:8000`
+a página de treino ao vivo (`/#/ao-vivo`) não abre a câmera. Use uma das opções:
+
+### Opção 1: `--https` (mesma rede, certificado próprio)
+
+```powershell
+.\.venv-api\Scripts\python.exe scripts\run_demo.py --https
+```
+
+O script gera um certificado autoassinado em `.local/certs/` (válido para o IP do notebook,
+`127.0.0.1` e `localhost`; reaproveitado nas próximas vezes e refeito se o IP mudar) e mostra o
+QR code de `https://IP:8000/#/ao-vivo`. Precisa do `openssl`, que já vem com o Git for Windows.
+Sem o `--host`, o servidor responde só no IP da rede (não em `localhost`); para testar no próprio
+notebook abra o endereço com o IP mostrado.
+
+Como o certificado é próprio, o celular mostra um aviso na primeira vez:
+
+- **Android (Chrome):** "Sua conexão não é particular" → **Avançado** → **Ir para IP (não seguro)**.
+- **iPhone (Safari):** "Esta conexão não é particular" → **Mostrar detalhes** → **visitar este site**
+  → confirmar em **Visitar site**.
+
+Depois do aviso a câmera pode ser liberada normalmente. Vale o mesmo Firewall (redes privadas) e a
+mesma rede da seção anterior; a porta é a mesma (8000, ou a de `--port`).
+
+### Opção 2: `--tunnel` (qualquer rede, sem aviso de certificado)
+
+Usa o túnel gratuito da Cloudflare (precisa de internet no notebook e no celular). Instalação única:
+
+```powershell
+winget install --id Cloudflare.cloudflared
+```
+
+Abra um novo terminal e rode `scripts\run_demo.py --tunnel`. O script sobe o app só em
+`127.0.0.1`, abre o túnel e imprime o endereço `https://...trycloudflare.com/#/ao-vivo` e o QR.
+O endereço muda a cada execução e é público enquanto o programa estiver aberto: encerre com
+Ctrl+C depois da demonstração. Se o `cloudflared` não estiver instalado, o script mostra o comando
+acima e sai sem subir nada (o executável também pode ficar em `.local/tools/`).

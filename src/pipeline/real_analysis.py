@@ -59,6 +59,20 @@ def _short_curl_forearm(analysis: VideoClassification, count: RefinedCountResult
     return False
 
 
+def count_classification(analysis: VideoClassification) -> RefinedCountResult:
+    """Contador v2 sobre uma classificação bem-sucedida (compartilhado por upload e ao vivo)."""
+    arrays = analysis.arrays
+    return count_repetitions_v2(
+        analysis.result.exercise,
+        arrays["frame_features"],
+        arrays["timestamp_msec_raw"],
+        arrays["frame_features_valid"],
+        feature_names=FEATURE_NAMES,
+        frame_index=arrays["frame_index"],
+        temporal_valid=temporal_feature_mask(arrays["mask_valid_temporal_pair_xy"]),
+    )
+
+
 def analyze_video_detailed(video_path: str, *, temporal_mode: TemporalMode = "grid30") -> AnalysisDiagnostics:
     """Reúne votos, janelas, eventos e tempos sem executar novamente a pose."""
     started = perf_counter()
@@ -74,16 +88,7 @@ def analyze_video_detailed(video_path: str, *, temporal_mode: TemporalMode = "gr
         timings["total"] = perf_counter() - started
         return AnalysisDiagnostics(result, analysis, None, timings, list(classified.warnings))
 
-    arrays = analysis.arrays
-    count = count_repetitions_v2(
-        classified.exercise,
-        arrays["frame_features"],
-        arrays["timestamp_msec_raw"],
-        arrays["frame_features_valid"],
-        feature_names=FEATURE_NAMES,
-        frame_index=arrays["frame_index"],
-        temporal_valid=temporal_feature_mask(arrays["mask_valid_temporal_pair_xy"]),
-    )
+    count = count_classification(analysis)
     timings["counting"] = perf_counter() - classification_finished
     warnings = list(classified.warnings)
     warnings += count.warnings

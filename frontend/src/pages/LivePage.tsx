@@ -2,7 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { Camera, CircleAlert, Play, Square, SwitchCamera } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PoseOverlay, type PoseSnapshot } from "@/components/PoseOverlay";
-import { initialStability, liveView, setsView, stabilizeExercise } from "@/hooks/liveView";
+import {
+  applyFeedback, dropPending, initialStability, liveView, setsView, stabilizeExercise, type FeedbackBySet,
+} from "@/hooks/liveView";
+import { SetFeedbackView } from "@/components/SetFeedbackView";
 import { CAMERA_MESSAGES, useCamera } from "@/hooks/useCamera";
 import {
   connectLive, liveUrl,
@@ -22,6 +25,7 @@ export function LivePage() {
   const [aspect, setAspect] = useState(3 / 4);
   const [stopping, setStopping] = useState(false);
   const [finalSets, setFinalSets] = useState<LiveSet[] | null>(null);
+  const [feedback, setFeedback] = useState<FeedbackBySet>({});
   const stoppingRef = useRef(false);
   const lastSets = useRef<LiveSet[]>([]);
   const stability = useRef(initialStability);
@@ -40,6 +44,7 @@ export function LivePage() {
     setServerError(null);
     setConfig(null);
     setFinalSets(null);
+    setFeedback({});
     lastSets.current = [];
     stability.current = initialStability;
     poseRef.current = null;
@@ -54,17 +59,21 @@ export function LivePage() {
           stability.current = stable.stability;
           setLiveState(stable.state);
         }
+        else if (message.type === "feedback") setFeedback((current) => applyFeedback(current, message));
         else if (message.type === "error") {
+          setFeedback(dropPending);
           setServerError(message.code === "BUSY" ? BUSY_MESSAGE : message.message);
           setRunning(false);
         }
       },
       onClose: () => {
+        setFeedback(dropPending);
         if (stoppingRef.current) return;
         setConn((current) => (current === "error" ? current : "closed"));
         setRunning(false);
       },
       onError: () => {
+        setFeedback(dropPending);
         if (stoppingRef.current) return;
         setConn("error");
         setRunning(false);
@@ -167,6 +176,7 @@ export function LivePage() {
     setStopping(true);
     const closed = await live.finish(3000);
     setFinalSets(closed ? closed.sets : lastSets.current);
+    setFeedback(dropPending);
     stoppingRef.current = false;
     setStopping(false);
     setRunning(false);
@@ -284,7 +294,10 @@ export function LivePage() {
               <h2 id="live-sets-title">Séries</h2>
               <ul role="list">
                 {shownSets.map((set) => (
-                  <li key={set.label}><span>{set.label}</span><strong>{set.reps}</strong></li>
+                  <li key={set.label}>
+                    <span>{set.label}</span><strong>{set.reps}</strong>
+                    <SetFeedbackView feedback={feedback[set.index]} />
+                  </li>
                 ))}
               </ul>
             </section>

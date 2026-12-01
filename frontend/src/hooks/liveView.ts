@@ -1,4 +1,6 @@
-import type { ExerciseId, LiveConnectionState, LiveSet, LiveStateMessage } from "../services/liveClient.ts";
+import type {
+  ExerciseId, LiveConnectionState, LiveFeedbackMessage, LiveSet, LiveStateMessage,
+} from "../services/liveClient.ts";
 
 /** Textos da tela ao vivo. Puro: só traduz o que o servidor já decidiu. */
 
@@ -6,7 +8,7 @@ export interface LiveView {
   headline: string;
   detail: string;
   count: number | null;
-  sets: { label: string; reps: string }[];
+  sets: { index: number; label: string; reps: string }[];
   tip: string | null;
 }
 
@@ -37,6 +39,7 @@ function repsText(reps: number | null): string {
 
 export function setsView(list: LiveSet[]): LiveView["sets"] {
   return list.map((set) => ({
+    index: set.index,
     label: `Série ${set.index} · ${exerciseName(set.exercise)}`,
     reps: repsText(set.repetitions),
   }));
@@ -100,4 +103,39 @@ export function stabilizeExercise(
     stability,
     state: confirmed ? state : { ...state, exercise: null, repetitions: null },
   };
+}
+
+/** Avaliação do LLM por série (experimental). Ausente = o servidor não pediu (LLM desligado). */
+export type SetFeedback =
+  | { status: "pending" }
+  | { status: "success"; summary: string; points: NonNullable<LiveFeedbackMessage["points"]>; model: string | null }
+  | { status: "error"; message: string };
+
+export type FeedbackBySet = Record<number, SetFeedback>;
+
+export const FEEDBACK_ERROR = "Não foi possível avaliar esta série agora.";
+
+/** Aplica uma mensagem `feedback`. `pending` nunca desfaz um resultado que já chegou (ordem não garantida). */
+export function applyFeedback(current: FeedbackBySet, message: LiveFeedbackMessage): FeedbackBySet {
+  if (!Number.isInteger(message.set)) return current;
+  if (message.status === "pending") {
+    return message.set in current ? current : { ...current, [message.set]: { status: "pending" } };
+  }
+  if (message.status === "success") {
+    const points = Array.isArray(message.points) ? message.points : [];
+    if (typeof message.summary !== "string" || !message.summary || points.length === 0) {
+      return { ...current, [message.set]: { status: "error", message: FEEDBACK_ERROR } };
+    }
+    return { ...current, [message.set]: { status: "success", summary: message.summary, points, model: message.model ?? null } };
+  }
+  if (message.status === "error") {
+    return { ...current, [message.set]: { status: "error", message: message.message || FEEDBACK_ERROR } };
+  }
+  return current;
+}
+
+/** Fim da sessão: o servidor descarta o que estava pendente, então a tela também para de esperar. */
+export function dropPending(current: FeedbackBySet): FeedbackBySet {
+  const entries = Object.entries(current).filter(([, value]) => value.status !== "pending");
+  return entries.length === Object.keys(current).length ? current : Object.fromEntries(entries);
 }

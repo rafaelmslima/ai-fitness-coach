@@ -10,7 +10,7 @@ type Phase =
   | { kind: "done"; result: LlmFeedback }
   | { kind: "failed"; message: string };
 
-const LEVELS: Record<LlmLevel, { label: string; Icon: typeof CircleCheck }> = {
+export const LEVELS: Record<LlmLevel, { label: string; Icon: typeof CircleCheck }> = {
   ok: { label: "Bom", Icon: CircleCheck },
   attention: { label: "Dá para melhorar", Icon: CircleAlert },
   risk: { label: "Cuidado", Icon: TriangleAlert },

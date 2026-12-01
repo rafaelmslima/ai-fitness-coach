@@ -47,12 +47,14 @@ conta as repetições durante a série e lista as séries ao final.
 | `LIVE_REQUIRE_COUNT` | `1` | `0` mantém séries sem repetição contada |
 | `LIVE_GATE` | `0` | `1` liga o filtro de exercício ao fechar a série (`models/exercise_gate_v1/`) |
 | `LIVE_SEGMENTER` | `0` | `1` (com `LIVE_GATE=1`) liga o segmentador exercício × repouso |
-| `LIVE_GATE_MODEL` | — | caminho de outro modelo de filtro (ex.: um gate v2) |
+| `LIVE_GATE_MODEL` | — | caminho de outro modelo de filtro (ex.: `models/exercise_gate_v2/gate_v2.joblib`) |
 | `LIVE_DEBUG` | `0` | `1` registra, a cada 0,5 s, movimento, estado e a decisão do contador |
 
 O filtro e o segmentador funcionam nos vídeos do MM-Fit (12 de 15 séries certas e 5 falsas em
 w17 + w12), mas **não generalizaram para a webcam** no teste de 30/11: a probabilidade oscilou no
-agachamento. Por isso ficam desligados por padrão. Retreiná-los com mais pessoas é um próximo passo.
+agachamento. Por isso ficam desligados por padrão. O **gate v2**, retreinado com MM-Fit + Mendeley
+([relatório](docs/reports/exercise_gate_v2.md)), melhorou no teste do Mendeley, mas na webcam também
+piorou o ao vivo: no agachamento as janelas ficaram inválidas por vários segundos e a série não abriu.
 
 ## Como funciona
 

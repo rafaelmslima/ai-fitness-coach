@@ -215,6 +215,21 @@ Emenda de avaliação `2329ab425ffa1838e893b0aed0e145cc89d564d4` registrada ante
 A primeira validação parou em uma vista vazia ao montar a matriz de confusão.
 A correção representa recortes vazios com contagens zero e taxas n/d.
 
+## Resultado na webcam do PC (30/11, depois do congelamento)
+
+O gate v2 com o segmentador (S+D) piorou o ao vivo em relação à regra de movimento:
+
+- **Rosca:** a série abriu cerca de 1,5 s depois do início do movimento (a média suavizada só
+  passou de 0,80 no terceiro passo) e foram contadas 9 repetições.
+- **Agachamento:** as janelas de 1 s ficaram inválidas por vários segundos seguidos (pontos do
+  corpo faltando na webcam). Janela inválida não muda a média, que ficou perto de 0, e a série
+  não abriu. A regra de movimento abre a série pelo movimento e não depende da janela válida.
+
+Decisão: o ao vivo continua com a regra de movimento como padrão. O gate v2 fica disponível com
+`LIVE_GATE=1 LIVE_SEGMENTER=1 LIVE_GATE_MODEL=models/exercise_gate_v2/gate_v2.joblib`.
+O ganho medido no Mendeley não se transferiu para a webcam. Um próximo gate precisa de
+gravações de webcam e de uma forma de decidir com janelas parcialmente válidas.
+
 ## Verificação
 
 Suíte Python na worktree experimental com 691 aprovados e 9 pulados em 87,44 s.

@@ -58,6 +58,8 @@ dist/
 !/models/pretrained/**
 !/models/exercise_gate_v1/
 !/models/exercise_gate_v1/**
+!/models/exercise_gate_v2/
+!/models/exercise_gate_v2/**
 !/models/experiments/
 /models/experiments/*
 !/models/experiments/etapa2_v2/

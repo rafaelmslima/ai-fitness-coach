@@ -36,8 +36,6 @@ MESSAGES = {
     "INTERNAL": "Algo deu errado na análise ao vivo. Tente começar de novo.",
 }
 _assets_lock = Lock()
-# Filtro de exercício padrão do ao vivo (ver real_session_factory).
-LIVE_GATE_DEFAULT_MODEL = Path(__file__).resolve().parents[2] / "models" / "exercise_gate_v2" / "gate_v2.joblib"
 # Limiar de "parado" do ao vivo. O calibrado no MM-Fit (0,018, models/rest_detector_v1.json) fica abaixo
 # do ruído da pose com a webcam perto: parado na frente do PC, o movimento medido foi 0,018-0,038
 # (teste de 30/11), então a série não fechava. Exercício fica em 0,10-0,50. LIVE_REST_THRESHOLD muda.
@@ -67,14 +65,15 @@ def real_session_factory(app):
         assets = getattr(app.state, "live_assets", None)
         if assets is None:
             predictor, _, model = load_assets(DEFAULT_MODEL)
-            # Padrão: filtro de exercício v2 (MM-Fit + Mendeley) com o segmentador exercício × repouso (S+D).
-            # O v1 (só MM-Fit) oscilava no agachamento na webcam; o v2 reduziu agachamentos com p < 0,30
-            # de 10,7% para 4,9% no teste do Mendeley (docs/reports/exercise_gate_v2.md).
-            # LIVE_GATE=0 volta à regra "parado × se mexendo"; LIVE_SEGMENTER=0 mantém só o filtro ao fechar;
-            # LIVE_GATE_MODEL=caminho/gate_vN.joblib troca o modelo do filtro.
-            model_path = Path(os.environ.get("LIVE_GATE_MODEL") or LIVE_GATE_DEFAULT_MODEL)
-            gate = load_gate(model_path) if os.environ.get("LIVE_GATE", "1") == "1" else None
-            segmenter = load_segmenter() if gate is not None and os.environ.get("LIVE_SEGMENTER", "1") == "1" else None
+            # Padrão: regra "parado × se mexendo" (a série começa no início do movimento e conta desde ali).
+            # O filtro e o segmentador funcionam no MM-Fit, mas no teste com a câmera do celular não
+            # generalizaram (probabilidade oscilando no agachamento, séries reais seriam apagadas):
+            # ficam opcionais, com LIVE_GATE=1 e LIVE_SEGMENTER=1 (este exige o filtro).
+            # LIVE_GATE_MODEL=caminho/gate_vN.joblib troca o modelo do filtro (ex.: models/exercise_gate_v2/gate_v2.joblib).
+            model_path = os.environ.get("LIVE_GATE_MODEL")
+            gate = ((load_gate(Path(model_path)) if model_path else load_gate())
+                    if os.environ.get("LIVE_GATE", "0") == "1" else None)
+            segmenter = load_segmenter() if gate is not None and os.environ.get("LIVE_SEGMENTER", "0") == "1" else None
             assets = app.state.live_assets = (predictor, model, gate, segmenter)
     predictor, model, gate, segmenter = assets
     context = mediapipe_detector(model)

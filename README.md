@@ -45,16 +45,14 @@ conta as repetições durante a série e lista as séries ao final.
 | `LIVE_REST_THRESHOLD` | `0.045` | limiar de "parado" (ruído da webcam parada: 0,018–0,038) |
 | `LIVE_ENTER_REST_SECONDS` | `3.0` | tempo parado (com a janela de 1 s) para fechar a série; o calibrado é 2,0 |
 | `LIVE_REQUIRE_COUNT` | `1` | `0` mantém séries sem repetição contada |
-| `LIVE_GATE` | `1` | filtro de exercício ao fechar a série; `0` volta à regra de movimento pura |
-| `LIVE_SEGMENTER` | `1` | segmentador exercício × repouso (exige o filtro); `0` desliga |
-| `LIVE_GATE_MODEL` | `models/exercise_gate_v2/gate_v2.joblib` | caminho de outro modelo de filtro (ex.: o v1) |
+| `LIVE_GATE` | `0` | `1` liga o filtro de exercício ao fechar a série (`models/exercise_gate_v1/`) |
+| `LIVE_SEGMENTER` | `0` | `1` (com `LIVE_GATE=1`) liga o segmentador exercício × repouso |
+| `LIVE_GATE_MODEL` | — | caminho de outro modelo de filtro (ex.: um gate v2) |
 | `LIVE_DEBUG` | `0` | `1` registra, a cada 0,5 s, movimento, estado e a decisão do contador |
 
-O filtro v1 (treinado só com 5 pessoas do MM-Fit) **não generalizou para a webcam** no teste de
-30/11: a probabilidade oscilou no agachamento. O **v2**, retreinado com MM-Fit + 16 pessoas do
-Mendeley, é o padrão: no teste do Mendeley, agachamentos com probabilidade < 0,30 caíram de 10,7%
-para 4,9% (AUC 0,881 → 0,929), e em w17 + w12 deu 15 de 15 séries certas com 7 falsas.
-Relatório: [docs/reports/exercise_gate_v2.md](docs/reports/exercise_gate_v2.md).
+O filtro e o segmentador funcionam nos vídeos do MM-Fit (12 de 15 séries certas e 5 falsas em
+w17 + w12), mas **não generalizaram para a webcam** no teste de 30/11: a probabilidade oscilou no
+agachamento. Por isso ficam desligados por padrão. Retreiná-los com mais pessoas é um próximo passo.
 
 ## Como funciona
 

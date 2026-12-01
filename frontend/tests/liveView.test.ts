@@ -20,6 +20,19 @@ test("active without exercise says it is recognizing", () => {
   assert.equal(liveView(st({ state: "active" }), "open").headline, "Reconhecendo o exercício…");
 });
 
+test("recognizing still shows the count, so the user sees the set being counted", () => {
+  const v = liveView(st({ state: "active", repetitions: 2, current_set: { index: 1, elapsed_s: 12 } }), "open");
+  assert.equal(v.headline, "Reconhecendo o exercício…");
+  assert.equal(v.count, 2);
+  assert.equal(v.detail, "Série 1 · 0:12");
+});
+
+test("recognizing with unavailable count shows no number", () => {
+  const v = liveView(st({ state: "active", repetitions: null }), "open");
+  assert.equal(v.count, null);
+  assert.equal(v.detail, "Continue se movimentando");
+});
+
 test("active with squats shows name and count", () => {
   const v = liveView(st({ state: "active", exercise: "squats", repetitions: 7 }), "open");
   assert.equal(v.headline, "Agachamento");
@@ -81,7 +94,7 @@ test("setsView shows an unavailable count as text, never as zero", () => {
   assert.ok(!row.reps.includes("0"));
 });
 
-test("exercise name and count only after the server repeats it for 2 s in the same set", async () => {
+test("exercise name only after the server repeats it for 2 s in the same set; count always passes", async () => {
   const { stabilizeExercise, initialStability } = await import("../src/hooks/liveView.ts");
   const active = (exercise: LiveStateMessage["exercise"], index = 1, repetitions: number | null = 3) =>
     st({ state: "active", exercise, repetitions, current_set: { index, elapsed_s: 1 } });
@@ -91,9 +104,11 @@ test("exercise name and count only after the server repeats it for 2 s in the sa
     s = out.stability;
     return out.state;
   };
-  assert.equal(step(active("bicep_curls"), 0).exercise, null); // rosca piscando no começo: escondida
+  const early = step(active("bicep_curls"), 0);
+  assert.equal(early.exercise, null); // rosca piscando no começo: nome escondido
+  assert.equal(early.repetitions, 3); // mas a contagem aparece
   assert.equal(step(active("squats"), 1000).exercise, null); // trocou: recomeça a espera
-  assert.equal(step(active("squats"), 2000).repetitions, null);
+  assert.equal(step(active("squats"), 2000).exercise, null);
   const shown = step(active("squats"), 3000);
   assert.equal(shown.exercise, "squats");
   assert.equal(shown.repetitions, 3);

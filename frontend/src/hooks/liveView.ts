@@ -65,11 +65,14 @@ export function liveView(state: LiveStateMessage | null, conn: LiveConnectionSta
       return view("Descansando", clock(state.rest_elapsed_s ?? 0));
     case "active": {
       const tip = state.tip ? (TIPS[state.tip] ?? null) : null;
-      if (!state.exercise) return { ...view("Reconhecendo o exercício…", "Continue se movimentando"), tip };
       const elapsed = state.current_set ? ` · ${clock(state.current_set.elapsed_s)}` : "";
-      const detail = state.repetitions === null
-        ? "Contando…"
-        : `Série ${state.current_set?.index ?? sets.length + 1}${elapsed}`;
+      const setLine = `Série ${state.current_set?.index ?? sets.length + 1}${elapsed}`;
+      if (!state.exercise) {
+        // Nome ainda não confirmado, mas a contagem já aparece: a pessoa vê que a série está sendo contada.
+        const detail = state.repetitions === null ? "Continue se movimentando" : setLine;
+        return { ...view("Reconhecendo o exercício…", detail, state.repetitions), tip };
+      }
+      const detail = state.repetitions === null ? "Contando…" : setLine;
       return { ...view(exerciseName(state.exercise), detail, state.repetitions), tip };
     }
   }
@@ -78,8 +81,8 @@ export function liveView(state: LiveStateMessage | null, conn: LiveConnectionSta
 /**
  * Nome do exercício só depois de confirmado. O servidor pode indicar um exercício errado nos
  * primeiros segundos da série (ex.: rosca enquanto a pessoa se posiciona para agachar). Para a
- * tela, "Reconhecendo…" é melhor que um nome errado: o nome (e a contagem) só aparecem quando o
- * servidor repete o mesmo exercício por STABLE_MS seguidos dentro da mesma série.
+ * tela, "Reconhecendo…" é melhor que um nome errado: o nome só aparece quando o servidor repete o
+ * mesmo exercício por STABLE_MS seguidos dentro da mesma série. A contagem passa sempre.
  */
 export const STABLE_MS = 2000;
 
@@ -101,7 +104,7 @@ export function stabilizeExercise(
   const confirmed = state.exercise !== null && now - stability.since >= stableMs;
   return {
     stability,
-    state: confirmed ? state : { ...state, exercise: null, repetitions: null },
+    state: confirmed ? state : { ...state, exercise: null },
   };
 }
 

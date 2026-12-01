@@ -32,10 +32,21 @@ export interface LiveStateMessage {
 }
 export interface LiveErrorMessage { type: "error"; code: string; message: string }
 export interface LiveClosedMessage { type: "closed"; sets: LiveSet[] }
+/** Avaliação experimental do LLM para uma série mantida (docs/live_contract_v1.md). */
+export interface LiveFeedbackMessage {
+  type: "feedback";
+  set: number;
+  status: "pending" | "success" | "error";
+  summary?: string | null;
+  points?: { level: "ok" | "attention" | "risk"; title: string; detail: string }[];
+  model?: string | null;
+  message?: string;
+}
 export type LiveMessage =
-  | LiveReadyMessage | LivePoseMessage | LiveStateMessage | LiveErrorMessage | LiveClosedMessage;
+  | LiveReadyMessage | LivePoseMessage | LiveStateMessage | LiveErrorMessage | LiveClosedMessage
+  | LiveFeedbackMessage;
 
-const MESSAGE_TYPES = new Set(["ready", "pose", "state", "error", "closed"]);
+const MESSAGE_TYPES = new Set(["ready", "pose", "state", "error", "closed", "feedback"]);
 /** Acima disso o quadro é pulado: melhor perder um quadro do que atrasar todos. */
 export const MAX_BUFFERED_BYTES = 2_000_000;
 

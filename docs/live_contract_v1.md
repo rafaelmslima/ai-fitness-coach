@@ -44,6 +44,28 @@ No celular a página precisa de contexto seguro (HTTPS); veja `docs/demo.md`.
 - `{"type": "closed", "sets": [...]}`, resposta a `stop`. A página espera o `closed` por até ~3 s para
   mostrar as séries finais; se não vier, mostra as últimas séries conhecidas e encerra.
 
+- `feedback` (experimental, aditivo): avaliação de execução de uma série **mantida** (a que aparece em
+  `sets`), feita por um LLM a partir de estatísticas dos ângulos da série (exercício e repetições vêm do
+  motor local; o LLM nunca recebe quadros). Só é enviado com o LLM configurado no servidor (as mesmas
+  variáveis de `/api/v1/llm/status`) e `LIVE_LLM_FEEDBACK` diferente de `0`; caso contrário nunca aparece.
+
+```json
+{"type": "feedback", "set": 1, "status": "pending" | "success" | "error",
+ "summary": "texto curto" | null,
+ "points": [{"level": "ok" | "attention" | "risk", "title": "...", "detail": "..."}],
+ "model": "gpt-4.1-mini" | null,
+ "message": "<texto amigável em pt-BR>"}
+```
+
+  - `set` é o `index` da série em `sets`. Uma série recebe `pending` (imediatamente após entrar em `sets`;
+    só `type`, `set` e `status`) e depois exatamente um `success` ou `error`, em geral 5–10 s depois. O
+    `success` traz `summary`, 1–5 `points` e `model`; o `error` traz `summary: null`, `points: []` e uma
+    `message` curta (sem detalhes técnicos). Falha do LLM nunca encerra a sessão nem inventa texto.
+  - Séries descartadas nunca geram `feedback`. A série fechada pelo `stop` também não gera. Feedback ainda
+    pendente quando a sessão termina é descartado em silêncio (nada é enviado depois de `closed`).
+  - A chamada ao LLM roda fora da análise: contagem e séries seguintes não esperam por ela, e as mensagens
+    `feedback` podem chegar intercaladas com `pose`/`state`. Clientes antigos podem ignorar o tipo.
+
 `target_fps: 30`: o cliente envia todo quadro da câmera até esse ritmo (câmeras entregam ~30 FPS;
 mandar 20 FPS gerava intervalos irregulares de 33/67 ms na borda do mínimo da grade). Se o
 `bufferedAmount` do socket estiver alto, o quadro é descartado; só um quadro fica em andamento.

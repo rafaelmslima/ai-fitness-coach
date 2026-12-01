@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { liveView, setsView } from "../src/hooks/liveView.ts";
-import type { LiveStateMessage } from "../src/services/liveClient.ts";
+import { applyFeedback, dropPending, liveView, setsView } from "../src/hooks/liveView.ts";
+import type { LiveFeedbackMessage, LiveStateMessage } from "../src/services/liveClient.ts";
 
 const base: LiveStateMessage = {
   type: "state", t: 1, state: "waiting", exercise: null, repetitions: null,
@@ -18,6 +18,19 @@ test("waiting asks to position the device", () => {
 
 test("active without exercise says it is recognizing", () => {
   assert.equal(liveView(st({ state: "active" }), "open").headline, "Reconhecendo o exercício…");
+});
+
+test("recognizing still shows the count, so the user sees the set being counted", () => {
+  const v = liveView(st({ state: "active", repetitions: 2, current_set: { index: 1, elapsed_s: 12 } }), "open");
+  assert.equal(v.headline, "Reconhecendo o exercício…");
+  assert.equal(v.count, 2);
+  assert.equal(v.detail, "Série 1 · 0:12");
+});
+
+test("recognizing with unavailable count shows no number", () => {
+  const v = liveView(st({ state: "active", repetitions: null }), "open");
+  assert.equal(v.count, null);
+  assert.equal(v.detail, "Continue se movimentando");
 });
 
 test("active with squats shows name and count", () => {
@@ -64,9 +77,9 @@ test("sets are listed with friendly labels", () => {
     ],
   }), "open");
   assert.deepEqual(v.sets, [
-    { label: "Série 1 · Agachamento", reps: "10 repetições" },
-    { label: "Série 2 · Rosca bíceps", reps: "1 repetição" },
-    { label: "Série 3 · Polichinelo", reps: "Contagem indisponível" },
+    { index: 1, label: "Série 1 · Agachamento", reps: "10 repetições" },
+    { index: 2, label: "Série 2 · Rosca bíceps", reps: "1 repetição" },
+    { index: 3, label: "Série 3 · Polichinelo", reps: "Contagem indisponível" },
   ]);
 });
 
@@ -81,7 +94,7 @@ test("setsView shows an unavailable count as text, never as zero", () => {
   assert.ok(!row.reps.includes("0"));
 });
 
-test("exercise name and count only after the server repeats it for 2 s in the same set", async () => {
+test("exercise name only after the server repeats it for 2 s in the same set; count always passes", async () => {
   const { stabilizeExercise, initialStability } = await import("../src/hooks/liveView.ts");
   const active = (exercise: LiveStateMessage["exercise"], index = 1, repetitions: number | null = 3) =>
     st({ state: "active", exercise, repetitions, current_set: { index, elapsed_s: 1 } });
@@ -91,13 +104,60 @@ test("exercise name and count only after the server repeats it for 2 s in the sa
     s = out.stability;
     return out.state;
   };
-  assert.equal(step(active("bicep_curls"), 0).exercise, null); // rosca piscando no começo: escondida
+  const early = step(active("bicep_curls"), 0);
+  assert.equal(early.exercise, null); // rosca piscando no começo: nome escondido
+  assert.equal(early.repetitions, 3); // mas a contagem aparece
   assert.equal(step(active("squats"), 1000).exercise, null); // trocou: recomeça a espera
-  assert.equal(step(active("squats"), 2000).repetitions, null);
+  assert.equal(step(active("squats"), 2000).exercise, null);
   const shown = step(active("squats"), 3000);
   assert.equal(shown.exercise, "squats");
   assert.equal(shown.repetitions, 3);
   assert.equal(step(active(null), 4000).exercise, null); // servidor sem decisão: Reconhecendo
   assert.equal(step(active("squats", 2), 5000).exercise, null); // série nova começa do zero
   assert.equal(step(st({ state: "rest", rest_elapsed_s: 1 }), 6000).state, "rest");
+});
+
+const fb = (patch: Partial<LiveFeedbackMessage>): LiveFeedbackMessage => ({ type: "feedback", set: 1, status: "pending", ...patch });
+const POINTS = [{ level: "attention" as const, title: "Tronco", detail: "Mantenha o peito aberto." }];
+
+test("feedback: pending, then success replaces it", () => {
+  let map = applyFeedback({}, fb({}));
+  assert.deepEqual(map, { 1: { status: "pending" } });
+  map = applyFeedback(map, fb({ status: "success", summary: "Boa execução.", points: POINTS, model: "m" }));
+  assert.deepEqual(map[1], { status: "success", summary: "Boa execução.", points: POINTS, model: "m" });
+});
+
+test("feedback: late pending never undoes a result", () => {
+  const done = applyFeedback({}, fb({ status: "success", summary: "ok", points: POINTS }));
+  assert.equal(applyFeedback(done, fb({}))[1].status, "success");
+  const failed = applyFeedback({}, fb({ status: "error", message: "Falhou." }));
+  assert.deepEqual(applyFeedback(failed, fb({}))[1], { status: "error", message: "Falhou." });
+});
+
+test("feedback: error keeps the server message or falls back to a friendly one", () => {
+  assert.deepEqual(applyFeedback({}, fb({ status: "error", message: "Sem corpo." }))[1], { status: "error", message: "Sem corpo." });
+  assert.equal((applyFeedback({}, fb({ status: "error" }))[1] as { message: string }).message,
+    "Não foi possível avaliar esta série agora.");
+});
+
+test("feedback: malformed success becomes an error, never invented text", () => {
+  assert.equal(applyFeedback({}, fb({ status: "success", summary: "", points: [] }))[1].status, "error");
+  assert.equal(applyFeedback({}, fb({ status: "success", summary: "x" }))[1].status, "error");
+});
+
+test("feedback: sets are independent and bad input is ignored", () => {
+  let map = applyFeedback({}, fb({ set: 1 }));
+  map = applyFeedback(map, fb({ set: 2 }));
+  map = applyFeedback(map, fb({ set: 1, status: "error", message: "x" }));
+  assert.deepEqual(Object.keys(map), ["1", "2"]);
+  assert.equal(map[2].status, "pending");
+  const same = applyFeedback(map, { type: "feedback", set: 3, status: "weird" as never });
+  assert.equal(same, map);
+});
+
+test("feedback: dropPending keeps results and clears waiting", () => {
+  const map = applyFeedback(applyFeedback({}, fb({ set: 1, status: "success", summary: "ok", points: POINTS })), fb({ set: 2 }));
+  assert.deepEqual(Object.keys(dropPending(map)), ["1"]);
+  const settled = dropPending(map);
+  assert.equal(dropPending(settled), settled);
 });

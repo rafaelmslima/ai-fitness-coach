@@ -88,3 +88,11 @@ def test_coach_prompt_and_feedback_parsing():
         except ValueError:
             continue
         raise AssertionError(f"Feedback inválido aceito: {bad}")
+
+
+def test_reasoning_models_are_called_without_temperature():
+    from src.live_camera_llm.llm import accepts_temperature
+
+    assert accepts_temperature("gpt-4.1-mini") and accepts_temperature("llama3.2:3b")
+    for model in ("gpt-5", "gpt-5.4-mini", "gpt-6.2-sol", "o3"):
+        assert not accepts_temperature(model)

@@ -17,6 +17,8 @@ if (!["smoke", "replay"].includes(mode) || !chrome || !model || !out
 }
 const output = resolve(out);
 assert.ok(relative(root, output).startsWith(".local" + sep), "Escolha uma pasta nova em .local/.");
+await mkdir(output, {recursive: false});
+const profile = await mkdtemp(join(output, "chrome-"));
 const synthetic = mode === "smoke";
 const sdk = sdkDir && resolve(sdkDir);
 if (!synthetic) {
@@ -24,9 +26,6 @@ if (!synthetic) {
   assert.equal(manifest.name, "@mediapipe/tasks-vision");
   assert.equal(manifest.version, SDK_VERSION);
 }
-
-await mkdir(output, {recursive: false});
-const profile = await mkdtemp(join(output, "chrome-"));
 
 const mockBundle = `
 export const FilesetResolver = {

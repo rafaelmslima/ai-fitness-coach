@@ -968,3 +968,72 @@
   .live__grid { grid-template-columns: minmax(0, 1fr); }
   .live__frame { inline-size: min(100%, calc(60dvh * var(--ar))); }
 }
+
+/* Segunda opinião do LLM (experimental): visualmente subordinada ao resultado oficial. */
+
+.llm {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+  border: 1px dashed var(--border);
+  border-radius: 1.25rem;
+}
+
+.llm__header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.llm__header > svg { inline-size: 1.5rem; block-size: 1.5rem; color: var(--accent-ink); }
+.app-content .llm h2 { font-size: 1.125rem; }
+
+.llm__badge {
+  color: var(--warning);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.llm__muted { color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
+
+.llm__answer {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--surface-raised);
+  line-height: 1.5;
+}
+
+.llm__summary { font-size: 1.0625rem; font-weight: 700; }
+
+.llm__points { display: grid; gap: 0.55rem; margin-block: 0.35rem; }
+
+.llm__point {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  border-left: 3px solid var(--accent-ink);
+  border-radius: 0.6rem;
+  background: var(--background);
+  font-size: 0.9375rem;
+}
+
+.llm__point > svg { inline-size: 1.15rem; block-size: 1.15rem; margin-top: 0.15rem; color: var(--accent-ink); }
+.llm__point[data-level="attention"] { border-left-color: var(--warning); }
+.llm__point[data-level="attention"] > svg { color: var(--warning); }
+.llm__point[data-level="risk"] { border-left-color: var(--error); }
+.llm__point[data-level="risk"] > svg { color: var(--error); }
+.llm__point-title { font-weight: 700; }
+
+.llm__error {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  color: var(--error);
+  font-size: 0.9375rem;
+}
+
+.llm__error svg { flex: none; inline-size: 1.1rem; block-size: 1.1rem; margin-top: 0.15rem; }

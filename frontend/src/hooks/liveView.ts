@@ -71,3 +71,33 @@ export function liveView(state: LiveStateMessage | null, conn: LiveConnectionSta
     }
   }
 }
+
+/**
+ * Nome do exercício só depois de confirmado. O servidor pode indicar um exercício errado nos
+ * primeiros segundos da série (ex.: rosca enquanto a pessoa se posiciona para agachar). Para a
+ * tela, "Reconhecendo…" é melhor que um nome errado: o nome (e a contagem) só aparecem quando o
+ * servidor repete o mesmo exercício por STABLE_MS seguidos dentro da mesma série.
+ */
+export const STABLE_MS = 2000;
+
+export interface ExerciseStability {
+  set: number | null;
+  candidate: ExerciseId | null;
+  since: number;
+}
+
+export const initialStability: ExerciseStability = { set: null, candidate: null, since: 0 };
+
+export function stabilizeExercise(
+  previous: ExerciseStability, state: LiveStateMessage, now: number, stableMs = STABLE_MS,
+): { stability: ExerciseStability; state: LiveStateMessage } {
+  if (state.state !== "active") return { stability: initialStability, state };
+  const set = state.current_set?.index ?? null;
+  const sameCandidate = previous.set === set && previous.candidate === state.exercise;
+  const stability = sameCandidate ? previous : { set, candidate: state.exercise, since: now };
+  const confirmed = state.exercise !== null && now - stability.since >= stableMs;
+  return {
+    stability,
+    state: confirmed ? state : { ...state, exercise: null, repetitions: null },
+  };
+}

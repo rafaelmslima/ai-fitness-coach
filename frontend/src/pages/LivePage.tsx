@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { Camera, CircleAlert, Play, Square, SwitchCamera } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PoseOverlay, type PoseSnapshot } from "@/components/PoseOverlay";
-import { liveView, setsView } from "@/hooks/liveView";
+import { initialStability, liveView, setsView, stabilizeExercise } from "@/hooks/liveView";
 import { CAMERA_MESSAGES, useCamera } from "@/hooks/useCamera";
 import {
   connectLive, liveUrl,
@@ -24,6 +24,7 @@ export function LivePage() {
   const [finalSets, setFinalSets] = useState<LiveSet[] | null>(null);
   const stoppingRef = useRef(false);
   const lastSets = useRef<LiveSet[]>([]);
+  const stability = useRef(initialStability);
 
   const insecure = typeof window !== "undefined" && !window.isSecureContext;
   const { stream, error: cameraError } = useCamera(facing, running);
@@ -40,6 +41,7 @@ export function LivePage() {
     setConfig(null);
     setFinalSets(null);
     lastSets.current = [];
+    stability.current = initialStability;
     poseRef.current = null;
     const live = connectLive(liveUrl(window.location), {
       onOpen: () => setConn("open"),
@@ -48,7 +50,9 @@ export function LivePage() {
         else if (message.type === "pose") poseRef.current = { landmarks: message.landmarks, receivedAt: performance.now() };
         else if (message.type === "state") {
           lastSets.current = message.sets;
-          setLiveState(message);
+          const stable = stabilizeExercise(stability.current, message, performance.now());
+          stability.current = stable.stability;
+          setLiveState(stable.state);
         }
         else if (message.type === "error") {
           setServerError(message.code === "BUSY" ? BUSY_MESSAGE : message.message);

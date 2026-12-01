@@ -30,6 +30,7 @@ from src.api.contracts import (
 )
 from src.api.settings import Settings
 from src.api.live import router as live_router
+from src.api.llm import llm_settings, make_client, router as llm_router
 from src.api.real_engine import check_real_engine
 from src.api.uploads import UploadError, check_video, temporary_video, uploaded_file
 from src.pipeline import analyze_video
@@ -138,6 +139,11 @@ def build_api(settings: Settings, *, ready_engine: Engine | None = None) -> Fast
     )
     # Um slot cobre upload e processamento para limitar uso simultâneo de disco e CPU.
     slot = BoundedSemaphore()
+    # Compartilhados com a rota experimental /api/v1/llm (mesmo slot: um vídeo por vez).
+    api.state.analysis_slot = slot
+    api.state.analysis_settings = settings
+    api.state.llm_settings = llm_settings
+    api.state.llm_client_factory = make_client
     api.state.engine_available = settings.mode == "real" and ready_engine is not None
     engine = partial(
         analyze_video, temporal_mode=settings.temporal_mode,
@@ -222,6 +228,7 @@ def build_api(settings: Settings, *, ready_engine: Engine | None = None) -> Fast
             slot.release()
 
     api.include_router(live_router)  # WebSocket beta /api/v1/live; antes dos arquivos estáticos
+    api.include_router(llm_router)  # REST experimental /api/v1/llm; antes dos arquivos estáticos
 
     if settings.static_dir and (Path(settings.static_dir) / "index.html").is_file():
         # Registrado por último: as rotas /api/v1 têm prioridade sobre os arquivos estáticos.

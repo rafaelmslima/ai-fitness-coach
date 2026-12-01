@@ -33,7 +33,7 @@ conta as repetições durante a série e lista as séries ao final.
 
 - `--https` é necessário para o celular liberar a câmera (certificado próprio: toque em
   "Avançado" e continue). No próprio notebook, `http://localhost` também funciona.
-- **Como usar:** de frente para a câmera, corpo inteiro no quadro. Fique **parado ~2 s entre as
+- **Como usar:** de frente para a câmera, corpo inteiro no quadro. Fique **parado ~3 s entre as
   séries**: é assim que o sistema separa uma série da outra.
 - **Como funciona:** a série começa quando você se mexe e é reanalisada a cada 1 s com o mesmo
   pós-pose do upload (RF v1 e contador v2). A contagem vale desde o início do movimento. Séries sem
@@ -43,6 +43,7 @@ conta as repetições durante a série e lista as séries ao final.
 | Variável | Padrão | Efeito |
 |---|---|---|
 | `LIVE_REST_THRESHOLD` | `0.045` | limiar de "parado" (ruído da webcam parada: 0,018–0,038) |
+| `LIVE_ENTER_REST_SECONDS` | `3.0` | tempo parado (com a janela de 1 s) para fechar a série; o calibrado é 2,0 |
 | `LIVE_REQUIRE_COUNT` | `1` | `0` mantém séries sem repetição contada |
 | `LIVE_GATE` | `0` | `1` liga o filtro de exercício ao fechar a série (`models/exercise_gate_v1/`) |
 | `LIVE_SEGMENTER` | `0` | `1` (com `LIVE_GATE=1`) liga o segmentador exercício × repouso |

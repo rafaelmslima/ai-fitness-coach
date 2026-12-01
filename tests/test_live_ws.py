@@ -151,3 +151,17 @@ def test_ws_session_error_message_closes_connection():
         assert ws.receive_json()["code"] == "FRAME_TOO_LARGE"
         with pytest.raises(WebSocketDisconnect):
             ws.receive_json()
+
+
+def test_live_rest_config_waits_longer_than_calibrated_only_in_live(monkeypatch):
+    """Pausa de pé entre agachamentos não fecha a série: o ao vivo exige 3 s; o calibrado segue 2 s."""
+    from src.api.live import live_rest_config
+    from src.live.rest_detector import load_config
+
+    monkeypatch.delenv("LIVE_ENTER_REST_SECONDS", raising=False)
+    monkeypatch.delenv("LIVE_REST_THRESHOLD", raising=False)
+    config = live_rest_config()
+    assert (config.enter_rest_seconds, config.threshold) == (3.0, 0.045)
+    assert load_config().enter_rest_seconds == 2.0
+    monkeypatch.setenv("LIVE_ENTER_REST_SECONDS", "2.5")
+    assert live_rest_config().enter_rest_seconds == 2.5

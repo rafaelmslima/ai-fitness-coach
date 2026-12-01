@@ -80,3 +80,24 @@ test("setsView shows an unavailable count as text, never as zero", () => {
   assert.equal(row.reps, "Contagem indisponível");
   assert.ok(!row.reps.includes("0"));
 });
+
+test("exercise name and count only after the server repeats it for 2 s in the same set", async () => {
+  const { stabilizeExercise, initialStability } = await import("../src/hooks/liveView.ts");
+  const active = (exercise: LiveStateMessage["exercise"], index = 1, repetitions: number | null = 3) =>
+    st({ state: "active", exercise, repetitions, current_set: { index, elapsed_s: 1 } });
+  let s = initialStability;
+  const step = (message: LiveStateMessage, now: number) => {
+    const out = stabilizeExercise(s, message, now);
+    s = out.stability;
+    return out.state;
+  };
+  assert.equal(step(active("bicep_curls"), 0).exercise, null); // rosca piscando no começo: escondida
+  assert.equal(step(active("squats"), 1000).exercise, null); // trocou: recomeça a espera
+  assert.equal(step(active("squats"), 2000).repetitions, null);
+  const shown = step(active("squats"), 3000);
+  assert.equal(shown.exercise, "squats");
+  assert.equal(shown.repetitions, 3);
+  assert.equal(step(active(null), 4000).exercise, null); // servidor sem decisão: Reconhecendo
+  assert.equal(step(active("squats", 2), 5000).exercise, null); // série nova começa do zero
+  assert.equal(step(st({ state: "rest", rest_elapsed_s: 1 }), 6000).state, "rest");
+});

@@ -202,6 +202,28 @@ O servidor real usa as dependências científicas e HTTP no mesmo ambiente.
 Compatibilidade da preparação e fontes: [compatibility.md](compatibility.md).
 
 
+## Rotas experimentais `/api/v1/llm` — feedback de execução por LLM
+
+Aditivas: `/analyze` e o restante do contrato não mudam. Implementação em `src/api/llm.py`;
+prompt e validação em `src/live_camera_llm/coach.py`.
+
+- `GET /api/v1/llm/status` → `{available, provider, model, message}`. Não chama o LLM e
+  nunca devolve a chave. `available=false` sem configuração ou no modo demonstração.
+- `POST /api/v1/llm/feedback` (mesmo multipart e limites de `/analyze`, mesmo slot de
+  processamento) → `{experimental: true, status, exercise, repetitions, summary,
+  points[{level: ok|attention|risk, title, detail}], provider, model, message}`.
+  O motor local identifica exercício e repetições (Random Forest e contador, como em
+  `/analyze`). O LLM recebe só percentis dos ângulos do vídeo inteiro (p5, mediana, p95,
+  amplitude) e critérios por exercício, e devolve 2-4 pontos sobre a execução. O vídeo e os
+  quadros não saem do servidor. Erros: `LLM_FAILED` (502), `NOT_ENOUGH_MOTION` (422), erros
+  do motor repassados, `LLM_UNAVAILABLE` (503) sem configuração ou no modo demo.
+- Configuração no `.env` do servidor (ignorado pelo Git): `LLM_PROVIDER=openai|compatible`,
+  `OPENAI_API_KEY`, `LLM_MODEL` (padrão `gpt-4.1-mini`), `LLM_BASE_URL`, `LLM_API_KEY`.
+
+Os critérios são heurísticas biomecânicas para ângulos 2D, não métricas validadas nem
+orientação médica. Não há feedback inventado nem mock. O frontend mostra o resultado em
+"Como foi sua execução — experimental", separado do resultado oficial.
+
 ## Proposta futura 2.0 — não implementada
 
 Somente após o gate de entrega 1.0, RA-11 definirá com o frontend um recurso versionado

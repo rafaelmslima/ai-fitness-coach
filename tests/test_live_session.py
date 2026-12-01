@@ -371,3 +371,46 @@ def test_unobserved_motion_for_3s_closes_set():
     patch.undo()
     last = h.states()[-1]
     assert last["state"] == "no_person" and len(last["sets"]) == 1
+
+
+def test_on_set_kept_called_once_for_kept_set_with_analysis_and_shape():
+    h = Harness()
+    calls = []
+    h.session.on_set_kept = lambda kept, final, shape: calls.append((kept, final, shape))
+    h.run(0, 4, lambda ts: "move")
+    assert calls == []  # nunca durante a série
+    h.run(4, 8, lambda ts: "still")
+    assert len(calls) == 1
+    kept, final, shape = calls[0]
+    assert kept == h.states()[-1]["sets"][0] and final is SQUAT and shape == (64, 48)
+
+
+def test_on_set_kept_not_called_for_discarded_sets():
+    h = Harness(analyze=lambda *args: LiveAnalysis(None, None, 0, None))
+    calls = []
+    h.session.on_set_kept = lambda *args: calls.append(args)
+    h.run(0, 3, lambda ts: "move")
+    h.run(3, 6, lambda ts: "still")
+    short = Harness()
+    short.session.on_set_kept = lambda *args: calls.append(args)
+    short.run(0, 3, lambda ts: "still")
+    short.run(3, 4.5, lambda ts: "move")
+    short.run(4.5, 9, lambda ts: "still")
+    assert calls == []
+
+
+def test_on_set_kept_failure_does_not_break_session_and_stop_requests_nothing():
+    h = Harness()
+
+    def boom(*args):
+        raise RuntimeError("falha")
+
+    h.session.on_set_kept = boom
+    h.run(0, 4, lambda ts: "move")
+    h.run(4, 8, lambda ts: "still")
+    assert len(h.states()[-1]["sets"]) == 1
+    calls = []
+    h2 = Harness()
+    h2.session.on_set_kept = lambda *args: calls.append(args)
+    h2.run(0, 4, lambda ts: "move")
+    assert h2.session.stop()["sets"] and calls == []  # série fechada pelo stop não pede feedback

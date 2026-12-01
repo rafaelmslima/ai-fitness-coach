@@ -157,7 +157,14 @@ async def live(websocket: WebSocket) -> None:
             await _refuse(websocket, "ENGINE_UNAVAILABLE")
             return
         await _send(websocket, READY)
-        await _serve(websocket, session, executor, loop)
+        feedback = _make_feedback(app, websocket, loop)
+        if feedback is not None:
+            session.on_set_kept = feedback.submit
+        try:
+            await _serve(websocket, session, executor, loop)
+        finally:
+            if feedback is not None:
+                feedback.close()  # feedback pendente é descartado em silêncio
     finally:
         if release is not None:
             try:
@@ -167,6 +174,21 @@ async def live(websocket: WebSocket) -> None:
         executor.shutdown(wait=False)
         slot.release()
         await _close(websocket)
+
+
+def _make_feedback(app, websocket: WebSocket, loop):
+    """Feedback do LLM por série, ou None (LLM sem configuração, demonstração ou LIVE_LLM_FEEDBACK=0)."""
+    from src.api.live_feedback import LiveFeedback, feedback_enabled
+
+    try:
+        settings = app.state.llm_settings()
+        demo = app.state.analysis_settings.mode == "demo"
+        if not feedback_enabled(settings, demo):
+            return None
+        return LiveFeedback(settings, app.state.llm_client_factory, lambda message: _send(websocket, message), loop)
+    except Exception:
+        logger.exception("live: feedback do LLM indisponível")
+        return None
 
 
 async def _serve(websocket: WebSocket, session: LiveSession, executor, loop) -> None:

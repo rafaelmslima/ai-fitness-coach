@@ -61,6 +61,9 @@ class LiveSession:
         self.detector, self.predictor, self.config, self.clock, self.analyze = detector, predictor, config, clock, analyze
         self.executor = executor
         self.gate = gate
+        # Chamado (thread de análise) com (série mantida, LiveAnalysis final, (largura, altura)) logo após
+        # a série entrar em `sets`; usado pelo feedback do LLM. Nunca pode bloquear nem derrubar a sessão.
+        self.on_set_kept: Callable | None = None
         self.require_count = require_count  # descarta séries sem repetição contada (padrão no ao vivo real)
         self.segmenter = segmenter if gate is not None else None
         self._ema, self._pending_steps, self._boundary, self._next_sample = 0.0, 0, None, None
@@ -129,7 +132,8 @@ class LiveSession:
         return out
 
     def stop(self) -> dict:
-        """Fecha a série atual e devolve a mensagem `closed`."""
+        """Fecha a série atual e devolve a mensagem `closed` (a série fechada aqui não pede feedback)."""
+        self.on_set_kept = None
         if not self.finished and self._state == "active" and self._last_t is not None:
             self._close_set(self._last_t)
         self.finished = True
@@ -369,8 +373,14 @@ class LiveSession:
             self.stats["gate_rejected"] += 1
             logger.info("live: trecho de %.1f s descartado pelo filtro de exercício", duration)
             return
-        self._sets.append({"index": len(self._sets) + 1, "exercise": final.exercise,
-                           "repetitions": final.repetitions, "duration_s": round(duration, 1)})
+        kept = {"index": len(self._sets) + 1, "exercise": final.exercise,
+                "repetitions": final.repetitions, "duration_s": round(duration, 1)}
+        self._sets.append(kept)
+        if self.on_set_kept is not None:
+            try:
+                self.on_set_kept(dict(kept), final, self._shape)
+            except Exception:
+                logger.exception("live: falha ao pedir o feedback da série")
 
     def _change_geometry(self, t: float) -> None:
         """Tamanho do quadro mudou (ex.: girou o celular): fecha a série e recomeça sem misturar geometrias."""

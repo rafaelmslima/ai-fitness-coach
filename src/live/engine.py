@@ -43,6 +43,8 @@ class LiveAnalysis:
     display_exercise: str | None = _FROM_EXERCISE
     # Atributos (n, 36) das janelas elegíveis, para o filtro de exercício ao fechar a série.
     features: np.ndarray | None = field(default=None, compare=False, repr=False)
+    # Só para o feedback do LLM: arrays por quadro da grade (atributos e pontos) que `summarize_motion` lê.
+    arrays: dict | None = field(default=None, compare=False, repr=False)
 
     def __post_init__(self) -> None:
         if self.display_exercise == _FROM_EXERCISE:
@@ -180,6 +182,14 @@ def observed_repetitions(count) -> int | None:
     return len(count.events) or None
 
 
+FEEDBACK_ARRAYS = ("frame_features", "frame_features_valid", "landmarks", "mask_valid_landmark")
+
+
+def feedback_arrays(arrays: dict) -> dict:
+    """Subconjunto (referências, sem cópia) dos arrays que o resumo de ângulos do LLM precisa."""
+    return {k: arrays[k] for k in FEEDBACK_ARRAYS if k in arrays}
+
+
 def analyze_pose_sequence(times_ms: np.ndarray, poses: list[tuple[bool, np.ndarray, np.ndarray]],
                           width: int, height: int, predictor) -> LiveAnalysis:
     """Reanalisa uma série: `poses[i]` = (detectada, landmarks (33, 5), mundo (33, 5)) no instante `times_ms[i]`."""
@@ -212,4 +222,4 @@ def analyze_pose_sequence(times_ms: np.ndarray, poses: list[tuple[bool, np.ndarr
     recent_leader = max(recent_votes, key=recent_votes.get) if recent_votes else None
     return LiveAnalysis(exercise, repetitions, eligible, tip,
                         display_exercise_for(recent_leader, recent_votes, len(recent), DISPLAY_RECENT_MIN_WINDOWS,
-                                             DISPLAY_RECENT_MIN_AGREEMENT), features)
+                                             DISPLAY_RECENT_MIN_AGREEMENT), features, feedback_arrays(analysis.arrays))

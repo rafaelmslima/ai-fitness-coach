@@ -37,6 +37,17 @@ def test_versioned_gate_loads_with_frozen_tau_and_checksum():
     assert gate.score(np.zeros((3, 36))) is not None
 
 
+def test_live_default_gate_is_v2_and_loads_with_checksum():
+    from src.api.live import LIVE_GATE_DEFAULT_MODEL
+
+    assert LIVE_GATE_DEFAULT_MODEL.parts[-2:] == ("exercise_gate_v2", "gate_v2.joblib")
+    gate = load_gate(LIVE_GATE_DEFAULT_MODEL)
+    assert gate is not None
+    meta = json.loads(LIVE_GATE_DEFAULT_MODEL.with_suffix(".json").read_text(encoding="utf-8"))
+    assert gate.tau == meta["tau"]
+    assert gate.probability(np.zeros(36)) is not None
+
+
 def test_checksum_mismatch_is_refused(tmp_path):
     model = tmp_path / "gate_v1.joblib"
     model.write_bytes(DEFAULT_GATE.read_bytes())

@@ -89,6 +89,15 @@ def build_prompt(feature_names, features):
     return "Medidas desta janela de 1 s:\n" + "\n".join(lines) + "\nQual exercício é?"
 
 
+# Modelos de raciocínio da OpenAI (gpt-5*, gpt-6*, o1/o3/o4) só aceitam a temperatura padrão:
+# mandar 0.2 devolve erro 400 ("Only the default (1) value is supported").
+NO_TEMPERATURE_PREFIXES = ("gpt-5", "gpt-6", "o1", "o3", "o4")
+
+
+def accepts_temperature(model):
+    return not str(model).lower().startswith(NO_TEMPERATURE_PREFIXES)
+
+
 class OpenAICompatibleClient:
     def __init__(self, base_url="http://127.0.0.1:11434/v1", model="llama3.2:3b", api_key="", timeout=30):
         self.base_url = base_url.rstrip("/")
@@ -108,13 +117,15 @@ class OpenAICompatibleClient:
         return parse_feedback(self.chat(COACH_PROMPT, build_coach_prompt(exercise, repetitions, measures, notes)))
 
     def chat(self, system, user):
-        body = json.dumps({
+        payload = {
             "model": self.model,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "stream": False,
-            "temperature": 0.2,
             "response_format": {"type": "json_object"},
-        }).encode("utf-8")
+        }
+        if accepts_temperature(self.model):
+            payload["temperature"] = 0.2
+        body = json.dumps(payload).encode("utf-8")
         headers = {"Content-Type": "application/json"}
         if self.api_key:
             headers["Authorization"] = "Bearer " + self.api_key
@@ -133,7 +144,7 @@ class OpenAICompatibleClient:
 
 
 class OpenAIClient(OpenAICompatibleClient):
-    def __init__(self, api_key="", model="gpt-4.1-mini", timeout=30):
+    def __init__(self, api_key="", model="gpt-4.1-mini", timeout=60):
         super().__init__(
             base_url="https://api.openai.com/v1",
             model=model,

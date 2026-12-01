@@ -220,6 +220,9 @@ prompt e validação em `src/live_camera_llm/coach.py`.
 - Configuração no `.env` do servidor (ignorado pelo Git): `LLM_PROVIDER=openai|compatible`,
   `OPENAI_API_KEY`, `LLM_MODEL` (padrão `gpt-4.1-mini`), `LLM_BASE_URL`, `LLM_API_KEY`.
 
+- No treino ao vivo (WebSocket `/api/v1/live`) a mesma avaliação é pedida por série mantida e chega como
+  mensagem `feedback`, definida em `docs/live_contract_v1.md` (`LIVE_LLM_FEEDBACK=0` desliga).
+
 Os critérios são heurísticas biomecânicas para ângulos 2D, não métricas validadas nem
 orientação médica. Não há feedback inventado nem mock. O frontend mostra o resultado em
 "Como foi sua execução — experimental", separado do resultado oficial.

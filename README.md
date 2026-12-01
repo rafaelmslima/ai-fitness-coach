@@ -48,6 +48,7 @@ conta as repetições durante a série e lista as séries ao final.
 | `LIVE_GATE` | `0` | `1` liga o filtro de exercício ao fechar a série (`models/exercise_gate_v1/`) |
 | `LIVE_SEGMENTER` | `0` | `1` (com `LIVE_GATE=1`) liga o segmentador exercício × repouso |
 | `LIVE_GATE_MODEL` | — | caminho de outro modelo de filtro (ex.: `models/exercise_gate_v2/gate_v2.joblib`) |
+| `LIVE_LLM_FEEDBACK` | `1` | `0` desliga o feedback experimental do LLM por série (só funciona com o LLM configurado no `.env`; envia ao LLM só estatísticas de ângulos, nunca imagens) |
 | `LIVE_DEBUG` | `0` | `1` registra, a cada 0,5 s, movimento, estado e a decisão do contador |
 
 O filtro e o segmentador funcionam nos vídeos do MM-Fit (12 de 15 séries certas e 5 falsas em

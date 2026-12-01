@@ -1,0 +1,152 @@
+{
+  "exercise": "jumping_jacks",
+  "status": "ok",
+  "repetitions": 3,
+  "observed_complete_cycles": 3,
+  "events": [
+    {
+      "number": 1,
+      "start_frame": 65401,
+      "end_frame": 65420,
+      "start_timestamp_msec": 2180033.3333333335,
+      "target_timestamp_msec": 2180200.0,
+      "completion_timestamp_msec": 2180666.6666666665,
+      "cycle_seconds": 0.6333333333332121
+    },
+    {
+      "number": 2,
+      "start_frame": 65434,
+      "end_frame": 65451,
+      "start_timestamp_msec": 2181133.333333333,
+      "target_timestamp_msec": 2181266.6666666665,
+      "completion_timestamp_msec": 2181700.0,
+      "cycle_seconds": 0.566666666666606
+    },
+    {
+      "number": 3,
+      "start_frame": 65465,
+      "end_frame": 65484,
+      "start_timestamp_msec": 2182166.6666666665,
+      "target_timestamp_msec": 2182300.0,
+      "completion_timestamp_msec": 2182800.0,
+      "cycle_seconds": 0.6333333333336668
+    }
+  ],
+  "warnings": [
+    "[PRELIMINARY] Rodada adaptativa única; não é avaliação externa independente.",
+    "[BATCH_ADAPTATION] Quantis usam apenas pontos válidos de cada trecho contínuo completo, sem rótulos; não é streaming causal.",
+    "[BOUNDARIES] Não completar ciclos artificiais nas bordas para reproduzir contagens humanas."
+  ],
+  "config": {
+    "version": "RA04-adaptive-v2",
+    "lower_quantile": 0.1,
+    "upper_quantile": 0.9,
+    "target_fraction": 0.3,
+    "baseline_fraction": 0.7,
+    "minimum_knee_range_deg": 25.0,
+    "minimum_elbow_range_deg": 35.0,
+    "minimum_shoulder_range_deg": 35.0,
+    "minimum_ankle_range_body": 0.35,
+    "smoothing_seconds": 0.034,
+    "minimum_state_seconds": 0.02,
+    "minimum_cycle_seconds": 0.35,
+    "minimum_between_reps_seconds": 0.35,
+    "maximum_cycle_seconds": 8.0,
+    "maximum_gap_seconds": 0.2,
+    "minimum_observation_seconds": 0.5,
+    "bilateral_sync_seconds": 0.2,
+    "curl_mode": "auto"
+  },
+  "preliminary": true,
+  "diagnostics": {
+    "frames": 120,
+    "required_feature_indices": [
+      4,
+      5,
+      6
+    ],
+    "valid_frames": 120,
+    "valid_fraction": 1.0,
+    "inconclusive_reasons": [],
+    "adaptive_ranges": [
+      {
+        "frame_start": 65379,
+        "frame_end": 65498,
+        "low": [
+          18.240017542242608,
+          4.59157015976986,
+          0.142124127393522
+        ],
+        "high": [
+          162.3274400427983,
+          134.6658805700444,
+          1.1142377529695904
+        ],
+        "span": [
+          144.08742250055568,
+          130.07431041027453,
+          0.9721136255760684
+        ],
+        "minimum_ranges": [
+          35.0,
+          35.0,
+          0.35
+        ],
+        "dynamic_range_sufficient": true,
+        "whole_contiguous_chunk_used_without_labels": true
+      }
+    ],
+    "extrema_candidates": [
+      {
+        "kind": "target_valley",
+        "frame_index": 65380,
+        "timestamp_msec": 2179333.3333333335
+      },
+      {
+        "kind": "baseline_peak",
+        "frame_index": 65393,
+        "timestamp_msec": 2179766.6666666665
+      },
+      {
+        "kind": "target_valley",
+        "frame_index": 65409,
+        "timestamp_msec": 2180300.0
+      },
+      {
+        "kind": "baseline_peak",
+        "frame_index": 65424,
+        "timestamp_msec": 2180800.0
+      },
+      {
+        "kind": "target_valley",
+        "frame_index": 65442,
+        "timestamp_msec": 2181400.0
+      },
+      {
+        "kind": "baseline_peak",
+        "frame_index": 65455,
+        "timestamp_msec": 2181833.3333333335
+      },
+      {
+        "kind": "baseline_peak",
+        "frame_index": 65457,
+        "timestamp_msec": 2181900.0
+      },
+      {
+        "kind": "target_valley",
+        "frame_index": 65472,
+        "timestamp_msec": 2182400.0
+      },
+      {
+        "kind": "baseline_peak",
+        "frame_index": 65489,
+        "timestamp_msec": 2182966.6666666665
+      }
+    ],
+    "baseline_seen": true,
+    "reset_frames": 0,
+    "rule": "normalized amplitude + hysteresis + independent FSMs; no interpolation across gaps"
+  },
+  "per_arm": {},
+  "motion_mode": null
+}

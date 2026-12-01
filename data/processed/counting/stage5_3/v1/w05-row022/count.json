@@ -1,0 +1,54 @@
+{
+  "segment_id": "w05-row022",
+  "participant_id": 2,
+  "split": "train",
+  "exercise": "bicep_curls",
+  "status": "inconclusive",
+  "repetitions": null,
+  "observed_complete_cycles": 0,
+  "events": [],
+  "warnings": [
+    "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+    "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+    "[INCONCLUSIVE] unilateral_or_alternating_motion_in_bilateral_mode"
+  ],
+  "config": {
+    "version": "RA04-preliminary-v1",
+    "squat_bottom_deg": 110.0,
+    "squat_top_deg": 160.0,
+    "curl_flexed_deg": 60.0,
+    "curl_extended_deg": 150.0,
+    "jack_closed_shoulder_deg": 40.0,
+    "jack_open_shoulder_deg": 100.0,
+    "jack_closed_ankles_body": 0.5,
+    "jack_open_ankles_body": 0.9,
+    "smoothing_seconds": 0.067,
+    "minimum_state_seconds": 0.06,
+    "minimum_cycle_seconds": 0.4,
+    "minimum_between_reps_seconds": 0.4,
+    "maximum_cycle_seconds": 8.0,
+    "maximum_gap_seconds": 0.2,
+    "minimum_observation_seconds": 0.5,
+    "curl_mode": "bilateral"
+  },
+  "preliminary": true,
+  "diagnostics": {
+    "frames": 120,
+    "required_feature_indices": [
+      2,
+      3
+    ],
+    "valid_frames": 120,
+    "valid_fraction": 1.0,
+    "longest_continuous_observation_seconds": 3.966666666666697,
+    "reset_frames": 0,
+    "reset_events": [],
+    "inconclusive_reasons": [
+      "unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "baseline_seen": true,
+    "final_state": "baseline",
+    "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+    "no_activity_or_technique_assessment": true
+  }
+}

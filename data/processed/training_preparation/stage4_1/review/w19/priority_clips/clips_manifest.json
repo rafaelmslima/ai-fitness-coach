@@ -1,0 +1,36 @@
+{
+  "session": "w19",
+  "status": "pending_human",
+  "clips": [
+    {
+      "segment_id": "w19-row001",
+      "exercise_hypothesis_from_csv": "squats",
+      "frames": {
+        "start": 1202,
+        "end": 1321
+      },
+      "path": "data/processed/training_preparation/stage4_1/review/w19/priority_clips/w19-row001.mp4",
+      "frames_decoded": 120,
+      "sha256": "aa6f2cc4e063d425771064cfc1d6975b2ef1fcd6d6b803d64085a760102a6937",
+      "status": "pending_human",
+      "selection_is_complete_series": false,
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w19-row022",
+      "exercise_hypothesis_from_csv": "bicep_curls",
+      "frames": {
+        "start": 44110,
+        "end": 44229
+      },
+      "path": "data/processed/training_preparation/stage4_1/review/w19/priority_clips/w19-row022.mp4",
+      "frames_decoded": 120,
+      "sha256": "c85eb4bc3f188d19b009424fcf36a83979340cbac75fa1ea96d143de3c5be01c",
+      "status": "pending_human",
+      "selection_is_complete_series": false,
+      "selection_repetitions": null
+    }
+  ],
+  "no_alignment_correction": true,
+  "mediapipe_extraction_performed": false
+}

@@ -1,0 +1,233 @@
+[
+  {
+    "session": "w00",
+    "participant_id": 2,
+    "video_local": false,
+    "new_video": false,
+    "current_split": "train",
+    "recommended_split_proposal_only": "train",
+    "squats_series": 3,
+    "bicep_curls_series": 3,
+    "jumping_jacks_series": 3
+  },
+  {
+    "session": "w01",
+    "participant_id": 0,
+    "video_local": false,
+    "new_video": false,
+    "current_split": "train",
+    "recommended_split_proposal_only": "train",
+    "squats_series": 3,
+    "bicep_curls_series": 3,
+    "jumping_jacks_series": 3
+  },
+  {
+    "session": "w02",
+    "participant_id": 1,
+    "video_local": false,
+    "new_video": false,
+    "current_split": "train",
+    "recommended_split_proposal_only": "train",
+    "squats_series": 3,
+    "bicep_curls_series": 3,
+    "jumping_jacks_series": 3
+  },
+  {
+    "session": "w03",
+    "participant_id": 0,
+    "video_local": false,
+    "new_video": false,
+    "current_split": "train",
+    "recommended_split_proposal_only": "train",
+    "squats_series": 3,
+    "bicep_curls_series": 3,
+    "jumping_jacks_series": 3
+  },
+  {
+    "session": "w04",
+    "participant_id": 1,
+    "video_local": false,
+    "new_video": false,
+    "current_split": "train",
+    "recommended_split_proposal_only": "train",
+    "squats_series": 3,
+    "bicep_curls_series": 1,
+    "jumping_jacks_series": 0
+  },
+  {
+    "session": "w05",
+    "participant_id": 2,
+    "video_local": true,
+    "new_video": false,
+    "current_split": "train",
+    "recommended_split_proposal_only": "train",
+    "squats_series": 3,
+    "bicep_curls_series": 3,
+    "jumping_jacks_series": 3
+  },
+  {
+    "session": "w06",
+    "participant_id": 0,
+    "video_local": false,
+    "new_video": false,
+    "current_split": "train",
+    "recommended_split_proposal_only": "train",
+    "squats_series": 3,
+    "bicep_curls_series": 3,
+    "jumping_jacks_series": 3
+  },
+  {
+    "session": "w07",
+    "participant_id": 1,
+    "video_local": false,
+    "new_video": false,
+    "current_split": "train",
+    "recommended_split_proposal_only": "train",
+    "squats_series": 3,
+    "bicep_curls_series": 2,
+    "jumping_jacks_series": 3
+  },
+  {
+    "session": "w08",
+    "participant_id": 0,
+    "video_local": false,
+    "new_video": false,
+    "current_split": "train",
+    "recommended_split_proposal_only": "train",
+    "squats_series": 3,
+    "bicep_curls_series": 3,
+    "jumping_jacks_series": 4
+  },
+  {
+    "session": "w09",
+    "participant_id": 1,
+    "video_local": false,
+    "new_video": false,
+    "current_split": "train",
+    "recommended_split_proposal_only": "train",
+    "squats_series": 3,
+    "bicep_curls_series": 3,
+    "jumping_jacks_series": 3
+  },
+  {
+    "session": "w10",
+    "participant_id": 0,
+    "video_local": false,
+    "new_video": false,
+    "current_split": "train",
+    "recommended_split_proposal_only": "train",
+    "squats_series": 3,
+    "bicep_curls_series": 3,
+    "jumping_jacks_series": 3
+  },
+  {
+    "session": "w11",
+    "participant_id": 1,
+    "video_local": true,
+    "new_video": false,
+    "current_split": "train",
+    "recommended_split_proposal_only": "train",
+    "squats_series": 3,
+    "bicep_curls_series": 3,
+    "jumping_jacks_series": 3
+  },
+  {
+    "session": "w12",
+    "participant_id": 3,
+    "video_local": true,
+    "new_video": true,
+    "current_split": "not_assigned",
+    "recommended_split_proposal_only": "validation",
+    "squats_series": 3,
+    "bicep_curls_series": 1,
+    "jumping_jacks_series": 0
+  },
+  {
+    "session": "w13",
+    "participant_id": 4,
+    "video_local": true,
+    "new_video": true,
+    "current_split": "not_assigned",
+    "recommended_split_proposal_only": "test",
+    "squats_series": 3,
+    "bicep_curls_series": 3,
+    "jumping_jacks_series": 3
+  },
+  {
+    "session": "w14",
+    "participant_id": 0,
+    "video_local": true,
+    "new_video": false,
+    "current_split": "train",
+    "recommended_split_proposal_only": "train",
+    "squats_series": 3,
+    "bicep_curls_series": 3,
+    "jumping_jacks_series": 3
+  },
+  {
+    "session": "w15",
+    "participant_id": 1,
+    "video_local": false,
+    "new_video": false,
+    "current_split": "train",
+    "recommended_split_proposal_only": "train",
+    "squats_series": 3,
+    "bicep_curls_series": 3,
+    "jumping_jacks_series": 3
+  },
+  {
+    "session": "w16",
+    "participant_id": 5,
+    "video_local": true,
+    "new_video": false,
+    "current_split": "train",
+    "recommended_split_proposal_only": "train",
+    "squats_series": 3,
+    "bicep_curls_series": 3,
+    "jumping_jacks_series": 4
+  },
+  {
+    "session": "w17",
+    "participant_id": 6,
+    "video_local": true,
+    "new_video": false,
+    "current_split": "validation",
+    "recommended_split_proposal_only": "validation",
+    "squats_series": 4,
+    "bicep_curls_series": 3,
+    "jumping_jacks_series": 4
+  },
+  {
+    "session": "w18",
+    "participant_id": 7,
+    "video_local": true,
+    "new_video": false,
+    "current_split": "test",
+    "recommended_split_proposal_only": "test",
+    "squats_series": 3,
+    "bicep_curls_series": 3,
+    "jumping_jacks_series": 3
+  },
+  {
+    "session": "w19",
+    "participant_id": 8,
+    "video_local": true,
+    "new_video": false,
+    "current_split": "train",
+    "recommended_split_proposal_only": "train",
+    "squats_series": 3,
+    "bicep_curls_series": 4,
+    "jumping_jacks_series": 0
+  },
+  {
+    "session": "w20",
+    "participant_id": 9,
+    "video_local": true,
+    "new_video": false,
+    "current_split": "test",
+    "recommended_split_proposal_only": "test",
+    "squats_series": 3,
+    "bicep_curls_series": 3,
+    "jumping_jacks_series": 3
+  }
+]

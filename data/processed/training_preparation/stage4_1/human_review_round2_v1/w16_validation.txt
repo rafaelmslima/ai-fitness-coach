@@ -1,0 +1,100 @@
+{
+  "entries": 10,
+  "pending_human": 0,
+  "approved_human": 9,
+  "rejected_human": 1,
+  "candidates": 9,
+  "sources_verified": true,
+  "approved_segments": [
+    {
+      "id": "w16-row001",
+      "session": "w16",
+      "exercise": "squats",
+      "video_frames": {
+        "start": 4045,
+        "end": 4164
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w16-row002",
+      "session": "w16",
+      "exercise": "squats",
+      "video_frames": {
+        "start": 6042,
+        "end": 6161
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w16-row003",
+      "session": "w16",
+      "exercise": "squats",
+      "video_frames": {
+        "start": 7622,
+        "end": 7741
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w16-row024",
+      "session": "w16",
+      "exercise": "bicep_curls",
+      "video_frames": {
+        "start": 61052,
+        "end": 61171
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w16-row025",
+      "session": "w16",
+      "exercise": "bicep_curls",
+      "video_frames": {
+        "start": 63719,
+        "end": 63838
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w16-row026",
+      "session": "w16",
+      "exercise": "bicep_curls",
+      "video_frames": {
+        "start": 66353,
+        "end": 66472
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w16-row031",
+      "session": "w16",
+      "exercise": "jumping_jacks",
+      "video_frames": {
+        "start": 76604,
+        "end": 76723
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w16-row032",
+      "session": "w16",
+      "exercise": "jumping_jacks",
+      "video_frames": {
+        "start": 78292,
+        "end": 78411
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w16-row033",
+      "session": "w16",
+      "exercise": "jumping_jacks",
+      "video_frames": {
+        "start": 80163,
+        "end": 80282
+      },
+      "repetitions": null
+    }
+  ]
+}

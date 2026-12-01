@@ -1,0 +1,54 @@
+{
+  "verified_at_utc": "2026-11-16T21:22:57.541184+00:00",
+  "budget": {
+    "new_stage_observed_bytes": 5549289562,
+    "cumulative_observed_bytes": 14369258475,
+    "cumulative_charged_bytes": 14499281899,
+    "single_global_margin_bytes": 100000000,
+    "cumulative_limit_bytes": 15000000000,
+    "remaining_observed_bytes": 630741525,
+    "remaining_conservative_headroom_bytes": 400718101,
+    "within_cumulative_limit": true,
+    "new_stage_errors": []
+  },
+  "new_candidates": 13,
+  "pending_by_class": {
+    "jumping_jacks": 3,
+    "squats": 6,
+    "bicep_curls": 4
+  },
+  "current_dataset_unchanged": {
+    "segments": 69,
+    "complete_candidates": 236,
+    "candidates_with_nan_only": 10,
+    "uncertain_windows": 30
+  },
+  "new_human_approvals": 0,
+  "old_files_unchanged_after_tests": 1999,
+  "new_output_files_hash_verified": 107,
+  "all_video_payload_bytes_received_exactly_once": true,
+  "all_publishers_md5_and_local_sha256_verified": true,
+  "javascript_syntax_exit_code": 0,
+  "response_validation_probe_only_not_user_decisions": true,
+  "pytest": {
+    "exit_code": 0,
+    "passed": 288,
+    "elapsed_seconds": 70.41
+  },
+  "pip_check": {
+    "exit_code": 0,
+    "stdout": "No broken requirements found."
+  },
+  "report_sha256": "123a6c503bebf2acd31587e5a30d2a9f7ff6acdb40919aa363a8cb4f279f8ab7",
+  "review_manifest_sha256": "3d3f693a76f20148f5c04bb7fb4a9d32789785377f606e598de480d80e6cc887",
+  "review_html_sha256": "3d1f893bdc50374cb9ce00465f31bfecfccdfae69375d3a18a0e588e022df0e6",
+  "metadata_source_sha256": "16d499d5ee1e6060f63b8205a5abd76a962288967e9983600c53d2d1b0688bc5",
+  "code_sha256": {
+    "scripts/expand_dataset.py": "4b71f7c69d62feb94ba7ab34f7d49ea6f5dc39da2274d37f7fed9e7855586fd8",
+    "src/data/targeted_expansion.py": "b34d01a6248596c58366283b418fb5851fec701a0602d9718eb4dd6121ac1b27",
+    "src/data/parallel_acquisition.py": "414b3361f898e47b1f243886077251527c814ac9f2ced45e3962066ee7dcef8b",
+    "src/data/expansion_review.py": "ad1a90bd526e30d2fb8bfcef8a9f12e7a5a684f01e5d69050d455e2b2d585005",
+    "src/data/expansion_report.py": "874105828bdc419e4d0ad882732f25461b5f0c456c68eda71405e18d2aaf4995",
+    "scripts/prepare_review_round2.py": "c3ab4145ed0035f2bc5221a5e08757bde0d69e095269a520b8c3824c01f7d77c"
+  }
+}

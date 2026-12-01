@@ -1,0 +1,950 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-11-16T13:55:21.649046+00:00",
+  "processing_summary_sha256": "a2a8b3edf210b7f1ea41935019464d22e3a19ff8add1f85cd29a008f85f9d5db",
+  "segments_expected": 69,
+  "segments_completed": 69,
+  "segments_reused": 3,
+  "frames": 8302,
+  "new_pose_frames": 7942,
+  "new_pose_segments": 66,
+  "pose_detected_frames": 8302,
+  "participants": {
+    "2": "train",
+    "1": "train",
+    "0": "train",
+    "5": "train",
+    "6": "validation",
+    "7": "test",
+    "8": "train",
+    "9": "test"
+  },
+  "class_segments": {
+    "squats": 25,
+    "bicep_curls": 25,
+    "jumping_jacks": 19
+  },
+  "window_count": 276,
+  "window_policy": {
+    "frames": 30,
+    "stride": 30,
+    "minimum_feature_coverage": 0.8
+  },
+  "feature_names": [
+    "left_knee_angle_deg",
+    "right_knee_angle_deg",
+    "left_elbow_angle_deg",
+    "right_elbow_angle_deg",
+    "left_shoulder_angle_deg",
+    "right_shoulder_angle_deg",
+    "ankle_distance_body",
+    "hip_vertical_displacement_body",
+    "hip_vertical_velocity_body_per_s"
+  ],
+  "aggregate_feature_names": [
+    "left_knee_angle_deg__mean",
+    "left_knee_angle_deg__std",
+    "left_knee_angle_deg__min",
+    "left_knee_angle_deg__max",
+    "right_knee_angle_deg__mean",
+    "right_knee_angle_deg__std",
+    "right_knee_angle_deg__min",
+    "right_knee_angle_deg__max",
+    "left_elbow_angle_deg__mean",
+    "left_elbow_angle_deg__std",
+    "left_elbow_angle_deg__min",
+    "left_elbow_angle_deg__max",
+    "right_elbow_angle_deg__mean",
+    "right_elbow_angle_deg__std",
+    "right_elbow_angle_deg__min",
+    "right_elbow_angle_deg__max",
+    "left_shoulder_angle_deg__mean",
+    "left_shoulder_angle_deg__std",
+    "left_shoulder_angle_deg__min",
+    "left_shoulder_angle_deg__max",
+    "right_shoulder_angle_deg__mean",
+    "right_shoulder_angle_deg__std",
+    "right_shoulder_angle_deg__min",
+    "right_shoulder_angle_deg__max",
+    "ankle_distance_body__mean",
+    "ankle_distance_body__std",
+    "ankle_distance_body__min",
+    "ankle_distance_body__max",
+    "hip_vertical_displacement_body__mean",
+    "hip_vertical_displacement_body__std",
+    "hip_vertical_displacement_body__min",
+    "hip_vertical_displacement_body__max",
+    "hip_vertical_velocity_body_per_s__mean",
+    "hip_vertical_velocity_body_per_s__std",
+    "hip_vertical_velocity_body_per_s__min",
+    "hip_vertical_velocity_body_per_s__max"
+  ],
+  "feature_schema": [
+    {
+      "name": "left_knee_angle_deg",
+      "unit": "degrees",
+      "landmarks": [
+        23,
+        25,
+        27
+      ],
+      "vertex": 25,
+      "mask": "all three static masks and both vectors >= min_vector_length_px"
+    },
+    {
+      "name": "right_knee_angle_deg",
+      "unit": "degrees",
+      "landmarks": [
+        24,
+        26,
+        28
+      ],
+      "vertex": 26,
+      "mask": "all three static masks and both vectors >= min_vector_length_px"
+    },
+    {
+      "name": "left_elbow_angle_deg",
+      "unit": "degrees",
+      "landmarks": [
+        11,
+        13,
+        15
+      ],
+      "vertex": 13,
+      "mask": "all three static masks and both vectors >= min_vector_length_px"
+    },
+    {
+      "name": "right_elbow_angle_deg",
+      "unit": "degrees",
+      "landmarks": [
+        12,
+        14,
+        16
+      ],
+      "vertex": 14,
+      "mask": "all three static masks and both vectors >= min_vector_length_px"
+    },
+    {
+      "name": "left_shoulder_angle_deg",
+      "unit": "degrees",
+      "landmarks": [
+        23,
+        11,
+        13
+      ],
+      "vertex": 11,
+      "mask": "all three static masks and both vectors >= min_vector_length_px"
+    },
+    {
+      "name": "right_shoulder_angle_deg",
+      "unit": "degrees",
+      "landmarks": [
+        24,
+        12,
+        14
+      ],
+      "vertex": 12,
+      "mask": "all three static masks and both vectors >= min_vector_length_px"
+    },
+    {
+      "name": "ankle_distance_body",
+      "unit": "reference_torso_lengths",
+      "landmarks": [
+        27,
+        28
+      ],
+      "normalization_reference_landmarks": [
+        11,
+        12,
+        23,
+        24
+      ],
+      "mask": "both ankles valid and causal body reference available"
+    },
+    {
+      "name": "hip_vertical_displacement_body",
+      "unit": "reference_torso_lengths_per_frame_step",
+      "landmarks": [
+        23,
+        24
+      ],
+      "normalization_reference_landmarks": [
+        11,
+        12,
+        23,
+        24
+      ],
+      "mask": "both hips at both consecutive frames; XY temporal masks; reference available at both frames",
+      "direction": "positive downward in the image; current minus previous hip midpoint Y"
+    },
+    {
+      "name": "hip_vertical_velocity_body_per_s",
+      "unit": "reference_torso_lengths_per_second",
+      "landmarks": [
+        23,
+        24
+      ],
+      "normalization_reference_landmarks": [
+        11,
+        12,
+        23,
+        24
+      ],
+      "mask": "same as displacement; positive timestamp difference",
+      "direction": "positive downward; displacement divided by actual dt"
+    }
+  ],
+  "frame_feature_valid_counts": [
+    8301,
+    8302,
+    8133,
+    7985,
+    8267,
+    8096,
+    8301,
+    8233,
+    8233
+  ],
+  "frame_feature_nan_count": 867,
+  "window_feature_nan_count": 164,
+  "subset_counts": {
+    "all_windows": 276,
+    "candidates_with_missing": 254,
+    "candidates_complete_case": 244,
+    "uncertain_windows": 22,
+    "no_eligible_features": 0
+  },
+  "coverage_by_split_class": {
+    "all_windows": {
+      "train": {
+        "squats": 60,
+        "bicep_curls": 64,
+        "jumping_jacks": 46
+      },
+      "validation": {
+        "squats": 16,
+        "bicep_curls": 12,
+        "jumping_jacks": 12
+      },
+      "test": {
+        "squats": 24,
+        "bicep_curls": 24,
+        "jumping_jacks": 18
+      }
+    },
+    "label_candidates": {
+      "train": {
+        "squats": 60,
+        "bicep_curls": 64,
+        "jumping_jacks": 34
+      },
+      "validation": {
+        "squats": 16,
+        "bicep_curls": 12,
+        "jumping_jacks": 8
+      },
+      "test": {
+        "squats": 24,
+        "bicep_curls": 24,
+        "jumping_jacks": 12
+      }
+    },
+    "candidates_with_missing": {
+      "train": {
+        "squats": 60,
+        "bicep_curls": 64,
+        "jumping_jacks": 34
+      },
+      "validation": {
+        "squats": 16,
+        "bicep_curls": 12,
+        "jumping_jacks": 8
+      },
+      "test": {
+        "squats": 24,
+        "bicep_curls": 24,
+        "jumping_jacks": 12
+      }
+    },
+    "complete_case_candidates": {
+      "train": {
+        "squats": 59,
+        "bicep_curls": 62,
+        "jumping_jacks": 34
+      },
+      "validation": {
+        "squats": 16,
+        "bicep_curls": 5,
+        "jumping_jacks": 8
+      },
+      "test": {
+        "squats": 24,
+        "bicep_curls": 24,
+        "jumping_jacks": 12
+      }
+    },
+    "uncertain_windows": {
+      "train": {
+        "squats": 0,
+        "bicep_curls": 0,
+        "jumping_jacks": 12
+      },
+      "validation": {
+        "squats": 0,
+        "bicep_curls": 0,
+        "jumping_jacks": 4
+      },
+      "test": {
+        "squats": 0,
+        "bicep_curls": 0,
+        "jumping_jacks": 6
+      }
+    }
+  },
+  "review_reasons": {
+    "insufficient_motion_observability": 12,
+    "human_reported_pause_or_transition_unlocalized": 10
+  },
+  "uncovered_frames": {
+    "w18-row028": [
+      117131,
+      117132,
+      117133,
+      117134,
+      117135,
+      117136,
+      117137,
+      117138,
+      117139,
+      117140,
+      117141,
+      117142,
+      117143,
+      117144,
+      117145,
+      117146,
+      117147,
+      117148,
+      117149,
+      117150,
+      117151,
+      117152
+    ]
+  },
+  "feature_missingness": [
+    {
+      "feature": "left_knee_angle_deg__mean",
+      "windows": 276,
+      "valid_windows": 276,
+      "nan_windows": 0,
+      "eligibility_fraction": 1.0
+    },
+    {
+      "feature": "left_knee_angle_deg__std",
+      "windows": 276,
+      "valid_windows": 276,
+      "nan_windows": 0,
+      "eligibility_fraction": 1.0
+    },
+    {
+      "feature": "left_knee_angle_deg__min",
+      "windows": 276,
+      "valid_windows": 276,
+      "nan_windows": 0,
+      "eligibility_fraction": 1.0
+    },
+    {
+      "feature": "left_knee_angle_deg__max",
+      "windows": 276,
+      "valid_windows": 276,
+      "nan_windows": 0,
+      "eligibility_fraction": 1.0
+    },
+    {
+      "feature": "right_knee_angle_deg__mean",
+      "windows": 276,
+      "valid_windows": 276,
+      "nan_windows": 0,
+      "eligibility_fraction": 1.0
+    },
+    {
+      "feature": "right_knee_angle_deg__std",
+      "windows": 276,
+      "valid_windows": 276,
+      "nan_windows": 0,
+      "eligibility_fraction": 1.0
+    },
+    {
+      "feature": "right_knee_angle_deg__min",
+      "windows": 276,
+      "valid_windows": 276,
+      "nan_windows": 0,
+      "eligibility_fraction": 1.0
+    },
+    {
+      "feature": "right_knee_angle_deg__max",
+      "windows": 276,
+      "valid_windows": 276,
+      "nan_windows": 0,
+      "eligibility_fraction": 1.0
+    },
+    {
+      "feature": "left_elbow_angle_deg__mean",
+      "windows": 276,
+      "valid_windows": 263,
+      "nan_windows": 13,
+      "eligibility_fraction": 0.9528985507246377
+    },
+    {
+      "feature": "left_elbow_angle_deg__std",
+      "windows": 276,
+      "valid_windows": 263,
+      "nan_windows": 13,
+      "eligibility_fraction": 0.9528985507246377
+    },
+    {
+      "feature": "left_elbow_angle_deg__min",
+      "windows": 276,
+      "valid_windows": 263,
+      "nan_windows": 13,
+      "eligibility_fraction": 0.9528985507246377
+    },
+    {
+      "feature": "left_elbow_angle_deg__max",
+      "windows": 276,
+      "valid_windows": 263,
+      "nan_windows": 13,
+      "eligibility_fraction": 0.9528985507246377
+    },
+    {
+      "feature": "right_elbow_angle_deg__mean",
+      "windows": 276,
+      "valid_windows": 258,
+      "nan_windows": 18,
+      "eligibility_fraction": 0.9347826086956522
+    },
+    {
+      "feature": "right_elbow_angle_deg__std",
+      "windows": 276,
+      "valid_windows": 258,
+      "nan_windows": 18,
+      "eligibility_fraction": 0.9347826086956522
+    },
+    {
+      "feature": "right_elbow_angle_deg__min",
+      "windows": 276,
+      "valid_windows": 258,
+      "nan_windows": 18,
+      "eligibility_fraction": 0.9347826086956522
+    },
+    {
+      "feature": "right_elbow_angle_deg__max",
+      "windows": 276,
+      "valid_windows": 258,
+      "nan_windows": 18,
+      "eligibility_fraction": 0.9347826086956522
+    },
+    {
+      "feature": "left_shoulder_angle_deg__mean",
+      "windows": 276,
+      "valid_windows": 274,
+      "nan_windows": 2,
+      "eligibility_fraction": 0.9927536231884058
+    },
+    {
+      "feature": "left_shoulder_angle_deg__std",
+      "windows": 276,
+      "valid_windows": 274,
+      "nan_windows": 2,
+      "eligibility_fraction": 0.9927536231884058
+    },
+    {
+      "feature": "left_shoulder_angle_deg__min",
+      "windows": 276,
+      "valid_windows": 274,
+      "nan_windows": 2,
+      "eligibility_fraction": 0.9927536231884058
+    },
+    {
+      "feature": "left_shoulder_angle_deg__max",
+      "windows": 276,
+      "valid_windows": 274,
+      "nan_windows": 2,
+      "eligibility_fraction": 0.9927536231884058
+    },
+    {
+      "feature": "right_shoulder_angle_deg__mean",
+      "windows": 276,
+      "valid_windows": 268,
+      "nan_windows": 8,
+      "eligibility_fraction": 0.9710144927536232
+    },
+    {
+      "feature": "right_shoulder_angle_deg__std",
+      "windows": 276,
+      "valid_windows": 268,
+      "nan_windows": 8,
+      "eligibility_fraction": 0.9710144927536232
+    },
+    {
+      "feature": "right_shoulder_angle_deg__min",
+      "windows": 276,
+      "valid_windows": 268,
+      "nan_windows": 8,
+      "eligibility_fraction": 0.9710144927536232
+    },
+    {
+      "feature": "right_shoulder_angle_deg__max",
+      "windows": 276,
+      "valid_windows": 268,
+      "nan_windows": 8,
+      "eligibility_fraction": 0.9710144927536232
+    },
+    {
+      "feature": "ankle_distance_body__mean",
+      "windows": 276,
+      "valid_windows": 276,
+      "nan_windows": 0,
+      "eligibility_fraction": 1.0
+    },
+    {
+      "feature": "ankle_distance_body__std",
+      "windows": 276,
+      "valid_windows": 276,
+      "nan_windows": 0,
+      "eligibility_fraction": 1.0
+    },
+    {
+      "feature": "ankle_distance_body__min",
+      "windows": 276,
+      "valid_windows": 276,
+      "nan_windows": 0,
+      "eligibility_fraction": 1.0
+    },
+    {
+      "feature": "ankle_distance_body__max",
+      "windows": 276,
+      "valid_windows": 276,
+      "nan_windows": 0,
+      "eligibility_fraction": 1.0
+    },
+    {
+      "feature": "hip_vertical_displacement_body__mean",
+      "windows": 276,
+      "valid_windows": 276,
+      "nan_windows": 0,
+      "eligibility_fraction": 1.0
+    },
+    {
+      "feature": "hip_vertical_displacement_body__std",
+      "windows": 276,
+      "valid_windows": 276,
+      "nan_windows": 0,
+      "eligibility_fraction": 1.0
+    },
+    {
+      "feature": "hip_vertical_displacement_body__min",
+      "windows": 276,
+      "valid_windows": 276,
+      "nan_windows": 0,
+      "eligibility_fraction": 1.0
+    },
+    {
+      "feature": "hip_vertical_displacement_body__max",
+      "windows": 276,
+      "valid_windows": 276,
+      "nan_windows": 0,
+      "eligibility_fraction": 1.0
+    },
+    {
+      "feature": "hip_vertical_velocity_body_per_s__mean",
+      "windows": 276,
+      "valid_windows": 276,
+      "nan_windows": 0,
+      "eligibility_fraction": 1.0
+    },
+    {
+      "feature": "hip_vertical_velocity_body_per_s__std",
+      "windows": 276,
+      "valid_windows": 276,
+      "nan_windows": 0,
+      "eligibility_fraction": 1.0
+    },
+    {
+      "feature": "hip_vertical_velocity_body_per_s__min",
+      "windows": 276,
+      "valid_windows": 276,
+      "nan_windows": 0,
+      "eligibility_fraction": 1.0
+    },
+    {
+      "feature": "hip_vertical_velocity_body_per_s__max",
+      "windows": 276,
+      "valid_windows": 276,
+      "nan_windows": 0,
+      "eligibility_fraction": 1.0
+    }
+  ],
+  "group_inventory": [
+    {
+      "participant_id": 0,
+      "split": "train",
+      "exercise": "squats",
+      "segments": 3,
+      "windows": 12,
+      "label_review_windows": 0,
+      "candidate_windows_with_missing": 12,
+      "complete_case_candidates": 12
+    },
+    {
+      "participant_id": 0,
+      "split": "train",
+      "exercise": "bicep_curls",
+      "segments": 3,
+      "windows": 12,
+      "label_review_windows": 0,
+      "candidate_windows_with_missing": 12,
+      "complete_case_candidates": 11
+    },
+    {
+      "participant_id": 0,
+      "split": "train",
+      "exercise": "jumping_jacks",
+      "segments": 3,
+      "windows": 12,
+      "label_review_windows": 0,
+      "candidate_windows_with_missing": 12,
+      "complete_case_candidates": 12
+    },
+    {
+      "participant_id": 1,
+      "split": "train",
+      "exercise": "squats",
+      "segments": 3,
+      "windows": 12,
+      "label_review_windows": 0,
+      "candidate_windows_with_missing": 12,
+      "complete_case_candidates": 11
+    },
+    {
+      "participant_id": 1,
+      "split": "train",
+      "exercise": "bicep_curls",
+      "segments": 3,
+      "windows": 12,
+      "label_review_windows": 0,
+      "candidate_windows_with_missing": 12,
+      "complete_case_candidates": 12
+    },
+    {
+      "participant_id": 1,
+      "split": "train",
+      "exercise": "jumping_jacks",
+      "segments": 3,
+      "windows": 12,
+      "label_review_windows": 0,
+      "candidate_windows_with_missing": 12,
+      "complete_case_candidates": 12
+    },
+    {
+      "participant_id": 2,
+      "split": "train",
+      "exercise": "squats",
+      "segments": 3,
+      "windows": 12,
+      "label_review_windows": 0,
+      "candidate_windows_with_missing": 12,
+      "complete_case_candidates": 12
+    },
+    {
+      "participant_id": 2,
+      "split": "train",
+      "exercise": "bicep_curls",
+      "segments": 3,
+      "windows": 12,
+      "label_review_windows": 0,
+      "candidate_windows_with_missing": 12,
+      "complete_case_candidates": 12
+    },
+    {
+      "participant_id": 2,
+      "split": "train",
+      "exercise": "jumping_jacks",
+      "segments": 3,
+      "windows": 10,
+      "label_review_windows": 0,
+      "candidate_windows_with_missing": 10,
+      "complete_case_candidates": 10
+    },
+    {
+      "participant_id": 5,
+      "split": "train",
+      "exercise": "squats",
+      "segments": 3,
+      "windows": 12,
+      "label_review_windows": 0,
+      "candidate_windows_with_missing": 12,
+      "complete_case_candidates": 12
+    },
+    {
+      "participant_id": 5,
+      "split": "train",
+      "exercise": "bicep_curls",
+      "segments": 3,
+      "windows": 12,
+      "label_review_windows": 0,
+      "candidate_windows_with_missing": 12,
+      "complete_case_candidates": 12
+    },
+    {
+      "participant_id": 5,
+      "split": "train",
+      "exercise": "jumping_jacks",
+      "segments": 3,
+      "windows": 12,
+      "label_review_windows": 12,
+      "candidate_windows_with_missing": 0,
+      "complete_case_candidates": 0
+    },
+    {
+      "participant_id": 6,
+      "split": "validation",
+      "exercise": "squats",
+      "segments": 4,
+      "windows": 16,
+      "label_review_windows": 0,
+      "candidate_windows_with_missing": 16,
+      "complete_case_candidates": 16
+    },
+    {
+      "participant_id": 6,
+      "split": "validation",
+      "exercise": "bicep_curls",
+      "segments": 3,
+      "windows": 12,
+      "label_review_windows": 0,
+      "candidate_windows_with_missing": 12,
+      "complete_case_candidates": 5
+    },
+    {
+      "participant_id": 6,
+      "split": "validation",
+      "exercise": "jumping_jacks",
+      "segments": 3,
+      "windows": 12,
+      "label_review_windows": 4,
+      "candidate_windows_with_missing": 8,
+      "complete_case_candidates": 8
+    },
+    {
+      "participant_id": 7,
+      "split": "test",
+      "exercise": "squats",
+      "segments": 3,
+      "windows": 12,
+      "label_review_windows": 0,
+      "candidate_windows_with_missing": 12,
+      "complete_case_candidates": 12
+    },
+    {
+      "participant_id": 7,
+      "split": "test",
+      "exercise": "bicep_curls",
+      "segments": 3,
+      "windows": 12,
+      "label_review_windows": 0,
+      "candidate_windows_with_missing": 12,
+      "complete_case_candidates": 12
+    },
+    {
+      "participant_id": 7,
+      "split": "test",
+      "exercise": "jumping_jacks",
+      "segments": 1,
+      "windows": 6,
+      "label_review_windows": 6,
+      "candidate_windows_with_missing": 0,
+      "complete_case_candidates": 0
+    },
+    {
+      "participant_id": 8,
+      "split": "train",
+      "exercise": "squats",
+      "segments": 3,
+      "windows": 12,
+      "label_review_windows": 0,
+      "candidate_windows_with_missing": 12,
+      "complete_case_candidates": 12
+    },
+    {
+      "participant_id": 8,
+      "split": "train",
+      "exercise": "bicep_curls",
+      "segments": 4,
+      "windows": 16,
+      "label_review_windows": 0,
+      "candidate_windows_with_missing": 16,
+      "complete_case_candidates": 15
+    },
+    {
+      "participant_id": 8,
+      "split": "train",
+      "exercise": "jumping_jacks",
+      "segments": 0,
+      "windows": 0,
+      "label_review_windows": 0,
+      "candidate_windows_with_missing": 0,
+      "complete_case_candidates": 0
+    },
+    {
+      "participant_id": 9,
+      "split": "test",
+      "exercise": "squats",
+      "segments": 3,
+      "windows": 12,
+      "label_review_windows": 0,
+      "candidate_windows_with_missing": 12,
+      "complete_case_candidates": 12
+    },
+    {
+      "participant_id": 9,
+      "split": "test",
+      "exercise": "bicep_curls",
+      "segments": 3,
+      "windows": 12,
+      "label_review_windows": 0,
+      "candidate_windows_with_missing": 12,
+      "complete_case_candidates": 12
+    },
+    {
+      "participant_id": 9,
+      "split": "test",
+      "exercise": "jumping_jacks",
+      "segments": 3,
+      "windows": 12,
+      "label_review_windows": 0,
+      "candidate_windows_with_missing": 12,
+      "complete_case_candidates": 12
+    }
+  ],
+  "raw_quality_flag_counts": {
+    "no_pose": 0,
+    "nonfinite_xyz": 0,
+    "missing_score": 0,
+    "low_visibility": 723,
+    "low_presence": 44,
+    "outside_image": 4524,
+    "score_out_of_range": 0
+  },
+  "quality_valid_landmark_observations": 268719,
+  "landmark_observations": 273966,
+  "xy_motion_alerts": 405,
+  "z_motion_alerts": 2325,
+  "timestamp_sources": {
+    "opencv_pos_msec": 8302
+  },
+  "new_overlays_human_review": "pending_human; no automatic visual approval",
+  "errors": [],
+  "preserved_inputs": true,
+  "participant_overlap": false,
+  "statistical_preprocessors_fitted": false,
+  "classifier_trained": false,
+  "technically_ready_dense_exploratory_subset": true,
+  "readiness_note": "Complete-case candidates are a transparent computational subset, not visual approval or proof of model performance. New priority overlays require visual audit; uncertain labels are separate. No imputer/scaler/selector fitted.",
+  "pose_inference_seconds": 189.083230299967,
+  "processing_seconds_by_segment_sum": 612.9126864999953,
+  "missing_frame_feature_causes": [
+    {
+      "feature": "left_knee_angle_deg",
+      "primary_causes": {
+        "landmark_mask_rejected_required_point": 1
+      }
+    },
+    {
+      "feature": "right_knee_angle_deg",
+      "primary_causes": {}
+    },
+    {
+      "feature": "left_elbow_angle_deg",
+      "primary_causes": {
+        "landmark_mask_rejected_required_point": 161,
+        "degenerate_geometry_or_too_short_vector": 8
+      }
+    },
+    {
+      "feature": "right_elbow_angle_deg",
+      "primary_causes": {
+        "landmark_mask_rejected_required_point": 317
+      }
+    },
+    {
+      "feature": "left_shoulder_angle_deg",
+      "primary_causes": {
+        "landmark_mask_rejected_required_point": 27,
+        "degenerate_geometry_or_too_short_vector": 8
+      }
+    },
+    {
+      "feature": "right_shoulder_angle_deg",
+      "primary_causes": {
+        "landmark_mask_rejected_required_point": 206
+      }
+    },
+    {
+      "feature": "ankle_distance_body",
+      "primary_causes": {
+        "landmark_mask_rejected_required_point": 1
+      }
+    },
+    {
+      "feature": "hip_vertical_displacement_body",
+      "primary_causes": {
+        "no_previous_frame_at_segment_start": 69
+      }
+    },
+    {
+      "feature": "hip_vertical_velocity_body_per_s",
+      "primary_causes": {
+        "no_previous_frame_at_segment_start": 69
+      }
+    }
+  ],
+  "ineligible_base_feature_windows": {
+    "left_knee_angle_deg": {
+      "zero_valid_samples": 0,
+      "nonzero_below_80_percent": 0
+    },
+    "right_knee_angle_deg": {
+      "zero_valid_samples": 0,
+      "nonzero_below_80_percent": 0
+    },
+    "left_elbow_angle_deg": {
+      "zero_valid_samples": 0,
+      "nonzero_below_80_percent": 13
+    },
+    "right_elbow_angle_deg": {
+      "zero_valid_samples": 4,
+      "nonzero_below_80_percent": 14
+    },
+    "left_shoulder_angle_deg": {
+      "zero_valid_samples": 0,
+      "nonzero_below_80_percent": 2
+    },
+    "right_shoulder_angle_deg": {
+      "zero_valid_samples": 4,
+      "nonzero_below_80_percent": 4
+    },
+    "ankle_distance_body": {
+      "zero_valid_samples": 0,
+      "nonzero_below_80_percent": 0
+    },
+    "hip_vertical_displacement_body": {
+      "zero_valid_samples": 0,
+      "nonzero_below_80_percent": 0
+    },
+    "hip_vertical_velocity_body_per_s": {
+      "zero_valid_samples": 0,
+      "nonzero_below_80_percent": 0
+    }
+  }
+}

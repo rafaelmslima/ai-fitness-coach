@@ -1,0 +1,55 @@
+{
+  "validated_at_utc": "2026-11-15T22:13:53.282727+00:00",
+  "run_metadata_sha256": "f21c4cc1ddf8aa44e9309815fb30026c862f4a46bb219c91077d907375d6a43f",
+  "segments": [
+    {
+      "segment": "w16-row001",
+      "frames": 120,
+      "npz_schema": "passed",
+      "raw_json_matches_npz_exactly": "passed",
+      "output_hashes": "passed",
+      "preview_decode_and_metadata": "passed"
+    },
+    {
+      "segment": "w16-row024",
+      "frames": 120,
+      "npz_schema": "passed",
+      "raw_json_matches_npz_exactly": "passed",
+      "output_hashes": "passed",
+      "preview_decode_and_metadata": "passed"
+    },
+    {
+      "segment": "w16-row031",
+      "frames": 120,
+      "npz_schema": "passed",
+      "raw_json_matches_npz_exactly": "passed",
+      "output_hashes": "passed",
+      "preview_decode_and_metadata": "passed"
+    }
+  ],
+  "total_frames": 360,
+  "protected_input_count": 26,
+  "protected_inputs_still_unchanged": true,
+  "pytest": {
+    "passed": 102,
+    "failed": 0,
+    "elapsed_seconds": 4.24,
+    "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --tb=short"
+  },
+  "pip_check": "No broken requirements found.",
+  "code_sha256": {
+    "src/pose/extraction.py": "50623446a0ed2a5598c3c78274cfc2899fe2e8d3ffa63f678d95e07efd0a923b",
+    "scripts/extract_poses.py": "22d2bc097d9ef4980959e7f6449142432964dee8527a22e67512a110eab3d7ec",
+    "tests/test_pose_extraction.py": "c5859b04b530bc4b6b6f4ef2dd6ad9ae036cf905538b2b96a148e36972b86f0f",
+    "requirements.txt": "22cfded802849bc9179f253251a3db537d087d39fd3f093eea4c802038149c48"
+  },
+  "visual_review_status": "pending_human",
+  "assistant_visual_observations": {
+    "materials": "Three temporal_review.jpg sheets (12 samples each), three initial review.jpg sheets and final frame_76719.jpg. Not an exhaustive frame-by-frame visual validation.",
+    "observed": "Coarse overlay follows visible body in sampled motion phases. Hands leave image in jumping jacks; high scores coexist with out-of-frame projections.",
+    "human_approval_of_poses": false
+  },
+  "runtime_log": "../mediapipe_full_run03.log",
+  "execution_exit_code": 0,
+  "execution_note": "Final run captured stdout/stderr through Python subprocess, exit 0. Previous run02 PowerShell redirection reported NativeCommandError on runtime stderr; outputs completed but final review uses run03."
+}

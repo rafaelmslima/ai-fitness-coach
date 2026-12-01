@@ -1,0 +1,212 @@
+{
+  "segment": {
+    "id": "w16-row002",
+    "session": "w16",
+    "exercise": "squats",
+    "video_frames": {
+      "start": 6042,
+      "end": 6161
+    },
+    "repetitions": null
+  },
+  "participant_id": 5,
+  "split": "train",
+  "source_csv_record": 2,
+  "status": "completed",
+  "reused_original_pose_and_features": false,
+  "pose_path": "data/processed/supervised_preparation/stage4_3/v1/segments/w16-row002/pose",
+  "preview_path": "data/processed/supervised_preparation/stage4_3/v1/segments/w16-row002/pose/overlay.webm",
+  "preview_sheet": "data/processed/supervised_preparation/stage4_3/v1/segments/w16-row002/pose/temporal_review.jpg",
+  "pose_visual_review_status": "pending_human",
+  "manifest_path": "docs/manifests/w16_selection_v3.json",
+  "manifest_sha256": "622f47f4f72db7648411ae11466d2bf1d912789e57a387163c85fa28586b11fa",
+  "human_clip_review": {
+    "reviewer": "User of this conversation; name not supplied",
+    "reviewed_at": "2026-11-16T13:23:21.780342+00:00",
+    "timestamp_basis": "Time this explicit decision was recorded, not the unknown video viewing time.",
+    "actual_viewing_time": null,
+    "reason": "Testa sendo cortada no inicio, mas o movimento em si está todo sendo visualizado",
+    "outcome": "aprovado",
+    "notes_verbatim": "Testa sendo cortada no inicio, mas o movimento em si está todo sendo visualizado",
+    "decision_source": "Explicit user summary in this conversation; source text and clip hashes preserved in round-2 report.",
+    "review_report": "docs/reports/stage4_1_human_review_round2_v1.json",
+    "scope": "Exact displayed partial interval only; no approval of full original series, global alignment, landmarks, or model accuracy.",
+    "reviewed_material_frames": {
+      "start": 6042,
+      "end": 6161
+    },
+    "reported_video_frames": {
+      "start": 6042,
+      "end": 6161
+    },
+    "accepted_video_frames": {
+      "start": 6042,
+      "end": 6161
+    },
+    "motion_interruption_reported": false,
+    "uniform_active_exercise_throughout_interval_confirmed": null,
+    "partial_selection_repetitions": null
+  },
+  "normalization": {
+    "method": "first_valid_causal_torso_anchor_per_segment",
+    "reference_landmarks": [
+      11,
+      12,
+      23,
+      24
+    ],
+    "reference_frame": 6042,
+    "reference_timestamp_msec": 201400.0,
+    "scale_px": 225.32699443163068,
+    "future_frames_or_other_segments_used": false
+  },
+  "quality": {
+    "frames": 120,
+    "frames_with_pose": 120,
+    "landmark_observations": 3960,
+    "valid_landmark_observations": 3768,
+    "flag_counts": {
+      "no_pose": 0,
+      "nonfinite_xyz": 0,
+      "missing_score": 0,
+      "low_visibility": 0,
+      "low_presence": 0,
+      "outside_image": 192,
+      "score_out_of_range": 0
+    },
+    "candidate_transitions": 149,
+    "candidate_frame_transitions": 17,
+    "candidate_xy": 0,
+    "candidate_z": 149,
+    "time_source": "opencv_pts"
+  },
+  "frames": 120,
+  "windows": 4,
+  "pose_detected_frames": 120,
+  "uncovered_frames": [],
+  "feature_valid_frame_counts": [
+    120,
+    120,
+    120,
+    120,
+    120,
+    120,
+    120,
+    119,
+    119
+  ],
+  "feature_window_eligible_counts": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "timestamp_sources": {
+    "opencv_pos_msec": 120
+  },
+  "timing_seconds": 10.076245899999776,
+  "inference_seconds": 3.0418200000021898,
+  "original_pose_npz_sha256": "cf1aa95e5d51362800f0eb5c7aea053beadce6aafcea98e2019ce03a65c7248b",
+  "files": {
+    "features/frame_features.npz": {
+      "size_bytes": 11760,
+      "sha256": "970d308fd9c178f13d635c74b219abdd213a01da2e4063846214ae090365e8fc"
+    },
+    "features/window_features.npz": {
+      "size_bytes": 4657,
+      "sha256": "502605ec744b3c43d32928c3006e50620aab41e3cc39f28857218e9cf7e47f10"
+    },
+    "pose/frame_6042.jpg": {
+      "size_bytes": 65294,
+      "sha256": "c71b72892ca6191098a5b8c01ad082fdf0b256239ae221946f6c5ae74376ac66"
+    },
+    "pose/frame_6049.jpg": {
+      "size_bytes": 64613,
+      "sha256": "e26c111e56d0b0012f0acb8af70bb7b03bc850c92dcbd9a5fe73c3e1f51d48ab"
+    },
+    "pose/frame_6050.jpg": {
+      "size_bytes": 64422,
+      "sha256": "ef973ad547f2bcab24e46df52fbe9a02d3160691ea851eb62b0b7bed26f72483"
+    },
+    "pose/frame_6101.jpg": {
+      "size_bytes": 65246,
+      "sha256": "7abcc48d694d4bfbc2a1f9248b3f032a2a782d33b152161c9a6e05d82d2e883b"
+    },
+    "pose/frame_6161.jpg": {
+      "size_bytes": 65195,
+      "sha256": "6525585363e3db2d3725383dab47ad08e0a39923abe2fb7f4ef15c679556dbad"
+    },
+    "pose/landmarks.npz": {
+      "size_bytes": 162163,
+      "sha256": "cf1aa95e5d51362800f0eb5c7aea053beadce6aafcea98e2019ce03a65c7248b"
+    },
+    "pose/metadata.json": {
+      "size_bytes": 17673,
+      "sha256": "4ad6bef5dde22c4a6100020890435fc078e7ab63aac60e27caef2800a5ea2386"
+    },
+    "pose/overlay.webm": {
+      "size_bytes": 2634427,
+      "sha256": "85e7e3445615dde25c955903a9de1f296efa99e61fef6be36636d277e44be9d0"
+    },
+    "pose/raw_results.jsonl": {
+      "size_bytes": 1310936,
+      "sha256": "0d80c200b0eda21ee99c0455dfec36c0ac6feba56727c0ef949308c747312447"
+    },
+    "pose/review.jpg": {
+      "size_bytes": 323621,
+      "sha256": "f21035c27e5b8cd32135cb5d5ea67a8f3fbd2537e24e2164775237b0bb8b9a89"
+    },
+    "pose/temporal_review.jpg": {
+      "size_bytes": 279858,
+      "sha256": "028a400beab292c68e4a78266d2ce2d8cc0b69d7b3541ef30db78f1e8811f2fd"
+    },
+    "quality/masks.npz": {
+      "size_bytes": 3169,
+      "sha256": "d2c06584eb8667e3fd7c905176a84c7d14ae68f635bfb5f801a76dc482dd4e45"
+    },
+    "quality/motion_review.npz": {
+      "size_bytes": 1651,
+      "sha256": "09b2a95db07bb4d31d5a20fb17420e0000b008dd5dcef0885b08beef354b7ec8"
+    },
+    "quality/quality.json": {
+      "size_bytes": 240415,
+      "sha256": "f46a5a37fdf7b2f7b4f823ec19d345539b628cc0ccf1093250677a664cada141"
+    },
+    "quality/window_label_review.json": {
+      "size_bytes": 1521,
+      "sha256": "e456a88220f6b1b113cfbd27adacdfacaaa482971079ee1ef0c0577ebd8696b9"
+    }
+  }
+}

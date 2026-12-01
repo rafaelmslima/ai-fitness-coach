@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "completed_at_utc": "2026-11-16T21:17:55.452589+00:00",
+  "budget": {
+    "new_stage_observed_bytes": 5549289562,
+    "cumulative_observed_bytes": 14369258475,
+    "cumulative_charged_bytes": 14499281899,
+    "single_global_margin_bytes": 100000000,
+    "cumulative_limit_bytes": 15000000000,
+    "remaining_observed_bytes": 630741525,
+    "remaining_conservative_headroom_bytes": 400718101,
+    "within_cumulative_limit": true,
+    "new_stage_errors": []
+  },
+  "downloaded_videos": [
+    {
+      "session": "w12",
+      "participant_id": 3,
+      "receipt": {
+        "path": "data/raw/mm-fit/w12/w12_rgb.mp4",
+        "url": "https://zenodo.org/api/records/7672767/files/w12_rgb.mp4/content",
+        "size_bytes": 3090983399,
+        "md5": "e36092104fc685b87e4a53f5e35f151e",
+        "expected_md5": "e36092104fc685b87e4a53f5e35f151e",
+        "sha256": "73add1fcf36f3078056b7015c334da1ac13d8e635cbed0a624fc19750e241a40",
+        "md5_publisher_verified": true,
+        "etag": null,
+        "completed_at_utc": "2026-11-16T21:13:47.748394+00:00",
+        "reused": false,
+        "transfer_mode": "parallel_ranges",
+        "serial_prefix_bytes_preserved": 312213504,
+        "workers": 3,
+        "session": "w12",
+        "participant_id": 3,
+        "license": {
+          "id": "cc-by-4.0"
+        },
+        "record": 7672767,
+        "source_metadata_sha256": "16d499d5ee1e6060f63b8205a5abd76a962288967e9983600c53d2d1b0688bc5"
+      },
+      "source_video_metadata": {
+        "path": "data/raw/mm-fit/w12/w12_rgb.mp4",
+        "md5": "e36092104fc685b87e4a53f5e35f151e",
+        "sha256": "73add1fcf36f3078056b7015c334da1ac13d8e635cbed0a624fc19750e241a40",
+        "size_bytes": 3090983399,
+        "fps": 30.0,
+        "frame_count": 102472,
+        "width": 1280,
+        "height": 720
+      },
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 1,
+        "jumping_jacks": 0
+      },
+      "all_activities_series": 22,
+      "manifest_path": "docs/manifests/stage4_3_1/w12_selection_pending_v1.json",
+      "manifest_sha256": "d158ccfd8d875fb3747e6bb5222d2a7b736d5487ca48fdc2720552c94297689a",
+      "validation": {
+        "entries": 4,
+        "pending_human": 4,
+        "approved_human": 0,
+        "rejected_human": 0,
+        "candidates": 4,
+        "sources_verified": true,
+        "approved_segments": []
+      },
+      "network_payload_coverage_exact_once": true
+    },
+    {
+      "session": "w13",
+      "participant_id": 4,
+      "receipt": {
+        "path": "data/raw/mm-fit/w13/w13_rgb.mp4",
+        "url": "https://zenodo.org/api/records/7672767/files/w13_rgb.mp4/content",
+        "size_bytes": 2458296787,
+        "md5": "7b4b668bfee34adb9eef6002c0ef3957",
+        "expected_md5": "7b4b668bfee34adb9eef6002c0ef3957",
+        "sha256": "5c84f54c3c9e4d13300894e71e8b3da90993004e687ef6ec7bdf0e386acd1200",
+        "md5_publisher_verified": true,
+        "etag": null,
+        "completed_at_utc": "2026-11-16T21:03:34.674619+00:00",
+        "reused": false,
+        "transfer_mode": "parallel_ranges",
+        "serial_prefix_bytes_preserved": 268435456,
+        "workers": 3,
+        "session": "w13",
+        "participant_id": 4,
+        "license": {
+          "id": "cc-by-4.0"
+        },
+        "record": 7672767,
+        "source_metadata_sha256": "16d499d5ee1e6060f63b8205a5abd76a962288967e9983600c53d2d1b0688bc5"
+      },
+      "source_video_metadata": {
+        "path": "data/raw/mm-fit/w13/w13_rgb.mp4",
+        "md5": "7b4b668bfee34adb9eef6002c0ef3957",
+        "sha256": "5c84f54c3c9e4d13300894e71e8b3da90993004e687ef6ec7bdf0e386acd1200",
+        "size_bytes": 2458296787,
+        "fps": 30.0,
+        "frame_count": 75398,
+        "width": 1280,
+        "height": 720
+      },
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 3,
+        "jumping_jacks": 3
+      },
+      "all_activities_series": 30,
+      "manifest_path": "docs/manifests/stage4_3_1/w13_selection_pending_v1.json",
+      "manifest_sha256": "2c068d7d7f99535d4e5d28674da1fdc94114c18c90d0fa451e25d4a0b82af3a4",
+      "validation": {
+        "entries": 9,
+        "pending_human": 9,
+        "approved_human": 0,
+        "rejected_human": 0,
+        "candidates": 9,
+        "sources_verified": true,
+        "approved_segments": []
+      },
+      "network_payload_coverage_exact_once": true
+    }
+  ],
+  "old_videos_not_redownloaded": [
+    "w05",
+    "w11",
+    "w14",
+    "w16",
+    "w17",
+    "w18",
+    "w19",
+    "w20"
+  ],
+  "all_21_csvs_verified": true,
+  "new_series_by_class": {
+    "jumping_jacks": 3,
+    "squats": 6,
+    "bicep_curls": 4
+  },
+  "new_candidates": 13,
+  "new_candidate_human_approvals": 0,
+  "old_video_participants": [
+    0,
+    1,
+    2,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "new_video_participants": [
+    3,
+    4
+  ],
+  "video_participants_after_acquisition": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "approved_data_participants_remain": [
+    0,
+    1,
+    2,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "split_proposals": {
+    "current_unchanged": {
+      "0": "train",
+      "1": "train",
+      "2": "train",
+      "5": "train",
+      "6": "validation",
+      "7": "test",
+      "8": "train",
+      "9": "test"
+    },
+    "recommended_proposal_only": {
+      "0": "train",
+      "1": "train",
+      "2": "train",
+      "3": "validation",
+      "4": "test",
+      "5": "train",
+      "6": "validation",
+      "7": "test",
+      "8": "train",
+      "9": "test"
+    },
+    "alternative_validation_focus_only": {
+      "0": "train",
+      "1": "train",
+      "2": "train",
+      "3": "train",
+      "4": "validation",
+      "5": "train",
+      "6": "validation",
+      "7": "test",
+      "8": "train",
+      "9": "test"
+    },
+    "activated": false,
+    "recommendation_reason": "Participant 4 can add a third test person and three annotated jumping-jack series; participant 3 can add a second validation person for squats/curls, but has no jumping-jack labels. Existing eight participants keep their groups.",
+    "alternative_limit": "Putting participant 4 in validation improves validation coverage but does not directly repair the current jumping-jack test bottleneck.",
+    "not_selected_from_classifier_performance": true
+  },
+  "preserved_historical_files": 1999,
+  "historical_inputs_unchanged": true,
+  "pytest": {
+    "exit_code": 0,
+    "passed": 288,
+    "elapsed_seconds": 70.41
+  },
+  "pip_check": {
+    "exit_code": 0,
+    "stdout": "No broken requirements found."
+  },
+  "review_html_local_targets_verified": 56,
+  "frame_count_previews": 1560,
+  "free_disk_bytes_after": 20306644992,
+  "new_mediapipe_calls": 0,
+  "classifiers_trained": 0,
+  "current_approved_dataset_counts_unchanged": {
+    "segments": 69,
+    "complete_candidates": 236,
+    "candidates_with_nan_only": 10,
+    "uncertain_windows": 30
+  },
+  "selection_warning": "Framing, true exercise and temporal alignment remain human-review questions. Bytes/labels do not establish visual quality.",
+  "resume_transition": {
+    "at_utc": "2026-11-16T20:44:42.523408+00:00",
+    "previous_controller_processes": [
+      4912,
+      32720
+    ],
+    "before": {
+      "observed": 579871904,
+      "charged": 671098016,
+      "sha256": "7a3c228fabb18b266b9f2c3d6324b8229b06d385b05bf32c053b89b552df795c"
+    },
+    "items": [
+      {
+        "request_id": 11,
+        "session": "w12",
+        "actual_partial_body_bytes": 43778048,
+        "counter_reconciliation_bytes": 786432,
+        "conservative_reserved_bytes": 67108864
+      },
+      {
+        "request_id": 13,
+        "session": "w13",
+        "actual_partial_body_bytes": 0,
+        "counter_reconciliation_bytes": 0,
+        "conservative_reserved_bytes": 67108864
+      }
+    ],
+    "after_observed": 580658336,
+    "after_charged": 671098016,
+    "no_raw_data_deleted": true,
+    "no_existing_payload_discarded": true
+  },
+  "assistant_sampled_framing_notes": {
+    "path": "docs/reports/stage4_3_1_sampled_framing_notes_v1.json",
+    "sha256": "f18408bb23e40fc98b9ab6ced020a8908626704f54893ba089dd4c1203eccf6f",
+    "notes": {
+      "report_type": "assistant_sampled_visual_observation_not_human_approval",
+      "scope": "Six sampled frames from each of the three new w13 jumping-jack candidate clips; not a full temporal review or numerical pose analysis.",
+      "segments": [
+        {
+          "segment_id": "w13-row028",
+          "reviewed_sheet": "data/processed/dataset_expansion/stage4_3_1/v1/w13/clips/w13-row028_temporal.jpg",
+          "observation_pt": "Nas amostras há diferentes fases de abertura/fechamento das pernas e braços. As mãos tocam ou ultrapassam a borda superior em parte das fases de braços elevados. Cabeça, quadris, joelhos e tornozelos aparecem nas amostras. A continuidade e a utilidade do enquadramento exigem revisão humana."
+        },
+        {
+          "segment_id": "w13-row029",
+          "reviewed_sheet": "data/processed/dataset_expansion/stage4_3_1/v1/w13/clips/w13-row029_temporal.jpg",
+          "observation_pt": "As amostras incluem braços elevados com mãos fora do topo, braços em abertura e posturas eretas com braços baixos. Amostras isoladas não distinguem repouso de uma fase do movimento; conferir o clipe completo, sem inventar um limite de pausa."
+        },
+        {
+          "segment_id": "w13-row030",
+          "reviewed_sheet": "data/processed/dataset_expansion/stage4_3_1/v1/w13/clips/w13-row030_temporal.jpg",
+          "observation_pt": "As amostras mostram diferentes fases de movimento de braços/pernas. As mãos ficam junto à borda superior ou fora dela em parte das fases elevadas. Essa limitação poderá afetar a observabilidade dos punhos e deve ser avaliada pelo usuário e, depois de aprovação, pela política de máscaras."
+        }
+      ],
+      "human_approval": false,
+      "pose_extraction_performed": false,
+      "global_alignment_calibrated": false,
+      "automatic_clip_trimming_or_selection_changes": false,
+      "conclusion_pt": "A aquisição amplia diversidade de pessoas, mas não comprova melhoria da qualidade de polichinelo no teste. Há limitação de enquadramento nas amostras de w13. Os três candidatos precisam de decisão humana e, se aprovados, extração/qualidade com os mesmos critérios do pipeline. Nenhuma métrica de landmarks foi estimada nesta inspeção."
+    }
+  }
+}

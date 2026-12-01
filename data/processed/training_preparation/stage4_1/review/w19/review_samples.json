@@ -1,0 +1,893 @@
+{
+  "inspection_mapping": "identity hypothesis, no temporal correction",
+  "samples": [
+    {
+      "video_index": 954,
+      "reported_next_index": 955.0,
+      "timestamp_msec_reported": 31800.0,
+      "decoded_sha256": "9830154b37dde82f784102c638a1f71b02c19c2f02a5c7656244a7aa8dac2fd6"
+    },
+    {
+      "video_index": 984,
+      "reported_next_index": 985.0,
+      "timestamp_msec_reported": 32800.0,
+      "decoded_sha256": "10da18ea215b5da7a80ca8a857aebf127a9247e8e7531f5855dca08729d0076d"
+    },
+    {
+      "video_index": 1013,
+      "reported_next_index": 1014.0,
+      "timestamp_msec_reported": 33766.666666666664,
+      "decoded_sha256": "22999ce3f3b27f7fb894bc406787013b0a22ace3386b87ad433569c88d4d6817"
+    },
+    {
+      "video_index": 1014,
+      "reported_next_index": 1015.0,
+      "timestamp_msec_reported": 33800.0,
+      "decoded_sha256": "416ff2fc8971984de70832401638cce9c9d0b0edd5741d1410d44c3264a355f0"
+    },
+    {
+      "video_index": 1015,
+      "reported_next_index": 1016.0,
+      "timestamp_msec_reported": 33833.333333333336,
+      "decoded_sha256": "96a2207242afa8564d0e29b0c08578c7624236f20fc523e1d67d572956dfab27"
+    },
+    {
+      "video_index": 1044,
+      "reported_next_index": 1045.0,
+      "timestamp_msec_reported": 34800.0,
+      "decoded_sha256": "1a40d0f50e97be894c456b590afca8135996c12a9971e0f1153849fac5f1889f"
+    },
+    {
+      "video_index": 1074,
+      "reported_next_index": 1075.0,
+      "timestamp_msec_reported": 35800.0,
+      "decoded_sha256": "f6b9b36d29a0a7f65f8b98a96a2c93323d66ccfdcff838cdb1c4da6788628c5f"
+    },
+    {
+      "video_index": 1138,
+      "reported_next_index": 1139.0,
+      "timestamp_msec_reported": 37933.33333333333,
+      "decoded_sha256": "72daebd8d0bd9b718e46e7992efafe83fc476cbfcf7f4688ad2f47dda95052f3"
+    },
+    {
+      "video_index": 1202,
+      "reported_next_index": 1203.0,
+      "timestamp_msec_reported": 40066.666666666664,
+      "decoded_sha256": "69a8ea072ededac12441960f421920e55379cd1c819fc642751db523fa4a029d"
+    },
+    {
+      "video_index": 1232,
+      "reported_next_index": 1233.0,
+      "timestamp_msec_reported": 41066.666666666664,
+      "decoded_sha256": "2b857f86086fb5cf2d7d65d0d04a4401d9a0e56d9bea27eb5380d57c57d3b31f"
+    },
+    {
+      "video_index": 1262,
+      "reported_next_index": 1263.0,
+      "timestamp_msec_reported": 42066.666666666664,
+      "decoded_sha256": "223ed4c71b9de3d0b0b8f57289df7fc1d4f92919ef122db1fd4687ef9912611e"
+    },
+    {
+      "video_index": 1291,
+      "reported_next_index": 1292.0,
+      "timestamp_msec_reported": 43033.33333333333,
+      "decoded_sha256": "963894bf7e129665a9dd3e81de1af9c77c13a0740c53e5376c484cec3c949bfa"
+    },
+    {
+      "video_index": 1321,
+      "reported_next_index": 1322.0,
+      "timestamp_msec_reported": 44033.33333333333,
+      "decoded_sha256": "ff5a037e31a47626b6e16d2ee1aa2203efbee2ec82815d279cbdacd5a63486ff"
+    },
+    {
+      "video_index": 1386,
+      "reported_next_index": 1387.0,
+      "timestamp_msec_reported": 46200.0,
+      "decoded_sha256": "b2bc2144af9aad3aad956f42282355526b18c7a8d4925a0706eb225c4b1b63ac"
+    },
+    {
+      "video_index": 1450,
+      "reported_next_index": 1451.0,
+      "timestamp_msec_reported": 48333.333333333336,
+      "decoded_sha256": "0c1b37760f8777ab97608bcb1959ecefbd6cc433ffb755a0c2f6732f9ea8f2c4"
+    },
+    {
+      "video_index": 1480,
+      "reported_next_index": 1481.0,
+      "timestamp_msec_reported": 49333.333333333336,
+      "decoded_sha256": "272bb40d1f7908a12bfd77b25a27c4bff7b8265dbe755d7b32539720c9fee840"
+    },
+    {
+      "video_index": 1509,
+      "reported_next_index": 1510.0,
+      "timestamp_msec_reported": 50300.0,
+      "decoded_sha256": "0c1efcd087a8d495b7e41660234b50f6b06297e30f2bcff40260796e3dfc3786"
+    },
+    {
+      "video_index": 1510,
+      "reported_next_index": 1511.0,
+      "timestamp_msec_reported": 50333.333333333336,
+      "decoded_sha256": "f2ff4bd89127b082e3c337a2407f2eafc83ea1a5e0346ad81bec3671deef45e4"
+    },
+    {
+      "video_index": 1511,
+      "reported_next_index": 1512.0,
+      "timestamp_msec_reported": 50366.666666666664,
+      "decoded_sha256": "39514a973cf1925b9fb2145e985269bd1677099bacf4406a7ad57875ba16f3f1"
+    },
+    {
+      "video_index": 1540,
+      "reported_next_index": 1541.0,
+      "timestamp_msec_reported": 51333.333333333336,
+      "decoded_sha256": "e015d40e3a4b8ed586b0a348fb2d3397521d04ff8c9f9f15fa34d9aa770cc75d"
+    },
+    {
+      "video_index": 1570,
+      "reported_next_index": 1571.0,
+      "timestamp_msec_reported": 52333.333333333336,
+      "decoded_sha256": "19300b9f791641370a3345cb9ce0850b82d8af30cc11ab4dabac58f9380218a7"
+    },
+    {
+      "video_index": 2409,
+      "reported_next_index": 2410.0,
+      "timestamp_msec_reported": 80300.0,
+      "decoded_sha256": "14a92becf68022b0491a24044aa6568d673fd9c8f6ba9a59db31eaabf4c69cf6"
+    },
+    {
+      "video_index": 2439,
+      "reported_next_index": 2440.0,
+      "timestamp_msec_reported": 81300.0,
+      "decoded_sha256": "37e9804dd50cbba378bca1219d3de6a003a1bbc1121c0ceb8c043b0f92bdcfca"
+    },
+    {
+      "video_index": 2468,
+      "reported_next_index": 2469.0,
+      "timestamp_msec_reported": 82266.66666666667,
+      "decoded_sha256": "3d24be9cb097233e3ac9424714fb441d527f0fd45b2218838934014846574287"
+    },
+    {
+      "video_index": 2469,
+      "reported_next_index": 2470.0,
+      "timestamp_msec_reported": 82300.0,
+      "decoded_sha256": "4e12d3dd4ba65ed01b9769ec278cad2c6395d585678e3a2ff2ceed1492d7f1e2"
+    },
+    {
+      "video_index": 2470,
+      "reported_next_index": 2471.0,
+      "timestamp_msec_reported": 82333.33333333333,
+      "decoded_sha256": "a614f239ab8c169878576fa7f998044e6b8cda405f9b4c98c3be78310358425b"
+    },
+    {
+      "video_index": 2499,
+      "reported_next_index": 2500.0,
+      "timestamp_msec_reported": 83300.0,
+      "decoded_sha256": "b3ef4628c9379f70fbfc95b161f8e6c2f2eb153b9932a63ee35e5418e72ba4ca"
+    },
+    {
+      "video_index": 2529,
+      "reported_next_index": 2530.0,
+      "timestamp_msec_reported": 84300.0,
+      "decoded_sha256": "8c10c43f1975e01f0728ea1304feb170196ace96cabe2f001c34971de3fc4acc"
+    },
+    {
+      "video_index": 2591,
+      "reported_next_index": 2592.0,
+      "timestamp_msec_reported": 86366.66666666666,
+      "decoded_sha256": "14054b6002b80db18111968a9d089d0fc1abcae42d68939278f21b206329afa0"
+    },
+    {
+      "video_index": 2652,
+      "reported_next_index": 2653.0,
+      "timestamp_msec_reported": 88400.0,
+      "decoded_sha256": "43be64546afa4af1688e24e217e0c0cdc858f13136f7163829e8218b0039c01a"
+    },
+    {
+      "video_index": 2682,
+      "reported_next_index": 2683.0,
+      "timestamp_msec_reported": 89400.0,
+      "decoded_sha256": "3e10b42d76faafecf710df72062b62f8bcd29e46716cf0ec607256335af90a5e"
+    },
+    {
+      "video_index": 2712,
+      "reported_next_index": 2713.0,
+      "timestamp_msec_reported": 90400.0,
+      "decoded_sha256": "7bb5d81b3e862f94e33c0662483cab93d5aa2d2b98fc21940123c4182d9cdba6"
+    },
+    {
+      "video_index": 2741,
+      "reported_next_index": 2742.0,
+      "timestamp_msec_reported": 91366.66666666666,
+      "decoded_sha256": "d9f677d08b67c5203fd1acabe0e403098c40d657675565ee8e0fec79ad0c877b"
+    },
+    {
+      "video_index": 2771,
+      "reported_next_index": 2772.0,
+      "timestamp_msec_reported": 92366.66666666666,
+      "decoded_sha256": "49d17b3e955bb3781122f2623c9fcbce36b4b7ea070234720d3ebaf5edbf363b"
+    },
+    {
+      "video_index": 2833,
+      "reported_next_index": 2834.0,
+      "timestamp_msec_reported": 94433.33333333334,
+      "decoded_sha256": "9f72d29c8c671154eb5c748a3b37352f9b4b65f015cf290c1dbc167239ebcec4"
+    },
+    {
+      "video_index": 2895,
+      "reported_next_index": 2896.0,
+      "timestamp_msec_reported": 96500.0,
+      "decoded_sha256": "61da09915dea72d91bd329a64796e777caa5c33e28fbcde358962b8c671aa4b1"
+    },
+    {
+      "video_index": 2925,
+      "reported_next_index": 2926.0,
+      "timestamp_msec_reported": 97500.0,
+      "decoded_sha256": "f01c5177f3e7f2e7fe37a44bd40b2902a2c1a8af64b82a820420762c84e3f372"
+    },
+    {
+      "video_index": 2954,
+      "reported_next_index": 2955.0,
+      "timestamp_msec_reported": 98466.66666666667,
+      "decoded_sha256": "96013b2921ea01d2a85d4e57bf2f68d20d84b86e780ebf59e9fff8b7bb390d3b"
+    },
+    {
+      "video_index": 2955,
+      "reported_next_index": 2956.0,
+      "timestamp_msec_reported": 98500.0,
+      "decoded_sha256": "3baa99bd982cfaf9965753d5db42a130a34e0caa94fb3d21a41789b356b94b0c"
+    },
+    {
+      "video_index": 2956,
+      "reported_next_index": 2957.0,
+      "timestamp_msec_reported": 98533.33333333333,
+      "decoded_sha256": "52402b3e323e58b6ae792d517a9eaacd9e60093922845cd5390c97cc528f4534"
+    },
+    {
+      "video_index": 2985,
+      "reported_next_index": 2986.0,
+      "timestamp_msec_reported": 99500.0,
+      "decoded_sha256": "7225119eede3d84d72b7b4f77304e8cc51b03f1a4e80be4337f4cbd9436fa199"
+    },
+    {
+      "video_index": 3015,
+      "reported_next_index": 3016.0,
+      "timestamp_msec_reported": 100500.0,
+      "decoded_sha256": "21986c4d72e1f47f6d930abe5b127ed299b1a1f2bc78bfbe1ef7e5e9cd5e9e3e"
+    },
+    {
+      "video_index": 3809,
+      "reported_next_index": 3810.0,
+      "timestamp_msec_reported": 126966.66666666667,
+      "decoded_sha256": "19c3ad57860be10a2c072d95063f890f3f0a5f77af1a05cc8c478b5defaa4c37"
+    },
+    {
+      "video_index": 3839,
+      "reported_next_index": 3840.0,
+      "timestamp_msec_reported": 127966.66666666667,
+      "decoded_sha256": "b4863e37e95bfe5f1ad5bf9dc9f9d19077661239eb261e386a0c6da56f8e6c59"
+    },
+    {
+      "video_index": 3868,
+      "reported_next_index": 3869.0,
+      "timestamp_msec_reported": 128933.33333333334,
+      "decoded_sha256": "e6db9f52fdc7c7966455bfcef2b1a5db11152aa5f2a20fbe0d5c71fc6ddc212e"
+    },
+    {
+      "video_index": 3869,
+      "reported_next_index": 3870.0,
+      "timestamp_msec_reported": 128966.66666666667,
+      "decoded_sha256": "9a692e4716ecdaa85bb248c36f88f6b52f83df1e61e184895a10c3f7f16f3695"
+    },
+    {
+      "video_index": 3870,
+      "reported_next_index": 3871.0,
+      "timestamp_msec_reported": 129000.0,
+      "decoded_sha256": "e487512f041cd78ede7f9a4bb4c20c29f06fbed5b9158ae85eb9b1ee3b570bbf"
+    },
+    {
+      "video_index": 3899,
+      "reported_next_index": 3900.0,
+      "timestamp_msec_reported": 129966.66666666667,
+      "decoded_sha256": "ab3c372af435f135ef0ab6e9029d37d4c263e342c9eb10b883a097fc4d7c72ae"
+    },
+    {
+      "video_index": 3929,
+      "reported_next_index": 3930.0,
+      "timestamp_msec_reported": 130966.66666666667,
+      "decoded_sha256": "aa7da094d83de2a5e68ab94f327128a349609ccbd2ddb0f14cdad58e772f5896"
+    },
+    {
+      "video_index": 3987,
+      "reported_next_index": 3988.0,
+      "timestamp_msec_reported": 132900.0,
+      "decoded_sha256": "b8e2a99656b971ddab4478d4d9d64479afbe5de82db8673e96651762b35033c0"
+    },
+    {
+      "video_index": 4046,
+      "reported_next_index": 4047.0,
+      "timestamp_msec_reported": 134866.6666666667,
+      "decoded_sha256": "d6d7f29863acb6559896bdbaf187dc984b5efc065a079f6510f55a633b14867d"
+    },
+    {
+      "video_index": 4076,
+      "reported_next_index": 4077.0,
+      "timestamp_msec_reported": 135866.6666666667,
+      "decoded_sha256": "d87ff0a58cdccc9bbf089e3c972ade3b15aac75e9aba76cb403f95e7b79f28e9"
+    },
+    {
+      "video_index": 4106,
+      "reported_next_index": 4107.0,
+      "timestamp_msec_reported": 136866.6666666667,
+      "decoded_sha256": "4cf11300728f49c09e63db7d731f1ffdc76957271dabe21a44e283d807505835"
+    },
+    {
+      "video_index": 4135,
+      "reported_next_index": 4136.0,
+      "timestamp_msec_reported": 137833.33333333334,
+      "decoded_sha256": "4e1e3684642845bca09f5cbb825d21fea25d995591b09c987983cf5c90c83aa4"
+    },
+    {
+      "video_index": 4165,
+      "reported_next_index": 4166.0,
+      "timestamp_msec_reported": 138833.33333333334,
+      "decoded_sha256": "19b5b53aa4fcf7a41bbf81ca538251d2a03da640606a37ff54e4962e08ee50f2"
+    },
+    {
+      "video_index": 4225,
+      "reported_next_index": 4226.0,
+      "timestamp_msec_reported": 140833.33333333334,
+      "decoded_sha256": "71261f77cef483740664b6dd67595da948223d950686f9b85df8a78763a52e0f"
+    },
+    {
+      "video_index": 4283,
+      "reported_next_index": 4284.0,
+      "timestamp_msec_reported": 142766.66666666666,
+      "decoded_sha256": "bbd1b82f0130f50aa03a956e88492eebb78d8f302fbbc0fdd63adbbaf44506fc"
+    },
+    {
+      "video_index": 4313,
+      "reported_next_index": 4314.0,
+      "timestamp_msec_reported": 143766.66666666666,
+      "decoded_sha256": "63b3970226a811738ff790b3c00a37f581f49bb5cddcd526ee3d876dbdaf3fe6"
+    },
+    {
+      "video_index": 4342,
+      "reported_next_index": 4343.0,
+      "timestamp_msec_reported": 144733.3333333333,
+      "decoded_sha256": "84789a3c1041795799e12a1d3a17519838f8e1b9b6e8b5648fc2fd2213083043"
+    },
+    {
+      "video_index": 4343,
+      "reported_next_index": 4344.0,
+      "timestamp_msec_reported": 144766.66666666666,
+      "decoded_sha256": "c3c1dc93a354b98d448209509c55311d5408e4ff576da66da0fc07f72278f6ab"
+    },
+    {
+      "video_index": 4344,
+      "reported_next_index": 4345.0,
+      "timestamp_msec_reported": 144800.0,
+      "decoded_sha256": "d23958f4876931552abf063d8f78e51f6116134923481ae512fc376ee7eaf64a"
+    },
+    {
+      "video_index": 4373,
+      "reported_next_index": 4374.0,
+      "timestamp_msec_reported": 145766.66666666666,
+      "decoded_sha256": "0df4c84aab0012d8dc051fbdd1c4bab25c6f8f131ffac290a140739b1904ff67"
+    },
+    {
+      "video_index": 4403,
+      "reported_next_index": 4404.0,
+      "timestamp_msec_reported": 146766.66666666666,
+      "decoded_sha256": "004872e4b3ec716bbe7ed7a435e1f468f8ddde0589b5be44778dc30856914dca"
+    },
+    {
+      "video_index": 43770,
+      "reported_next_index": 43771.0,
+      "timestamp_msec_reported": 1459000.0,
+      "decoded_sha256": "ef3177f08ff393e3a729149c46a4208412c0c50980d27712de9a3f9c76b3e19c"
+    },
+    {
+      "video_index": 43800,
+      "reported_next_index": 43801.0,
+      "timestamp_msec_reported": 1460000.0,
+      "decoded_sha256": "6d8ec81355d24bdb61659c5276f65d9c6a9a6d1d48fa7efdbe27df178d3225af"
+    },
+    {
+      "video_index": 43829,
+      "reported_next_index": 43830.0,
+      "timestamp_msec_reported": 1460966.6666666667,
+      "decoded_sha256": "c7d5757f3dbe3e44b8abc6121603e6716a52c7ad5dbe59d7138bf2558e9c27cf"
+    },
+    {
+      "video_index": 43830,
+      "reported_next_index": 43831.0,
+      "timestamp_msec_reported": 1461000.0,
+      "decoded_sha256": "f911f5ed58f78f7a1079c815a0f07107740b712c4f5e51609d46b2ae385af6d9"
+    },
+    {
+      "video_index": 43831,
+      "reported_next_index": 43832.0,
+      "timestamp_msec_reported": 1461033.3333333333,
+      "decoded_sha256": "c8d46295215df7333f2931219ab92baf69343ee1b1221bba280d171a89431730"
+    },
+    {
+      "video_index": 43860,
+      "reported_next_index": 43861.0,
+      "timestamp_msec_reported": 1462000.0,
+      "decoded_sha256": "9f5bddc69b764a92f8188cb53903465d871a544dc21399c89de71ae29875fdf5"
+    },
+    {
+      "video_index": 43890,
+      "reported_next_index": 43891.0,
+      "timestamp_msec_reported": 1463000.0,
+      "decoded_sha256": "d1bfd7a0a8fa0675ef6b1ede2c7400a6979ed64240925a2e20eb44ecb241a5b9"
+    },
+    {
+      "video_index": 44000,
+      "reported_next_index": 44001.0,
+      "timestamp_msec_reported": 1466666.6666666667,
+      "decoded_sha256": "3c947318759764cae4e9f49b9c303611468ed856e3018be39697f8880feadaca"
+    },
+    {
+      "video_index": 44110,
+      "reported_next_index": 44111.0,
+      "timestamp_msec_reported": 1470333.3333333333,
+      "decoded_sha256": "9f3fe4584dedc1f6f73e206b097b5901bd5b18549db898bebbd80f4dccee9a3f"
+    },
+    {
+      "video_index": 44140,
+      "reported_next_index": 44141.0,
+      "timestamp_msec_reported": 1471333.3333333333,
+      "decoded_sha256": "90827636639dab43084c6de503f98747cba24410f1be7fdf5bc47ca910651bce"
+    },
+    {
+      "video_index": 44170,
+      "reported_next_index": 44171.0,
+      "timestamp_msec_reported": 1472333.3333333333,
+      "decoded_sha256": "795dfe68fa8cda399239f4e2bf32bb2d882960b4000b0526f81c6e90964e4ffd"
+    },
+    {
+      "video_index": 44199,
+      "reported_next_index": 44200.0,
+      "timestamp_msec_reported": 1473300.0,
+      "decoded_sha256": "a46020671ce3aa09847372a2a882a69b32d44fc83ce371488f0586ee54480668"
+    },
+    {
+      "video_index": 44229,
+      "reported_next_index": 44230.0,
+      "timestamp_msec_reported": 1474300.0,
+      "decoded_sha256": "b77d747bf4557ff48cef33b41fc488ed09639e7f74f13e9cab1ac1481e857964"
+    },
+    {
+      "video_index": 44339,
+      "reported_next_index": 44340.0,
+      "timestamp_msec_reported": 1477966.6666666667,
+      "decoded_sha256": "4c66d9261670c575d8e85e4cd3af9968aba746a6035f1fbcb3090d0c165fc929"
+    },
+    {
+      "video_index": 44449,
+      "reported_next_index": 44450.0,
+      "timestamp_msec_reported": 1481633.3333333333,
+      "decoded_sha256": "970bde28d8c262f31afab939c7a32170ca6ecf5d7290c856b25e8ada002b6b8f"
+    },
+    {
+      "video_index": 44479,
+      "reported_next_index": 44480.0,
+      "timestamp_msec_reported": 1482633.3333333333,
+      "decoded_sha256": "99db62313f6669dea6238480fa77483a70e02e16cb9e0bd0f706202f7d361f6a"
+    },
+    {
+      "video_index": 44508,
+      "reported_next_index": 44509.0,
+      "timestamp_msec_reported": 1483600.0,
+      "decoded_sha256": "9b7482b2b29c8f280207d26f7442045b5556d15bd97fa58fe0875b856d47f22b"
+    },
+    {
+      "video_index": 44509,
+      "reported_next_index": 44510.0,
+      "timestamp_msec_reported": 1483633.3333333333,
+      "decoded_sha256": "98f15b26f2f3adce0aea076fbfa465cc0e92d109292042109be534d4eab9ab4c"
+    },
+    {
+      "video_index": 44510,
+      "reported_next_index": 44511.0,
+      "timestamp_msec_reported": 1483666.6666666667,
+      "decoded_sha256": "8eb275a22bc0302fc0ce3dfae1e218c8b2dd6ff3ae4485793d00f9a774efe3ab"
+    },
+    {
+      "video_index": 44539,
+      "reported_next_index": 44540.0,
+      "timestamp_msec_reported": 1484633.3333333333,
+      "decoded_sha256": "5e518273474e76167132938361e8d033ee079c0bff0b3f01c7c43524e95e7460"
+    },
+    {
+      "video_index": 44569,
+      "reported_next_index": 44570.0,
+      "timestamp_msec_reported": 1485633.3333333333,
+      "decoded_sha256": "c043ea9dc36ccc026d1247db27c897fd099e62b74bbcffab8a06d38800660c04"
+    },
+    {
+      "video_index": 45060,
+      "reported_next_index": 45061.0,
+      "timestamp_msec_reported": 1502000.0,
+      "decoded_sha256": "470777787e53e84335bf94bb3d29c8b64515ec3d9f06d7a7b857e3687166019c"
+    },
+    {
+      "video_index": 45090,
+      "reported_next_index": 45091.0,
+      "timestamp_msec_reported": 1503000.0,
+      "decoded_sha256": "fec79ce02e94ffdc4055bae6f4f6c2b0716c0f215171ea8eda7607ce6b38e1a9"
+    },
+    {
+      "video_index": 45119,
+      "reported_next_index": 45120.0,
+      "timestamp_msec_reported": 1503966.6666666667,
+      "decoded_sha256": "c35985f600c7098f8ea4308dcdbf5a308a7a977cc7a99c19c4f6b1cc0a8bf3a0"
+    },
+    {
+      "video_index": 45120,
+      "reported_next_index": 45121.0,
+      "timestamp_msec_reported": 1504000.0,
+      "decoded_sha256": "8765c1405a03dc254611b4449dd0f4810303899cbad60039befd86b529f14159"
+    },
+    {
+      "video_index": 45121,
+      "reported_next_index": 45122.0,
+      "timestamp_msec_reported": 1504033.3333333333,
+      "decoded_sha256": "4a3865df955f3a79b6bec9a04cab1a501d2c371d8709a493c4b2b5a03dd4bf4e"
+    },
+    {
+      "video_index": 45150,
+      "reported_next_index": 45151.0,
+      "timestamp_msec_reported": 1505000.0,
+      "decoded_sha256": "7667a715b7936321812bffb140ff6bd70960dee35ca979a6c51db5409532af14"
+    },
+    {
+      "video_index": 45180,
+      "reported_next_index": 45181.0,
+      "timestamp_msec_reported": 1506000.0,
+      "decoded_sha256": "20b1458368396cf46711a4cbb714d2ec7a5139e569f9efe06e944af67923c046"
+    },
+    {
+      "video_index": 45280,
+      "reported_next_index": 45281.0,
+      "timestamp_msec_reported": 1509333.3333333333,
+      "decoded_sha256": "9a6d93cbc4f1eee19a43c166fbf6d5b71ecb4cd21a5af0cb22ad2620a9a2eedb"
+    },
+    {
+      "video_index": 45381,
+      "reported_next_index": 45382.0,
+      "timestamp_msec_reported": 1512700.0,
+      "decoded_sha256": "f898f3149e451fa010941944f0ef4c5ce0ad33b1c3720a3f19ae7ffe594ecc22"
+    },
+    {
+      "video_index": 45411,
+      "reported_next_index": 45412.0,
+      "timestamp_msec_reported": 1513700.0,
+      "decoded_sha256": "f2f291cd9bc545b32a9cd3f5d25ba878b4d4d5704793c889dfbd3ec50fb13109"
+    },
+    {
+      "video_index": 45440,
+      "reported_next_index": 45441.0,
+      "timestamp_msec_reported": 1514666.6666666667,
+      "decoded_sha256": "aa8daec3d73aeedc3537551c4cd241e1fc07de4c7b81ea4bae932a3f5c69c612"
+    },
+    {
+      "video_index": 45441,
+      "reported_next_index": 45442.0,
+      "timestamp_msec_reported": 1514700.0,
+      "decoded_sha256": "265dcc18480c401b9437e14e75b7a2784e3541c9de4b2e92a2deac1532444b52"
+    },
+    {
+      "video_index": 45470,
+      "reported_next_index": 45471.0,
+      "timestamp_msec_reported": 1515666.6666666667,
+      "decoded_sha256": "b00c2a9ed7868dc77d15f12e80c3dcfd08217476151a89722c241baa0f764976"
+    },
+    {
+      "video_index": 45500,
+      "reported_next_index": 45501.0,
+      "timestamp_msec_reported": 1516666.6666666667,
+      "decoded_sha256": "c36a8c9f1a43720acd4185cda8b5b0f1f144081daec88be978e301cf42aa8b75"
+    },
+    {
+      "video_index": 45601,
+      "reported_next_index": 45602.0,
+      "timestamp_msec_reported": 1520033.3333333333,
+      "decoded_sha256": "bf2058d36167e589ea49c244f7570870682b335a60d6efa7410e1306d3e00533"
+    },
+    {
+      "video_index": 45701,
+      "reported_next_index": 45702.0,
+      "timestamp_msec_reported": 1523366.6666666665,
+      "decoded_sha256": "d63992a64aa335ceab06d9bbfd503f70346a78cc5dab028309a745b8f36c8f83"
+    },
+    {
+      "video_index": 45731,
+      "reported_next_index": 45732.0,
+      "timestamp_msec_reported": 1524366.6666666665,
+      "decoded_sha256": "a14e458ab028903e65f04d57f12eb8a2c7e209cca0041fa89bad194305286e00"
+    },
+    {
+      "video_index": 45760,
+      "reported_next_index": 45761.0,
+      "timestamp_msec_reported": 1525333.3333333333,
+      "decoded_sha256": "7acabb54dfbc2405335ebdddfaa55fd4ec8be8e62e5ec845c760d9e1b817bcea"
+    },
+    {
+      "video_index": 45761,
+      "reported_next_index": 45762.0,
+      "timestamp_msec_reported": 1525366.6666666665,
+      "decoded_sha256": "7e216c24ff4930fdfb1c1f5cca0640052956570864107de4d71a817671c55a00"
+    },
+    {
+      "video_index": 45762,
+      "reported_next_index": 45763.0,
+      "timestamp_msec_reported": 1525400.0,
+      "decoded_sha256": "a9cfd5d8b1f90d04c075c79387cf46aa51733124a9ffeef041dcde1b48259e3a"
+    },
+    {
+      "video_index": 45791,
+      "reported_next_index": 45792.0,
+      "timestamp_msec_reported": 1526366.6666666665,
+      "decoded_sha256": "81e03b8f1ba18a321479b7358fca6fdc53fb4d8ccde270243840323f0e534164"
+    },
+    {
+      "video_index": 45821,
+      "reported_next_index": 45822.0,
+      "timestamp_msec_reported": 1527366.6666666665,
+      "decoded_sha256": "9e9ad27954172aaccb2be9a1763af4b7412da657fc8e4a1bd766d4e3fd4ac936"
+    },
+    {
+      "video_index": 48042,
+      "reported_next_index": 48043.0,
+      "timestamp_msec_reported": 1601400.0,
+      "decoded_sha256": "e1e0d2b864bd5cfe09ef7fe8a9e9f0b9c9b2b02fc15f22229e0a41b7f3abb57c"
+    },
+    {
+      "video_index": 48072,
+      "reported_next_index": 48073.0,
+      "timestamp_msec_reported": 1602400.0,
+      "decoded_sha256": "9dd9c24d66fff3c5c9cd12950ba70fcb1f1b198d08659a7f6e7fbeebec2d359d"
+    },
+    {
+      "video_index": 48101,
+      "reported_next_index": 48102.0,
+      "timestamp_msec_reported": 1603366.6666666665,
+      "decoded_sha256": "a9a1e0c7bf05d7ced746f11d9d398cc287d3f7f3a45e2aaca40960d23f157544"
+    },
+    {
+      "video_index": 48102,
+      "reported_next_index": 48103.0,
+      "timestamp_msec_reported": 1603400.0,
+      "decoded_sha256": "6e7fa67277df5497c59cf373aa4119569eb29b54c24e9c82a6819fef01184652"
+    },
+    {
+      "video_index": 48103,
+      "reported_next_index": 48104.0,
+      "timestamp_msec_reported": 1603433.3333333335,
+      "decoded_sha256": "36f269f6d6dd9fd7189ae984070b1391d233f15faa806a2e0b40862e9a9388bf"
+    },
+    {
+      "video_index": 48132,
+      "reported_next_index": 48133.0,
+      "timestamp_msec_reported": 1604400.0,
+      "decoded_sha256": "400732d5e4f5573c4aeef64dd660974eef5efecab89fbab400b93cb8444335c6"
+    },
+    {
+      "video_index": 48162,
+      "reported_next_index": 48163.0,
+      "timestamp_msec_reported": 1605400.0,
+      "decoded_sha256": "68afdd6ee6e7aa7fc687597b61fb0472adc47b6c10c6f6c9a4caa6e0f9eab00f"
+    },
+    {
+      "video_index": 48248,
+      "reported_next_index": 48249.0,
+      "timestamp_msec_reported": 1608266.6666666667,
+      "decoded_sha256": "e05ef2a0cc4a25cd3c5a52068675d7be55386a47d1ded6769072cbca2597bfcc"
+    },
+    {
+      "video_index": 48334,
+      "reported_next_index": 48335.0,
+      "timestamp_msec_reported": 1611133.3333333333,
+      "decoded_sha256": "74c91d77e092575c11c9782a9a88536858f9c5ec3896235b24a3a58d5d3f417d"
+    },
+    {
+      "video_index": 48364,
+      "reported_next_index": 48365.0,
+      "timestamp_msec_reported": 1612133.3333333333,
+      "decoded_sha256": "315bbf8295766dc97a8e5a2595a1b4be828ef8d5f6b81d9b5afa36dae7a62ef4"
+    },
+    {
+      "video_index": 48394,
+      "reported_next_index": 48395.0,
+      "timestamp_msec_reported": 1613133.3333333333,
+      "decoded_sha256": "07d3335c73ddb56690aebcc151c9c82d02e4d80d517bb73a8fc0171f2685f50f"
+    },
+    {
+      "video_index": 48423,
+      "reported_next_index": 48424.0,
+      "timestamp_msec_reported": 1614100.0,
+      "decoded_sha256": "2ad387ce29ac0c82aef27cf85d2621492fa930b69a622e395f6ac46d57d3c52c"
+    },
+    {
+      "video_index": 48453,
+      "reported_next_index": 48454.0,
+      "timestamp_msec_reported": 1615100.0,
+      "decoded_sha256": "0f5c2221d225ef3ff024a25fa01c6fb682091597a089a06c2cb86935bd11aad1"
+    },
+    {
+      "video_index": 48539,
+      "reported_next_index": 48540.0,
+      "timestamp_msec_reported": 1617966.6666666667,
+      "decoded_sha256": "03d91fb21df39dd0d98bac705cfe2922cda27be3ba1662fbaa3cc3df7da34d88"
+    },
+    {
+      "video_index": 48625,
+      "reported_next_index": 48626.0,
+      "timestamp_msec_reported": 1620833.3333333333,
+      "decoded_sha256": "82381e336680a6b14d8845c890c75da887840bab7e30b406c6629e4e0090ef6c"
+    },
+    {
+      "video_index": 48655,
+      "reported_next_index": 48656.0,
+      "timestamp_msec_reported": 1621833.3333333333,
+      "decoded_sha256": "6d25f9f815f40c3e2a714d2c36d0456c5866df70ff711a58e1153a6f48ec466e"
+    },
+    {
+      "video_index": 48684,
+      "reported_next_index": 48685.0,
+      "timestamp_msec_reported": 1622800.0,
+      "decoded_sha256": "53d70250e1461b7edd81e75351139eec3fb73857316198446a6d75ab64a1ea81"
+    },
+    {
+      "video_index": 48685,
+      "reported_next_index": 48686.0,
+      "timestamp_msec_reported": 1622833.3333333333,
+      "decoded_sha256": "07dcb944400e3cb9a05ad488a12b363c2e23f3b38f807be6b50c751d765cba1f"
+    },
+    {
+      "video_index": 48686,
+      "reported_next_index": 48687.0,
+      "timestamp_msec_reported": 1622866.6666666665,
+      "decoded_sha256": "f795b5bbafa4c52c803ea5330ce9197fcec7c0446b6aa2afe9444d9da4811394"
+    },
+    {
+      "video_index": 48715,
+      "reported_next_index": 48716.0,
+      "timestamp_msec_reported": 1623833.3333333333,
+      "decoded_sha256": "4f5bf5d9f4f86713c1b8dd7573fad3469d23e811976501aaeecc19627ef81f2a"
+    },
+    {
+      "video_index": 48745,
+      "reported_next_index": 48746.0,
+      "timestamp_msec_reported": 1624833.3333333333,
+      "decoded_sha256": "289b03c313f3562d19dd34eec8591a387e4bf61531debcc7bed9c4d5a5d0a373"
+    },
+    {
+      "video_index": 49154,
+      "reported_next_index": 49155.0,
+      "timestamp_msec_reported": 1638466.6666666667,
+      "decoded_sha256": "58dea92a47b6619eeda25f6718a92324857a49c88190e9f610f835f032b7a9cf"
+    },
+    {
+      "video_index": 49184,
+      "reported_next_index": 49185.0,
+      "timestamp_msec_reported": 1639466.6666666667,
+      "decoded_sha256": "3541524d64430a68f58d0ef004fac9dcb3c872102bd00b05b51ef7802ce1ecb5"
+    },
+    {
+      "video_index": 49213,
+      "reported_next_index": 49214.0,
+      "timestamp_msec_reported": 1640433.3333333335,
+      "decoded_sha256": "f6e7016d363cf239f904c7b8efd449797fc781f9a97ab5606d487c1337918029"
+    },
+    {
+      "video_index": 49214,
+      "reported_next_index": 49215.0,
+      "timestamp_msec_reported": 1640466.6666666667,
+      "decoded_sha256": "8c7fb4a26693c97507fc7d578596bbddab8ec4ce8ca4cf250b3ad47ebc4fda2f"
+    },
+    {
+      "video_index": 49215,
+      "reported_next_index": 49216.0,
+      "timestamp_msec_reported": 1640500.0,
+      "decoded_sha256": "bc7b9a840b9dadd6c3ed47efaf342fa393c6bc258c9238329af0cae159307453"
+    },
+    {
+      "video_index": 49244,
+      "reported_next_index": 49245.0,
+      "timestamp_msec_reported": 1641466.6666666667,
+      "decoded_sha256": "b26a27efe7d6544949a46521cba69c7f00d95c8804a4e53b793ed15488da4a47"
+    },
+    {
+      "video_index": 49274,
+      "reported_next_index": 49275.0,
+      "timestamp_msec_reported": 1642466.6666666667,
+      "decoded_sha256": "853808319ccb93ee847b749f23fa3608d86d188582c2a06fda98f6eede62f279"
+    },
+    {
+      "video_index": 49370,
+      "reported_next_index": 49371.0,
+      "timestamp_msec_reported": 1645666.6666666667,
+      "decoded_sha256": "046e3feacf9266a26f59a8054f6c9b2ef031b394088896b71f31aeba204279bb"
+    },
+    {
+      "video_index": 49466,
+      "reported_next_index": 49467.0,
+      "timestamp_msec_reported": 1648866.6666666665,
+      "decoded_sha256": "10ca8737ba46bfdfa3c907503451754ede6df12c4207f8ce191c9e4f5b70765a"
+    },
+    {
+      "video_index": 49496,
+      "reported_next_index": 49497.0,
+      "timestamp_msec_reported": 1649866.6666666665,
+      "decoded_sha256": "3b3becb8ff7c29f30811c626bcd381bba815568f23aa1928a620a3deb7e3ed17"
+    },
+    {
+      "video_index": 49526,
+      "reported_next_index": 49527.0,
+      "timestamp_msec_reported": 1650866.6666666665,
+      "decoded_sha256": "c147fcca2752468b90dad431659a8ea49223073cac30de829e69cb744645b45b"
+    },
+    {
+      "video_index": 49555,
+      "reported_next_index": 49556.0,
+      "timestamp_msec_reported": 1651833.3333333333,
+      "decoded_sha256": "adda66f24d7b1b384e00d9d6e84323ad7f30f19ba7443e6e4f7ada13337aeb78"
+    },
+    {
+      "video_index": 49585,
+      "reported_next_index": 49586.0,
+      "timestamp_msec_reported": 1652833.3333333333,
+      "decoded_sha256": "613036bb8b095bc17d7a1d64cafb056e002c692181eb7ce68bbdaf528414de56"
+    },
+    {
+      "video_index": 49682,
+      "reported_next_index": 49683.0,
+      "timestamp_msec_reported": 1656066.6666666665,
+      "decoded_sha256": "c43b330a880032745f636419fe76fab25b433e609715a54074145f8865fce18e"
+    },
+    {
+      "video_index": 49778,
+      "reported_next_index": 49779.0,
+      "timestamp_msec_reported": 1659266.6666666667,
+      "decoded_sha256": "b9d0d9804becbdcbb980b7d9d3cf3e229d0abc706d44ff9eb17bbba604b2d8ae"
+    },
+    {
+      "video_index": 49808,
+      "reported_next_index": 49809.0,
+      "timestamp_msec_reported": 1660266.6666666667,
+      "decoded_sha256": "ef276b5d1c0783af5895d5d05237cfa3929617d73968ec0d789a2ef508291175"
+    },
+    {
+      "video_index": 49837,
+      "reported_next_index": 49838.0,
+      "timestamp_msec_reported": 1661233.3333333333,
+      "decoded_sha256": "722e449471d04c7472c61a8bf0d68a23e54e9e7202c3b7b14b0cd4211aebf7f1"
+    },
+    {
+      "video_index": 49838,
+      "reported_next_index": 49839.0,
+      "timestamp_msec_reported": 1661266.6666666667,
+      "decoded_sha256": "7d083334f1e2a8fb3ca1e1cd38232f777bd57af0847be94ab484f63d93f8689f"
+    },
+    {
+      "video_index": 49839,
+      "reported_next_index": 49840.0,
+      "timestamp_msec_reported": 1661300.0,
+      "decoded_sha256": "2419e63346684481c5d7fe8b0666c6d95e7d8104ca4711a78dcacf5efe59d8de"
+    },
+    {
+      "video_index": 49868,
+      "reported_next_index": 49869.0,
+      "timestamp_msec_reported": 1662266.6666666667,
+      "decoded_sha256": "d405de518d5c54db67ac0562a17a3617b0b6ff15b2c109fbdbbc36373b732599"
+    },
+    {
+      "video_index": 49898,
+      "reported_next_index": 49899.0,
+      "timestamp_msec_reported": 1663266.6666666667,
+      "decoded_sha256": "ec26cc5efe929b1eac13fbf590b34b718bd98aa729ae9abe190f284595784ecf"
+    }
+  ]
+}

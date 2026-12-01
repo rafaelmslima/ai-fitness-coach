@@ -1,0 +1,1691 @@
+{
+ "video": "w12_duas_series_squats.mp4",
+ "args": {
+  "fps": 30.0,
+  "jitter_ms": 15.0,
+  "drop": 0.03,
+  "url": "ws://127.0.0.1:8137/api/v1/live",
+  "pause_seconds": 0.0,
+  "pause_at": 0.5,
+  "repeat": 1,
+  "seed": 1
+ },
+ "states": [
+  {
+   "type": "state",
+   "t": 123456.0,
+   "state": "waiting",
+   "exercise": null,
+   "repetitions": null,
+   "current_set": null,
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": null
+  },
+  {
+   "type": "state",
+   "t": 124527.90124158174,
+   "state": "waiting",
+   "exercise": null,
+   "repetitions": null,
+   "current_set": null,
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 28.0
+  },
+  {
+   "type": "state",
+   "t": 125541.43679924775,
+   "state": "waiting",
+   "exercise": null,
+   "repetitions": null,
+   "current_set": null,
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 28.3
+  },
+  {
+   "type": "state",
+   "t": 126062.13816883556,
+   "state": "rest",
+   "exercise": null,
+   "repetitions": null,
+   "current_set": null,
+   "rest_elapsed_s": 2.0,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 27.6
+  },
+  {
+   "type": "state",
+   "t": 127103.89858022811,
+   "state": "active",
+   "exercise": null,
+   "repetitions": null,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 1.2
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 28.4
+  },
+  {
+   "type": "state",
+   "t": 128127.22817265135,
+   "state": "active",
+   "exercise": null,
+   "repetitions": null,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 2.2
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 28.7
+  },
+  {
+   "type": "state",
+   "t": 129137.213542801,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 1,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 3.2
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 29.9
+  },
+  {
+   "type": "state",
+   "t": 130124.4788897013,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 2,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 4.2
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 30.0
+  },
+  {
+   "type": "state",
+   "t": 131119.91338959793,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 2,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 5.2
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 30.1
+  },
+  {
+   "type": "state",
+   "t": 132154.84742921608,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 2,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 6.3
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 29.3
+  },
+  {
+   "type": "state",
+   "t": 133185.3795783125,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 3,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 7.3
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 29.4
+  },
+  {
+   "type": "state",
+   "t": 134199.46939187424,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 4,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 8.3
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 29.5
+  },
+  {
+   "type": "state",
+   "t": 135184.82177561164,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 4,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 9.3
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 30.0
+  },
+  {
+   "type": "state",
+   "t": 136195.91477818778,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 5,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 10.3
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 30.0
+  },
+  {
+   "type": "state",
+   "t": 137215.63854316453,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 5,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 11.3
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 30.1
+  },
+  {
+   "type": "state",
+   "t": 138258.5880297587,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 6,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 12.4
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 29.6
+  },
+  {
+   "type": "state",
+   "t": 139257.0345853318,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 6,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 13.4
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 29.1
+  },
+  {
+   "type": "state",
+   "t": 140236.46881381486,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 7,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 14.3
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 28.5
+  },
+  {
+   "type": "state",
+   "t": 141242.4929954026,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 7,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 15.3
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 28.8
+  },
+  {
+   "type": "state",
+   "t": 142325.6968246079,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 8,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 16.4
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 28.9
+  },
+  {
+   "type": "state",
+   "t": 143334.4081592316,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 8,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 17.4
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 28.5
+  },
+  {
+   "type": "state",
+   "t": 144312.93488802467,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 9,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 18.4
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 28.5
+  },
+  {
+   "type": "state",
+   "t": 145333.8241336385,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 9,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 19.4
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 28.3
+  },
+  {
+   "type": "state",
+   "t": 146392.74078824808,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 10,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 20.5
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 29.4
+  },
+  {
+   "type": "state",
+   "t": 147321.7855433387,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 10,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 21.4
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 29.7
+  },
+  {
+   "type": "state",
+   "t": 148362.78438543703,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 10,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 22.5
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 29.2
+  },
+  {
+   "type": "state",
+   "t": 149383.24221904075,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 10,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 23.5
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 29.1
+  },
+  {
+   "type": "state",
+   "t": 150460.36310046903,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 10,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 24.6
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 28.0
+  },
+  {
+   "type": "state",
+   "t": 151456.45687396397,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 10,
+   "current_set": {
+    "index": 1,
+    "elapsed_s": 25.6
+   },
+   "rest_elapsed_s": null,
+   "sets": [],
+   "tip": null,
+   "measured_fps": 27.8
+  },
+  {
+   "type": "state",
+   "t": 152100.67489047692,
+   "state": "rest",
+   "exercise": null,
+   "repetitions": null,
+   "current_set": null,
+   "rest_elapsed_s": 2.0,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    }
+   ],
+   "tip": null,
+   "measured_fps": 26.9
+  },
+  {
+   "type": "state",
+   "t": 153681.74241870493,
+   "state": "rest",
+   "exercise": null,
+   "repetitions": null,
+   "current_set": null,
+   "rest_elapsed_s": 3.6,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    }
+   ],
+   "tip": null,
+   "measured_fps": 22.7
+  },
+  {
+   "type": "state",
+   "t": 154663.24566733837,
+   "state": "active",
+   "exercise": null,
+   "repetitions": null,
+   "current_set": {
+    "index": 2,
+    "elapsed_s": 1.2
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    }
+   ],
+   "tip": null,
+   "measured_fps": 24.1
+  },
+  {
+   "type": "state",
+   "t": 155696.1103236356,
+   "state": "active",
+   "exercise": "bicep_curls",
+   "repetitions": null,
+   "current_set": {
+    "index": 2,
+    "elapsed_s": 2.3
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    }
+   ],
+   "tip": null,
+   "measured_fps": 29.4
+  },
+  {
+   "type": "state",
+   "t": 156733.25349844352,
+   "state": "active",
+   "exercise": "bicep_curls",
+   "repetitions": 1,
+   "current_set": {
+    "index": 2,
+    "elapsed_s": 3.3
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    }
+   ],
+   "tip": null,
+   "measured_fps": 29.2
+  },
+  {
+   "type": "state",
+   "t": 157750.49043132245,
+   "state": "active",
+   "exercise": "bicep_curls",
+   "repetitions": 1,
+   "current_set": {
+    "index": 2,
+    "elapsed_s": 4.3
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    }
+   ],
+   "tip": null,
+   "measured_fps": 29.4
+  },
+  {
+   "type": "state",
+   "t": 158723.93233871067,
+   "state": "active",
+   "exercise": "bicep_curls",
+   "repetitions": 0,
+   "current_set": {
+    "index": 2,
+    "elapsed_s": 5.3
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    }
+   ],
+   "tip": null,
+   "measured_fps": 29.7
+  },
+  {
+   "type": "state",
+   "t": 159757.46994037693,
+   "state": "active",
+   "exercise": "bicep_curls",
+   "repetitions": 0,
+   "current_set": {
+    "index": 2,
+    "elapsed_s": 6.3
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    }
+   ],
+   "tip": null,
+   "measured_fps": 30.0
+  },
+  {
+   "type": "state",
+   "t": 160743.885263269,
+   "state": "active",
+   "exercise": "bicep_curls",
+   "repetitions": 1,
+   "current_set": {
+    "index": 2,
+    "elapsed_s": 7.3
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    }
+   ],
+   "tip": null,
+   "measured_fps": 29.4
+  },
+  {
+   "type": "state",
+   "t": 161770.28807512252,
+   "state": "active",
+   "exercise": "bicep_curls",
+   "repetitions": 1,
+   "current_set": {
+    "index": 2,
+    "elapsed_s": 8.4
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    }
+   ],
+   "tip": null,
+   "measured_fps": 28.6
+  },
+  {
+   "type": "state",
+   "t": 162734.99180470244,
+   "state": "active",
+   "exercise": "bicep_curls",
+   "repetitions": null,
+   "current_set": {
+    "index": 2,
+    "elapsed_s": 9.3
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    }
+   ],
+   "tip": null,
+   "measured_fps": 27.5
+  },
+  {
+   "type": "state",
+   "t": 163764.47857667733,
+   "state": "active",
+   "exercise": "bicep_curls",
+   "repetitions": null,
+   "current_set": {
+    "index": 2,
+    "elapsed_s": 10.3
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    }
+   ],
+   "tip": null,
+   "measured_fps": 27.7
+  },
+  {
+   "type": "state",
+   "t": 164868.42742891505,
+   "state": "rest",
+   "exercise": null,
+   "repetitions": null,
+   "current_set": null,
+   "rest_elapsed_s": 2.0,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    }
+   ],
+   "tip": null,
+   "measured_fps": 27.7
+  },
+  {
+   "type": "state",
+   "t": 166141.7690553778,
+   "state": "rest",
+   "exercise": null,
+   "repetitions": null,
+   "current_set": null,
+   "rest_elapsed_s": 3.3,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    }
+   ],
+   "tip": null,
+   "measured_fps": 25.7
+  },
+  {
+   "type": "state",
+   "t": 167194.93969686853,
+   "state": "rest",
+   "exercise": null,
+   "repetitions": null,
+   "current_set": null,
+   "rest_elapsed_s": 4.4,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    }
+   ],
+   "tip": null,
+   "measured_fps": 25.6
+  },
+  {
+   "type": "state",
+   "t": 168199.6767777374,
+   "state": "rest",
+   "exercise": null,
+   "repetitions": null,
+   "current_set": null,
+   "rest_elapsed_s": 5.4,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    }
+   ],
+   "tip": null,
+   "measured_fps": 27.4
+  },
+  {
+   "type": "state",
+   "t": 168957.34115632146,
+   "state": "active",
+   "exercise": null,
+   "repetitions": null,
+   "current_set": {
+    "index": 3,
+    "elapsed_s": 1.2
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    }
+   ],
+   "tip": null,
+   "measured_fps": 28.7
+  },
+  {
+   "type": "state",
+   "t": 169962.33944418165,
+   "state": "active",
+   "exercise": "bicep_curls",
+   "repetitions": null,
+   "current_set": {
+    "index": 3,
+    "elapsed_s": 2.2
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    }
+   ],
+   "tip": null,
+   "measured_fps": 28.9
+  },
+  {
+   "type": "state",
+   "t": 170965.38993826887,
+   "state": "active",
+   "exercise": "bicep_curls",
+   "repetitions": null,
+   "current_set": {
+    "index": 3,
+    "elapsed_s": 3.2
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    }
+   ],
+   "tip": null,
+   "measured_fps": 28.4
+  },
+  {
+   "type": "state",
+   "t": 171936.06760163512,
+   "state": "active",
+   "exercise": "bicep_curls",
+   "repetitions": null,
+   "current_set": {
+    "index": 3,
+    "elapsed_s": 4.2
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    }
+   ],
+   "tip": null,
+   "measured_fps": 28.9
+  },
+  {
+   "type": "state",
+   "t": 172930.4506745636,
+   "state": "active",
+   "exercise": "bicep_curls",
+   "repetitions": null,
+   "current_set": {
+    "index": 3,
+    "elapsed_s": 5.2
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    }
+   ],
+   "tip": null,
+   "measured_fps": 28.6
+  },
+  {
+   "type": "state",
+   "t": 173094.40442550895,
+   "state": "rest",
+   "exercise": null,
+   "repetitions": null,
+   "current_set": null,
+   "rest_elapsed_s": 2.0,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    },
+    {
+     "index": 3,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 3.3
+    }
+   ],
+   "tip": null,
+   "measured_fps": 28.6
+  },
+  {
+   "type": "state",
+   "t": 173968.98688174612,
+   "state": "active",
+   "exercise": null,
+   "repetitions": null,
+   "current_set": {
+    "index": 4,
+    "elapsed_s": 1.2
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    },
+    {
+     "index": 3,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 3.3
+    }
+   ],
+   "tip": null,
+   "measured_fps": 27.6
+  },
+  {
+   "type": "state",
+   "t": 174985.95126242275,
+   "state": "active",
+   "exercise": "bicep_curls",
+   "repetitions": 0,
+   "current_set": {
+    "index": 4,
+    "elapsed_s": 2.2
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    },
+    {
+     "index": 3,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 3.3
+    }
+   ],
+   "tip": null,
+   "measured_fps": 27.9
+  },
+  {
+   "type": "state",
+   "t": 175993.51858107178,
+   "state": "active",
+   "exercise": null,
+   "repetitions": null,
+   "current_set": {
+    "index": 4,
+    "elapsed_s": 3.2
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    },
+    {
+     "index": 3,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 3.3
+    }
+   ],
+   "tip": null,
+   "measured_fps": 27.9
+  },
+  {
+   "type": "state",
+   "t": 177033.45718396464,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 2,
+   "current_set": {
+    "index": 4,
+    "elapsed_s": 4.3
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    },
+    {
+     "index": 3,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 3.3
+    }
+   ],
+   "tip": null,
+   "measured_fps": 29.3
+  },
+  {
+   "type": "state",
+   "t": 178011.04720064468,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 2,
+   "current_set": {
+    "index": 4,
+    "elapsed_s": 5.3
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    },
+    {
+     "index": 3,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 3.3
+    }
+   ],
+   "tip": null,
+   "measured_fps": 29.6
+  },
+  {
+   "type": "state",
+   "t": 179024.93778327585,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 2,
+   "current_set": {
+    "index": 4,
+    "elapsed_s": 6.3
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    },
+    {
+     "index": 3,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 3.3
+    }
+   ],
+   "tip": null,
+   "measured_fps": 29.2
+  },
+  {
+   "type": "state",
+   "t": 180080.32529118715,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 3,
+   "current_set": {
+    "index": 4,
+    "elapsed_s": 7.3
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    },
+    {
+     "index": 3,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 3.3
+    }
+   ],
+   "tip": null,
+   "measured_fps": 29.3
+  },
+  {
+   "type": "state",
+   "t": 181110.51288481575,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 4,
+   "current_set": {
+    "index": 4,
+    "elapsed_s": 8.4
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    },
+    {
+     "index": 3,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 3.3
+    }
+   ],
+   "tip": null,
+   "measured_fps": 29.0
+  },
+  {
+   "type": "state",
+   "t": 182111.48263308848,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 4,
+   "current_set": {
+    "index": 4,
+    "elapsed_s": 9.4
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    },
+    {
+     "index": 3,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 3.3
+    }
+   ],
+   "tip": null,
+   "measured_fps": 29.2
+  },
+  {
+   "type": "state",
+   "t": 183120.60855185907,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 5,
+   "current_set": {
+    "index": 4,
+    "elapsed_s": 10.4
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    },
+    {
+     "index": 3,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 3.3
+    }
+   ],
+   "tip": null,
+   "measured_fps": 28.9
+  },
+  {
+   "type": "state",
+   "t": 184114.2560444001,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 5,
+   "current_set": {
+    "index": 4,
+    "elapsed_s": 11.4
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    },
+    {
+     "index": 3,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 3.3
+    }
+   ],
+   "tip": null,
+   "measured_fps": 29.5
+  },
+  {
+   "type": "state",
+   "t": 185189.13788945618,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 6,
+   "current_set": {
+    "index": 4,
+    "elapsed_s": 12.4
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    },
+    {
+     "index": 3,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 3.3
+    }
+   ],
+   "tip": null,
+   "measured_fps": 29.8
+  },
+  {
+   "type": "state",
+   "t": 186187.2121584908,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 7,
+   "current_set": {
+    "index": 4,
+    "elapsed_s": 13.4
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    },
+    {
+     "index": 3,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 3.3
+    }
+   ],
+   "tip": null,
+   "measured_fps": 30.0
+  },
+  {
+   "type": "state",
+   "t": 187174.82781729414,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 7,
+   "current_set": {
+    "index": 4,
+    "elapsed_s": 14.4
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    },
+    {
+     "index": 3,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 3.3
+    }
+   ],
+   "tip": null,
+   "measured_fps": 29.9
+  },
+  {
+   "type": "state",
+   "t": 188230.0885579292,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 8,
+   "current_set": {
+    "index": 4,
+    "elapsed_s": 15.5
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    },
+    {
+     "index": 3,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 3.3
+    }
+   ],
+   "tip": null,
+   "measured_fps": 29.0
+  },
+  {
+   "type": "state",
+   "t": 189227.75738916104,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 8,
+   "current_set": {
+    "index": 4,
+    "elapsed_s": 16.5
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    },
+    {
+     "index": 3,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 3.3
+    }
+   ],
+   "tip": null,
+   "measured_fps": 28.3
+  },
+  {
+   "type": "state",
+   "t": 190257.44388069047,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 9,
+   "current_set": {
+    "index": 4,
+    "elapsed_s": 17.5
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    },
+    {
+     "index": 3,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 3.3
+    }
+   ],
+   "tip": null,
+   "measured_fps": 28.7
+  },
+  {
+   "type": "state",
+   "t": 191266.17387398012,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 10,
+   "current_set": {
+    "index": 4,
+    "elapsed_s": 18.5
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    },
+    {
+     "index": 3,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 3.3
+    }
+   ],
+   "tip": null,
+   "measured_fps": 29.2
+  },
+  {
+   "type": "state",
+   "t": 192269.74060244687,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 10,
+   "current_set": {
+    "index": 4,
+    "elapsed_s": 19.5
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    },
+    {
+     "index": 3,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 3.3
+    }
+   ],
+   "tip": null,
+   "measured_fps": 29.3
+  },
+  {
+   "type": "state",
+   "t": 193288.66692313686,
+   "state": "active",
+   "exercise": "squats",
+   "repetitions": 10,
+   "current_set": {
+    "index": 4,
+    "elapsed_s": 20.5
+   },
+   "rest_elapsed_s": null,
+   "sets": [
+    {
+     "index": 1,
+     "exercise": "squats",
+     "repetitions": 10,
+     "duration_s": 24.2
+    },
+    {
+     "index": 2,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 9.4
+    },
+    {
+     "index": 3,
+     "exercise": "bicep_curls",
+     "repetitions": null,
+     "duration_s": 3.3
+    }
+   ],
+   "tip": null,
+   "measured_fps": 29.0
+  }
+ ],
+ "closed": {
+  "type": "closed",
+  "sets": [
+   {
+    "index": 1,
+    "exercise": "squats",
+    "repetitions": 10,
+    "duration_s": 24.2
+   },
+   {
+    "index": 2,
+    "exercise": "bicep_curls",
+    "repetitions": null,
+    "duration_s": 9.4
+   },
+   {
+    "index": 3,
+    "exercise": "bicep_curls",
+    "repetitions": null,
+    "duration_s": 3.3
+   },
+   {
+    "index": 4,
+    "exercise": "squats",
+    "repetitions": 10,
+    "duration_s": 20.8
+   }
+  ]
+ },
+ "summary": {
+  "frames_sent": 2044,
+  "frames_dropped_by_script": 60,
+  "wall_seconds": 70.4,
+  "count_decreases": 1,
+  "exercise_switches": 1,
+  "measured_fps_median": 28.9,
+  "latency_ms": {
+   "pose_median": 54.4,
+   "pose_p95": 115.2,
+   "pose_max": 617.0,
+   "state_median": 59.8,
+   "state_p95": 143.2
+  }
+ }
+}

@@ -1,0 +1,254 @@
+[
+  {
+    "feature": "left_knee_angle_deg__mean",
+    "windows": 276,
+    "valid_windows": 276,
+    "nan_windows": 0,
+    "eligibility_fraction": 1.0
+  },
+  {
+    "feature": "left_knee_angle_deg__std",
+    "windows": 276,
+    "valid_windows": 276,
+    "nan_windows": 0,
+    "eligibility_fraction": 1.0
+  },
+  {
+    "feature": "left_knee_angle_deg__min",
+    "windows": 276,
+    "valid_windows": 276,
+    "nan_windows": 0,
+    "eligibility_fraction": 1.0
+  },
+  {
+    "feature": "left_knee_angle_deg__max",
+    "windows": 276,
+    "valid_windows": 276,
+    "nan_windows": 0,
+    "eligibility_fraction": 1.0
+  },
+  {
+    "feature": "right_knee_angle_deg__mean",
+    "windows": 276,
+    "valid_windows": 276,
+    "nan_windows": 0,
+    "eligibility_fraction": 1.0
+  },
+  {
+    "feature": "right_knee_angle_deg__std",
+    "windows": 276,
+    "valid_windows": 276,
+    "nan_windows": 0,
+    "eligibility_fraction": 1.0
+  },
+  {
+    "feature": "right_knee_angle_deg__min",
+    "windows": 276,
+    "valid_windows": 276,
+    "nan_windows": 0,
+    "eligibility_fraction": 1.0
+  },
+  {
+    "feature": "right_knee_angle_deg__max",
+    "windows": 276,
+    "valid_windows": 276,
+    "nan_windows": 0,
+    "eligibility_fraction": 1.0
+  },
+  {
+    "feature": "left_elbow_angle_deg__mean",
+    "windows": 276,
+    "valid_windows": 263,
+    "nan_windows": 13,
+    "eligibility_fraction": 0.9528985507246377
+  },
+  {
+    "feature": "left_elbow_angle_deg__std",
+    "windows": 276,
+    "valid_windows": 263,
+    "nan_windows": 13,
+    "eligibility_fraction": 0.9528985507246377
+  },
+  {
+    "feature": "left_elbow_angle_deg__min",
+    "windows": 276,
+    "valid_windows": 263,
+    "nan_windows": 13,
+    "eligibility_fraction": 0.9528985507246377
+  },
+  {
+    "feature": "left_elbow_angle_deg__max",
+    "windows": 276,
+    "valid_windows": 263,
+    "nan_windows": 13,
+    "eligibility_fraction": 0.9528985507246377
+  },
+  {
+    "feature": "right_elbow_angle_deg__mean",
+    "windows": 276,
+    "valid_windows": 258,
+    "nan_windows": 18,
+    "eligibility_fraction": 0.9347826086956522
+  },
+  {
+    "feature": "right_elbow_angle_deg__std",
+    "windows": 276,
+    "valid_windows": 258,
+    "nan_windows": 18,
+    "eligibility_fraction": 0.9347826086956522
+  },
+  {
+    "feature": "right_elbow_angle_deg__min",
+    "windows": 276,
+    "valid_windows": 258,
+    "nan_windows": 18,
+    "eligibility_fraction": 0.9347826086956522
+  },
+  {
+    "feature": "right_elbow_angle_deg__max",
+    "windows": 276,
+    "valid_windows": 258,
+    "nan_windows": 18,
+    "eligibility_fraction": 0.9347826086956522
+  },
+  {
+    "feature": "left_shoulder_angle_deg__mean",
+    "windows": 276,
+    "valid_windows": 274,
+    "nan_windows": 2,
+    "eligibility_fraction": 0.9927536231884058
+  },
+  {
+    "feature": "left_shoulder_angle_deg__std",
+    "windows": 276,
+    "valid_windows": 274,
+    "nan_windows": 2,
+    "eligibility_fraction": 0.9927536231884058
+  },
+  {
+    "feature": "left_shoulder_angle_deg__min",
+    "windows": 276,
+    "valid_windows": 274,
+    "nan_windows": 2,
+    "eligibility_fraction": 0.9927536231884058
+  },
+  {
+    "feature": "left_shoulder_angle_deg__max",
+    "windows": 276,
+    "valid_windows": 274,
+    "nan_windows": 2,
+    "eligibility_fraction": 0.9927536231884058
+  },
+  {
+    "feature": "right_shoulder_angle_deg__mean",
+    "windows": 276,
+    "valid_windows": 268,
+    "nan_windows": 8,
+    "eligibility_fraction": 0.9710144927536232
+  },
+  {
+    "feature": "right_shoulder_angle_deg__std",
+    "windows": 276,
+    "valid_windows": 268,
+    "nan_windows": 8,
+    "eligibility_fraction": 0.9710144927536232
+  },
+  {
+    "feature": "right_shoulder_angle_deg__min",
+    "windows": 276,
+    "valid_windows": 268,
+    "nan_windows": 8,
+    "eligibility_fraction": 0.9710144927536232
+  },
+  {
+    "feature": "right_shoulder_angle_deg__max",
+    "windows": 276,
+    "valid_windows": 268,
+    "nan_windows": 8,
+    "eligibility_fraction": 0.9710144927536232
+  },
+  {
+    "feature": "ankle_distance_body__mean",
+    "windows": 276,
+    "valid_windows": 276,
+    "nan_windows": 0,
+    "eligibility_fraction": 1.0
+  },
+  {
+    "feature": "ankle_distance_body__std",
+    "windows": 276,
+    "valid_windows": 276,
+    "nan_windows": 0,
+    "eligibility_fraction": 1.0
+  },
+  {
+    "feature": "ankle_distance_body__min",
+    "windows": 276,
+    "valid_windows": 276,
+    "nan_windows": 0,
+    "eligibility_fraction": 1.0
+  },
+  {
+    "feature": "ankle_distance_body__max",
+    "windows": 276,
+    "valid_windows": 276,
+    "nan_windows": 0,
+    "eligibility_fraction": 1.0
+  },
+  {
+    "feature": "hip_vertical_displacement_body__mean",
+    "windows": 276,
+    "valid_windows": 276,
+    "nan_windows": 0,
+    "eligibility_fraction": 1.0
+  },
+  {
+    "feature": "hip_vertical_displacement_body__std",
+    "windows": 276,
+    "valid_windows": 276,
+    "nan_windows": 0,
+    "eligibility_fraction": 1.0
+  },
+  {
+    "feature": "hip_vertical_displacement_body__min",
+    "windows": 276,
+    "valid_windows": 276,
+    "nan_windows": 0,
+    "eligibility_fraction": 1.0
+  },
+  {
+    "feature": "hip_vertical_displacement_body__max",
+    "windows": 276,
+    "valid_windows": 276,
+    "nan_windows": 0,
+    "eligibility_fraction": 1.0
+  },
+  {
+    "feature": "hip_vertical_velocity_body_per_s__mean",
+    "windows": 276,
+    "valid_windows": 276,
+    "nan_windows": 0,
+    "eligibility_fraction": 1.0
+  },
+  {
+    "feature": "hip_vertical_velocity_body_per_s__std",
+    "windows": 276,
+    "valid_windows": 276,
+    "nan_windows": 0,
+    "eligibility_fraction": 1.0
+  },
+  {
+    "feature": "hip_vertical_velocity_body_per_s__min",
+    "windows": 276,
+    "valid_windows": 276,
+    "nan_windows": 0,
+    "eligibility_fraction": 1.0
+  },
+  {
+    "feature": "hip_vertical_velocity_body_per_s__max",
+    "windows": 276,
+    "valid_windows": 276,
+    "nan_windows": 0,
+    "eligibility_fraction": 1.0
+  }
+]

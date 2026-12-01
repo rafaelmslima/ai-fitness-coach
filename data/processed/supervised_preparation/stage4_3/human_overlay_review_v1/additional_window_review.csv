@@ -1,0 +1,9 @@
+source_window_index,window_id,segment_id,exercise,participant_id,split,frame_start,frame_end,reason,reported_stop_seconds,exact_stop_frame,status
+264,w20-row025:89404-89433,w20-row025,jumping_jacks,9,test,89404,89433,human_reported_additional_pause_unlocalized,2,,needs_window_review_not_confirmed_rest
+265,w20-row025:89434-89463,w20-row025,jumping_jacks,9,test,89434,89463,human_reported_additional_pause_unlocalized,2,,needs_window_review_not_confirmed_rest
+266,w20-row025:89464-89493,w20-row025,jumping_jacks,9,test,89464,89493,human_reported_additional_pause_unlocalized,2,,needs_window_review_not_confirmed_rest
+267,w20-row025:89494-89523,w20-row025,jumping_jacks,9,test,89494,89523,human_reported_additional_pause_unlocalized,2,,needs_window_review_not_confirmed_rest
+268,w20-row026:92100-92129,w20-row026,jumping_jacks,9,test,92100,92129,human_reported_additional_pause_unlocalized,3,,needs_window_review_not_confirmed_rest
+269,w20-row026:92130-92159,w20-row026,jumping_jacks,9,test,92130,92159,human_reported_additional_pause_unlocalized,3,,needs_window_review_not_confirmed_rest
+270,w20-row026:92160-92189,w20-row026,jumping_jacks,9,test,92160,92189,human_reported_additional_pause_unlocalized,3,,needs_window_review_not_confirmed_rest
+271,w20-row026:92190-92219,w20-row026,jumping_jacks,9,test,92190,92219,human_reported_additional_pause_unlocalized,3,,needs_window_review_not_confirmed_rest

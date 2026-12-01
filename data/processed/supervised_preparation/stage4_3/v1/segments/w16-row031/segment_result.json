@@ -1,0 +1,158 @@
+{
+  "segment": {
+    "id": "w16-row031",
+    "session": "w16",
+    "exercise": "jumping_jacks",
+    "video_frames": {
+      "start": 76604,
+      "end": 76723
+    },
+    "repetitions": null
+  },
+  "participant_id": 5,
+  "split": "train",
+  "source_csv_record": 31,
+  "status": "completed",
+  "reused_original_pose_and_features": true,
+  "pose_path": "data/processed/poses/w16/mediapipe_full_run03/w16-row031",
+  "preview_path": "data/processed/supervised_preparation/stage4_3/v1/segments/w16-row031/audit/overlay.webm",
+  "preview_sheet": "data/processed/poses/w16/mediapipe_full_run03/w16-row031/temporal_review.jpg",
+  "pose_visual_review_status": "prior_user_review_preserved",
+  "manifest_path": "docs/manifests/w16_selection_v3.json",
+  "manifest_sha256": "622f47f4f72db7648411ae11466d2bf1d912789e57a387163c85fa28586b11fa",
+  "human_clip_review": {
+    "reviewer": "Usuário desta conversa (nome não informado)",
+    "reviewed_at": "2026-11-15T21:44:09.672577+00:00",
+    "timestamp_basis": "Time the user decision was recorded; exact viewing time was not supplied.",
+    "reason": "O usuário confirmou polichinelo e execução reconhecível, observando que as mãos saem momentaneamente do enquadramento quando elevadas.",
+    "decision_source": "Explicit user feedback in this conversation about the candidate clip.",
+    "scope": "Candidate partial clip only: exercise identity, execution and sufficient visibility.",
+    "visibility_note": "Mãos saem do enquadramento por um instante quando elevadas; usuário considerou o exercício reconhecível."
+  },
+  "normalization": {
+    "method": "first_valid_causal_torso_anchor_per_segment",
+    "reference_landmarks": [
+      11,
+      12,
+      23,
+      24
+    ],
+    "reference_frame": 76604,
+    "reference_timestamp_msec": 2553466.6666666665,
+    "scale_px": 244.21982281667545,
+    "future_frames_or_other_segments_used": false
+  },
+  "quality": {
+    "frames": 120,
+    "frames_with_pose": 120,
+    "landmark_observations": 3960,
+    "valid_landmark_observations": 2882,
+    "flag_counts": {
+      "no_pose": 0,
+      "nonfinite_xyz": 0,
+      "missing_score": 0,
+      "low_visibility": 0,
+      "low_presence": 1,
+      "outside_image": 1078,
+      "score_out_of_range": 0
+    },
+    "candidate_transitions": 80,
+    "candidate_frame_transitions": 17,
+    "candidate_xy": 0,
+    "candidate_z": 80,
+    "time_source": "opencv_pts"
+  },
+  "frames": 120,
+  "windows": 4,
+  "pose_detected_frames": 120,
+  "uncovered_frames": [],
+  "feature_valid_frame_counts": [
+    120,
+    120,
+    83,
+    92,
+    120,
+    120,
+    120,
+    119,
+    119
+  ],
+  "feature_window_eligible_counts": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "timestamp_sources": {
+    "opencv_pos_msec": 120
+  },
+  "timing_seconds": 8.479280900000049,
+  "inference_seconds": 0.0,
+  "original_pose_npz_sha256": "e9ff324ec6f5ab27079e4d3d49de94c4fcdb60b38e4959ea7cc72cd6eb98f951",
+  "files": {
+    "audit/overlay.webm": {
+      "size_bytes": 3141341,
+      "sha256": "b6264a6c3e9882416b3eda244b28428830ab57a633f16de45d860ab94bd4177b"
+    },
+    "audit/poster.jpg": {
+      "size_bytes": 45132,
+      "sha256": "255699f6d3ae632fc8271b48cff37cfcaf9ae9910458e809d3e99435fce52e1a"
+    },
+    "features/frame_features.npz": {
+      "size_bytes": 11275,
+      "sha256": "9dddec46c39cf408b2ac5710b52349d23b172900d8a91ae6c71a0e64a968340e"
+    },
+    "features/window_features.npz": {
+      "size_bytes": 4622,
+      "sha256": "e73c12152eefbdf03b46614c81a60206b34ea2a39d3ea809762166b41b24f041"
+    },
+    "quality/masks.npz": {
+      "size_bytes": 3894,
+      "sha256": "8f00fd4a846a129b6168489c59905668019377850281338afc890ade9de33122"
+    },
+    "quality/motion_review.npz": {
+      "size_bytes": 1415,
+      "sha256": "4bd4f5a3ad82f667f75a4fd2deae16416871a74fc993f502567d6eaa0e351941"
+    },
+    "quality/quality.json": {
+      "size_bytes": 215780,
+      "sha256": "24cca4c64bf842095fc38902328157708563f00bb4f99ce14829ab31ce8e84c1"
+    },
+    "quality/window_label_review.json": {
+      "size_bytes": 1754,
+      "sha256": "8437fcd437508bc7881025a0bc3335ffa894b5c99cd17088af8e16f3057fcf17"
+    }
+  }
+}

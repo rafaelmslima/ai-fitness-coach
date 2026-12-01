@@ -1,0 +1,2472 @@
+{
+ "w12_squats_5812.mp4": {
+  "file": "w12_squats_5812.mp4",
+  "workout": "w12",
+  "exercise": "squats",
+  "label_reps": 10,
+  "start": 5812,
+  "end": 6360,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 24.3,
+  "upload": {
+   "status": "success",
+   "exercise": "squats",
+   "reps": 10,
+   "msg": "Encontramos o exerc\u00edcio no v\u00eddeo.",
+   "secs": 25.0
+  },
+  "clean": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "squats",
+      "repetitions": 10,
+      "duration_s": 21.8
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 728,
+    "frames_dropped_by_script": 0,
+    "wall_seconds": 24.8,
+    "count_decreases": 0,
+    "exercise_switches": 0,
+    "measured_fps_median": 30.0,
+    "latency_ms": {
+     "pose_median": 42.4,
+     "pose_p95": 86.7,
+     "pose_max": 107.2,
+     "state_median": 41.3,
+     "state_p95": 82.3
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    10
+   ],
+   "t0": 1796011579.4625976,
+   "t1": 1796011609.0182872,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "rest",
+      null,
+      null
+     ],
+     2566.7
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     3666.7
+    ],
+    [
+     [
+      "active",
+      "squats",
+      1
+     ],
+     5700.0
+    ]
+   ]
+  },
+  "jitter": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "squats",
+      "repetitions": 10,
+      "duration_s": 21.8
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 710,
+    "frames_dropped_by_script": 18,
+    "wall_seconds": 24.5,
+    "count_decreases": 0,
+    "exercise_switches": 0,
+    "measured_fps_median": 28.6,
+    "latency_ms": {
+     "pose_median": 55.0,
+     "pose_p95": 132.7,
+     "pose_max": 163.8,
+     "state_median": 44.3,
+     "state_p95": 121.3
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    10
+   ],
+   "t0": 1796011609.0199635,
+   "t1": 1796011639.254045,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "rest",
+      null,
+      null
+     ],
+     2606.1
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     3647.9
+    ],
+    [
+     [
+      "active",
+      "squats",
+      1
+     ],
+     5681.2
+    ]
+   ]
+  }
+ },
+ "w12_squats_7213.mp4": {
+  "file": "w12_squats_7213.mp4",
+  "workout": "w12",
+  "exercise": "squats",
+  "label_reps": 10,
+  "start": 7213,
+  "end": 7735,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 23.4,
+  "upload": {
+   "status": "success",
+   "exercise": "squats",
+   "reps": 10,
+   "msg": "Encontramos o exerc\u00edcio no v\u00eddeo.",
+   "secs": 19.8
+  },
+  "clean": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "squats",
+      "repetitions": 10,
+      "duration_s": 20.9
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 703,
+    "frames_dropped_by_script": 0,
+    "wall_seconds": 23.7,
+    "count_decreases": 0,
+    "exercise_switches": 2,
+    "measured_fps_median": 30.0,
+    "latency_ms": {
+     "pose_median": 35.8,
+     "pose_p95": 85.0,
+     "pose_max": 122.7,
+     "state_median": 42.1,
+     "state_p95": 70.1
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    10
+   ],
+   "t0": 1796011659.0883245,
+   "t1": 1796011687.2340038,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1700.0
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     2733.3
+    ],
+    [
+     [
+      "rest",
+      null,
+      null
+     ],
+     2900.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     3733.3
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     4733.3
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     5766.7
+    ],
+    [
+     [
+      "active",
+      "squats",
+      1
+     ],
+     6766.7
+    ]
+   ]
+  },
+  "jitter": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "squats",
+      "repetitions": 10,
+      "duration_s": 20.9
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 686,
+    "frames_dropped_by_script": 17,
+    "wall_seconds": 23.7,
+    "count_decreases": 0,
+    "exercise_switches": 2,
+    "measured_fps_median": 29.1,
+    "latency_ms": {
+     "pose_median": 43.4,
+     "pose_p95": 95.1,
+     "pose_max": 126.8,
+     "state_median": 42.8,
+     "state_p95": 105.5
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    10
+   ],
+   "t0": 1796011687.2359967,
+   "t1": 1796011715.8873138,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1766.2
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     2768.9
+    ],
+    [
+     [
+      "rest",
+      null,
+      null
+     ],
+     2946.5
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     3724.7
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     4765.2
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     5760.5
+    ],
+    [
+     [
+      "active",
+      "squats",
+      1
+     ],
+     6753.8
+    ]
+   ]
+  }
+ },
+ "w12_squats_8965.mp4": {
+  "file": "w12_squats_8965.mp4",
+  "workout": "w12",
+  "exercise": "squats",
+  "label_reps": 10,
+  "start": 8965,
+  "end": 9505,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 24.0,
+  "upload": {
+   "status": "success",
+   "exercise": "squats",
+   "reps": 10,
+   "msg": "Encontramos o exerc\u00edcio no v\u00eddeo.",
+   "secs": 20.3
+  },
+  "clean": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "squats",
+      "repetitions": 10,
+      "duration_s": 23.5
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 721,
+    "frames_dropped_by_script": 0,
+    "wall_seconds": 24.4,
+    "count_decreases": 0,
+    "exercise_switches": 1,
+    "measured_fps_median": 30.0,
+    "latency_ms": {
+     "pose_median": 41.3,
+     "pose_p95": 92.0,
+     "pose_max": 144.6,
+     "state_median": 39.7,
+     "state_p95": 92.3
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    10
+   ],
+   "t0": 1796011736.205216,
+   "t1": 1796011764.9931881,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1700.0
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     2733.3
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     7833.3
+    ],
+    [
+     [
+      "active",
+      "squats",
+      1
+     ],
+     8833.3
+    ]
+   ]
+  },
+  "jitter": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "squats",
+      "repetitions": 10,
+      "duration_s": 23.5
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 704,
+    "frames_dropped_by_script": 17,
+    "wall_seconds": 24.5,
+    "count_decreases": 0,
+    "exercise_switches": 1,
+    "measured_fps_median": 29.0,
+    "latency_ms": {
+     "pose_median": 49.3,
+     "pose_p95": 98.4,
+     "pose_max": 132.7,
+     "state_median": 60.6,
+     "state_p95": 97.5
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    10
+   ],
+   "t0": 1796011764.9954786,
+   "t1": 1796011794.3229325,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1766.2
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     2768.9
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     7857.9
+    ],
+    [
+     [
+      "active",
+      "squats",
+      1
+     ],
+     8897.8
+    ]
+   ]
+  }
+ },
+ "w12_bicep_curls_70103.mp4": {
+  "file": "w12_bicep_curls_70103.mp4",
+  "workout": "w12",
+  "exercise": "bicep_curls",
+  "label_reps": 10,
+  "start": 70103,
+  "end": 70467,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 18.2,
+  "upload": {
+   "status": "success",
+   "exercise": "bicep_curls",
+   "reps": 10,
+   "msg": "Encontramos o exerc\u00edcio no v\u00eddeo.",
+   "secs": 15.6
+  },
+  "clean": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "bicep_curls",
+      "repetitions": 10,
+      "duration_s": 17.6
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 544,
+    "frames_dropped_by_script": 0,
+    "wall_seconds": 18.4,
+    "count_decreases": 0,
+    "exercise_switches": 0,
+    "measured_fps_median": 30.0,
+    "latency_ms": {
+     "pose_median": 41.5,
+     "pose_p95": 105.2,
+     "pose_max": 158.4,
+     "state_median": 45.8,
+     "state_p95": 95.7
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    10
+   ],
+   "t0": 1796011809.8757734,
+   "t1": 1796011832.133329,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1700.0
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     2733.3
+    ]
+   ]
+  },
+  "jitter": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "bicep_curls",
+      "repetitions": 10,
+      "duration_s": 17.6
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 532,
+    "frames_dropped_by_script": 12,
+    "wall_seconds": 18.4,
+    "count_decreases": 0,
+    "exercise_switches": 0,
+    "measured_fps_median": 29.1,
+    "latency_ms": {
+     "pose_median": 45.0,
+     "pose_p95": 110.7,
+     "pose_max": 165.2,
+     "state_median": 39.7,
+     "state_p95": 131.6
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    10
+   ],
+   "t0": 1796011832.1366582,
+   "t1": 1796011855.0701802,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1766.2
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     2803.9
+    ]
+   ]
+  }
+ },
+ "w17_squats_2295.mp4": {
+  "file": "w17_squats_2295.mp4",
+  "workout": "w17",
+  "exercise": "squats",
+  "label_reps": 11,
+  "start": 2295,
+  "end": 3003,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 29.6,
+  "upload": {
+   "status": "success",
+   "exercise": "squats",
+   "reps": null,
+   "msg": "Encontramos o exerc\u00edcio no v\u00eddeo.",
+   "secs": 24.7
+  },
+  "clean": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "squats",
+      "repetitions": null,
+      "duration_s": 26.1
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 888,
+    "frames_dropped_by_script": 0,
+    "wall_seconds": 29.6,
+    "count_decreases": 0,
+    "exercise_switches": 1,
+    "measured_fps_median": 30.0,
+    "latency_ms": {
+     "pose_median": 42.2,
+     "pose_p95": 93.4,
+     "pose_max": 255.9,
+     "state_median": 41.8,
+     "state_p95": 102.4
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    null
+   ],
+   "t0": 1796011879.7287097,
+   "t1": 1796011914.141741,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1966.7
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     2966.7
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     5033.3
+    ],
+    [
+     [
+      "active",
+      "squats",
+      1
+     ],
+     6033.3
+    ],
+    [
+     [
+      "rest",
+      null,
+      null
+     ],
+     28900.0
+    ]
+   ]
+  },
+  "jitter": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "squats",
+      "repetitions": null,
+      "duration_s": 26.2
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 860,
+    "frames_dropped_by_script": 28,
+    "wall_seconds": 29.6,
+    "count_decreases": 0,
+    "exercise_switches": 1,
+    "measured_fps_median": 28.3,
+    "latency_ms": {
+     "pose_median": 81.5,
+     "pose_p95": 135.2,
+     "pose_max": 361.6,
+     "state_median": 83.8,
+     "state_p95": 140.5
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    null
+   ],
+   "t0": 1796011914.1457553,
+   "t1": 1796011949.1495676,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1975.6
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     2985.3
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     5001.2
+    ],
+    [
+     [
+      "active",
+      "squats",
+      1
+     ],
+     5957.0
+    ],
+    [
+     [
+      "rest",
+      null,
+      null
+     ],
+     28926.9
+    ]
+   ]
+  }
+ },
+ "w17_squats_4028.mp4": {
+  "file": "w17_squats_4028.mp4",
+  "workout": "w17",
+  "exercise": "squats",
+  "label_reps": 7,
+  "start": 4028,
+  "end": 4439,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 19.7,
+  "upload": {
+   "status": "success",
+   "exercise": "squats",
+   "reps": null,
+   "msg": "Encontramos o exerc\u00edcio no v\u00eddeo.",
+   "secs": 16.7
+  },
+  "clean": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "squats",
+      "repetitions": null,
+      "duration_s": 18.6
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 592,
+    "frames_dropped_by_script": 0,
+    "wall_seconds": 19.9,
+    "count_decreases": 0,
+    "exercise_switches": 1,
+    "measured_fps_median": 30.0,
+    "latency_ms": {
+     "pose_median": 32.9,
+     "pose_p95": 79.7,
+     "pose_max": 99.4,
+     "state_median": 32.7,
+     "state_p95": 65.5
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    null
+   ],
+   "t0": 1796011965.838215,
+   "t1": 1796011989.7484782,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     2266.7
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     3300.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     5366.7
+    ],
+    [
+     [
+      "active",
+      "squats",
+      1
+     ],
+     6366.7
+    ]
+   ]
+  },
+  "jitter": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "squats",
+      "repetitions": null,
+      "duration_s": 18.6
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 578,
+    "frames_dropped_by_script": 14,
+    "wall_seconds": 19.9,
+    "count_decreases": 0,
+    "exercise_switches": 1,
+    "measured_fps_median": 29.2,
+    "latency_ms": {
+     "pose_median": 44.0,
+     "pose_p95": 98.0,
+     "pose_max": 140.4,
+     "state_median": 44.1,
+     "state_p95": 74.9
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    null
+   ],
+   "t0": 1796011989.7514782,
+   "t1": 1796012014.1249154,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     2298.6
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     3305.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     5336.2
+    ],
+    [
+     [
+      "active",
+      "squats",
+      1
+     ],
+     6322.5
+    ]
+   ]
+  }
+ },
+ "w17_squats_5285.mp4": {
+  "file": "w17_squats_5285.mp4",
+  "workout": "w17",
+  "exercise": "squats",
+  "label_reps": 11,
+  "start": 5285,
+  "end": 5934,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 27.7,
+  "upload": {
+   "status": "success",
+   "exercise": "squats",
+   "reps": null,
+   "msg": "Encontramos o exerc\u00edcio no v\u00eddeo.",
+   "secs": 23.1
+  },
+  "clean": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "squats",
+      "repetitions": null,
+      "duration_s": 24.5
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 829,
+    "frames_dropped_by_script": 0,
+    "wall_seconds": 27.7,
+    "count_decreases": 0,
+    "exercise_switches": 4,
+    "measured_fps_median": 30.0,
+    "latency_ms": {
+     "pose_median": 63.1,
+     "pose_p95": 118.5,
+     "pose_max": 319.2,
+     "state_median": 64.5,
+     "state_p95": 132.7
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    null
+   ],
+   "t0": 1796012037.2762904,
+   "t1": 1796012069.5474906,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1700.0
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     2666.7
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     7766.7
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     9800.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     10800.0
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     12866.7
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     14900.0
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     16866.7
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     17933.3
+    ],
+    [
+     [
+      "active",
+      "squats",
+      1
+     ],
+     19933.3
+    ],
+    [
+     [
+      "rest",
+      null,
+      null
+     ],
+     27000.0
+    ]
+   ]
+  },
+  "jitter": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "squats",
+      "repetitions": null,
+      "duration_s": 24.5
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 806,
+    "frames_dropped_by_script": 23,
+    "wall_seconds": 27.6,
+    "count_decreases": 0,
+    "exercise_switches": 1,
+    "measured_fps_median": 29.4,
+    "latency_ms": {
+     "pose_median": 45.8,
+     "pose_p95": 100.8,
+     "pose_max": 288.7,
+     "state_median": 42.3,
+     "state_p95": 138.3
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    null
+   ],
+   "t0": 1796012069.552323,
+   "t1": 1796012102.2964156,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1766.2
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     2803.9
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     4847.4
+    ],
+    [
+     [
+      "active",
+      "squats",
+      1
+     ],
+     5878.8
+    ],
+    [
+     [
+      "rest",
+      null,
+      null
+     ],
+     27039.1
+    ]
+   ]
+  }
+ },
+ "w17_squats_6606.mp4": {
+  "file": "w17_squats_6606.mp4",
+  "workout": "w17",
+  "exercise": "squats",
+  "label_reps": 10,
+  "start": 6606,
+  "end": 7205,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 26.0,
+  "upload": {
+   "status": "success",
+   "exercise": "squats",
+   "reps": null,
+   "msg": "Encontramos o exerc\u00edcio no v\u00eddeo.",
+   "secs": 22.1
+  },
+  "clean": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "squats",
+      "repetitions": null,
+      "duration_s": 23.7
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 779,
+    "frames_dropped_by_script": 0,
+    "wall_seconds": 26.2,
+    "count_decreases": 0,
+    "exercise_switches": 1,
+    "measured_fps_median": 30.0,
+    "latency_ms": {
+     "pose_median": 35.6,
+     "pose_p95": 87.7,
+     "pose_max": 116.1,
+     "state_median": 33.4,
+     "state_p95": 104.1
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    null
+   ],
+   "t0": 1796012124.3949435,
+   "t1": 1796012155.1062372,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "rest",
+      null,
+      null
+     ],
+     2000.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     3466.7
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     4466.7
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     5466.7
+    ],
+    [
+     [
+      "active",
+      "squats",
+      1
+     ],
+     6400.0
+    ]
+   ]
+  },
+  "jitter": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "squats",
+      "repetitions": null,
+      "duration_s": 23.7
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 760,
+    "frames_dropped_by_script": 19,
+    "wall_seconds": 26.3,
+    "count_decreases": 0,
+    "exercise_switches": 1,
+    "measured_fps_median": 29.4,
+    "latency_ms": {
+     "pose_median": 44.7,
+     "pose_p95": 95.8,
+     "pose_max": 137.4,
+     "state_median": 40.8,
+     "state_p95": 101.0
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    null
+   ],
+   "t0": 1796012155.1110938,
+   "t1": 1796012186.255729,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "rest",
+      null,
+      null
+     ],
+     2043.6
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     3475.1
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     4507.3
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     5508.8
+    ],
+    [
+     [
+      "active",
+      "squats",
+      1
+     ],
+     6531.5
+    ]
+   ]
+  }
+ },
+ "w17_bicep_curls_45270.mp4": {
+  "file": "w17_bicep_curls_45270.mp4",
+  "workout": "w17",
+  "exercise": "bicep_curls",
+  "label_reps": 10,
+  "start": 45270,
+  "end": 45866,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 25.9,
+  "upload": {
+   "status": "success",
+   "exercise": "bicep_curls",
+   "reps": null,
+   "msg": "Encontramos o exerc\u00edcio no v\u00eddeo.",
+   "secs": 21.8
+  },
+  "clean": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "bicep_curls",
+      "repetitions": null,
+      "duration_s": 21.8
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 777,
+    "frames_dropped_by_script": 0,
+    "wall_seconds": 25.9,
+    "count_decreases": 0,
+    "exercise_switches": 0,
+    "measured_fps_median": 30.0,
+    "latency_ms": {
+     "pose_median": 44.3,
+     "pose_p95": 98.7,
+     "pose_max": 293.4,
+     "state_median": 40.4,
+     "state_p95": 104.5
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    null
+   ],
+   "t0": 1796012208.0526578,
+   "t1": 1796012238.3952432,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1700.0
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     4766.7
+    ],
+    [
+     [
+      "rest",
+      null,
+      null
+     ],
+     24333.3
+    ]
+   ]
+  },
+  "jitter": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "bicep_curls",
+      "repetitions": null,
+      "duration_s": 21.8
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 758,
+    "frames_dropped_by_script": 19,
+    "wall_seconds": 25.9,
+    "count_decreases": 0,
+    "exercise_switches": 0,
+    "measured_fps_median": 29.3,
+    "latency_ms": {
+     "pose_median": 54.5,
+     "pose_p95": 115.3,
+     "pose_max": 315.3,
+     "state_median": 55.8,
+     "state_p95": 124.6
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    null
+   ],
+   "t0": 1796012238.4012063,
+   "t1": 1796012269.1378047,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1766.2
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     4847.4
+    ],
+    [
+     [
+      "rest",
+      null,
+      null
+     ],
+     24377.1
+    ]
+   ]
+  }
+ },
+ "w17_bicep_curls_47995.mp4": {
+  "file": "w17_bicep_curls_47995.mp4",
+  "workout": "w17",
+  "exercise": "bicep_curls",
+  "label_reps": 11,
+  "start": 47995,
+  "end": 48584,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 25.7,
+  "upload": {
+   "status": "success",
+   "exercise": "bicep_curls",
+   "reps": null,
+   "msg": "Encontramos o exerc\u00edcio no v\u00eddeo.",
+   "secs": 21.8
+  },
+  "clean": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "bicep_curls",
+      "repetitions": null,
+      "duration_s": 22.4
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 769,
+    "frames_dropped_by_script": 0,
+    "wall_seconds": 25.7,
+    "count_decreases": 0,
+    "exercise_switches": 0,
+    "measured_fps_median": 30.0,
+    "latency_ms": {
+     "pose_median": 54.0,
+     "pose_p95": 108.0,
+     "pose_max": 259.2,
+     "state_median": 53.0,
+     "state_p95": 127.5
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    null
+   ],
+   "t0": 1796012290.9224594,
+   "t1": 1796012320.9561393,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1700.0
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     4733.3
+    ],
+    [
+     [
+      "rest",
+      null,
+      null
+     ],
+     24866.7
+    ]
+   ]
+  },
+  "jitter": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "bicep_curls",
+      "repetitions": null,
+      "duration_s": 22.3
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 751,
+    "frames_dropped_by_script": 18,
+    "wall_seconds": 25.7,
+    "count_decreases": 0,
+    "exercise_switches": 0,
+    "measured_fps_median": 28.7,
+    "latency_ms": {
+     "pose_median": 58.2,
+     "pose_p95": 118.6,
+     "pose_max": 326.1,
+     "state_median": 51.0,
+     "state_p95": 123.4
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    null
+   ],
+   "t0": 1796012320.9624372,
+   "t1": 1796012351.7827773,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1766.2
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     4765.2
+    ],
+    [
+     [
+      "rest",
+      null,
+      null
+     ],
+     24906.8
+    ]
+   ]
+  }
+ },
+ "w17_bicep_curls_49339.mp4": {
+  "file": "w17_bicep_curls_49339.mp4",
+  "workout": "w17",
+  "exercise": "bicep_curls",
+  "label_reps": 10,
+  "start": 49339,
+  "end": 49893,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 24.5,
+  "upload": {
+   "status": "success",
+   "exercise": "bicep_curls",
+   "reps": null,
+   "msg": "Encontramos o exerc\u00edcio no v\u00eddeo.",
+   "secs": 20.6
+  },
+  "clean": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "bicep_curls",
+      "repetitions": null,
+      "duration_s": 23.9
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 734,
+    "frames_dropped_by_script": 0,
+    "wall_seconds": 24.7,
+    "count_decreases": 0,
+    "exercise_switches": 0,
+    "measured_fps_median": 30.0,
+    "latency_ms": {
+     "pose_median": 41.8,
+     "pose_p95": 96.3,
+     "pose_max": 141.9,
+     "state_median": 43.5,
+     "state_p95": 82.2
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    null
+   ],
+   "t0": 1796012372.3449125,
+   "t1": 1796012401.460535,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1700.0
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     2733.3
+    ]
+   ]
+  },
+  "jitter": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "bicep_curls",
+      "repetitions": null,
+      "duration_s": 23.9
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 716,
+    "frames_dropped_by_script": 18,
+    "wall_seconds": 24.8,
+    "count_decreases": 0,
+    "exercise_switches": 0,
+    "measured_fps_median": 29.2,
+    "latency_ms": {
+     "pose_median": 50.2,
+     "pose_p95": 108.0,
+     "pose_max": 150.2,
+     "state_median": 57.4,
+     "state_p95": 102.6
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    null
+   ],
+   "t0": 1796012401.4666185,
+   "t1": 1796012431.1556551,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1766.2
+    ],
+    [
+     [
+      "active",
+      "bicep_curls",
+      1
+     ],
+     2803.9
+    ]
+   ]
+  }
+ },
+ "w17_jumping_jacks_61209.mp4": {
+  "file": "w17_jumping_jacks_61209.mp4",
+  "workout": "w17",
+  "exercise": "jumping_jacks",
+  "label_reps": 6,
+  "start": 61209,
+  "end": 61409,
+  "margin_before": 90,
+  "margin_after": 38,
+  "duration_s": 11.0,
+  "upload": {
+   "status": "success",
+   "exercise": "jumping_jacks",
+   "reps": 6,
+   "msg": "Encontramos o exerc\u00edcio no v\u00eddeo.",
+   "secs": 10.0
+  },
+  "clean": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "jumping_jacks",
+      "repetitions": 6,
+      "duration_s": 10.4
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 329,
+    "frames_dropped_by_script": 0,
+    "wall_seconds": 11.2,
+    "count_decreases": 0,
+    "exercise_switches": 0,
+    "measured_fps_median": 30.0,
+    "latency_ms": {
+     "pose_median": 35.6,
+     "pose_p95": 75.6,
+     "pose_max": 94.4,
+     "state_median": 32.5,
+     "state_p95": 77.2
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    6
+   ],
+   "t0": 1796012441.1274967,
+   "t1": 1796012455.1876175,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1700.0
+    ],
+    [
+     [
+      "active",
+      "jumping_jacks",
+      1
+     ],
+     2733.3
+    ]
+   ]
+  },
+  "jitter": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "jumping_jacks",
+      "repetitions": 5,
+      "duration_s": 10.4
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 321,
+    "frames_dropped_by_script": 8,
+    "wall_seconds": 11.2,
+    "count_decreases": 0,
+    "exercise_switches": 0,
+    "measured_fps_median": 29.4,
+    "latency_ms": {
+     "pose_median": 45.0,
+     "pose_p95": 104.0,
+     "pose_max": 137.0,
+     "state_median": 55.9,
+     "state_p95": 118.2
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    5
+   ],
+   "t0": 1796012455.1942468,
+   "t1": 1796012470.130531,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1766.2
+    ],
+    [
+     [
+      "active",
+      "jumping_jacks",
+      1
+     ],
+     2768.9
+    ]
+   ]
+  }
+ },
+ "w17_jumping_jacks_61486.mp4": {
+  "file": "w17_jumping_jacks_61486.mp4",
+  "workout": "w17",
+  "exercise": "jumping_jacks",
+  "label_reps": 10,
+  "start": 61486,
+  "end": 61790,
+  "margin_before": 38,
+  "margin_after": 90,
+  "duration_s": 14.4,
+  "upload": {
+   "status": "success",
+   "exercise": "jumping_jacks",
+   "reps": null,
+   "msg": "Encontramos o exerc\u00edcio no v\u00eddeo.",
+   "secs": 12.4
+  },
+  "clean": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "jumping_jacks",
+      "repetitions": 0,
+      "duration_s": 11.5
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 432,
+    "frames_dropped_by_script": 0,
+    "wall_seconds": 14.5,
+    "count_decreases": 0,
+    "exercise_switches": 0,
+    "measured_fps_median": 30.0,
+    "latency_ms": {
+     "pose_median": 32.7,
+     "pose_p95": 69.9,
+     "pose_max": 197.8,
+     "state_median": 33.2,
+     "state_p95": 198.0
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    0
+   ],
+   "t0": 1796012482.5527165,
+   "t1": 1796012500.5734286,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1700.0
+    ],
+    [
+     [
+      "active",
+      "jumping_jacks",
+      1
+     ],
+     2733.3
+    ],
+    [
+     [
+      "rest",
+      null,
+      null
+     ],
+     14000.0
+    ]
+   ]
+  },
+  "jitter": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "jumping_jacks",
+      "repetitions": null,
+      "duration_s": 11.5
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 423,
+    "frames_dropped_by_script": 9,
+    "wall_seconds": 14.5,
+    "count_decreases": 0,
+    "exercise_switches": 0,
+    "measured_fps_median": 29.5,
+    "latency_ms": {
+     "pose_median": 44.6,
+     "pose_p95": 98.7,
+     "pose_max": 207.9,
+     "state_median": 44.5,
+     "state_p95": 208.1
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    null
+   ],
+   "t0": 1796012500.580329,
+   "t1": 1796012519.082542,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1766.2
+    ],
+    [
+     [
+      "active",
+      "jumping_jacks",
+      1
+     ],
+     2803.9
+    ],
+    [
+     [
+      "rest",
+      null,
+      null
+     ],
+     14077.6
+    ]
+   ]
+  }
+ },
+ "w17_jumping_jacks_65275.mp4": {
+  "file": "w17_jumping_jacks_65275.mp4",
+  "workout": "w17",
+  "exercise": "jumping_jacks",
+  "label_reps": 10,
+  "start": 65275,
+  "end": 65602,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 16.9,
+  "upload": {
+   "status": "success",
+   "exercise": "jumping_jacks",
+   "reps": null,
+   "msg": "Encontramos o exerc\u00edcio no v\u00eddeo.",
+   "secs": 14.7
+  },
+  "clean": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "jumping_jacks",
+      "repetitions": null,
+      "duration_s": 16.4
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 508,
+    "frames_dropped_by_script": -1,
+    "wall_seconds": 17.5,
+    "count_decreases": 0,
+    "exercise_switches": 0,
+    "measured_fps_median": 30.0,
+    "latency_ms": {
+     "pose_median": 35.9,
+     "pose_p95": 75.6,
+     "pose_max": 88.3,
+     "state_median": 36.6,
+     "state_p95": 77.0
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    null
+   ],
+   "t0": 1796012533.7532268,
+   "t1": 1796012555.1385202,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1700.0
+    ],
+    [
+     [
+      "active",
+      "jumping_jacks",
+      1
+     ],
+     2733.3
+    ]
+   ]
+  },
+  "jitter": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "jumping_jacks",
+      "repetitions": null,
+      "duration_s": 16.4
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 497,
+    "frames_dropped_by_script": 10,
+    "wall_seconds": 17.1,
+    "count_decreases": 0,
+    "exercise_switches": 0,
+    "measured_fps_median": 29.2,
+    "latency_ms": {
+     "pose_median": 44.9,
+     "pose_p95": 105.1,
+     "pose_max": 130.7,
+     "state_median": 39.4,
+     "state_p95": 109.9
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    null
+   ],
+   "t0": 1796012555.145578,
+   "t1": 1796012576.5637162,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1766.2
+    ],
+    [
+     [
+      "active",
+      "jumping_jacks",
+      1
+     ],
+     2803.9
+    ]
+   ]
+  }
+ },
+ "w17_jumping_jacks_66308.mp4": {
+  "file": "w17_jumping_jacks_66308.mp4",
+  "workout": "w17",
+  "exercise": "jumping_jacks",
+  "label_reps": 10,
+  "start": 66308,
+  "end": 66620,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 16.4,
+  "upload": {
+   "status": "success",
+   "exercise": "jumping_jacks",
+   "reps": null,
+   "msg": "Encontramos o exerc\u00edcio no v\u00eddeo.",
+   "secs": 14.5
+  },
+  "clean": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "jumping_jacks",
+      "repetitions": null,
+      "duration_s": 15.9
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 493,
+    "frames_dropped_by_script": -1,
+    "wall_seconds": 16.6,
+    "count_decreases": 0,
+    "exercise_switches": 0,
+    "measured_fps_median": 30.0,
+    "latency_ms": {
+     "pose_median": 38.8,
+     "pose_p95": 82.9,
+     "pose_max": 102.3,
+     "state_median": 38.7,
+     "state_p95": 89.0
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    null
+   ],
+   "t0": 1796012591.0604274,
+   "t1": 1796012611.3444133,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1700.0
+    ],
+    [
+     [
+      "active",
+      "jumping_jacks",
+      1
+     ],
+     2700.0
+    ]
+   ]
+  },
+  "jitter": {
+   "closed": {
+    "type": "closed",
+    "sets": [
+     {
+      "index": 1,
+      "exercise": "jumping_jacks",
+      "repetitions": null,
+      "duration_s": 15.9
+     }
+    ]
+   },
+   "summary": {
+    "frames_sent": 482,
+    "frames_dropped_by_script": 10,
+    "wall_seconds": 16.7,
+    "count_decreases": 0,
+    "exercise_switches": 0,
+    "measured_fps_median": 29.4,
+    "latency_ms": {
+     "pose_median": 50.4,
+     "pose_p95": 101.7,
+     "pose_max": 145.3,
+     "state_median": 54.5,
+     "state_p95": 101.5
+    }
+   },
+   "n_sets": 1,
+   "last_live_reps": [
+    null
+   ],
+   "t0": 1796012611.3521447,
+   "t1": 1796012632.1907752,
+   "seq": [
+    [
+     [
+      "waiting",
+      null,
+      null
+     ],
+     0.0
+    ],
+    [
+     [
+      "active",
+      null,
+      1
+     ],
+     1766.2
+    ],
+    [
+     [
+      "active",
+      "jumping_jacks",
+      1
+     ],
+     2803.9
+    ]
+   ]
+  }
+ }
+}

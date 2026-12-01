@@ -1,0 +1,495 @@
+{
+ "generated": "2026-11-30T00:39:32",
+ "calibration_workouts": [
+  "w05",
+  "w11",
+  "w14",
+  "w16",
+  "w19"
+ ],
+ "measurement_workouts": [
+  "w17",
+  "w12"
+ ],
+ "forbidden_workouts": [
+  "w13",
+  "w18",
+  "w20"
+ ],
+ "threshold": 0.01798,
+ "calibration": {
+  "workouts": [
+   "w05",
+   "w11",
+   "w14",
+   "w16",
+   "w19"
+  ],
+  "windows": {
+   "windows": 4317,
+   "windows_with_score": 4315,
+   "mean_no_pose_fraction": 0.0007103698556096054
+  },
+  "chosen_point": {
+   "threshold": 0.017980050525800116,
+   "recall_active": 0.9864537977745524,
+   "rest_rate": 0.2353202846975089,
+   "balanced_accuracy": 0.6108870412360307,
+   "recall_product": 0.9805352798053528
+  },
+  "confusion": {
+   "active_as_active": 2039,
+   "active_as_rest": 28,
+   "interval_as_rest": 528,
+   "interval_as_active": 1720,
+   "windows_without_score_active": 0,
+   "windows_without_score_interval": 2
+  },
+  "recall_by_exercise": {
+   "bicep_curls": {
+    "windows": 369,
+    "recall": 0.9566395663956639
+   },
+   "dumbbell_rows": {
+    "windows": 167,
+    "recall": 1.0
+   },
+   "dumbbell_shoulder_press": {
+    "windows": 184,
+    "recall": 0.9945652173913043
+   },
+   "jumping_jacks": {
+    "windows": 74,
+    "recall": 1.0
+   },
+   "lateral_shoulder_raises": {
+    "windows": 172,
+    "recall": 1.0
+   },
+   "lunges": {
+    "windows": 195,
+    "recall": 1.0
+   },
+   "pushups": {
+    "windows": 171,
+    "recall": 0.9941520467836257
+   },
+   "situps": {
+    "windows": 174,
+    "recall": 1.0
+   },
+   "squats": {
+    "windows": 379,
+    "recall": 1.0
+   },
+   "tricep_extensions": {
+    "windows": 182,
+    "recall": 0.945054945054945
+   }
+  },
+  "intervals": {
+   "segments": 60,
+   "mean_rest_fraction": 0.22849052526471877,
+   "segments_majority_rest": 14,
+   "segments_fully_rest": 0,
+   "segments_never_rest": 21
+  },
+  "recall_product_windows": 0.9805352798053528
+ },
+ "measurement": {
+  "workouts": [
+   "w17",
+   "w12"
+  ],
+  "windows": {
+   "windows": 1627,
+   "windows_with_score": 1627,
+   "mean_no_pose_fraction": 4.097520999795124e-05
+  },
+  "confusion": {
+   "active_as_active": 704,
+   "active_as_rest": 4,
+   "interval_as_rest": 306,
+   "interval_as_active": 613,
+   "windows_without_score_active": 0,
+   "windows_without_score_interval": 0
+  },
+  "recall_by_exercise": {
+   "bicep_curls": {
+    "windows": 99,
+    "recall": 0.9696969696969697
+   },
+   "dumbbell_rows": {
+    "windows": 44,
+    "recall": 1.0
+   },
+   "dumbbell_shoulder_press": {
+    "windows": 66,
+    "recall": 1.0
+   },
+   "jumping_jacks": {
+    "windows": 20,
+    "recall": 1.0
+   },
+   "lateral_shoulder_raises": {
+    "windows": 39,
+    "recall": 1.0
+   },
+   "lunges": {
+    "windows": 78,
+    "recall": 1.0
+   },
+   "pushups": {
+    "windows": 45,
+    "recall": 1.0
+   },
+   "situps": {
+    "windows": 78,
+    "recall": 1.0
+   },
+   "squats": {
+    "windows": 181,
+    "recall": 1.0
+   },
+   "tricep_extensions": {
+    "windows": 58,
+    "recall": 0.9827586206896551
+   }
+  },
+  "intervals": {
+   "segments": 24,
+   "mean_rest_fraction": 0.33844326360773724,
+   "segments_majority_rest": 5,
+   "segments_fully_rest": 0,
+   "segments_never_rest": 0
+  },
+  "per_workout": {
+   "w17": {
+    "confusion": {
+     "active_as_active": 397,
+     "active_as_rest": 4,
+     "interval_as_rest": 94,
+     "interval_as_active": 357,
+     "windows_without_score_active": 0,
+     "windows_without_score_interval": 0
+    },
+    "recall_by_exercise": {
+     "bicep_curls": {
+      "windows": 76,
+      "recall": 0.9605263157894737
+     },
+     "dumbbell_rows": {
+      "windows": 22,
+      "recall": 1.0
+     },
+     "dumbbell_shoulder_press": {
+      "windows": 31,
+      "recall": 1.0
+     },
+     "jumping_jacks": {
+      "windows": 20,
+      "recall": 1.0
+     },
+     "lateral_shoulder_raises": {
+      "windows": 39,
+      "recall": 1.0
+     },
+     "lunges": {
+      "windows": 39,
+      "recall": 1.0
+     },
+     "pushups": {
+      "windows": 22,
+      "recall": 1.0
+     },
+     "situps": {
+      "windows": 39,
+      "recall": 1.0
+     },
+     "squats": {
+      "windows": 78,
+      "recall": 1.0
+     },
+     "tricep_extensions": {
+      "windows": 35,
+      "recall": 0.9714285714285714
+     }
+    },
+    "intervals": {
+     "segments": 12,
+     "mean_rest_fraction": 0.22389507422402158,
+     "segments_majority_rest": 1,
+     "segments_fully_rest": 0,
+     "segments_never_rest": 0
+    }
+   },
+   "w12": {
+    "confusion": {
+     "active_as_active": 307,
+     "active_as_rest": 0,
+     "interval_as_rest": 212,
+     "interval_as_active": 256,
+     "windows_without_score_active": 0,
+     "windows_without_score_interval": 0
+    },
+    "recall_by_exercise": {
+     "bicep_curls": {
+      "windows": 23,
+      "recall": 1.0
+     },
+     "dumbbell_rows": {
+      "windows": 22,
+      "recall": 1.0
+     },
+     "dumbbell_shoulder_press": {
+      "windows": 35,
+      "recall": 1.0
+     },
+     "lunges": {
+      "windows": 39,
+      "recall": 1.0
+     },
+     "pushups": {
+      "windows": 23,
+      "recall": 1.0
+     },
+     "situps": {
+      "windows": 39,
+      "recall": 1.0
+     },
+     "squats": {
+      "windows": 103,
+      "recall": 1.0
+     },
+     "tricep_extensions": {
+      "windows": 23,
+      "recall": 1.0
+     }
+    },
+    "intervals": {
+     "segments": 12,
+     "mean_rest_fraction": 0.452991452991453,
+     "segments_majority_rest": 4,
+     "segments_fully_rest": 0,
+     "segments_never_rest": 0
+    }
+   }
+  }
+ },
+ "score_percentiles": {
+  "calibration": {
+   "ativo_produto": {
+    "windows": 822,
+    "p1": 0.015424620075866025,
+    "p5": 0.022282863276566943,
+    "p10": 0.027156207407013792,
+    "p25": 0.04089543292972583,
+    "p50": 0.1850974175838783,
+    "p75": 0.4206761633375697,
+    "p90": 0.5826498681342854
+   },
+   "ativo_todos": {
+    "windows": 2067,
+    "p1": 0.016034572934612946,
+    "p5": 0.02579430947547861,
+    "p10": 0.03458317295273606,
+    "p25": 0.10395684251656964,
+    "p50": 0.2577412800167453,
+    "p75": 0.409536570666785,
+    "p90": 0.5437280404623553
+   },
+   "intervalo": {
+    "windows": 2248,
+    "p1": 0.003419469491987905,
+    "p5": 0.005138163219887708,
+    "p10": 0.006852376263625728,
+    "p25": 0.020278661364404017,
+    "p50": 0.08911135147498736,
+    "p75": 0.20203152412979425,
+    "p90": 0.31692957933743615
+   }
+  },
+  "measurement": {
+   "ativo_produto": {
+    "windows": 300,
+    "p1": 0.01879001459423612,
+    "p5": 0.029433548623000086,
+    "p10": 0.03904991259168993,
+    "p25": 0.09736908653120017,
+    "p50": 0.2908294223482224,
+    "p75": 0.5366639000598572,
+    "p90": 0.7199679485364833
+   },
+   "ativo_todos": {
+    "windows": 708,
+    "p1": 0.021585707394141243,
+    "p5": 0.037695328685529134,
+    "p10": 0.056001699811957226,
+    "p25": 0.16987059680472455,
+    "p50": 0.31631605887501985,
+    "p75": 0.48551524844344174,
+    "p90": 0.6597567726551159
+   },
+   "intervalo": {
+    "windows": 919,
+    "p1": 0.0029123670019800935,
+    "p5": 0.004057046236463237,
+    "p10": 0.005776913036231737,
+    "p25": 0.011907765315855502,
+    "p50": 0.040227472425894084,
+    "p75": 0.11855408074044536,
+    "p90": 0.2717705649231378
+   }
+  }
+ },
+ "state_machine": {
+  "stretch_seconds": 300.0,
+  "labelled_series": 6,
+  "detected_periods": 16,
+  "labelled_matched": 6,
+  "labelled_split_in_several": 0,
+  "extra_periods_without_label": 10,
+  "extra_period_seconds": [
+   2.0,
+   17.0,
+   1.5,
+   1.5,
+   2.5,
+   12.0,
+   2.5,
+   6.5,
+   10.5,
+   7.0
+  ],
+  "median_abs_start_error_s": 2.2166666666666686,
+  "median_abs_end_error_s": 5.51666666666668,
+  "enter_rest_seconds": 2.0,
+  "exit_rest_seconds": 0.7,
+  "series": [
+   {
+    "label": [
+     2.0,
+     25.6,
+     "squats"
+    ]
+   },
+   {
+    "label": [
+     59.8,
+     73.5,
+     "squats"
+    ]
+   },
+   {
+    "label": [
+     101.7,
+     123.3,
+     "squats"
+    ]
+   },
+   {
+    "label": [
+     145.7,
+     165.7,
+     "squats"
+    ]
+   },
+   {
+    "label": [
+     215.0,
+     229.0,
+     "pushups"
+    ]
+   },
+   {
+    "label": [
+     259.4,
+     274.0,
+     "pushups"
+    ]
+   }
+  ],
+  "periods": [
+   [
+    0.5,
+    27.0
+   ],
+   [
+    29.5,
+    31.5
+   ],
+   [
+    33.0,
+    50.0
+   ],
+   [
+    53.0,
+    54.5
+   ],
+   [
+    58.0,
+    81.0
+   ],
+   [
+    82.5,
+    84.0
+   ],
+   [
+    87.0,
+    89.5
+   ],
+   [
+    99.0,
+    125.0
+   ],
+   [
+    126.5,
+    138.5
+   ],
+   [
+    140.5,
+    143.0
+   ],
+   [
+    145.0,
+    176.5
+   ],
+   [
+    178.0,
+    234.5
+   ],
+   [
+    236.0,
+    242.5
+   ],
+   [
+    247.5,
+    279.5
+   ],
+   [
+    281.0,
+    291.5
+   ],
+   [
+    293.0,
+    300.0
+   ]
+  ]
+ },
+ "logistic": {
+  "windows": 1090,
+  "rule": {
+   "recall_active": 1.0,
+   "rest_rate": 0.3146747352496218,
+   "balanced_accuracy": 0.6573373676248109,
+   "recall_product": 1.0
+  },
+  "logistic": {
+   "recall_active": 0.8414918414918415,
+   "rest_rate": 0.869894099848714,
+   "balanced_accuracy": 0.8556929706702778,
+   "recall_product": 0.8063241106719368
+  }
+ },
+ "curve_points": 4316
+}

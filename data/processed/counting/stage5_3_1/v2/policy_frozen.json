@@ -1,0 +1,59 @@
+{
+  "frozen_at_utc": "2026-11-17T11:20:22.235728+00:00",
+  "candidate_count": 1,
+  "config": {
+    "version": "RA04-adaptive-v2",
+    "lower_quantile": 0.1,
+    "upper_quantile": 0.9,
+    "target_fraction": 0.3,
+    "baseline_fraction": 0.7,
+    "minimum_knee_range_deg": 25.0,
+    "minimum_elbow_range_deg": 35.0,
+    "minimum_shoulder_range_deg": 35.0,
+    "minimum_ankle_range_body": 0.35,
+    "smoothing_seconds": 0.034,
+    "minimum_state_seconds": 0.02,
+    "minimum_cycle_seconds": 0.35,
+    "minimum_between_reps_seconds": 0.35,
+    "maximum_cycle_seconds": 8.0,
+    "maximum_gap_seconds": 0.2,
+    "minimum_observation_seconds": 0.5,
+    "bilateral_sync_seconds": 0.2,
+    "curl_mode": "auto"
+  },
+  "parameter_choice_scope": "single predeclared engineering candidate based on training signal distributions and v1 failure analysis; no iterative search",
+  "training_reference_ids": [
+    "w05-row001",
+    "w05-row022",
+    "w05-row028",
+    "w16-row001",
+    "w16-row024",
+    "w16-row031"
+  ],
+  "validation_reference_ids": [
+    "w12-row001",
+    "w12-row022",
+    "w17-row033"
+  ],
+  "validation_already_observed_in_feedback": true,
+  "validation_is_blind": false,
+  "test_people_excluded": [
+    4,
+    7,
+    9
+  ],
+  "selection_after_test_results": false,
+  "reference_manifest_sha256": "1115286a5635cfa02cdf65f895fb8cca39a6e5264b4694e8fdb1d150fae5a83b",
+  "v1_counter_code_sha256": "a9679d569d459ded2bed25acfd99c07950c1df316b431150512ba23838e7654e",
+  "v1_parameters_sha256": "64e421fa1385371a0570a6ce1f38dac4c556255da08d2717827c02d077380e45",
+  "v2_counter_code_sha256": "e4f8019414c5767708acaf6e86b1f762181e3f632e5fb14d5f36849c5ecfc8a5",
+  "rationale": {
+    "adaptive_percentiles": "p10/p90 per valid contiguous chunk reduce projection asymmetry; no reference counts used during runtime",
+    "relative_hysteresis": "base >=.7; target <=.3; finite amplitude required before normalization",
+    "smoothing_and_dwell": "shorter than v1 to preserve brief extrema; one-frame spikes still cannot confirm target",
+    "minimum_ranges": "absolute knee25/elbow35/shoulder35 degrees; ankles .35 torso lengths; reject small normalized noise",
+    "arms": "independent FSMs; synchronized overlapping target events within .2s paired once; unmatched alternating events counted per arm",
+    "boundaries": "no virtual start/end extrema and no counting partial boundary motion to force agreement"
+  },
+  "round_limit": "one candidate, no further parameter changes after validation comparison in this stage"
+}

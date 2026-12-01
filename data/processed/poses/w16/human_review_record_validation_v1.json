@@ -1,0 +1,14 @@
+{
+  "review_report": "docs/reports/w16_pose_quality_human_review_v1.json",
+  "json_valid": true,
+  "segments_and_bounds_match_extraction": true,
+  "artifact_hashes_match": true,
+  "previous_files_checked": 210,
+  "previous_files_unchanged": true,
+  "markdown_links_valid": true,
+  "qualitative_scope_explicit": true,
+  "new_report_sha256": "84bab69f26b1a607c4be55fe0a6de26e7a0abdb902a75af2b0f9e86bf321a84f",
+  "new_markdown_sha256": "8c33a57f8659aa4b386031c078689e49e4d314313e87538efb479b39532103dd",
+  "pytest_rerun": false,
+  "reason": "New review records only; no executable code or dependencies changed."
+}

@@ -1,0 +1,50 @@
+{
+  "ankle_distance.png": {
+    "size_bytes": 112734,
+    "sha256": "8067650b51a6d4f58fc26a4e0c8f3ddac0c751a31264af3769e7a3109734ddbd"
+  },
+  "elbow_angles.png": {
+    "size_bytes": 151246,
+    "sha256": "8f75090e58e4a01add8216eb7233df93e79e946c7e38cb991d9c73ae6a1de782"
+  },
+  "features_metadata.json": {
+    "size_bytes": 92377,
+    "sha256": "7260dd0a5c5bdb6cc7b9a2057f4b48cda58eeb810912743a95ad828c5d1573b6"
+  },
+  "frame_features.csv": {
+    "size_bytes": 89932,
+    "sha256": "d6418ef3f1ce324f09e58f7ff1a206d10501c714966209047cdb95b5f090cddd"
+  },
+  "frame_features.npz": {
+    "size_bytes": 29469,
+    "sha256": "35e55353094f0a65e945e2e2c5fb33952f9fdd22868fffc24d3b0b2f5362cb47"
+  },
+  "hip_motion.png": {
+    "size_bytes": 180312,
+    "sha256": "1774cb04b45afe7c7d20f9024a4937ec6bbd4a5bffa02774c1a9948fe34b4db9"
+  },
+  "knee_angles.png": {
+    "size_bytes": 131063,
+    "sha256": "8c29c4a83df20fb80f3f3c5ccdd5a94bc054f07d7c17f448aef1b4a49de06762"
+  },
+  "report.html": {
+    "size_bytes": 3001,
+    "sha256": "abc91a1b0d653759152e2dfecd0c872313c1fa796c9fb4cd6eb4a2db186fcba2"
+  },
+  "shoulder_angles.png": {
+    "size_bytes": 147803,
+    "sha256": "bab861f54ff802b5723481c82d3d44fb7f70a137af9aed067e3baee7aab97f90"
+  },
+  "started.json": {
+    "size_bytes": 36464,
+    "sha256": "744ecfc33a9af7da2ad1c18080ee02e00a67893736e4a625352beffdda83ec7d"
+  },
+  "window_features.csv": {
+    "size_bytes": 13828,
+    "sha256": "dd46bff7e291d44ea38e1f1de98412e63f83dfd826c53a7bd8042b664dc84f97"
+  },
+  "window_features.npz": {
+    "size_bytes": 7016,
+    "sha256": "69ebd5fc43c22eaa672bbfbe72eb5c92ff8a7fee7d51c7cdc1dced2c20717ebc"
+  }
+}

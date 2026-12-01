@@ -1,0 +1,31 @@
+{
+  "started_at_utc": "2026-11-15T22:04:38.472201+00:00",
+  "input_sha256": {
+    "data/raw/mm-fit/w00/w00_labels.csv": "7a5622d8895d154ad4e9c1b3f4116f581470bb484e5ea8bd38cd6e796be4133a",
+    "data/raw/mm-fit/w01/w01_labels.csv": "51ecfdbcb6df623aa36178f72436f16c0556c39198a21c297969ff95d27690c5",
+    "data/raw/mm-fit/w02/w02_labels.csv": "7832c5455bed3b8180c7bb4ac61e0a29cf4891ddbcf77ef602a900fe675a2f06",
+    "data/raw/mm-fit/w03/w03_labels.csv": "687b6d86c654a404101b76a3b034aafc647d85afadda7374e3690f7c0b828829",
+    "data/raw/mm-fit/w04/w04_labels.csv": "6fcd0c060eba5f4e75dde0a2b500ae524caf4eee1b86e0f31b50025ead266b59",
+    "data/raw/mm-fit/w05/w05_labels.csv": "434fe0aea308fe00b9e98c0d16a0753b4d62b424bc9d42aaf6a9de8df79d3a2b",
+    "data/raw/mm-fit/w06/w06_labels.csv": "3f1ec98d72eb0f922af31f396630a8cf5401897398ffe720059a15b8238b3339",
+    "data/raw/mm-fit/w07/w07_labels.csv": "411731eb7c9d2c8c341c6f9c62c929f2892a524019765b73e992a30ec6c64433",
+    "data/raw/mm-fit/w08/w08_labels.csv": "dcc9812f1d25076e70223ab999a123d97b9f77d3e1955f0cfa8e65ddfa62cca6",
+    "data/raw/mm-fit/w09/w09_labels.csv": "d317c6398b4dce1ee68f2104c467f325735404efc3924d5a3d0aa08627eaab2c",
+    "data/raw/mm-fit/w10/w10_labels.csv": "c09ea4cf737d262e9658512dcb45638c90f43d254399ea3b1118ccf82fefe764",
+    "data/raw/mm-fit/w11/w11_labels.csv": "1940630c6aa48f3be48416d9954ee7a01c4e03f73e429078f00498cc72d86f0a",
+    "data/raw/mm-fit/w12/w12_labels.csv": "dfa9dc4efe4a90672df15cafcd5d0ea441879b628a06fa673fb837020b17e641",
+    "data/raw/mm-fit/w13/w13_labels.csv": "accef54b1d92cc694bfa968ec8325c30f936dad6fabbd49490fd37c5fb32e724",
+    "data/raw/mm-fit/w14/w14_labels.csv": "11f1d664d87890654a461983a2373eb728603bba1e5997113ffd90a6a831b118",
+    "data/raw/mm-fit/w15/w15_labels.csv": "b36db24d8aeeb1b4604698669197c84e896827a230581bcde244b007b5cc73cc",
+    "data/raw/mm-fit/w16/w16_labels.csv": "cb8bbff394f1321d39d8acd2770985ce83a4379e53770d020ff5c58fe7a1eeb5",
+    "data/raw/mm-fit/w16/w16_rgb.mp4": "4fcd63e9d4b0a0758841224b9c45391c4ba02d9093aafc65232ab67975191966",
+    "data/raw/mm-fit/w17/w17_labels.csv": "23c8c0fd7f3774532cb3e93acd8ec05fc4348f4cf89453346d16d1d6d35999e2",
+    "data/raw/mm-fit/w18/w18_labels.csv": "b99d8e69fd0331abe1ea39d2c50e270decea4e40f56bdef6f4efa78f6dd4279b",
+    "data/raw/mm-fit/w19/w19_labels.csv": "b3e4467df3aaaa2349a0fdfc6bad8fb86e09858bbf3af3fa0bdeb5001ae60887",
+    "data/raw/mm-fit/w20/w20_labels.csv": "08ad69125041ae2478b391e38814a77019b06b9ebc35e34d91c7f3b05f54ab0c",
+    "docs/manifests/w16_selection_v1.json": "728e0f9460a304a033da643b59eb30c5d5f975be8ec86e624911033ca6abafc6",
+    "docs/manifests/w16_selection_v2.json": "4c898dfa60cadf6b6da4003c0ff3c28e028b89743980c66bf1a04e2a7fdf8ed6",
+    "docs/models/pose_landmarker_full_official.json": "5339a9997764011e772cee4ad009742dff3b0d51ac28452a41b622d2786aa441",
+    "models/pretrained/pose_landmarker_full_float16_official.task": "4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad"
+  }
+}

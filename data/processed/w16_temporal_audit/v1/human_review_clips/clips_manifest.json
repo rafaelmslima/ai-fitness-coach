@@ -1,0 +1,64 @@
+{
+  "source_video": {
+    "path": "data/raw/mm-fit/w16/w16_rgb.mp4",
+    "md5": "fb72897e28c1481a0ca93a0716b3e238",
+    "sha256": "4fcd63e9d4b0a0758841224b9c45391c4ba02d9093aafc65232ab67975191966",
+    "size_bytes": 693408886,
+    "fps": 30.0,
+    "frame_count": 81640,
+    "width": 1280,
+    "height": 720
+  },
+  "modifications": "Resized, recompressed, silent derivative with text; original preserved.",
+  "license": "CC BY 4.0 (source video)",
+  "paper_doi": "10.1145/3432701",
+  "authors": [
+    "David Str\u00f6mb\u00e4ck",
+    "Sangxia Huang",
+    "Valentin Radu"
+  ],
+  "clips": [
+    {
+      "id": "w16-row001",
+      "exercise": "squats",
+      "source_video_frames": {
+        "start": 4045,
+        "end": 4164
+      },
+      "path": "data/processed/w16_temporal_audit/v1/human_review_clips/w16-row001.mp4",
+      "duration_seconds": 4,
+      "selection_repetitions": null,
+      "decision_status": "pending_human",
+      "size_bytes": 1285692,
+      "sha256": "b478deccbc6fcde7c92cfcc0dfa972d113471f0f5550cc622dd5d4e23e021e21"
+    },
+    {
+      "id": "w16-row024",
+      "exercise": "bicep_curls",
+      "source_video_frames": {
+        "start": 61052,
+        "end": 61171
+      },
+      "path": "data/processed/w16_temporal_audit/v1/human_review_clips/w16-row024.mp4",
+      "duration_seconds": 4,
+      "selection_repetitions": null,
+      "decision_status": "pending_human",
+      "size_bytes": 1157630,
+      "sha256": "5e48b429c2937d66f86c66a9afe5e805f49ae36c518aa0d56067fbd9ca1fbd08"
+    },
+    {
+      "id": "w16-row031",
+      "exercise": "jumping_jacks",
+      "source_video_frames": {
+        "start": 76604,
+        "end": 76723
+      },
+      "path": "data/processed/w16_temporal_audit/v1/human_review_clips/w16-row031.mp4",
+      "duration_seconds": 4,
+      "selection_repetitions": null,
+      "decision_status": "pending_human",
+      "size_bytes": 1548233,
+      "sha256": "15d0930ce318674177654be2606c84ca6a5109659307d5d583449418d408c78f"
+    }
+  ]
+}

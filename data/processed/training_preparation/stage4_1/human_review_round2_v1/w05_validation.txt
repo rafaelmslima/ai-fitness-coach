@@ -1,0 +1,100 @@
+{
+  "entries": 9,
+  "pending_human": 0,
+  "approved_human": 9,
+  "rejected_human": 0,
+  "candidates": 7,
+  "sources_verified": true,
+  "approved_segments": [
+    {
+      "id": "w05-row001",
+      "session": "w05",
+      "exercise": "squats",
+      "video_frames": {
+        "start": 3033,
+        "end": 3152
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w05-row002",
+      "session": "w05",
+      "exercise": "squats",
+      "video_frames": {
+        "start": 3834,
+        "end": 3953
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w05-row003",
+      "session": "w05",
+      "exercise": "squats",
+      "video_frames": {
+        "start": 5352,
+        "end": 5471
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w05-row022",
+      "session": "w05",
+      "exercise": "bicep_curls",
+      "video_frames": {
+        "start": 46449,
+        "end": 46568
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w05-row023",
+      "session": "w05",
+      "exercise": "bicep_curls",
+      "video_frames": {
+        "start": 47559,
+        "end": 47678
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w05-row024",
+      "session": "w05",
+      "exercise": "bicep_curls",
+      "video_frames": {
+        "start": 48683,
+        "end": 48802
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w05-row028",
+      "session": "w05",
+      "exercise": "jumping_jacks",
+      "video_frames": {
+        "start": 56703,
+        "end": 56822
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w05-row029",
+      "session": "w05",
+      "exercise": "jumping_jacks",
+      "video_frames": {
+        "start": 57830,
+        "end": 57919
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w05-row030",
+      "session": "w05",
+      "exercise": "jumping_jacks",
+      "video_frames": {
+        "start": 58997,
+        "end": 59086
+      },
+      "repetitions": null
+    }
+  ]
+}

@@ -1,0 +1,975 @@
+[
+  {
+    "segment_id": "w05-row001",
+    "human_count_preserved": 3,
+    "v1_inconclusive_reasons": [],
+    "v1_target_state_frames": 9,
+    "invalid_required_frames_v2": 0,
+    "reset_frames_v2": 0,
+    "v2_adaptive_ranges": [
+      {
+        "frame_start": 3033,
+        "frame_end": 3152,
+        "low": [
+          95.66301819847783,
+          91.14503694720472
+        ],
+        "high": [
+          178.82616843592987,
+          179.36566924543706
+        ],
+        "span": [
+          83.16315023745204,
+          88.22063229823235
+        ],
+        "minimum_ranges": [
+          25.0,
+          25.0
+        ],
+        "dynamic_range_sufficient": true,
+        "whole_contiguous_chunk_used_without_labels": true
+      }
+    ],
+    "v2_final_state": "target",
+    "v2_first_activation": 0.7452714155622884,
+    "v2_last_activation": 0.09213817586915196,
+    "reference_signal_disagreement_remains": true,
+    "boundaries_not_completed_artificially": true,
+    "raw_feature_ranges": [
+      {
+        "feature": "left_knee_angle_deg",
+        "min": 84.66021083918403,
+        "max": 179.92232984276438
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "min": 83.62247074342883,
+        "max": 179.98631137180038
+      }
+    ]
+  },
+  {
+    "segment_id": "w05-row022",
+    "human_count_preserved": 2,
+    "v1_inconclusive_reasons": [
+      "unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "v1_target_state_frames": 0,
+    "invalid_required_frames_v2": 0,
+    "reset_frames_v2": 0,
+    "v2_adaptive_ranges": {
+      "left": {
+        "repetitions": 1,
+        "observed_complete_cycles": 1,
+        "events": [
+          {
+            "number": 1,
+            "start_frame": 46518,
+            "end_frame": 46544,
+            "start_timestamp_msec": 1550600.0,
+            "target_timestamp_msec": 1550700.0,
+            "completion_timestamp_msec": 1551466.6666666667,
+            "cycle_seconds": 0.8666666666667879
+          }
+        ],
+        "issues": [],
+        "calibrations": [
+          {
+            "frame_start": 46449,
+            "frame_end": 46568,
+            "low": [
+              15.800587429962277
+            ],
+            "high": [
+              179.60826975095452
+            ],
+            "span": [
+              163.80768232099223
+            ],
+            "minimum_ranges": [
+              35.0
+            ],
+            "dynamic_range_sufficient": true,
+            "whole_contiguous_chunk_used_without_labels": true
+          }
+        ],
+        "extrema": [
+          {
+            "kind": "baseline_peak",
+            "frame_index": 46454,
+            "timestamp_msec": 1548466.6666666667
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 46457,
+            "timestamp_msec": 1548566.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 46464,
+            "timestamp_msec": 1548800.0
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 46475,
+            "timestamp_msec": 1549166.6666666667
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 46495,
+            "timestamp_msec": 1549833.3333333333
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 46506,
+            "timestamp_msec": 1550200.0
+          },
+          {
+            "kind": "target_valley",
+            "frame_index": 46525,
+            "timestamp_msec": 1550833.3333333333
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 46552,
+            "timestamp_msec": 1551733.3333333333
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 46556,
+            "timestamp_msec": 1551866.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 46567,
+            "timestamp_msec": 1552233.3333333333
+          }
+        ]
+      },
+      "right": {
+        "repetitions": 1,
+        "observed_complete_cycles": 1,
+        "events": [
+          {
+            "number": 1,
+            "start_frame": 46467,
+            "end_frame": 46493,
+            "start_timestamp_msec": 1548900.0,
+            "target_timestamp_msec": 1549033.3333333333,
+            "completion_timestamp_msec": 1549766.6666666667,
+            "cycle_seconds": 0.8666666666665606
+          }
+        ],
+        "issues": [],
+        "calibrations": [
+          {
+            "frame_start": 46449,
+            "frame_end": 46568,
+            "low": [
+              34.99916191508279
+            ],
+            "high": [
+              177.6060754796182
+            ],
+            "span": [
+              142.6069135645354
+            ],
+            "minimum_ranges": [
+              35.0
+            ],
+            "dynamic_range_sufficient": true,
+            "whole_contiguous_chunk_used_without_labels": true
+          }
+        ],
+        "extrema": [
+          {
+            "kind": "baseline_peak",
+            "frame_index": 46455,
+            "timestamp_msec": 1548500.0
+          },
+          {
+            "kind": "target_valley",
+            "frame_index": 46473,
+            "timestamp_msec": 1549100.0
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 46499,
+            "timestamp_msec": 1549966.6666666667
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 46508,
+            "timestamp_msec": 1550266.6666666667
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 46519,
+            "timestamp_msec": 1550633.3333333333
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 46523,
+            "timestamp_msec": 1550766.6666666667
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 46527,
+            "timestamp_msec": 1550900.0
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 46544,
+            "timestamp_msec": 1551466.6666666667
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 46547,
+            "timestamp_msec": 1551566.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 46552,
+            "timestamp_msec": 1551733.3333333333
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 46559,
+            "timestamp_msec": 1551966.6666666667
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 46562,
+            "timestamp_msec": 1552066.6666666665
+          }
+        ]
+      }
+    },
+    "v2_final_state": "L:baseline|R:baseline",
+    "v2_first_activation": [
+      0.9637980216174238,
+      1.0
+    ],
+    "v2_last_activation": [
+      0.9911066331054165,
+      0.7840078005328671
+    ],
+    "reference_signal_disagreement_remains": false,
+    "boundaries_not_completed_artificially": true,
+    "raw_feature_ranges": [
+      {
+        "feature": "left_elbow_angle_deg",
+        "min": 9.844455553539706,
+        "max": 179.9802704162626
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "min": 21.723724241790848,
+        "max": 179.99973680635736
+      }
+    ]
+  },
+  {
+    "segment_id": "w05-row028",
+    "human_count_preserved": 5,
+    "v1_inconclusive_reasons": [],
+    "v1_target_state_frames": 26,
+    "invalid_required_frames_v2": 0,
+    "reset_frames_v2": 0,
+    "v2_adaptive_ranges": [
+      {
+        "frame_start": 56703,
+        "frame_end": 56822,
+        "low": [
+          19.547298693233408,
+          20.408786227724878,
+          0.15856987004236356
+        ],
+        "high": [
+          145.5738598888963,
+          149.27319770980915,
+          1.2752109706480836
+        ],
+        "span": [
+          126.02656119566288,
+          128.86441148208428,
+          1.1166411006057202
+        ],
+        "minimum_ranges": [
+          35.0,
+          35.0,
+          0.35
+        ],
+        "dynamic_range_sufficient": true,
+        "whole_contiguous_chunk_used_without_labels": true
+      }
+    ],
+    "v2_final_state": "returning",
+    "v2_first_activation": 0.8248812690861625,
+    "v2_last_activation": 0.451936654417612,
+    "reference_signal_disagreement_remains": true,
+    "boundaries_not_completed_artificially": true,
+    "raw_feature_ranges": [
+      {
+        "feature": "left_shoulder_angle_deg",
+        "min": 12.58410861142401,
+        "max": 156.9732218439187
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "min": 13.281516038735004,
+        "max": 156.37515381798633
+      },
+      {
+        "feature": "ankle_distance_body",
+        "min": 0.136815163169795,
+        "max": 1.3757270562786814
+      }
+    ]
+  },
+  {
+    "segment_id": "w16-row001",
+    "human_count_preserved": 2,
+    "v1_inconclusive_reasons": [],
+    "v1_target_state_frames": 5,
+    "invalid_required_frames_v2": 0,
+    "reset_frames_v2": 0,
+    "v2_adaptive_ranges": [
+      {
+        "frame_start": 4045,
+        "frame_end": 4164,
+        "low": [
+          119.43156993660384,
+          82.30011582584757
+        ],
+        "high": [
+          179.49783485631778,
+          177.8927934837737
+        ],
+        "span": [
+          60.066264919713944,
+          95.59267765792612
+        ],
+        "minimum_ranges": [
+          25.0,
+          25.0
+        ],
+        "dynamic_range_sufficient": true,
+        "whole_contiguous_chunk_used_without_labels": true
+      }
+    ],
+    "v2_final_state": "baseline",
+    "v2_first_activation": 1.0,
+    "v2_last_activation": 0.9791732833682047,
+    "reference_signal_disagreement_remains": false,
+    "boundaries_not_completed_artificially": true,
+    "raw_feature_ranges": [
+      {
+        "feature": "left_knee_angle_deg",
+        "min": 78.43026171153095,
+        "max": 179.93797012360895
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "min": 74.51425395630788,
+        "max": 179.63075248208736
+      }
+    ]
+  },
+  {
+    "segment_id": "w16-row024",
+    "human_count_preserved": 2,
+    "v1_inconclusive_reasons": [
+      "unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "v1_target_state_frames": 0,
+    "invalid_required_frames_v2": 0,
+    "reset_frames_v2": 0,
+    "v2_adaptive_ranges": {
+      "left": {
+        "repetitions": 1,
+        "observed_complete_cycles": 1,
+        "events": [
+          {
+            "number": 1,
+            "start_frame": 61129,
+            "end_frame": 61155,
+            "start_timestamp_msec": 2037633.3333333333,
+            "target_timestamp_msec": 2037700.0,
+            "completion_timestamp_msec": 2038500.0,
+            "cycle_seconds": 0.8666666666667879
+          }
+        ],
+        "issues": [],
+        "calibrations": [
+          {
+            "frame_start": 61052,
+            "frame_end": 61171,
+            "low": [
+              6.2820932207982425
+            ],
+            "high": [
+              176.94246547743873
+            ],
+            "span": [
+              170.6603722566405
+            ],
+            "minimum_ranges": [
+              35.0
+            ],
+            "dynamic_range_sufficient": true,
+            "whole_contiguous_chunk_used_without_labels": true
+          }
+        ],
+        "extrema": [
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61058,
+            "timestamp_msec": 2035266.6666666667
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61104,
+            "timestamp_msec": 2036800.0
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61106,
+            "timestamp_msec": 2036866.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61110,
+            "timestamp_msec": 2037000.0
+          },
+          {
+            "kind": "target_valley",
+            "frame_index": 61131,
+            "timestamp_msec": 2037700.0
+          },
+          {
+            "kind": "target_valley",
+            "frame_index": 61138,
+            "timestamp_msec": 2037933.3333333335
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61164,
+            "timestamp_msec": 2038800.0
+          }
+        ]
+      },
+      "right": {
+        "repetitions": 1,
+        "observed_complete_cycles": 1,
+        "events": [
+          {
+            "number": 1,
+            "start_frame": 61065,
+            "end_frame": 61099,
+            "start_timestamp_msec": 2035500.0,
+            "target_timestamp_msec": 2035700.0,
+            "completion_timestamp_msec": 2036633.3333333333,
+            "cycle_seconds": 1.133333333333212
+          }
+        ],
+        "issues": [],
+        "calibrations": [
+          {
+            "frame_start": 61052,
+            "frame_end": 61171,
+            "low": [
+              19.820191060517086
+            ],
+            "high": [
+              171.48307444398245
+            ],
+            "span": [
+              151.66288338346536
+            ],
+            "minimum_ranges": [
+              35.0
+            ],
+            "dynamic_range_sufficient": true,
+            "whole_contiguous_chunk_used_without_labels": true
+          }
+        ],
+        "extrema": [
+          {
+            "kind": "target_valley",
+            "frame_index": 61076,
+            "timestamp_msec": 2035866.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61114,
+            "timestamp_msec": 2037133.3333333333
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61121,
+            "timestamp_msec": 2037366.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61128,
+            "timestamp_msec": 2037600.0
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61140,
+            "timestamp_msec": 2038000.0
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61155,
+            "timestamp_msec": 2038500.0
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61157,
+            "timestamp_msec": 2038566.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61165,
+            "timestamp_msec": 2038833.3333333333
+          }
+        ]
+      }
+    },
+    "v2_final_state": "L:baseline|R:baseline",
+    "v2_first_activation": [
+      1.0,
+      0.9921392405668059
+    ],
+    "v2_last_activation": [
+      0.9500749964283657,
+      0.9874784573809753
+    ],
+    "reference_signal_disagreement_remains": false,
+    "boundaries_not_completed_artificially": true,
+    "raw_feature_ranges": [
+      {
+        "feature": "left_elbow_angle_deg",
+        "min": 2.9414864892650865,
+        "max": 179.71370058908772
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "min": 11.839743828562545,
+        "max": 173.0089750410495
+      }
+    ]
+  },
+  {
+    "segment_id": "w16-row031",
+    "human_count_preserved": 4,
+    "v1_inconclusive_reasons": [],
+    "v1_target_state_frames": 30,
+    "invalid_required_frames_v2": 0,
+    "reset_frames_v2": 0,
+    "v2_adaptive_ranges": [
+      {
+        "frame_start": 76604,
+        "frame_end": 76723,
+        "low": [
+          19.00084011136014,
+          16.192237417153205,
+          0.21069262383874696
+        ],
+        "high": [
+          131.580391939831,
+          132.03753107185776,
+          1.2064927968120776
+        ],
+        "span": [
+          112.57955182847087,
+          115.84529365470455,
+          0.9958001729733306
+        ],
+        "minimum_ranges": [
+          35.0,
+          35.0,
+          0.35
+        ],
+        "dynamic_range_sufficient": true,
+        "whole_contiguous_chunk_used_without_labels": true
+      }
+    ],
+    "v2_final_state": "target",
+    "v2_first_activation": 0.860883499330384,
+    "v2_last_activation": 0.0,
+    "reference_signal_disagreement_remains": true,
+    "boundaries_not_completed_artificially": true,
+    "raw_feature_ranges": [
+      {
+        "feature": "left_shoulder_angle_deg",
+        "min": 13.87724947533398,
+        "max": 136.98043098807523
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "min": 11.26121604887682,
+        "max": 142.66790566314887
+      },
+      {
+        "feature": "ankle_distance_body",
+        "min": 0.16052487801518572,
+        "max": 1.2369198645915465
+      }
+    ]
+  },
+  {
+    "segment_id": "w17-row033",
+    "human_count_preserved": 4,
+    "v1_inconclusive_reasons": [],
+    "v1_target_state_frames": 22,
+    "invalid_required_frames_v2": 0,
+    "reset_frames_v2": 0,
+    "v2_adaptive_ranges": [
+      {
+        "frame_start": 65379,
+        "frame_end": 65498,
+        "low": [
+          18.240017542242608,
+          4.59157015976986,
+          0.142124127393522
+        ],
+        "high": [
+          162.3274400427983,
+          134.6658805700444,
+          1.1142377529695904
+        ],
+        "span": [
+          144.08742250055568,
+          130.07431041027453,
+          0.9721136255760684
+        ],
+        "minimum_ranges": [
+          35.0,
+          35.0,
+          0.35
+        ],
+        "dynamic_range_sufficient": true,
+        "whole_contiguous_chunk_used_without_labels": true
+      }
+    ],
+    "v2_final_state": "baseline",
+    "v2_first_activation": 0.0043633625547950805,
+    "v2_last_activation": 0.9034172291017721,
+    "reference_signal_disagreement_remains": true,
+    "boundaries_not_completed_artificially": true,
+    "raw_feature_ranges": [
+      {
+        "feature": "left_shoulder_angle_deg",
+        "min": 14.461022522661676,
+        "max": 174.51139619793412
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "min": 1.0800178580168767,
+        "max": 148.27832927460636
+      },
+      {
+        "feature": "ankle_distance_body",
+        "min": 0.1058254414073365,
+        "max": 1.1526969899064863
+      }
+    ]
+  },
+  {
+    "segment_id": "w12-row001",
+    "human_count_preserved": 2,
+    "v1_inconclusive_reasons": [],
+    "v1_target_state_frames": 0,
+    "invalid_required_frames_v2": 0,
+    "reset_frames_v2": 0,
+    "v2_adaptive_ranges": [
+      {
+        "frame_start": 6026,
+        "frame_end": 6145,
+        "low": [
+          133.72547084988653,
+          122.542273660076
+        ],
+        "high": [
+          175.12690635745489,
+          176.1621548591785
+        ],
+        "span": [
+          41.40143550756835,
+          53.61988119910248
+        ],
+        "minimum_ranges": [
+          25.0,
+          25.0
+        ],
+        "dynamic_range_sufficient": true,
+        "whole_contiguous_chunk_used_without_labels": true
+      }
+    ],
+    "v2_final_state": "baseline",
+    "v2_first_activation": 1.0,
+    "v2_last_activation": 0.9863762432231178,
+    "reference_signal_disagreement_remains": false,
+    "boundaries_not_completed_artificially": true,
+    "raw_feature_ranges": [
+      {
+        "feature": "left_knee_angle_deg",
+        "min": 126.49532363489027,
+        "max": 175.63973921470577
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "min": 116.41221546352993,
+        "max": 179.1204686876024
+      }
+    ]
+  },
+  {
+    "segment_id": "w12-row022",
+    "human_count_preserved": 4,
+    "v1_inconclusive_reasons": [
+      "unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "v1_target_state_frames": 0,
+    "invalid_required_frames_v2": 0,
+    "reset_frames_v2": 0,
+    "v2_adaptive_ranges": {
+      "left": {
+        "repetitions": 2,
+        "observed_complete_cycles": 2,
+        "events": [
+          {
+            "number": 1,
+            "start_frame": 70244,
+            "end_frame": 70265,
+            "start_timestamp_msec": 2341466.6666666665,
+            "target_timestamp_msec": 2341533.3333333335,
+            "completion_timestamp_msec": 2342166.6666666665,
+            "cycle_seconds": 0.6999999999998181
+          },
+          {
+            "number": 2,
+            "start_frame": 70319,
+            "end_frame": 70339,
+            "start_timestamp_msec": 2343966.6666666665,
+            "target_timestamp_msec": 2344033.3333333335,
+            "completion_timestamp_msec": 2344633.333333333,
+            "cycle_seconds": 0.6666666666665151
+          }
+        ],
+        "issues": [],
+        "calibrations": [
+          {
+            "frame_start": 70225,
+            "frame_end": 70344,
+            "low": [
+              9.946741252680711
+            ],
+            "high": [
+              179.19214649183704
+            ],
+            "span": [
+              169.24540523915633
+            ],
+            "minimum_ranges": [
+              35.0
+            ],
+            "dynamic_range_sufficient": true,
+            "whole_contiguous_chunk_used_without_labels": true
+          }
+        ],
+        "extrema": [
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70235,
+            "timestamp_msec": 2341166.6666666665
+          },
+          {
+            "kind": "target_valley",
+            "frame_index": 70247,
+            "timestamp_msec": 2341566.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70283,
+            "timestamp_msec": 2342766.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70288,
+            "timestamp_msec": 2342933.3333333335
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70292,
+            "timestamp_msec": 2343066.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70307,
+            "timestamp_msec": 2343566.6666666665
+          },
+          {
+            "kind": "target_valley",
+            "frame_index": 70325,
+            "timestamp_msec": 2344166.6666666665
+          },
+          {
+            "kind": "target_valley",
+            "frame_index": 70332,
+            "timestamp_msec": 2344400.0
+          }
+        ]
+      },
+      "right": {
+        "repetitions": 1,
+        "observed_complete_cycles": 1,
+        "events": [
+          {
+            "number": 1,
+            "start_frame": 70283,
+            "end_frame": 70301,
+            "start_timestamp_msec": 2342766.6666666665,
+            "target_timestamp_msec": 2342833.3333333335,
+            "completion_timestamp_msec": 2343366.666666667,
+            "cycle_seconds": 0.6000000000003638
+          }
+        ],
+        "issues": [],
+        "calibrations": [
+          {
+            "frame_start": 70225,
+            "frame_end": 70344,
+            "low": [
+              8.551196520178998
+            ],
+            "high": [
+              179.6376718038828
+            ],
+            "span": [
+              171.0864752837038
+            ],
+            "minimum_ranges": [
+              35.0
+            ],
+            "dynamic_range_sufficient": true,
+            "whole_contiguous_chunk_used_without_labels": true
+          }
+        ],
+        "extrema": [
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70229,
+            "timestamp_msec": 2340966.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70232,
+            "timestamp_msec": 2341066.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70238,
+            "timestamp_msec": 2341266.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70243,
+            "timestamp_msec": 2341433.3333333335
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70249,
+            "timestamp_msec": 2341633.333333333
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70253,
+            "timestamp_msec": 2341766.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70258,
+            "timestamp_msec": 2341933.3333333335
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70266,
+            "timestamp_msec": 2342200.0
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70280,
+            "timestamp_msec": 2342666.6666666665
+          },
+          {
+            "kind": "target_valley",
+            "frame_index": 70285,
+            "timestamp_msec": 2342833.3333333335
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70302,
+            "timestamp_msec": 2343400.0
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70316,
+            "timestamp_msec": 2343866.666666667
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70320,
+            "timestamp_msec": 2344000.0
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70323,
+            "timestamp_msec": 2344100.0
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70332,
+            "timestamp_msec": 2344400.0
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70337,
+            "timestamp_msec": 2344566.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70341,
+            "timestamp_msec": 2344700.0
+          }
+        ]
+      }
+    },
+    "v2_final_state": "L:baseline|R:baseline",
+    "v2_first_activation": [
+      0.9871747473276008,
+      0.06411547334038933
+    ],
+    "v2_last_activation": [
+      0.9200997499616096,
+      0.9928235879795202
+    ],
+    "reference_signal_disagreement_remains": true,
+    "boundaries_not_completed_artificially": true,
+    "raw_feature_ranges": [
+      {
+        "feature": "left_elbow_angle_deg",
+        "min": 5.899055196184408,
+        "max": 179.90572903729134
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "min": 3.714857715703349,
+        "max": 179.96360635851306
+      }
+    ]
+  }
+]

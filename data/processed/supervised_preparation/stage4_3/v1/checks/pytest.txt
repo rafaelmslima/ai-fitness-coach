@@ -1,0 +1,3 @@
+Command: .venv/Scripts/python.exe -m pytest -q -p no:cacheprovider
+235 passed in 25.82s
+exit_code=0

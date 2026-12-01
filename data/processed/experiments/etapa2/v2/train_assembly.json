@@ -1,0 +1,2490 @@
+{
+  "phase": "train",
+  "files": 197,
+  "count": 6193,
+  "workers": 12,
+  "seconds": 20.088889300008304,
+  "unit_receipts": [
+    {
+      "source": "mmfit",
+      "person": "mmfit:2",
+      "unit": "w05:2830-3355",
+      "label": "squats",
+      "eligible": 30,
+      "candidates": 30,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:2",
+      "unit": "w05:3635-4153",
+      "label": "squats",
+      "eligible": 29,
+      "candidates": 29,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:2",
+      "unit": "w05:5112-5711",
+      "label": "squats",
+      "eligible": 35,
+      "candidates": 35,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:2",
+      "unit": "w05:46262-46756",
+      "label": "bicep_curls",
+      "eligible": 28,
+      "candidates": 28,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:2",
+      "unit": "w05:47380-47858",
+      "label": "bicep_curls",
+      "eligible": 26,
+      "candidates": 26,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:2",
+      "unit": "w05:48482-49003",
+      "label": "bicep_curls",
+      "eligible": 29,
+      "candidates": 29,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:2",
+      "unit": "w05:56616-56910",
+      "label": "jumping_jacks",
+      "eligible": 14,
+      "candidates": 14,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:2",
+      "unit": "w05:57768-57981",
+      "label": "jumping_jacks",
+      "eligible": 9,
+      "candidates": 9,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:2",
+      "unit": "w05:58928-59156",
+      "label": "jumping_jacks",
+      "eligible": 10,
+      "candidates": 10,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:1",
+      "unit": "w11:3062-3826",
+      "label": "squats",
+      "eligible": 39,
+      "candidates": 46,
+      "reasons": {
+        "incomplete_features": 7
+      }
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:1",
+      "unit": "w11:5889-6636",
+      "label": "squats",
+      "eligible": 44,
+      "candidates": 44,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:1",
+      "unit": "w11:8727-9426",
+      "label": "squats",
+      "eligible": 41,
+      "candidates": 41,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:1",
+      "unit": "w11:50125-50760",
+      "label": "bicep_curls",
+      "eligible": 37,
+      "candidates": 37,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:1",
+      "unit": "w11:51945-52561",
+      "label": "bicep_curls",
+      "eligible": 36,
+      "candidates": 36,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:1",
+      "unit": "w11:53350-53939",
+      "label": "bicep_curls",
+      "eligible": 34,
+      "candidates": 34,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:1",
+      "unit": "w11:61469-61780",
+      "label": "jumping_jacks",
+      "eligible": 15,
+      "candidates": 15,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:1",
+      "unit": "w11:62345-62656",
+      "label": "jumping_jacks",
+      "eligible": 15,
+      "candidates": 15,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:1",
+      "unit": "w11:64079-64390",
+      "label": "jumping_jacks",
+      "eligible": 15,
+      "candidates": 15,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:0",
+      "unit": "w14:1626-2136",
+      "label": "squats",
+      "eligible": 29,
+      "candidates": 29,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:0",
+      "unit": "w14:2938-3451",
+      "label": "squats",
+      "eligible": 29,
+      "candidates": 29,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:0",
+      "unit": "w14:4660-5167",
+      "label": "squats",
+      "eligible": 28,
+      "candidates": 28,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:0",
+      "unit": "w14:33305-33882",
+      "label": "bicep_curls",
+      "eligible": 33,
+      "candidates": 33,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:0",
+      "unit": "w14:34493-35080",
+      "label": "bicep_curls",
+      "eligible": 34,
+      "candidates": 34,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:0",
+      "unit": "w14:35770-36356",
+      "label": "bicep_curls",
+      "eligible": 31,
+      "candidates": 34,
+      "reasons": {
+        "incomplete_features": 3
+      }
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:0",
+      "unit": "w14:46917-47205",
+      "label": "jumping_jacks",
+      "eligible": 14,
+      "candidates": 14,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:0",
+      "unit": "w14:47813-48131",
+      "label": "jumping_jacks",
+      "eligible": 16,
+      "candidates": 16,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:0",
+      "unit": "w14:48921-49214",
+      "label": "jumping_jacks",
+      "eligible": 14,
+      "candidates": 14,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:5",
+      "unit": "w16:3772-4438",
+      "label": "squats",
+      "eligible": 39,
+      "candidates": 39,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:5",
+      "unit": "w16:5819-6385",
+      "label": "squats",
+      "eligible": 32,
+      "candidates": 32,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:5",
+      "unit": "w16:7413-7950",
+      "label": "squats",
+      "eligible": 30,
+      "candidates": 30,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:5",
+      "unit": "w16:60804-61420",
+      "label": "bicep_curls",
+      "eligible": 36,
+      "candidates": 36,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:5",
+      "unit": "w16:63421-64136",
+      "label": "bicep_curls",
+      "eligible": 42,
+      "candidates": 42,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:5",
+      "unit": "w16:66033-66793",
+      "label": "bicep_curls",
+      "eligible": 45,
+      "candidates": 45,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:5",
+      "unit": "w16:76070-76109",
+      "label": "jumping_jacks",
+      "eligible": 0,
+      "candidates": 0,
+      "reasons": {
+        "short": 1
+      }
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:5",
+      "unit": "w16:76490-76838",
+      "label": "jumping_jacks",
+      "eligible": 5,
+      "candidates": 18,
+      "reasons": {
+        "incomplete_features": 13,
+        "insufficient_motion_observability": 12
+      }
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:5",
+      "unit": "w16:78177-78527",
+      "label": "jumping_jacks",
+      "eligible": 5,
+      "candidates": 18,
+      "reasons": {
+        "insufficient_motion_observability": 12,
+        "incomplete_features": 11
+      }
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:5",
+      "unit": "w16:80046-80400",
+      "label": "jumping_jacks",
+      "eligible": 4,
+      "candidates": 18,
+      "reasons": {
+        "incomplete_features": 14,
+        "insufficient_motion_observability": 13
+      }
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:8",
+      "unit": "w19:1014-1510",
+      "label": "squats",
+      "eligible": 26,
+      "candidates": 28,
+      "reasons": {
+        "incomplete_features": 2
+      }
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:8",
+      "unit": "w19:2469-2955",
+      "label": "squats",
+      "eligible": 25,
+      "candidates": 27,
+      "reasons": {
+        "incomplete_features": 2
+      }
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:8",
+      "unit": "w19:3869-4343",
+      "label": "squats",
+      "eligible": 24,
+      "candidates": 26,
+      "reasons": {
+        "incomplete_features": 2
+      }
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:8",
+      "unit": "w19:43830-44509",
+      "label": "bicep_curls",
+      "eligible": 38,
+      "candidates": 40,
+      "reasons": {
+        "incomplete_features": 2
+      }
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:8",
+      "unit": "w19:45120-45761",
+      "label": "bicep_curls",
+      "eligible": 32,
+      "candidates": 37,
+      "reasons": {
+        "incomplete_features": 5
+      }
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:8",
+      "unit": "w19:48102-48685",
+      "label": "bicep_curls",
+      "eligible": 33,
+      "candidates": 33,
+      "reasons": {}
+    },
+    {
+      "source": "mmfit",
+      "person": "mmfit:8",
+      "unit": "w19:49214-49838",
+      "label": "bicep_curls",
+      "eligible": 36,
+      "candidates": 36,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_001",
+      "unit": "Dataset Subject-wise/subject_001/bicep_curl/bad/diagonal/subject_001_bicep_curl_bad_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 61,
+      "reasons": {
+        "incomplete_features": 61
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_001",
+      "unit": "Dataset Subject-wise/subject_001/bicep_curl/bad/front/subject_001_bicep_curl_bad_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 59,
+      "candidates": 59,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_001",
+      "unit": "Dataset Subject-wise/subject_001/bicep_curl/bad/side/subject_001_bicep_curl_bad_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 62,
+      "reasons": {
+        "incomplete_features": 62
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_001",
+      "unit": "Dataset Subject-wise/subject_001/bicep_curl/good/diagonal/subject_001_bicep_curl_good_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 76,
+      "reasons": {
+        "incomplete_features": 76
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_001",
+      "unit": "Dataset Subject-wise/subject_001/bicep_curl/good/front/subject_001_bicep_curl_good_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 61,
+      "candidates": 61,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_001",
+      "unit": "Dataset Subject-wise/subject_001/bicep_curl/good/side/subject_001_bicep_curl_good_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 63,
+      "reasons": {
+        "incomplete_features": 63
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_001",
+      "unit": "Dataset Subject-wise/subject_001/squat/bad/diagonal/subject_001_squat_bad_diagonal.mp4",
+      "label": "squats",
+      "eligible": 60,
+      "candidates": 62,
+      "reasons": {
+        "incomplete_features": 2
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_001",
+      "unit": "Dataset Subject-wise/subject_001/squat/bad/front/subject_001_squat_bad_front.mp4",
+      "label": "squats",
+      "eligible": 59,
+      "candidates": 59,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_001",
+      "unit": "Dataset Subject-wise/subject_001/squat/bad/side/subject_001_squat_bad_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 61,
+      "reasons": {
+        "incomplete_features": 61
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_001",
+      "unit": "Dataset Subject-wise/subject_001/squat/good/diagonal/subject_001_squat_good_diagonal.mp4",
+      "label": "squats",
+      "eligible": 60,
+      "candidates": 60,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_001",
+      "unit": "Dataset Subject-wise/subject_001/squat/good/front/subject_001_squat_good_front.mp4",
+      "label": "squats",
+      "eligible": 60,
+      "candidates": 60,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_001",
+      "unit": "Dataset Subject-wise/subject_001/squat/good/side/subject_001_squat_good_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 60,
+      "reasons": {
+        "incomplete_features": 60
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_004",
+      "unit": "Dataset Subject-wise/subject_004/bicep_curl/bad/diagonal/subject_004_bicep_curl_bad_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 13,
+      "candidates": 64,
+      "reasons": {
+        "incomplete_features": 51
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_004",
+      "unit": "Dataset Subject-wise/subject_004/bicep_curl/bad/front/subject_004_bicep_curl_bad_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 59,
+      "candidates": 59,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_004",
+      "unit": "Dataset Subject-wise/subject_004/bicep_curl/bad/side/subject_004_bicep_curl_bad_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 83,
+      "reasons": {
+        "incomplete_features": 83
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_004",
+      "unit": "Dataset Subject-wise/subject_004/bicep_curl/good/diagonal/subject_004_bicep_curl_good_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 22,
+      "candidates": 61,
+      "reasons": {
+        "incomplete_features": 39
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_004",
+      "unit": "Dataset Subject-wise/subject_004/bicep_curl/good/front/subject_004_bicep_curl_good_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 59,
+      "candidates": 59,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_004",
+      "unit": "Dataset Subject-wise/subject_004/bicep_curl/good/side/subject_004_bicep_curl_good_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 60,
+      "reasons": {
+        "incomplete_features": 60
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_004",
+      "unit": "Dataset Subject-wise/subject_004/squat/bad/diagonal/subject_004_squat_bad_diagonal.mp4",
+      "label": "squats",
+      "eligible": 31,
+      "candidates": 62,
+      "reasons": {
+        "incomplete_features": 31
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_004",
+      "unit": "Dataset Subject-wise/subject_004/squat/bad/front/subject_004_squat_bad_front.mp4",
+      "label": "squats",
+      "eligible": 59,
+      "candidates": 59,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_004",
+      "unit": "Dataset Subject-wise/subject_004/squat/bad/side/subject_004_squat_bad_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 61,
+      "reasons": {
+        "incomplete_features": 61
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_004",
+      "unit": "Dataset Subject-wise/subject_004/squat/good/diagonal/subject_004_squat_good_diagonal.mp4",
+      "label": "squats",
+      "eligible": 63,
+      "candidates": 63,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_004",
+      "unit": "Dataset Subject-wise/subject_004/squat/good/front/subject_004_squat_good_front.mp4",
+      "label": "squats",
+      "eligible": 59,
+      "candidates": 59,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_004",
+      "unit": "Dataset Subject-wise/subject_004/squat/good/side/subject_004_squat_good_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 60,
+      "reasons": {
+        "incomplete_features": 60
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_006",
+      "unit": "Dataset Subject-wise/subject_006/bicep_curl/bad/diagonal/subject_006_bicep_curl_bad_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 41,
+      "candidates": 60,
+      "reasons": {
+        "incomplete_features": 19
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_006",
+      "unit": "Dataset Subject-wise/subject_006/bicep_curl/bad/front/subject_006_bicep_curl_bad_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 58,
+      "candidates": 58,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_006",
+      "unit": "Dataset Subject-wise/subject_006/bicep_curl/bad/side/subject_006_bicep_curl_bad_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 58,
+      "reasons": {
+        "incomplete_features": 58
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_006",
+      "unit": "Dataset Subject-wise/subject_006/bicep_curl/good/diagonal/subject_006_bicep_curl_good_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 58,
+      "candidates": 63,
+      "reasons": {
+        "incomplete_features": 5
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_006",
+      "unit": "Dataset Subject-wise/subject_006/bicep_curl/good/front/subject_006_bicep_curl_good_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 58,
+      "candidates": 58,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_006",
+      "unit": "Dataset Subject-wise/subject_006/bicep_curl/good/side/subject_006_bicep_curl_good_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 62,
+      "reasons": {
+        "incomplete_features": 62
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_006",
+      "unit": "Dataset Subject-wise/subject_006/squat/bad/diagonal/subject_006_squat_bad_diagonal.mp4",
+      "label": "squats",
+      "eligible": 28,
+      "candidates": 59,
+      "reasons": {
+        "incomplete_features": 31
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_006",
+      "unit": "Dataset Subject-wise/subject_006/squat/bad/front/subject_006_squat_bad_front.mp4",
+      "label": "squats",
+      "eligible": 58,
+      "candidates": 59,
+      "reasons": {
+        "insufficient_motion_observability": 1
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_006",
+      "unit": "Dataset Subject-wise/subject_006/squat/bad/side/subject_006_squat_bad_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 58,
+      "reasons": {
+        "insufficient_motion_observability": 9,
+        "incomplete_features": 58
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_006",
+      "unit": "Dataset Subject-wise/subject_006/squat/good/diagonal/subject_006_squat_good_diagonal.mp4",
+      "label": "squats",
+      "eligible": 51,
+      "candidates": 59,
+      "reasons": {
+        "incomplete_features": 8
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_006",
+      "unit": "Dataset Subject-wise/subject_006/squat/good/front/subject_006_squat_good_front.mp4",
+      "label": "squats",
+      "eligible": 58,
+      "candidates": 58,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_006",
+      "unit": "Dataset Subject-wise/subject_006/squat/good/side/subject_006_squat_good_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 58,
+      "reasons": {
+        "incomplete_features": 58
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_007",
+      "unit": "Dataset Subject-wise/subject_007/bicep_curl/bad/diagonal/subject_007_bicep_curl_bad_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 59,
+      "reasons": {
+        "incomplete_features": 59
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_007",
+      "unit": "Dataset Subject-wise/subject_007/bicep_curl/bad/front/subject_007_bicep_curl_bad_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 58,
+      "candidates": 58,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_007",
+      "unit": "Dataset Subject-wise/subject_007/bicep_curl/bad/side/subject_007_bicep_curl_bad_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 58,
+      "reasons": {
+        "incomplete_features": 58
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_007",
+      "unit": "Dataset Subject-wise/subject_007/bicep_curl/good/diagonal/subject_007_bicep_curl_good_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 18,
+      "candidates": 60,
+      "reasons": {
+        "incomplete_features": 42
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_007",
+      "unit": "Dataset Subject-wise/subject_007/bicep_curl/good/front/subject_007_bicep_curl_good_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 58,
+      "candidates": 58,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_007",
+      "unit": "Dataset Subject-wise/subject_007/bicep_curl/good/side/subject_007_bicep_curl_good_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 60,
+      "reasons": {
+        "incomplete_features": 60
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_007",
+      "unit": "Dataset Subject-wise/subject_007/squat/bad/diagonal/subject_007_squat_bad_diagonal.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 59,
+      "reasons": {
+        "incomplete_features": 59
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_007",
+      "unit": "Dataset Subject-wise/subject_007/squat/bad/front/subject_007_squat_bad_front.mp4",
+      "label": "squats",
+      "eligible": 59,
+      "candidates": 59,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_007",
+      "unit": "Dataset Subject-wise/subject_007/squat/bad/side/subject_007_squat_bad_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 67,
+      "reasons": {
+        "incomplete_features": 67
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_007",
+      "unit": "Dataset Subject-wise/subject_007/squat/good/diagonal/subject_007_squat_good_diagonal.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 60,
+      "reasons": {
+        "incomplete_features": 60
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_007",
+      "unit": "Dataset Subject-wise/subject_007/squat/good/front/subject_007_squat_good_front.mp4",
+      "label": "squats",
+      "eligible": 59,
+      "candidates": 59,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_007",
+      "unit": "Dataset Subject-wise/subject_007/squat/good/side/subject_007_squat_good_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 60,
+      "reasons": {
+        "incomplete_features": 60
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_008",
+      "unit": "Dataset Subject-wise/subject_008/bicep_curl/bad/diagonal/subject_008_bicep_curl_bad_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 60,
+      "candidates": 60,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_008",
+      "unit": "Dataset Subject-wise/subject_008/bicep_curl/bad/front/subject_008_bicep_curl_bad_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 58,
+      "candidates": 58,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_008",
+      "unit": "Dataset Subject-wise/subject_008/bicep_curl/bad/side/subject_008_bicep_curl_bad_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 59,
+      "reasons": {
+        "incomplete_features": 59
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_008",
+      "unit": "Dataset Subject-wise/subject_008/bicep_curl/good/diagonal/subject_008_bicep_curl_good_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 61,
+      "candidates": 61,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_008",
+      "unit": "Dataset Subject-wise/subject_008/bicep_curl/good/front/subject_008_bicep_curl_good_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 58,
+      "candidates": 58,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_008",
+      "unit": "Dataset Subject-wise/subject_008/bicep_curl/good/side/subject_008_bicep_curl_good_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 62,
+      "reasons": {
+        "incomplete_features": 62
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_008",
+      "unit": "Dataset Subject-wise/subject_008/squat/bad/diagonal/subject_008_squat_bad_diagonal.mp4",
+      "label": "squats",
+      "eligible": 59,
+      "candidates": 59,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_008",
+      "unit": "Dataset Subject-wise/subject_008/squat/bad/front/subject_008_squat_bad_front.mp4",
+      "label": "squats",
+      "eligible": 58,
+      "candidates": 58,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_008",
+      "unit": "Dataset Subject-wise/subject_008/squat/bad/side/subject_008_squat_bad_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 63,
+      "reasons": {
+        "incomplete_features": 63
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_008",
+      "unit": "Dataset Subject-wise/subject_008/squat/good/diagonal/subject_008_squat_good_diagonal.mp4",
+      "label": "squats",
+      "eligible": 60,
+      "candidates": 60,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_008",
+      "unit": "Dataset Subject-wise/subject_008/squat/good/front/subject_008_squat_good_front.mp4",
+      "label": "squats",
+      "eligible": 59,
+      "candidates": 59,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_008",
+      "unit": "Dataset Subject-wise/subject_008/squat/good/side/subject_008_squat_good_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 59,
+      "reasons": {
+        "incomplete_features": 59
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_010",
+      "unit": "Dataset Subject-wise/subject_010/bicep_curl/bad/diagonal/subject_010_bicep_curl_bad_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 24,
+      "candidates": 62,
+      "reasons": {
+        "incomplete_features": 38
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_010",
+      "unit": "Dataset Subject-wise/subject_010/bicep_curl/bad/front/subject_010_bicep_curl_bad_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 57,
+      "candidates": 57,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_010",
+      "unit": "Dataset Subject-wise/subject_010/bicep_curl/bad/side/subject_010_bicep_curl_bad_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 62,
+      "reasons": {
+        "incomplete_features": 62
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_010",
+      "unit": "Dataset Subject-wise/subject_010/bicep_curl/good/diagonal/subject_010_bicep_curl_good_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 14,
+      "candidates": 62,
+      "reasons": {
+        "low_motion_candidate_not_confirmed_pause": 1,
+        "incomplete_features": 48
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_010",
+      "unit": "Dataset Subject-wise/subject_010/bicep_curl/good/front/subject_010_bicep_curl_good_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 56,
+      "candidates": 56,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_010",
+      "unit": "Dataset Subject-wise/subject_010/bicep_curl/good/side/subject_010_bicep_curl_good_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 60,
+      "reasons": {
+        "incomplete_features": 60
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_010",
+      "unit": "Dataset Subject-wise/subject_010/squat/bad/diagonal/subject_010_squat_bad_diagonal.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 60,
+      "reasons": {
+        "incomplete_features": 60
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_010",
+      "unit": "Dataset Subject-wise/subject_010/squat/bad/front/subject_010_squat_bad_front.mp4",
+      "label": "squats",
+      "eligible": 57,
+      "candidates": 57,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_010",
+      "unit": "Dataset Subject-wise/subject_010/squat/bad/side/subject_010_squat_bad_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 59,
+      "reasons": {
+        "incomplete_features": 59
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_010",
+      "unit": "Dataset Subject-wise/subject_010/squat/good/diagonal/subject_010_squat_good_diagonal.mp4",
+      "label": "squats",
+      "eligible": 59,
+      "candidates": 59,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_010",
+      "unit": "Dataset Subject-wise/subject_010/squat/good/front/subject_010_squat_good_front.mp4",
+      "label": "squats",
+      "eligible": 58,
+      "candidates": 58,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_010",
+      "unit": "Dataset Subject-wise/subject_010/squat/good/side/subject_010_squat_good_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 56,
+      "reasons": {
+        "incomplete_features": 56
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_011",
+      "unit": "Dataset Subject-wise/subject_011/bicep_curl/bad/diagonal/subject_011_bicep_curl_bad_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 59,
+      "reasons": {
+        "incomplete_features": 59
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_011",
+      "unit": "Dataset Subject-wise/subject_011/bicep_curl/bad/front/subject_011_bicep_curl_bad_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 58,
+      "candidates": 58,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_011",
+      "unit": "Dataset Subject-wise/subject_011/bicep_curl/bad/side/subject_011_bicep_curl_bad_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 58,
+      "reasons": {
+        "incomplete_features": 58,
+        "insufficient_motion_observability": 2
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_011",
+      "unit": "Dataset Subject-wise/subject_011/bicep_curl/good/diagonal/subject_011_bicep_curl_good_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 60,
+      "reasons": {
+        "incomplete_features": 60
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_011",
+      "unit": "Dataset Subject-wise/subject_011/bicep_curl/good/front/subject_011_bicep_curl_good_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 58,
+      "candidates": 58,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_011",
+      "unit": "Dataset Subject-wise/subject_011/bicep_curl/good/side/subject_011_bicep_curl_good_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 61,
+      "reasons": {
+        "incomplete_features": 61
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_011",
+      "unit": "Dataset Subject-wise/subject_011/squat/bad/diagonal/subject_011_squat_bad_diagonal.mp4",
+      "label": "squats",
+      "eligible": 9,
+      "candidates": 56,
+      "reasons": {
+        "incomplete_features": 47,
+        "insufficient_motion_observability": 24
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_011",
+      "unit": "Dataset Subject-wise/subject_011/squat/bad/front/subject_011_squat_bad_front.mp4",
+      "label": "squats",
+      "eligible": 54,
+      "candidates": 54,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_011",
+      "unit": "Dataset Subject-wise/subject_011/squat/bad/side/subject_011_squat_bad_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 54,
+      "reasons": {
+        "insufficient_motion_observability": 14,
+        "incomplete_features": 54
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_011",
+      "unit": "Dataset Subject-wise/subject_011/squat/good/diagonal/subject_011_squat_good_diagonal.mp4",
+      "label": "squats",
+      "eligible": 5,
+      "candidates": 60,
+      "reasons": {
+        "incomplete_features": 55,
+        "insufficient_motion_observability": 3
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_011",
+      "unit": "Dataset Subject-wise/subject_011/squat/good/front/subject_011_squat_good_front.mp4",
+      "label": "squats",
+      "eligible": 58,
+      "candidates": 58,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_011",
+      "unit": "Dataset Subject-wise/subject_011/squat/good/side/subject_011_squat_good_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 61,
+      "reasons": {
+        "insufficient_motion_observability": 3,
+        "incomplete_features": 61
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_016",
+      "unit": "Dataset Subject-wise/subject_016/bicep_curl/bad/diagonal/subject_016_bicep_curl_bad_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 51,
+      "candidates": 56,
+      "reasons": {
+        "incomplete_features": 5
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_016",
+      "unit": "Dataset Subject-wise/subject_016/bicep_curl/bad/front/subject_016_bicep_curl_bad_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 58,
+      "candidates": 58,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_016",
+      "unit": "Dataset Subject-wise/subject_016/bicep_curl/bad/side/subject_016_bicep_curl_bad_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 57,
+      "reasons": {
+        "incomplete_features": 57
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_016",
+      "unit": "Dataset Subject-wise/subject_016/bicep_curl/good/diagonal/subject_016_bicep_curl_good_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 74,
+      "candidates": 78,
+      "reasons": {
+        "incomplete_features": 4,
+        "insufficient_motion_observability": 2
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_016",
+      "unit": "Dataset Subject-wise/subject_016/bicep_curl/good/front/subject_016_bicep_curl_good_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 57,
+      "candidates": 58,
+      "reasons": {
+        "insufficient_motion_observability": 1
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_016",
+      "unit": "Dataset Subject-wise/subject_016/bicep_curl/good/side/subject_016_bicep_curl_good_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 59,
+      "reasons": {
+        "incomplete_features": 59
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_016",
+      "unit": "Dataset Subject-wise/subject_016/squat/bad/diagonal/subject_016_squat_bad_diagonal.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 58,
+      "reasons": {
+        "incomplete_features": 58
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_016",
+      "unit": "Dataset Subject-wise/subject_016/squat/bad/front/subject_016_squat_bad_front.mp4",
+      "label": "squats",
+      "eligible": 40,
+      "candidates": 58,
+      "reasons": {
+        "incomplete_features": 18
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_016",
+      "unit": "Dataset Subject-wise/subject_016/squat/bad/side/subject_016_squat_bad_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 56,
+      "reasons": {
+        "incomplete_features": 56
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_016",
+      "unit": "Dataset Subject-wise/subject_016/squat/good/diagonal/subject_016_squat_good_diagonal.mp4",
+      "label": "squats",
+      "eligible": 52,
+      "candidates": 59,
+      "reasons": {
+        "incomplete_features": 7
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_016",
+      "unit": "Dataset Subject-wise/subject_016/squat/good/front/subject_016_squat_good_front.mp4",
+      "label": "squats",
+      "eligible": 59,
+      "candidates": 59,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_016",
+      "unit": "Dataset Subject-wise/subject_016/squat/good/side/subject_016_squat_good_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 57,
+      "reasons": {
+        "incomplete_features": 57
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_017",
+      "unit": "Dataset Subject-wise/subject_017/bicep_curl/bad/diagonal/subject_017_bicep_curl_bad_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 53,
+      "candidates": 53,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_017",
+      "unit": "Dataset Subject-wise/subject_017/bicep_curl/bad/front/subject_017_bicep_curl_bad_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 58,
+      "candidates": 58,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_017",
+      "unit": "Dataset Subject-wise/subject_017/bicep_curl/bad/side/subject_017_bicep_curl_bad_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 62,
+      "reasons": {
+        "incomplete_features": 62
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_017",
+      "unit": "Dataset Subject-wise/subject_017/bicep_curl/good/diagonal/subject_017_bicep_curl_good_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 53,
+      "candidates": 53,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_017",
+      "unit": "Dataset Subject-wise/subject_017/bicep_curl/good/front/subject_017_bicep_curl_good_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 58,
+      "candidates": 58,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_017",
+      "unit": "Dataset Subject-wise/subject_017/bicep_curl/good/side/subject_017_bicep_curl_good_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 3,
+      "candidates": 78,
+      "reasons": {
+        "incomplete_features": 75
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_017",
+      "unit": "Dataset Subject-wise/subject_017/squat/bad/diagonal/subject_017_squat_bad_diagonal.mp4",
+      "label": "squats",
+      "eligible": 54,
+      "candidates": 54,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_017",
+      "unit": "Dataset Subject-wise/subject_017/squat/bad/front/subject_017_squat_bad_front.mp4",
+      "label": "squats",
+      "eligible": 55,
+      "candidates": 55,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_017",
+      "unit": "Dataset Subject-wise/subject_017/squat/bad/side/subject_017_squat_bad_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 59,
+      "reasons": {
+        "incomplete_features": 59
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_017",
+      "unit": "Dataset Subject-wise/subject_017/squat/good/diagonal/subject_017_squat_good_diagonal.mp4",
+      "label": "squats",
+      "eligible": 56,
+      "candidates": 56,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_017",
+      "unit": "Dataset Subject-wise/subject_017/squat/good/front/subject_017_squat_good_front.mp4",
+      "label": "squats",
+      "eligible": 57,
+      "candidates": 57,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_017",
+      "unit": "Dataset Subject-wise/subject_017/squat/good/side/subject_017_squat_good_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 58,
+      "reasons": {
+        "incomplete_features": 58
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_018",
+      "unit": "Dataset Subject-wise/subject_018/bicep_curl/bad/diagonal/subject_018_bicep_curl_bad_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 44,
+      "reasons": {
+        "incomplete_features": 44
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_018",
+      "unit": "Dataset Subject-wise/subject_018/bicep_curl/bad/front/subject_018_bicep_curl_bad_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 64,
+      "candidates": 64,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_018",
+      "unit": "Dataset Subject-wise/subject_018/bicep_curl/bad/side/subject_018_bicep_curl_bad_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 44,
+      "reasons": {
+        "incomplete_features": 44
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_018",
+      "unit": "Dataset Subject-wise/subject_018/bicep_curl/good/diagonal/subject_018_bicep_curl_good_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 56,
+      "reasons": {
+        "incomplete_features": 56
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_018",
+      "unit": "Dataset Subject-wise/subject_018/bicep_curl/good/front/subject_018_bicep_curl_good_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 58,
+      "candidates": 58,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_018",
+      "unit": "Dataset Subject-wise/subject_018/bicep_curl/good/side/subject_018_bicep_curl_good_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 61,
+      "reasons": {
+        "incomplete_features": 61
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_018",
+      "unit": "Dataset Subject-wise/subject_018/squat/bad/diagonal/subject_018_squat_bad_diagonal.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 51,
+      "reasons": {
+        "incomplete_features": 51
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_018",
+      "unit": "Dataset Subject-wise/subject_018/squat/bad/front/subject_018_squat_bad_front.mp4",
+      "label": "squats",
+      "eligible": 51,
+      "candidates": 54,
+      "reasons": {
+        "insufficient_motion_observability": 1,
+        "incomplete_features": 3
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_018",
+      "unit": "Dataset Subject-wise/subject_018/squat/bad/side/subject_018_squat_bad_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 55,
+      "reasons": {
+        "incomplete_features": 55
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_018",
+      "unit": "Dataset Subject-wise/subject_018/squat/good/diagonal/subject_018_squat_good_diagonal.mp4",
+      "label": "squats",
+      "eligible": 24,
+      "candidates": 53,
+      "reasons": {
+        "incomplete_features": 29
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_018",
+      "unit": "Dataset Subject-wise/subject_018/squat/good/front/subject_018_squat_good_front.mp4",
+      "label": "squats",
+      "eligible": 62,
+      "candidates": 62,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_018",
+      "unit": "Dataset Subject-wise/subject_018/squat/good/side/subject_018_squat_good_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 59,
+      "reasons": {
+        "incomplete_features": 59
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_019",
+      "unit": "Dataset Subject-wise/subject_019/bicep_curl/bad/diagonal/subject_019_bicep_curl_bad_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 41,
+      "candidates": 45,
+      "reasons": {
+        "incomplete_features": 4
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_019",
+      "unit": "Dataset Subject-wise/subject_019/bicep_curl/bad/front/subject_019_bicep_curl_bad_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 44,
+      "candidates": 44,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_019",
+      "unit": "Dataset Subject-wise/subject_019/bicep_curl/bad/side/subject_019_bicep_curl_bad_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 58,
+      "reasons": {
+        "incomplete_features": 58
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_019",
+      "unit": "Dataset Subject-wise/subject_019/bicep_curl/good/diagonal/subject_019_bicep_curl_good_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 56,
+      "reasons": {
+        "incomplete_features": 56
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_019",
+      "unit": "Dataset Subject-wise/subject_019/bicep_curl/good/front/subject_019_bicep_curl_good_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 58,
+      "candidates": 58,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_019",
+      "unit": "Dataset Subject-wise/subject_019/bicep_curl/good/side/subject_019_bicep_curl_good_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 55,
+      "reasons": {
+        "incomplete_features": 55
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_019",
+      "unit": "Dataset Subject-wise/subject_019/squat/bad/diagonal/subject_019_squat_bad_diagonal.mp4",
+      "label": "squats",
+      "eligible": 1,
+      "candidates": 13,
+      "reasons": {
+        "incomplete_features": 12
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_019",
+      "unit": "Dataset Subject-wise/subject_019/squat/bad/front/subject_019_squat_bad_front.mp4",
+      "label": "squats",
+      "eligible": 31,
+      "candidates": 31,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_019",
+      "unit": "Dataset Subject-wise/subject_019/squat/bad/side/subject_019_squat_bad_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 30,
+      "reasons": {
+        "incomplete_features": 30
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_019",
+      "unit": "Dataset Subject-wise/subject_019/squat/good/diagonal/subject_019_squat_good_diagonal.mp4",
+      "label": "squats",
+      "eligible": 23,
+      "candidates": 30,
+      "reasons": {
+        "incomplete_features": 7
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_019",
+      "unit": "Dataset Subject-wise/subject_019/squat/good/front/subject_019_squat_good_front.mp4",
+      "label": "squats",
+      "eligible": 33,
+      "candidates": 33,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_019",
+      "unit": "Dataset Subject-wise/subject_019/squat/good/side/subject_019_squat_good_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 32,
+      "reasons": {
+        "incomplete_features": 32
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_020",
+      "unit": "Dataset Subject-wise/subject_020/bicep_curl/bad/diagonal/subject_020_bicep_curl_bad_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 26,
+      "candidates": 54,
+      "reasons": {
+        "incomplete_features": 28
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_020",
+      "unit": "Dataset Subject-wise/subject_020/bicep_curl/bad/front/subject_020_bicep_curl_bad_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 54,
+      "candidates": 57,
+      "reasons": {
+        "incomplete_features": 3,
+        "insufficient_motion_observability": 3
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_020",
+      "unit": "Dataset Subject-wise/subject_020/bicep_curl/bad/side/subject_020_bicep_curl_bad_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 60,
+      "reasons": {
+        "incomplete_features": 60
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_020",
+      "unit": "Dataset Subject-wise/subject_020/bicep_curl/good/diagonal/subject_020_bicep_curl_good_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 13,
+      "candidates": 56,
+      "reasons": {
+        "incomplete_features": 43
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_020",
+      "unit": "Dataset Subject-wise/subject_020/bicep_curl/good/front/subject_020_bicep_curl_good_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 56,
+      "candidates": 56,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_020",
+      "unit": "Dataset Subject-wise/subject_020/bicep_curl/good/side/subject_020_bicep_curl_good_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 57,
+      "reasons": {
+        "incomplete_features": 57
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_020",
+      "unit": "Dataset Subject-wise/subject_020/squat/bad/diagonal/subject_020_squat_bad_diagonal.mp4",
+      "label": "squats",
+      "eligible": 57,
+      "candidates": 57,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_020",
+      "unit": "Dataset Subject-wise/subject_020/squat/bad/front/subject_020_squat_bad_front.mp4",
+      "label": "squats",
+      "eligible": 58,
+      "candidates": 58,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_020",
+      "unit": "Dataset Subject-wise/subject_020/squat/bad/side/subject_020_squat_bad_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 48,
+      "reasons": {
+        "incomplete_features": 48
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_020",
+      "unit": "Dataset Subject-wise/subject_020/squat/good/diagonal/subject_020_squat_good_diagonal.mp4",
+      "label": "squats",
+      "eligible": 55,
+      "candidates": 55,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_020",
+      "unit": "Dataset Subject-wise/subject_020/squat/good/front/subject_020_squat_good_front.mp4",
+      "label": "squats",
+      "eligible": 59,
+      "candidates": 59,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_020",
+      "unit": "Dataset Subject-wise/subject_020/squat/good/side/subject_020_squat_good_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 58,
+      "reasons": {
+        "incomplete_features": 58
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_021",
+      "unit": "Dataset Subject-wise/subject_021/bicep_curl/bad/diagonal/subject_021_bicep_curl_bad_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 53,
+      "reasons": {
+        "incomplete_features": 53
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_021",
+      "unit": "Dataset Subject-wise/subject_021/bicep_curl/bad/front/subject_021_bicep_curl_bad_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 57,
+      "candidates": 57,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_021",
+      "unit": "Dataset Subject-wise/subject_021/bicep_curl/bad/side/subject_021_bicep_curl_bad_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 57,
+      "reasons": {
+        "incomplete_features": 57
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_021",
+      "unit": "Dataset Subject-wise/subject_021/bicep_curl/good/diagonal/subject_021_bicep_curl_good_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 4,
+      "candidates": 45,
+      "reasons": {
+        "incomplete_features": 41
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_021",
+      "unit": "Dataset Subject-wise/subject_021/bicep_curl/good/front/subject_021_bicep_curl_good_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 57,
+      "candidates": 57,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_021",
+      "unit": "Dataset Subject-wise/subject_021/bicep_curl/good/side/subject_021_bicep_curl_good_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 57,
+      "reasons": {
+        "incomplete_features": 57
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_021",
+      "unit": "Dataset Subject-wise/subject_021/squat/bad/diagonal/subject_021_squat_bad_diagonal.mp4",
+      "label": "squats",
+      "eligible": 12,
+      "candidates": 53,
+      "reasons": {
+        "incomplete_features": 41
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_021",
+      "unit": "Dataset Subject-wise/subject_021/squat/bad/front/subject_021_squat_bad_front.mp4",
+      "label": "squats",
+      "eligible": 56,
+      "candidates": 58,
+      "reasons": {
+        "insufficient_motion_observability": 2,
+        "incomplete_features": 1
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_021",
+      "unit": "Dataset Subject-wise/subject_021/squat/bad/side/subject_021_squat_bad_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 57,
+      "reasons": {
+        "incomplete_features": 57
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_021",
+      "unit": "Dataset Subject-wise/subject_021/squat/good/diagonal/subject_021_squat_good_diagonal.mp4",
+      "label": "squats",
+      "eligible": 55,
+      "candidates": 55,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_021",
+      "unit": "Dataset Subject-wise/subject_021/squat/good/front/subject_021_squat_good_front.mp4",
+      "label": "squats",
+      "eligible": 57,
+      "candidates": 57,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_021",
+      "unit": "Dataset Subject-wise/subject_021/squat/good/side/subject_021_squat_good_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 21,
+      "reasons": {
+        "incomplete_features": 21
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_022",
+      "unit": "Dataset Subject-wise/subject_022/bicep_curl/bad/diagonal/subject_022_bicep_curl_bad_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 45,
+      "reasons": {
+        "incomplete_features": 45
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_022",
+      "unit": "Dataset Subject-wise/subject_022/bicep_curl/bad/front/subject_022_bicep_curl_bad_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 54,
+      "candidates": 56,
+      "reasons": {
+        "insufficient_motion_observability": 2,
+        "incomplete_features": 2
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_022",
+      "unit": "Dataset Subject-wise/subject_022/bicep_curl/bad/side/subject_022_bicep_curl_bad_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 53,
+      "reasons": {
+        "incomplete_features": 53
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_022",
+      "unit": "Dataset Subject-wise/subject_022/bicep_curl/good/diagonal/subject_022_bicep_curl_good_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 48,
+      "reasons": {
+        "incomplete_features": 48,
+        "insufficient_motion_observability": 2
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_022",
+      "unit": "Dataset Subject-wise/subject_022/bicep_curl/good/front/subject_022_bicep_curl_good_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 51,
+      "candidates": 53,
+      "reasons": {
+        "incomplete_features": 2,
+        "insufficient_motion_observability": 2
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_022",
+      "unit": "Dataset Subject-wise/subject_022/bicep_curl/good/side/subject_022_bicep_curl_good_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 51,
+      "reasons": {
+        "incomplete_features": 51
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_022",
+      "unit": "Dataset Subject-wise/subject_022/squat/bad/diagonal/subject_022_squat_bad_diagonal.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 53,
+      "reasons": {
+        "incomplete_features": 53,
+        "insufficient_motion_observability": 4
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_022",
+      "unit": "Dataset Subject-wise/subject_022/squat/bad/front/subject_022_squat_bad_front.mp4",
+      "label": "squats",
+      "eligible": 53,
+      "candidates": 53,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_022",
+      "unit": "Dataset Subject-wise/subject_022/squat/bad/side/subject_022_squat_bad_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 53,
+      "reasons": {
+        "incomplete_features": 53,
+        "insufficient_motion_observability": 6
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_022",
+      "unit": "Dataset Subject-wise/subject_022/squat/good/diagonal/subject_022_squat_good_diagonal.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 52,
+      "reasons": {
+        "incomplete_features": 52
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_022",
+      "unit": "Dataset Subject-wise/subject_022/squat/good/front/subject_022_squat_good_front.mp4",
+      "label": "squats",
+      "eligible": 54,
+      "candidates": 54,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_022",
+      "unit": "Dataset Subject-wise/subject_022/squat/good/side/subject_022_squat_good_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 53,
+      "reasons": {
+        "incomplete_features": 53
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_023",
+      "unit": "Dataset Subject-wise/subject_023/bicep_curl/bad/diagonal/subject_023_bicep_curl_bad_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 69,
+      "reasons": {
+        "incomplete_features": 69
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_023",
+      "unit": "Dataset Subject-wise/subject_023/bicep_curl/bad/front/subject_023_bicep_curl_bad_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 70,
+      "reasons": {
+        "incomplete_features": 70
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_023",
+      "unit": "Dataset Subject-wise/subject_023/bicep_curl/bad/side/subject_023_bicep_curl_bad_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 54,
+      "reasons": {
+        "incomplete_features": 54
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_023",
+      "unit": "Dataset Subject-wise/subject_023/bicep_curl/good/diagonal/subject_023_bicep_curl_good_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 79,
+      "reasons": {
+        "incomplete_features": 79
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_023",
+      "unit": "Dataset Subject-wise/subject_023/bicep_curl/good/front/subject_023_bicep_curl_good_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 70,
+      "reasons": {
+        "incomplete_features": 70
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_023",
+      "unit": "Dataset Subject-wise/subject_023/bicep_curl/good/side/subject_023_bicep_curl_good_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 54,
+      "reasons": {
+        "incomplete_features": 54
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_023",
+      "unit": "Dataset Subject-wise/subject_023/squat/bad/diagonal/subject_023_squat_bad_diagonal.mp4",
+      "label": "squats",
+      "eligible": 15,
+      "candidates": 61,
+      "reasons": {
+        "incomplete_features": 46
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_023",
+      "unit": "Dataset Subject-wise/subject_023/squat/bad/front/subject_023_squat_bad_front.mp4",
+      "label": "squats",
+      "eligible": 42,
+      "candidates": 42,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_023",
+      "unit": "Dataset Subject-wise/subject_023/squat/bad/side/subject_023_squat_bad_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 57,
+      "reasons": {
+        "incomplete_features": 57
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_023",
+      "unit": "Dataset Subject-wise/subject_023/squat/good/diagonal/subject_023_squat_good_diagonal.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 46,
+      "reasons": {
+        "incomplete_features": 46
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_023",
+      "unit": "Dataset Subject-wise/subject_023/squat/good/front/subject_023_squat_good_front.mp4",
+      "label": "squats",
+      "eligible": 46,
+      "candidates": 46,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_023",
+      "unit": "Dataset Subject-wise/subject_023/squat/good/side/subject_023_squat_good_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 57,
+      "reasons": {
+        "incomplete_features": 57
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_026",
+      "unit": "Dataset Subject-wise/subject_026/bicep_curl/bad/diagonal/subject_026_bicep_curl_bad_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 21,
+      "candidates": 56,
+      "reasons": {
+        "incomplete_features": 35
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_026",
+      "unit": "Dataset Subject-wise/subject_026/bicep_curl/bad/front/subject_026_bicep_curl_bad_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 56,
+      "candidates": 56,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_026",
+      "unit": "Dataset Subject-wise/subject_026/bicep_curl/bad/side/subject_026_bicep_curl_bad_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 56,
+      "reasons": {
+        "incomplete_features": 56
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_026",
+      "unit": "Dataset Subject-wise/subject_026/bicep_curl/good/diagonal/subject_026_bicep_curl_good_diagonal.mp4",
+      "label": "bicep_curls",
+      "eligible": 28,
+      "candidates": 53,
+      "reasons": {
+        "incomplete_features": 25
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_026",
+      "unit": "Dataset Subject-wise/subject_026/bicep_curl/good/front/subject_026_bicep_curl_good_front.mp4",
+      "label": "bicep_curls",
+      "eligible": 55,
+      "candidates": 55,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_026",
+      "unit": "Dataset Subject-wise/subject_026/bicep_curl/good/side/subject_026_bicep_curl_good_side.mp4",
+      "label": "bicep_curls",
+      "eligible": 0,
+      "candidates": 60,
+      "reasons": {
+        "incomplete_features": 60
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_026",
+      "unit": "Dataset Subject-wise/subject_026/squat/bad/diagonal/subject_026_squat_bad_diagonal.mp4",
+      "label": "squats",
+      "eligible": 12,
+      "candidates": 58,
+      "reasons": {
+        "incomplete_features": 46
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_026",
+      "unit": "Dataset Subject-wise/subject_026/squat/bad/front/subject_026_squat_bad_front.mp4",
+      "label": "squats",
+      "eligible": 56,
+      "candidates": 56,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_026",
+      "unit": "Dataset Subject-wise/subject_026/squat/bad/side/subject_026_squat_bad_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 58,
+      "reasons": {
+        "incomplete_features": 58
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_026",
+      "unit": "Dataset Subject-wise/subject_026/squat/good/diagonal/subject_026_squat_good_diagonal.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 54,
+      "reasons": {
+        "incomplete_features": 54
+      }
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_026",
+      "unit": "Dataset Subject-wise/subject_026/squat/good/front/subject_026_squat_good_front.mp4",
+      "label": "squats",
+      "eligible": 54,
+      "candidates": 54,
+      "reasons": {}
+    },
+    {
+      "source": "mendeley",
+      "person": "mendeley:subject_026",
+      "unit": "Dataset Subject-wise/subject_026/squat/good/side/subject_026_squat_good_side.mp4",
+      "label": "squats",
+      "eligible": 0,
+      "candidates": 58,
+      "reasons": {
+        "incomplete_features": 58
+      }
+    }
+  ],
+  "counts": [
+    {
+      "source": "mendeley",
+      "class": "bicep_curls",
+      "windows": 2388
+    },
+    {
+      "source": "mendeley",
+      "class": "squats",
+      "windows": 2639
+    },
+    {
+      "source": "mmfit",
+      "class": "bicep_curls",
+      "windows": 550
+    },
+    {
+      "source": "mmfit",
+      "class": "jumping_jacks",
+      "windows": 136
+    },
+    {
+      "source": "mmfit",
+      "class": "squats",
+      "windows": 480
+    }
+  ],
+  "slots": {
+    "mmfit": {
+      "snap": {
+        "count": 19390,
+        "fraction": 1.0
+      },
+      "nearest": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "interp": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "empty": {
+        "count": 0,
+        "fraction": 0.0
+      }
+    },
+    "mendeley": {
+      "snap": {
+        "count": 83806,
+        "fraction": 0.4994279039832185
+      },
+      "nearest": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "interp": {
+        "count": 83948,
+        "fraction": 0.5002741293413745
+      },
+      "empty": {
+        "count": 50,
+        "fraction": 0.0002979666754070225
+      }
+    }
+  },
+  "manifest_commit": "651781fbbac4e3ccf4866a07fe1a41da6795af63",
+  "manifest_sha256": "4806c08e5691dcc1abae001cc37abeda26c31600a3900a5989b4d5ebef41adef",
+  "cache_sha256": "1eb342329abfedd7694f1a4767e5e26bc2b431cd9af5bc88c2e1601f2bcc2148"
+}

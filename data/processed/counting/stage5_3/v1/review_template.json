@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "scope": "human reference for exact partial clips, not complete CSV series",
+  "config_sha256": "64e421fa1385371a0570a6ce1f38dac4c556255da08d2717827c02d077380e45",
+  "segments": [
+    {
+      "segment_id": "w05-row001",
+      "exercise": "squats",
+      "participant_id": 2,
+      "split": "train",
+      "video_frames": {
+        "start": 3033,
+        "end": 3152
+      },
+      "feature_npz_sha256": "c2220f64e3ff47d0306e1aa94d1a4edf345f17d08253c2913fd069779e31e6ef",
+      "preview_path": "data/processed/supervised_preparation/stage4_3/v1/segments/w05-row001/pose/overlay.webm",
+      "status": "pendente",
+      "reference_complete_cycles": null,
+      "count_scope": "complete_cycles_wholly_inside_exact_clip",
+      "reviewer": null,
+      "recorded_at": null,
+      "reason": null,
+      "decision_origin": null
+    },
+    {
+      "segment_id": "w05-row022",
+      "exercise": "bicep_curls",
+      "participant_id": 2,
+      "split": "train",
+      "video_frames": {
+        "start": 46449,
+        "end": 46568
+      },
+      "feature_npz_sha256": "7d4e55213f21fb0adc68e64126bf73f2642cc07cfc8c5f98ce6133e72a14853f",
+      "preview_path": "data/processed/supervised_preparation/stage4_3/v1/segments/w05-row022/pose/overlay.webm",
+      "status": "pendente",
+      "reference_complete_cycles": null,
+      "count_scope": "complete_cycles_wholly_inside_exact_clip",
+      "reviewer": null,
+      "recorded_at": null,
+      "reason": null,
+      "decision_origin": null
+    },
+    {
+      "segment_id": "w05-row028",
+      "exercise": "jumping_jacks",
+      "participant_id": 2,
+      "split": "train",
+      "video_frames": {
+        "start": 56703,
+        "end": 56822
+      },
+      "feature_npz_sha256": "6fcf1e7b30085cd9036a981c789c0471db99327421e63d48e229a48812470b01",
+      "preview_path": "data/processed/supervised_preparation/stage4_3/v1/segments/w05-row028/pose/overlay.webm",
+      "status": "pendente",
+      "reference_complete_cycles": null,
+      "count_scope": "complete_cycles_wholly_inside_exact_clip",
+      "reviewer": null,
+      "recorded_at": null,
+      "reason": null,
+      "decision_origin": null
+    },
+    {
+      "segment_id": "w16-row001",
+      "exercise": "squats",
+      "participant_id": 5,
+      "split": "train",
+      "video_frames": {
+        "start": 4045,
+        "end": 4164
+      },
+      "feature_npz_sha256": "4ff72ea089634ac2355aae79df3dfa1ee07451ba43aeaea994feeda9110b916e",
+      "preview_path": "data/processed/supervised_preparation/stage4_3/v1/segments/w16-row001/audit/overlay.webm",
+      "status": "pendente",
+      "reference_complete_cycles": null,
+      "count_scope": "complete_cycles_wholly_inside_exact_clip",
+      "reviewer": null,
+      "recorded_at": null,
+      "reason": null,
+      "decision_origin": null
+    },
+    {
+      "segment_id": "w16-row024",
+      "exercise": "bicep_curls",
+      "participant_id": 5,
+      "split": "train",
+      "video_frames": {
+        "start": 61052,
+        "end": 61171
+      },
+      "feature_npz_sha256": "946da44abb482b0a77d895a45bb9f9899c65a261bb6fe815e50b7100c84827af",
+      "preview_path": "data/processed/supervised_preparation/stage4_3/v1/segments/w16-row024/audit/overlay.webm",
+      "status": "pendente",
+      "reference_complete_cycles": null,
+      "count_scope": "complete_cycles_wholly_inside_exact_clip",
+      "reviewer": null,
+      "recorded_at": null,
+      "reason": null,
+      "decision_origin": null
+    },
+    {
+      "segment_id": "w16-row031",
+      "exercise": "jumping_jacks",
+      "participant_id": 5,
+      "split": "train",
+      "video_frames": {
+        "start": 76604,
+        "end": 76723
+      },
+      "feature_npz_sha256": "9dddec46c39cf408b2ac5710b52349d23b172900d8a91ae6c71a0e64a968340e",
+      "preview_path": "data/processed/supervised_preparation/stage4_3/v1/segments/w16-row031/audit/overlay.webm",
+      "status": "pendente",
+      "reference_complete_cycles": null,
+      "count_scope": "complete_cycles_wholly_inside_exact_clip",
+      "reviewer": null,
+      "recorded_at": null,
+      "reason": null,
+      "decision_origin": null
+    },
+    {
+      "segment_id": "w17-row033",
+      "exercise": "jumping_jacks",
+      "participant_id": 6,
+      "split": "validation",
+      "video_frames": {
+        "start": 65379,
+        "end": 65498
+      },
+      "feature_npz_sha256": "6cdb97da35efd946e806eac4db8587fd38ba7793b58805f128f363a58e78fe0e",
+      "preview_path": "data/processed/supervised_preparation/stage4_3/v1/segments/w17-row033/pose/overlay.webm",
+      "status": "pendente",
+      "reference_complete_cycles": null,
+      "count_scope": "complete_cycles_wholly_inside_exact_clip",
+      "reviewer": null,
+      "recorded_at": null,
+      "reason": null,
+      "decision_origin": null
+    },
+    {
+      "segment_id": "w12-row001",
+      "exercise": "squats",
+      "participant_id": 3,
+      "split": "validation",
+      "video_frames": {
+        "start": 6026,
+        "end": 6145
+      },
+      "feature_npz_sha256": "3e1b4f82ac0a096bbb8a27912f1cc4e0cfbd9a912065d6c2a282f8bda7043bef",
+      "preview_path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w12-row001/pose/overlay.webm",
+      "status": "pendente",
+      "reference_complete_cycles": null,
+      "count_scope": "complete_cycles_wholly_inside_exact_clip",
+      "reviewer": null,
+      "recorded_at": null,
+      "reason": null,
+      "decision_origin": null
+    },
+    {
+      "segment_id": "w12-row022",
+      "exercise": "bicep_curls",
+      "participant_id": 3,
+      "split": "validation",
+      "video_frames": {
+        "start": 70225,
+        "end": 70344
+      },
+      "feature_npz_sha256": "2d12b5c56ecd439c18bad6c8e082215279d3b4f4511975b6827ee70c022e44ff",
+      "preview_path": "data/processed/supervised_preparation/stage4_3_2/v1/segments/w12-row022/pose/overlay.webm",
+      "status": "pendente",
+      "reference_complete_cycles": null,
+      "count_scope": "complete_cycles_wholly_inside_exact_clip",
+      "reviewer": null,
+      "recorded_at": null,
+      "reason": null,
+      "decision_origin": null
+    }
+  ]
+}

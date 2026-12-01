@@ -1,0 +1,167 @@
+[
+ {
+  "file": "w12_squats_5812.mp4",
+  "workout": "w12",
+  "exercise": "squats",
+  "label_reps": 10,
+  "start": 5812,
+  "end": 6360,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 24.3
+ },
+ {
+  "file": "w12_squats_7213.mp4",
+  "workout": "w12",
+  "exercise": "squats",
+  "label_reps": 10,
+  "start": 7213,
+  "end": 7735,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 23.4
+ },
+ {
+  "file": "w12_squats_8965.mp4",
+  "workout": "w12",
+  "exercise": "squats",
+  "label_reps": 10,
+  "start": 8965,
+  "end": 9505,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 24.0
+ },
+ {
+  "file": "w12_bicep_curls_70103.mp4",
+  "workout": "w12",
+  "exercise": "bicep_curls",
+  "label_reps": 10,
+  "start": 70103,
+  "end": 70467,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 18.2
+ },
+ {
+  "file": "w17_squats_2295.mp4",
+  "workout": "w17",
+  "exercise": "squats",
+  "label_reps": 11,
+  "start": 2295,
+  "end": 3003,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 29.6
+ },
+ {
+  "file": "w17_squats_4028.mp4",
+  "workout": "w17",
+  "exercise": "squats",
+  "label_reps": 7,
+  "start": 4028,
+  "end": 4439,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 19.7
+ },
+ {
+  "file": "w17_squats_5285.mp4",
+  "workout": "w17",
+  "exercise": "squats",
+  "label_reps": 11,
+  "start": 5285,
+  "end": 5934,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 27.7
+ },
+ {
+  "file": "w17_squats_6606.mp4",
+  "workout": "w17",
+  "exercise": "squats",
+  "label_reps": 10,
+  "start": 6606,
+  "end": 7205,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 26.0
+ },
+ {
+  "file": "w17_bicep_curls_45270.mp4",
+  "workout": "w17",
+  "exercise": "bicep_curls",
+  "label_reps": 10,
+  "start": 45270,
+  "end": 45866,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 25.9
+ },
+ {
+  "file": "w17_bicep_curls_47995.mp4",
+  "workout": "w17",
+  "exercise": "bicep_curls",
+  "label_reps": 11,
+  "start": 47995,
+  "end": 48584,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 25.7
+ },
+ {
+  "file": "w17_bicep_curls_49339.mp4",
+  "workout": "w17",
+  "exercise": "bicep_curls",
+  "label_reps": 10,
+  "start": 49339,
+  "end": 49893,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 24.5
+ },
+ {
+  "file": "w17_jumping_jacks_61209.mp4",
+  "workout": "w17",
+  "exercise": "jumping_jacks",
+  "label_reps": 6,
+  "start": 61209,
+  "end": 61409,
+  "margin_before": 90,
+  "margin_after": 38,
+  "duration_s": 11.0
+ },
+ {
+  "file": "w17_jumping_jacks_61486.mp4",
+  "workout": "w17",
+  "exercise": "jumping_jacks",
+  "label_reps": 10,
+  "start": 61486,
+  "end": 61790,
+  "margin_before": 38,
+  "margin_after": 90,
+  "duration_s": 14.4
+ },
+ {
+  "file": "w17_jumping_jacks_65275.mp4",
+  "workout": "w17",
+  "exercise": "jumping_jacks",
+  "label_reps": 10,
+  "start": 65275,
+  "end": 65602,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 16.9
+ },
+ {
+  "file": "w17_jumping_jacks_66308.mp4",
+  "workout": "w17",
+  "exercise": "jumping_jacks",
+  "label_reps": 10,
+  "start": 66308,
+  "end": 66620,
+  "margin_before": 90,
+  "margin_after": 90,
+  "duration_s": 16.4
+ }
+]

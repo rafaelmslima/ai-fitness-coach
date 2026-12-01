@@ -1,0 +1,509 @@
+{
+  "exercise": "bicep_curls",
+  "status": "ok",
+  "repetitions": 3,
+  "observed_complete_cycles": 3,
+  "events": [
+    {
+      "number": 1,
+      "start_frame": 70244,
+      "end_frame": 70265,
+      "start_timestamp_msec": 2341466.6666666665,
+      "target_timestamp_msec": 2341533.3333333335,
+      "completion_timestamp_msec": 2342166.6666666665,
+      "cycle_seconds": 0.6999999999998181,
+      "arms": [
+        "left"
+      ]
+    },
+    {
+      "number": 2,
+      "start_frame": 70283,
+      "end_frame": 70301,
+      "start_timestamp_msec": 2342766.6666666665,
+      "target_timestamp_msec": 2342833.3333333335,
+      "completion_timestamp_msec": 2343366.666666667,
+      "cycle_seconds": 0.6000000000003638,
+      "arms": [
+        "right"
+      ]
+    },
+    {
+      "number": 3,
+      "start_frame": 70319,
+      "end_frame": 70339,
+      "start_timestamp_msec": 2343966.6666666665,
+      "target_timestamp_msec": 2344033.3333333335,
+      "completion_timestamp_msec": 2344633.333333333,
+      "cycle_seconds": 0.6666666666665151,
+      "arms": [
+        "left"
+      ]
+    }
+  ],
+  "warnings": [
+    "[PRELIMINARY] Rodada adaptativa única; não é avaliação externa independente.",
+    "[BATCH_ADAPTATION] Quantis usam apenas pontos válidos de cada trecho contínuo completo, sem rótulos; não é streaming causal.",
+    "[BOUNDARIES] Não completar ciclos artificiais nas bordas para reproduzir contagens humanas."
+  ],
+  "config": {
+    "version": "RA04-adaptive-v2",
+    "lower_quantile": 0.1,
+    "upper_quantile": 0.9,
+    "target_fraction": 0.3,
+    "baseline_fraction": 0.7,
+    "minimum_knee_range_deg": 25.0,
+    "minimum_elbow_range_deg": 35.0,
+    "minimum_shoulder_range_deg": 35.0,
+    "minimum_ankle_range_body": 0.35,
+    "smoothing_seconds": 0.034,
+    "minimum_state_seconds": 0.02,
+    "minimum_cycle_seconds": 0.35,
+    "minimum_between_reps_seconds": 0.35,
+    "maximum_cycle_seconds": 8.0,
+    "maximum_gap_seconds": 0.2,
+    "minimum_observation_seconds": 0.5,
+    "bilateral_sync_seconds": 0.2,
+    "curl_mode": "auto"
+  },
+  "preliminary": true,
+  "diagnostics": {
+    "frames": 120,
+    "required_feature_indices": [
+      2,
+      3
+    ],
+    "valid_frames": 120,
+    "valid_fraction": 1.0,
+    "inconclusive_reasons": [],
+    "adaptive_ranges": {
+      "left": {
+        "repetitions": 2,
+        "observed_complete_cycles": 2,
+        "events": [
+          {
+            "number": 1,
+            "start_frame": 70244,
+            "end_frame": 70265,
+            "start_timestamp_msec": 2341466.6666666665,
+            "target_timestamp_msec": 2341533.3333333335,
+            "completion_timestamp_msec": 2342166.6666666665,
+            "cycle_seconds": 0.6999999999998181
+          },
+          {
+            "number": 2,
+            "start_frame": 70319,
+            "end_frame": 70339,
+            "start_timestamp_msec": 2343966.6666666665,
+            "target_timestamp_msec": 2344033.3333333335,
+            "completion_timestamp_msec": 2344633.333333333,
+            "cycle_seconds": 0.6666666666665151
+          }
+        ],
+        "issues": [],
+        "calibrations": [
+          {
+            "frame_start": 70225,
+            "frame_end": 70344,
+            "low": [
+              9.946741252680711
+            ],
+            "high": [
+              179.19214649183704
+            ],
+            "span": [
+              169.24540523915633
+            ],
+            "minimum_ranges": [
+              35.0
+            ],
+            "dynamic_range_sufficient": true,
+            "whole_contiguous_chunk_used_without_labels": true
+          }
+        ],
+        "extrema": [
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70235,
+            "timestamp_msec": 2341166.6666666665
+          },
+          {
+            "kind": "target_valley",
+            "frame_index": 70247,
+            "timestamp_msec": 2341566.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70283,
+            "timestamp_msec": 2342766.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70288,
+            "timestamp_msec": 2342933.3333333335
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70292,
+            "timestamp_msec": 2343066.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70307,
+            "timestamp_msec": 2343566.6666666665
+          },
+          {
+            "kind": "target_valley",
+            "frame_index": 70325,
+            "timestamp_msec": 2344166.6666666665
+          },
+          {
+            "kind": "target_valley",
+            "frame_index": 70332,
+            "timestamp_msec": 2344400.0
+          }
+        ]
+      },
+      "right": {
+        "repetitions": 1,
+        "observed_complete_cycles": 1,
+        "events": [
+          {
+            "number": 1,
+            "start_frame": 70283,
+            "end_frame": 70301,
+            "start_timestamp_msec": 2342766.6666666665,
+            "target_timestamp_msec": 2342833.3333333335,
+            "completion_timestamp_msec": 2343366.666666667,
+            "cycle_seconds": 0.6000000000003638
+          }
+        ],
+        "issues": [],
+        "calibrations": [
+          {
+            "frame_start": 70225,
+            "frame_end": 70344,
+            "low": [
+              8.551196520178998
+            ],
+            "high": [
+              179.6376718038828
+            ],
+            "span": [
+              171.0864752837038
+            ],
+            "minimum_ranges": [
+              35.0
+            ],
+            "dynamic_range_sufficient": true,
+            "whole_contiguous_chunk_used_without_labels": true
+          }
+        ],
+        "extrema": [
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70229,
+            "timestamp_msec": 2340966.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70232,
+            "timestamp_msec": 2341066.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70238,
+            "timestamp_msec": 2341266.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70243,
+            "timestamp_msec": 2341433.3333333335
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70249,
+            "timestamp_msec": 2341633.333333333
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70253,
+            "timestamp_msec": 2341766.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70258,
+            "timestamp_msec": 2341933.3333333335
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70266,
+            "timestamp_msec": 2342200.0
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70280,
+            "timestamp_msec": 2342666.6666666665
+          },
+          {
+            "kind": "target_valley",
+            "frame_index": 70285,
+            "timestamp_msec": 2342833.3333333335
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70302,
+            "timestamp_msec": 2343400.0
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70316,
+            "timestamp_msec": 2343866.666666667
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70320,
+            "timestamp_msec": 2344000.0
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70323,
+            "timestamp_msec": 2344100.0
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70332,
+            "timestamp_msec": 2344400.0
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70337,
+            "timestamp_msec": 2344566.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 70341,
+            "timestamp_msec": 2344700.0
+          }
+        ]
+      }
+    },
+    "extrema_candidates": [],
+    "baseline_seen": true,
+    "reset_frames": 0,
+    "rule": "normalized amplitude + hysteresis + independent FSMs; no interpolation across gaps"
+  },
+  "per_arm": {
+    "left": {
+      "repetitions": 2,
+      "observed_complete_cycles": 2,
+      "events": [
+        {
+          "number": 1,
+          "start_frame": 70244,
+          "end_frame": 70265,
+          "start_timestamp_msec": 2341466.6666666665,
+          "target_timestamp_msec": 2341533.3333333335,
+          "completion_timestamp_msec": 2342166.6666666665,
+          "cycle_seconds": 0.6999999999998181
+        },
+        {
+          "number": 2,
+          "start_frame": 70319,
+          "end_frame": 70339,
+          "start_timestamp_msec": 2343966.6666666665,
+          "target_timestamp_msec": 2344033.3333333335,
+          "completion_timestamp_msec": 2344633.333333333,
+          "cycle_seconds": 0.6666666666665151
+        }
+      ],
+      "issues": [],
+      "calibrations": [
+        {
+          "frame_start": 70225,
+          "frame_end": 70344,
+          "low": [
+            9.946741252680711
+          ],
+          "high": [
+            179.19214649183704
+          ],
+          "span": [
+            169.24540523915633
+          ],
+          "minimum_ranges": [
+            35.0
+          ],
+          "dynamic_range_sufficient": true,
+          "whole_contiguous_chunk_used_without_labels": true
+        }
+      ],
+      "extrema": [
+        {
+          "kind": "baseline_peak",
+          "frame_index": 70235,
+          "timestamp_msec": 2341166.6666666665
+        },
+        {
+          "kind": "target_valley",
+          "frame_index": 70247,
+          "timestamp_msec": 2341566.6666666665
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 70283,
+          "timestamp_msec": 2342766.6666666665
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 70288,
+          "timestamp_msec": 2342933.3333333335
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 70292,
+          "timestamp_msec": 2343066.6666666665
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 70307,
+          "timestamp_msec": 2343566.6666666665
+        },
+        {
+          "kind": "target_valley",
+          "frame_index": 70325,
+          "timestamp_msec": 2344166.6666666665
+        },
+        {
+          "kind": "target_valley",
+          "frame_index": 70332,
+          "timestamp_msec": 2344400.0
+        }
+      ]
+    },
+    "right": {
+      "repetitions": 1,
+      "observed_complete_cycles": 1,
+      "events": [
+        {
+          "number": 1,
+          "start_frame": 70283,
+          "end_frame": 70301,
+          "start_timestamp_msec": 2342766.6666666665,
+          "target_timestamp_msec": 2342833.3333333335,
+          "completion_timestamp_msec": 2343366.666666667,
+          "cycle_seconds": 0.6000000000003638
+        }
+      ],
+      "issues": [],
+      "calibrations": [
+        {
+          "frame_start": 70225,
+          "frame_end": 70344,
+          "low": [
+            8.551196520178998
+          ],
+          "high": [
+            179.6376718038828
+          ],
+          "span": [
+            171.0864752837038
+          ],
+          "minimum_ranges": [
+            35.0
+          ],
+          "dynamic_range_sufficient": true,
+          "whole_contiguous_chunk_used_without_labels": true
+        }
+      ],
+      "extrema": [
+        {
+          "kind": "baseline_peak",
+          "frame_index": 70229,
+          "timestamp_msec": 2340966.6666666665
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 70232,
+          "timestamp_msec": 2341066.6666666665
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 70238,
+          "timestamp_msec": 2341266.6666666665
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 70243,
+          "timestamp_msec": 2341433.3333333335
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 70249,
+          "timestamp_msec": 2341633.333333333
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 70253,
+          "timestamp_msec": 2341766.6666666665
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 70258,
+          "timestamp_msec": 2341933.3333333335
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 70266,
+          "timestamp_msec": 2342200.0
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 70280,
+          "timestamp_msec": 2342666.6666666665
+        },
+        {
+          "kind": "target_valley",
+          "frame_index": 70285,
+          "timestamp_msec": 2342833.3333333335
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 70302,
+          "timestamp_msec": 2343400.0
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 70316,
+          "timestamp_msec": 2343866.666666667
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 70320,
+          "timestamp_msec": 2344000.0
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 70323,
+          "timestamp_msec": 2344100.0
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 70332,
+          "timestamp_msec": 2344400.0
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 70337,
+          "timestamp_msec": 2344566.6666666665
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 70341,
+          "timestamp_msec": 2344700.0
+        }
+      ]
+    }
+  },
+  "motion_mode": "alternating"
+}

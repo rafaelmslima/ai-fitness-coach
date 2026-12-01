@@ -1,0 +1,6 @@
+{
+  "train_seconds": 199.49072110000998,
+  "final_loss": 0.01268650205712209,
+  "windows": 6193,
+  "tensor_sha256": "b52d09b00eb966ae1a51c0d3401dd693eef05526980f1c8e56476aeef6ba0026"
+}

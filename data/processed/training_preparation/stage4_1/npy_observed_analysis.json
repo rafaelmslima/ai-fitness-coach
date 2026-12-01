@@ -1,0 +1,47 @@
+{
+  "files": [
+    {
+      "path": "data/raw/mm-fit/w16/w16_pose_2d.npy",
+      "shape": [
+        2,
+        77491,
+        19
+      ],
+      "dtype": "float64",
+      "joint_coordinate_columns": 18,
+      "reference_frame_first": 3052.0,
+      "reference_frame_last": 80546.0,
+      "reference_frame_integer": true,
+      "reference_frame_strictly_consecutive": false,
+      "reference_frame_repeated_across_coordinate_axes": true,
+      "sha256": "4d0e311a5abfdb188d9c34f946226ef94783b5aeabb6fe3aea179aaa4b5a66ab",
+      "finite_values": 2944658,
+      "total_values": 2944658
+    },
+    {
+      "path": "data/raw/mm-fit/w16/w16_pose_3d.npy",
+      "shape": [
+        3,
+        77491,
+        18
+      ],
+      "dtype": "float64",
+      "joint_coordinate_columns": 17,
+      "reference_frame_first": 3052.0,
+      "reference_frame_last": 80546.0,
+      "reference_frame_integer": true,
+      "reference_frame_strictly_consecutive": false,
+      "reference_frame_repeated_across_coordinate_axes": true,
+      "sha256": "8d86abf66ad461d8df7d7ad845e7d5df3d929244cb8130fd2a2da00a6380f748",
+      "finite_values": 4184514,
+      "total_values": 4184514
+    }
+  ],
+  "official_description": {
+    "pose_2d": "18 joints, described as COCO in EDA",
+    "pose_3d": "17 joints, Human3.6M in EDA"
+  },
+  "not_equivalent_to_mediapipe": true,
+  "no_offset_inferred": true,
+  "reason": "Frame reference is a column, not NPY row index. Joint sets and scores differ. No pose representation conversion or global temporal correction performed."
+}

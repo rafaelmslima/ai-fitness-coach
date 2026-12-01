@@ -1,0 +1,51 @@
+{
+  "policy": {
+    "low_speed_body_per_second": 0.15,
+    "low_motion_fraction": 0.8,
+    "minimum_pair_coverage": 0.8,
+    "minimum_visible_joints": 6
+  },
+  "windows": [
+    {
+      "frame_start": 44110,
+      "frame_end": 44139,
+      "motion_pair_coverage": 1.0,
+      "low_motion_fraction": 0.0,
+      "max_joint_speed_median_body_per_s": 0.9722283701256681,
+      "reasons": [],
+      "label_status": "segment_label_candidate",
+      "original_segment_label_unchanged": true
+    },
+    {
+      "frame_start": 44140,
+      "frame_end": 44169,
+      "motion_pair_coverage": 1.0,
+      "low_motion_fraction": 0.06896551724137931,
+      "max_joint_speed_median_body_per_s": 0.9020485204311967,
+      "reasons": [],
+      "label_status": "segment_label_candidate",
+      "original_segment_label_unchanged": true
+    },
+    {
+      "frame_start": 44170,
+      "frame_end": 44199,
+      "motion_pair_coverage": 1.0,
+      "low_motion_fraction": 0.06896551724137931,
+      "max_joint_speed_median_body_per_s": 0.9007210483067575,
+      "reasons": [],
+      "label_status": "segment_label_candidate",
+      "original_segment_label_unchanged": true
+    },
+    {
+      "frame_start": 44200,
+      "frame_end": 44229,
+      "motion_pair_coverage": 1.0,
+      "low_motion_fraction": 0.034482758620689655,
+      "max_joint_speed_median_body_per_s": 0.5331751201407113,
+      "reasons": [],
+      "label_status": "segment_label_candidate",
+      "original_segment_label_unchanged": true
+    }
+  ],
+  "scores_do_not_confirm_pause": true
+}

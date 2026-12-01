@@ -1,0 +1,4730 @@
+[
+  {
+    "segment_id": "w05-row001",
+    "participant_id": 2,
+    "split": "train",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 1,
+    "observed_complete_cycles": 1,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 3090,
+        "end_frame": 3123,
+        "start_timestamp_msec": 103000.0,
+        "target_timestamp_msec": 103399.99999999999,
+        "completion_timestamp_msec": 104100.0,
+        "cycle_seconds": 1.0999999999999943
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.9666666666666686,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "outbound",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w05-row002",
+    "participant_id": 2,
+    "split": "train",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 1,
+    "observed_complete_cycles": 1,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 3885,
+        "end_frame": 3917,
+        "start_timestamp_msec": 129500.0,
+        "target_timestamp_msec": 129900.0,
+        "completion_timestamp_msec": 130566.66666666666,
+        "cycle_seconds": 1.0666666666666629
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.9666666666666544,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "target",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w05-row003",
+    "participant_id": 2,
+    "split": "train",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 2,
+    "observed_complete_cycles": 2,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 5364,
+        "end_frame": 5399,
+        "start_timestamp_msec": 178800.0,
+        "target_timestamp_msec": 179300.0,
+        "completion_timestamp_msec": 179966.66666666666,
+        "cycle_seconds": 1.1666666666666572
+      },
+      {
+        "number": 2,
+        "start_frame": 5425,
+        "end_frame": 5459,
+        "start_timestamp_msec": 180833.33333333334,
+        "target_timestamp_msec": 181266.66666666666,
+        "completion_timestamp_msec": 181966.66666666666,
+        "cycle_seconds": 1.1333333333333258
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.9666666666666686,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w05-row022",
+    "participant_id": 2,
+    "split": "train",
+    "exercise": "bicep_curls",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[INCONCLUSIVE] unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        2,
+        3
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [
+        "unilateral_or_alternating_motion_in_bilateral_mode"
+      ],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w05-row023",
+    "participant_id": 2,
+    "split": "train",
+    "exercise": "bicep_curls",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base.",
+      "[INCONCLUSIVE] unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        2,
+        3
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [
+        "unilateral_or_alternating_motion_in_bilateral_mode"
+      ],
+      "baseline_seen": true,
+      "final_state": "outbound",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w05-row024",
+    "participant_id": 2,
+    "split": "train",
+    "exercise": "bicep_curls",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base.",
+      "[INCONCLUSIVE] unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        2,
+        3
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [
+        "unilateral_or_alternating_motion_in_bilateral_mode"
+      ],
+      "baseline_seen": true,
+      "final_state": "outbound",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w05-row028",
+    "participant_id": 2,
+    "split": "train",
+    "exercise": "jumping_jacks",
+    "status": "ok",
+    "repetitions": 3,
+    "observed_complete_cycles": 3,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 56732,
+        "end_frame": 56751,
+        "start_timestamp_msec": 1891066.6666666665,
+        "target_timestamp_msec": 1891266.6666666667,
+        "completion_timestamp_msec": 1891700.0,
+        "cycle_seconds": 0.6333333333334394
+      },
+      {
+        "number": 2,
+        "start_frame": 56757,
+        "end_frame": 56777,
+        "start_timestamp_msec": 1891899.9999999998,
+        "target_timestamp_msec": 1892133.3333333333,
+        "completion_timestamp_msec": 1892566.6666666665,
+        "cycle_seconds": 0.6666666666667425
+      },
+      {
+        "number": 3,
+        "start_frame": 56783,
+        "end_frame": 56802,
+        "start_timestamp_msec": 1892766.6666666667,
+        "target_timestamp_msec": 1893000.0,
+        "completion_timestamp_msec": 1893399.9999999998,
+        "cycle_seconds": 0.6333333333332121
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        4,
+        5,
+        6
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "returning",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w05-row029",
+    "participant_id": 2,
+    "split": "train",
+    "exercise": "jumping_jacks",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 3,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 57835,
+        "end_frame": 57851,
+        "start_timestamp_msec": 1927833.3333333333,
+        "target_timestamp_msec": 1928033.3333333333,
+        "completion_timestamp_msec": 1928366.6666666665,
+        "cycle_seconds": 0.533333333333303
+      },
+      {
+        "number": 2,
+        "start_frame": 57873,
+        "end_frame": 57889,
+        "start_timestamp_msec": 1929100.0,
+        "target_timestamp_msec": 1929266.6666666667,
+        "completion_timestamp_msec": 1929633.3333333333,
+        "cycle_seconds": 0.533333333333303
+      },
+      {
+        "number": 3,
+        "start_frame": 57892,
+        "end_frame": 57908,
+        "start_timestamp_msec": 1929733.3333333333,
+        "target_timestamp_msec": 1929933.3333333335,
+        "completion_timestamp_msec": 1930266.6666666667,
+        "cycle_seconds": 0.533333333333303
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base.",
+      "[INCONCLUSIVE] observation_interrupted_or_cycle_timed_out"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 90,
+      "required_feature_indices": [
+        4,
+        5,
+        6
+      ],
+      "valid_frames": 90,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 1.8333333333332575,
+      "reset_frames": 1,
+      "reset_events": [
+        {
+          "timestamp_msec": 1928800.0,
+          "frame_index": 57864,
+          "reason": "unreliable_temporal_link"
+        }
+      ],
+      "inconclusive_reasons": [
+        "observation_interrupted_or_cycle_timed_out"
+      ],
+      "baseline_seen": true,
+      "final_state": "target",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w05-row030",
+    "participant_id": 2,
+    "split": "train",
+    "exercise": "jumping_jacks",
+    "status": "ok",
+    "repetitions": 4,
+    "observed_complete_cycles": 4,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 59002,
+        "end_frame": 59020,
+        "start_timestamp_msec": 1966733.3333333333,
+        "target_timestamp_msec": 1966966.6666666667,
+        "completion_timestamp_msec": 1967333.3333333333,
+        "cycle_seconds": 0.599999999999909
+      },
+      {
+        "number": 2,
+        "start_frame": 59024,
+        "end_frame": 59041,
+        "start_timestamp_msec": 1967466.6666666667,
+        "target_timestamp_msec": 1967633.3333333333,
+        "completion_timestamp_msec": 1968033.3333333333,
+        "cycle_seconds": 0.566666666666606
+      },
+      {
+        "number": 3,
+        "start_frame": 59046,
+        "end_frame": 59063,
+        "start_timestamp_msec": 1968200.0,
+        "target_timestamp_msec": 1968399.9999999998,
+        "completion_timestamp_msec": 1968766.6666666667,
+        "cycle_seconds": 0.566666666666606
+      },
+      {
+        "number": 4,
+        "start_frame": 59067,
+        "end_frame": 59084,
+        "start_timestamp_msec": 1968899.9999999998,
+        "target_timestamp_msec": 1969133.3333333333,
+        "completion_timestamp_msec": 1969466.6666666667,
+        "cycle_seconds": 0.5666666666668334
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 90,
+      "required_feature_indices": [
+        4,
+        5,
+        6
+      ],
+      "valid_frames": 90,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 2.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w11-row001",
+    "participant_id": 1,
+    "split": "train",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 1,
+    "observed_complete_cycles": 1,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 3453,
+        "end_frame": 3501,
+        "start_timestamp_msec": 115100.0,
+        "target_timestamp_msec": 115833.33333333333,
+        "completion_timestamp_msec": 116700.0,
+        "cycle_seconds": 1.6000000000000085
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.9666666666666686,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w11-row002",
+    "participant_id": 1,
+    "split": "train",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 1,
+    "observed_complete_cycles": 1,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 6271,
+        "end_frame": 6321,
+        "start_timestamp_msec": 209033.33333333334,
+        "target_timestamp_msec": 209799.99999999997,
+        "completion_timestamp_msec": 210700.0,
+        "cycle_seconds": 1.6666666666666572
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.9666666666666686,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w11-row003",
+    "participant_id": 1,
+    "split": "train",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 1,
+    "observed_complete_cycles": 1,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 9078,
+        "end_frame": 9126,
+        "start_timestamp_msec": 302600.0,
+        "target_timestamp_msec": 303366.6666666667,
+        "completion_timestamp_msec": 304200.0,
+        "cycle_seconds": 1.599999999999966
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.96666666666664,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w11-row022",
+    "participant_id": 1,
+    "split": "train",
+    "exercise": "bicep_curls",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[INCONCLUSIVE] unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        2,
+        3
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.9666666666664696,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [
+        "unilateral_or_alternating_motion_in_bilateral_mode"
+      ],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w11-row023",
+    "participant_id": 1,
+    "split": "train",
+    "exercise": "bicep_curls",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[INCONCLUSIVE] unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        2,
+        3
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [
+        "unilateral_or_alternating_motion_in_bilateral_mode"
+      ],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w11-row024",
+    "participant_id": 1,
+    "split": "train",
+    "exercise": "bicep_curls",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[INCONCLUSIVE] unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        2,
+        3
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.9666666666664696,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [
+        "unilateral_or_alternating_motion_in_bilateral_mode"
+      ],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w11-row028",
+    "participant_id": 1,
+    "split": "train",
+    "exercise": "jumping_jacks",
+    "status": "ok",
+    "repetitions": 4,
+    "observed_complete_cycles": 4,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 61568,
+        "end_frame": 61593,
+        "start_timestamp_msec": 2052266.6666666665,
+        "target_timestamp_msec": 2052533.3333333333,
+        "completion_timestamp_msec": 2053100.0,
+        "cycle_seconds": 0.8333333333334849
+      },
+      {
+        "number": 2,
+        "start_frame": 61599,
+        "end_frame": 61622,
+        "start_timestamp_msec": 2053300.0000000002,
+        "target_timestamp_msec": 2053533.3333333333,
+        "completion_timestamp_msec": 2054066.6666666665,
+        "cycle_seconds": 0.7666666666664241
+      },
+      {
+        "number": 3,
+        "start_frame": 61628,
+        "end_frame": 61651,
+        "start_timestamp_msec": 2054266.6666666665,
+        "target_timestamp_msec": 2054500.0,
+        "completion_timestamp_msec": 2055033.3333333333,
+        "cycle_seconds": 0.7666666666668789
+      },
+      {
+        "number": 4,
+        "start_frame": 61658,
+        "end_frame": 61681,
+        "start_timestamp_msec": 2055266.6666666665,
+        "target_timestamp_msec": 2055466.6666666667,
+        "completion_timestamp_msec": 2056033.3333333333,
+        "cycle_seconds": 0.7666666666668789
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        4,
+        5,
+        6
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w11-row029",
+    "participant_id": 1,
+    "split": "train",
+    "exercise": "jumping_jacks",
+    "status": "ok",
+    "repetitions": 3,
+    "observed_complete_cycles": 3,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 62472,
+        "end_frame": 62495,
+        "start_timestamp_msec": 2082400.0,
+        "target_timestamp_msec": 2082600.0,
+        "completion_timestamp_msec": 2083166.6666666665,
+        "cycle_seconds": 0.7666666666664241
+      },
+      {
+        "number": 2,
+        "start_frame": 62502,
+        "end_frame": 62525,
+        "start_timestamp_msec": 2083400.0,
+        "target_timestamp_msec": 2083600.0,
+        "completion_timestamp_msec": 2084166.6666666665,
+        "cycle_seconds": 0.7666666666664241
+      },
+      {
+        "number": 3,
+        "start_frame": 62531,
+        "end_frame": 62556,
+        "start_timestamp_msec": 2084366.6666666667,
+        "target_timestamp_msec": 2084566.6666666665,
+        "completion_timestamp_msec": 2085199.9999999998,
+        "cycle_seconds": 0.8333333333330302
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        4,
+        5,
+        6
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w11-row030",
+    "participant_id": 1,
+    "split": "train",
+    "exercise": "jumping_jacks",
+    "status": "ok",
+    "repetitions": 3,
+    "observed_complete_cycles": 3,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 64206,
+        "end_frame": 64230,
+        "start_timestamp_msec": 2140200.0,
+        "target_timestamp_msec": 2140400.0,
+        "completion_timestamp_msec": 2141000.0,
+        "cycle_seconds": 0.8000000000001819
+      },
+      {
+        "number": 2,
+        "start_frame": 64235,
+        "end_frame": 64259,
+        "start_timestamp_msec": 2141166.6666666665,
+        "target_timestamp_msec": 2141400.0,
+        "completion_timestamp_msec": 2141966.6666666665,
+        "cycle_seconds": 0.8000000000001819
+      },
+      {
+        "number": 3,
+        "start_frame": 64265,
+        "end_frame": 64290,
+        "start_timestamp_msec": 2142166.6666666665,
+        "target_timestamp_msec": 2142400.0,
+        "completion_timestamp_msec": 2143000.0,
+        "cycle_seconds": 0.8333333333334849
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        4,
+        5,
+        6
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w14-row001",
+    "participant_id": 0,
+    "split": "train",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 0,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.9666666666666757,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "outbound",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w14-row002",
+    "participant_id": 0,
+    "split": "train",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 2,
+    "observed_complete_cycles": 2,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 3152,
+        "end_frame": 3188,
+        "start_timestamp_msec": 105066.66666666666,
+        "target_timestamp_msec": 105533.33333333333,
+        "completion_timestamp_msec": 106266.66666666667,
+        "cycle_seconds": 1.2000000000000028
+      },
+      {
+        "number": 2,
+        "start_frame": 3204,
+        "end_frame": 3240,
+        "start_timestamp_msec": 106800.0,
+        "target_timestamp_msec": 107233.33333333333,
+        "completion_timestamp_msec": 108000.0,
+        "cycle_seconds": 1.2000000000000028
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.9666666666666686,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "outbound",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w14-row003",
+    "participant_id": 0,
+    "split": "train",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 1,
+    "observed_complete_cycles": 1,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 4905,
+        "end_frame": 4942,
+        "start_timestamp_msec": 163500.0,
+        "target_timestamp_msec": 164066.66666666666,
+        "completion_timestamp_msec": 164733.3333333333,
+        "cycle_seconds": 1.23333333333332
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.96666666666664,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "outbound",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w14-row019",
+    "participant_id": 0,
+    "split": "train",
+    "exercise": "bicep_curls",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[INCONCLUSIVE] unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        2,
+        3
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [
+        "unilateral_or_alternating_motion_in_bilateral_mode"
+      ],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w14-row020",
+    "participant_id": 0,
+    "split": "train",
+    "exercise": "bicep_curls",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[INCONCLUSIVE] unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        2,
+        3
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [
+        "unilateral_or_alternating_motion_in_bilateral_mode"
+      ],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w14-row021",
+    "participant_id": 0,
+    "split": "train",
+    "exercise": "bicep_curls",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[INCONCLUSIVE] observation_interrupted_or_cycle_timed_out",
+      "[INCONCLUSIVE] unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        2,
+        3
+      ],
+      "valid_frames": 104,
+      "valid_fraction": 0.8666666666666667,
+      "longest_continuous_observation_seconds": 3.433333333333394,
+      "reset_frames": 17,
+      "reset_events": [
+        {
+          "timestamp_msec": 1200100.0,
+          "frame_index": 36003,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1200133.3333333333,
+          "frame_index": 36004,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1200166.6666666667,
+          "frame_index": 36005,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1200200.0,
+          "frame_index": 36006,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1200233.3333333333,
+          "frame_index": 36007,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1200266.6666666667,
+          "frame_index": 36008,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1200300.0,
+          "frame_index": 36009,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1200333.3333333333,
+          "frame_index": 36010,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1200366.6666666665,
+          "frame_index": 36011,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1200400.0,
+          "frame_index": 36012,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1200433.3333333335,
+          "frame_index": 36013,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1200466.6666666667,
+          "frame_index": 36014,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1200500.0,
+          "frame_index": 36015,
+          "reason": "unreliable_temporal_link"
+        },
+        {
+          "timestamp_msec": 1203966.6666666667,
+          "frame_index": 36119,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1204000.0,
+          "frame_index": 36120,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1204033.3333333333,
+          "frame_index": 36121,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1204066.6666666665,
+          "frame_index": 36122,
+          "reason": "invalid_required_feature"
+        }
+      ],
+      "inconclusive_reasons": [
+        "observation_interrupted_or_cycle_timed_out",
+        "unilateral_or_alternating_motion_in_bilateral_mode"
+      ],
+      "baseline_seen": true,
+      "final_state": "unarmed",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w14-row028",
+    "participant_id": 0,
+    "split": "train",
+    "exercise": "jumping_jacks",
+    "status": "ok",
+    "repetitions": 4,
+    "observed_complete_cycles": 4,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 47007,
+        "end_frame": 47027,
+        "start_timestamp_msec": 1566900.0,
+        "target_timestamp_msec": 1567166.6666666667,
+        "completion_timestamp_msec": 1567566.6666666665,
+        "cycle_seconds": 0.6666666666665151
+      },
+      {
+        "number": 2,
+        "start_frame": 47035,
+        "end_frame": 47055,
+        "start_timestamp_msec": 1567833.3333333333,
+        "target_timestamp_msec": 1568133.3333333333,
+        "completion_timestamp_msec": 1568500.0,
+        "cycle_seconds": 0.6666666666667425
+      },
+      {
+        "number": 3,
+        "start_frame": 47064,
+        "end_frame": 47084,
+        "start_timestamp_msec": 1568800.0,
+        "target_timestamp_msec": 1569100.0,
+        "completion_timestamp_msec": 1569466.6666666667,
+        "cycle_seconds": 0.6666666666667425
+      },
+      {
+        "number": 4,
+        "start_frame": 47092,
+        "end_frame": 47112,
+        "start_timestamp_msec": 1569733.3333333333,
+        "target_timestamp_msec": 1570000.0,
+        "completion_timestamp_msec": 1570400.0,
+        "cycle_seconds": 0.6666666666667425
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        4,
+        5,
+        6
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w14-row029",
+    "participant_id": 0,
+    "split": "train",
+    "exercise": "jumping_jacks",
+    "status": "ok",
+    "repetitions": 3,
+    "observed_complete_cycles": 3,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 47936,
+        "end_frame": 47955,
+        "start_timestamp_msec": 1597866.6666666665,
+        "target_timestamp_msec": 1598100.0,
+        "completion_timestamp_msec": 1598500.0,
+        "cycle_seconds": 0.6333333333334394
+      },
+      {
+        "number": 2,
+        "start_frame": 47964,
+        "end_frame": 47984,
+        "start_timestamp_msec": 1598800.0,
+        "target_timestamp_msec": 1599033.3333333333,
+        "completion_timestamp_msec": 1599466.6666666667,
+        "cycle_seconds": 0.6666666666667425
+      },
+      {
+        "number": 3,
+        "start_frame": 47992,
+        "end_frame": 48012,
+        "start_timestamp_msec": 1599733.3333333333,
+        "target_timestamp_msec": 1600000.0,
+        "completion_timestamp_msec": 1600400.0,
+        "cycle_seconds": 0.6666666666667425
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        4,
+        5,
+        6
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "target",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w14-row030",
+    "participant_id": 0,
+    "split": "train",
+    "exercise": "jumping_jacks",
+    "status": "ok",
+    "repetitions": 4,
+    "observed_complete_cycles": 4,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 49015,
+        "end_frame": 49035,
+        "start_timestamp_msec": 1633833.3333333333,
+        "target_timestamp_msec": 1634100.0,
+        "completion_timestamp_msec": 1634500.0,
+        "cycle_seconds": 0.6666666666667425
+      },
+      {
+        "number": 2,
+        "start_frame": 49044,
+        "end_frame": 49063,
+        "start_timestamp_msec": 1634800.0,
+        "target_timestamp_msec": 1635033.3333333333,
+        "completion_timestamp_msec": 1635433.3333333335,
+        "cycle_seconds": 0.6333333333334394
+      },
+      {
+        "number": 3,
+        "start_frame": 49072,
+        "end_frame": 49092,
+        "start_timestamp_msec": 1635733.3333333333,
+        "target_timestamp_msec": 1636000.0,
+        "completion_timestamp_msec": 1636400.0,
+        "cycle_seconds": 0.6666666666667425
+      },
+      {
+        "number": 4,
+        "start_frame": 49100,
+        "end_frame": 49120,
+        "start_timestamp_msec": 1636666.6666666667,
+        "target_timestamp_msec": 1636933.3333333335,
+        "completion_timestamp_msec": 1637333.3333333333,
+        "cycle_seconds": 0.6666666666665151
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        4,
+        5,
+        6
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w16-row001",
+    "participant_id": 5,
+    "split": "train",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 1,
+    "observed_complete_cycles": 1,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 4124,
+        "end_frame": 4161,
+        "start_timestamp_msec": 137466.66666666666,
+        "target_timestamp_msec": 137966.66666666666,
+        "completion_timestamp_msec": 138700.0,
+        "cycle_seconds": 1.23333333333332
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.9666666666666686,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w16-row002",
+    "participant_id": 5,
+    "split": "train",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 2,
+    "observed_complete_cycles": 2,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 6050,
+        "end_frame": 6083,
+        "start_timestamp_msec": 201666.66666666666,
+        "target_timestamp_msec": 202166.66666666666,
+        "completion_timestamp_msec": 202766.66666666666,
+        "cycle_seconds": 1.0999999999999943
+      },
+      {
+        "number": 2,
+        "start_frame": 6105,
+        "end_frame": 6140,
+        "start_timestamp_msec": 203500.0,
+        "target_timestamp_msec": 203933.33333333334,
+        "completion_timestamp_msec": 204666.66666666666,
+        "cycle_seconds": 1.1666666666666572
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.9666666666666686,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "outbound",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w16-row003",
+    "participant_id": 5,
+    "split": "train",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 2,
+    "observed_complete_cycles": 2,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 7631,
+        "end_frame": 7661,
+        "start_timestamp_msec": 254366.6666666667,
+        "target_timestamp_msec": 254799.99999999997,
+        "completion_timestamp_msec": 255366.6666666667,
+        "cycle_seconds": 1.0
+      },
+      {
+        "number": 2,
+        "start_frame": 7683,
+        "end_frame": 7715,
+        "start_timestamp_msec": 256100.00000000003,
+        "target_timestamp_msec": 256566.66666666666,
+        "completion_timestamp_msec": 257166.6666666667,
+        "cycle_seconds": 1.0666666666666629
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.96666666666664,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "outbound",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w16-row024",
+    "participant_id": 5,
+    "split": "train",
+    "exercise": "bicep_curls",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[INCONCLUSIVE] unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        2,
+        3
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [
+        "unilateral_or_alternating_motion_in_bilateral_mode"
+      ],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w16-row025",
+    "participant_id": 5,
+    "split": "train",
+    "exercise": "bicep_curls",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[INCONCLUSIVE] unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        2,
+        3
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [
+        "unilateral_or_alternating_motion_in_bilateral_mode"
+      ],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w16-row026",
+    "participant_id": 5,
+    "split": "train",
+    "exercise": "bicep_curls",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[INCONCLUSIVE] unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        2,
+        3
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [
+        "unilateral_or_alternating_motion_in_bilateral_mode"
+      ],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w16-row031",
+    "participant_id": 5,
+    "split": "train",
+    "exercise": "jumping_jacks",
+    "status": "ok",
+    "repetitions": 3,
+    "observed_complete_cycles": 3,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 76607,
+        "end_frame": 76631,
+        "start_timestamp_msec": 2553566.6666666665,
+        "target_timestamp_msec": 2553833.3333333335,
+        "completion_timestamp_msec": 2554366.666666667,
+        "cycle_seconds": 0.8000000000001819
+      },
+      {
+        "number": 2,
+        "start_frame": 76640,
+        "end_frame": 76666,
+        "start_timestamp_msec": 2554666.6666666665,
+        "target_timestamp_msec": 2554966.6666666665,
+        "completion_timestamp_msec": 2555533.3333333335,
+        "cycle_seconds": 0.8666666666667879
+      },
+      {
+        "number": 3,
+        "start_frame": 76676,
+        "end_frame": 76703,
+        "start_timestamp_msec": 2555866.666666667,
+        "target_timestamp_msec": 2556166.6666666665,
+        "completion_timestamp_msec": 2556766.6666666665,
+        "cycle_seconds": 0.8999999999996362
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        4,
+        5,
+        6
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "target",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w16-row032",
+    "participant_id": 5,
+    "split": "train",
+    "exercise": "jumping_jacks",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 1,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 78364,
+        "end_frame": 78389,
+        "start_timestamp_msec": 2612133.333333333,
+        "target_timestamp_msec": 2612466.6666666665,
+        "completion_timestamp_msec": 2612966.6666666665,
+        "cycle_seconds": 0.8333333333334849
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base.",
+      "[INCONCLUSIVE] observation_interrupted_or_cycle_timed_out"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        4,
+        5,
+        6
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 2.033333333333303,
+      "reset_frames": 5,
+      "reset_events": [
+        {
+          "timestamp_msec": 2610466.6666666665,
+          "frame_index": 78314,
+          "reason": "unreliable_temporal_link"
+        },
+        {
+          "timestamp_msec": 2611033.3333333335,
+          "frame_index": 78331,
+          "reason": "unreliable_temporal_link"
+        },
+        {
+          "timestamp_msec": 2611066.6666666665,
+          "frame_index": 78332,
+          "reason": "unreliable_temporal_link"
+        },
+        {
+          "timestamp_msec": 2611633.333333333,
+          "frame_index": 78349,
+          "reason": "unreliable_temporal_link"
+        },
+        {
+          "timestamp_msec": 2611666.6666666665,
+          "frame_index": 78350,
+          "reason": "unreliable_temporal_link"
+        }
+      ],
+      "inconclusive_reasons": [
+        "observation_interrupted_or_cycle_timed_out"
+      ],
+      "baseline_seen": true,
+      "final_state": "target",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w16-row033",
+    "participant_id": 5,
+    "split": "train",
+    "exercise": "jumping_jacks",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[INCONCLUSIVE] observation_interrupted_or_cycle_timed_out"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        4,
+        5,
+        6
+      ],
+      "valid_frames": 118,
+      "valid_fraction": 0.9833333333333333,
+      "longest_continuous_observation_seconds": 1.066666666666606,
+      "reset_frames": 15,
+      "reset_events": [
+        {
+          "timestamp_msec": 2672766.6666666665,
+          "frame_index": 80183,
+          "reason": "unreliable_temporal_link"
+        },
+        {
+          "timestamp_msec": 2672833.3333333335,
+          "frame_index": 80185,
+          "reason": "unreliable_temporal_link"
+        },
+        {
+          "timestamp_msec": 2673300.0,
+          "frame_index": 80199,
+          "reason": "unreliable_temporal_link"
+        },
+        {
+          "timestamp_msec": 2673366.666666667,
+          "frame_index": 80201,
+          "reason": "unreliable_temporal_link"
+        },
+        {
+          "timestamp_msec": 2674466.6666666665,
+          "frame_index": 80234,
+          "reason": "unreliable_temporal_link"
+        },
+        {
+          "timestamp_msec": 2674500.0,
+          "frame_index": 80235,
+          "reason": "unreliable_temporal_link"
+        },
+        {
+          "timestamp_msec": 2674800.0,
+          "frame_index": 80244,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 2674833.3333333335,
+          "frame_index": 80245,
+          "reason": "unreliable_temporal_link"
+        },
+        {
+          "timestamp_msec": 2674966.6666666665,
+          "frame_index": 80249,
+          "reason": "unreliable_temporal_link"
+        },
+        {
+          "timestamp_msec": 2675000.0,
+          "frame_index": 80250,
+          "reason": "unreliable_temporal_link"
+        },
+        {
+          "timestamp_msec": 2675066.6666666665,
+          "frame_index": 80252,
+          "reason": "unreliable_temporal_link"
+        },
+        {
+          "timestamp_msec": 2675100.0,
+          "frame_index": 80253,
+          "reason": "unreliable_temporal_link"
+        },
+        {
+          "timestamp_msec": 2675633.333333333,
+          "frame_index": 80269,
+          "reason": "unreliable_temporal_link"
+        },
+        {
+          "timestamp_msec": 2675700.0,
+          "frame_index": 80271,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 2675733.333333333,
+          "frame_index": 80272,
+          "reason": "unreliable_temporal_link"
+        }
+      ],
+      "inconclusive_reasons": [
+        "observation_interrupted_or_cycle_timed_out"
+      ],
+      "baseline_seen": true,
+      "final_state": "unarmed",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w17-row001",
+    "participant_id": 6,
+    "split": "validation",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 0,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.9666666666666686,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "outbound",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w17-row002",
+    "participant_id": 6,
+    "split": "validation",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 0,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.9666666666666686,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "outbound",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w17-row003",
+    "participant_id": 6,
+    "split": "validation",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 0,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.9666666666666686,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "outbound",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w17-row004",
+    "participant_id": 6,
+    "split": "validation",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 0,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.9666666666666686,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w17-row025",
+    "participant_id": 6,
+    "split": "validation",
+    "exercise": "bicep_curls",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[INCONCLUSIVE] observation_interrupted_or_cycle_timed_out",
+      "[INCONCLUSIVE] unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        2,
+        3
+      ],
+      "valid_frames": 54,
+      "valid_fraction": 0.45,
+      "longest_continuous_observation_seconds": 1.7666666666666515,
+      "reset_frames": 66,
+      "reset_events": [
+        {
+          "timestamp_msec": 1518733.3333333333,
+          "frame_index": 45562,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1518766.6666666667,
+          "frame_index": 45563,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1518800.0,
+          "frame_index": 45564,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1518833.3333333333,
+          "frame_index": 45565,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1518866.6666666665,
+          "frame_index": 45566,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1518900.0,
+          "frame_index": 45567,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1518933.3333333335,
+          "frame_index": 45568,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1518966.6666666667,
+          "frame_index": 45569,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519000.0,
+          "frame_index": 45570,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519033.3333333333,
+          "frame_index": 45571,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519066.6666666665,
+          "frame_index": 45572,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519100.0,
+          "frame_index": 45573,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519133.3333333333,
+          "frame_index": 45574,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519166.6666666667,
+          "frame_index": 45575,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519200.0,
+          "frame_index": 45576,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519233.3333333333,
+          "frame_index": 45577,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519266.6666666667,
+          "frame_index": 45578,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519300.0,
+          "frame_index": 45579,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519333.3333333333,
+          "frame_index": 45580,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519366.6666666665,
+          "frame_index": 45581,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519400.0,
+          "frame_index": 45582,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519433.3333333335,
+          "frame_index": 45583,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519466.6666666667,
+          "frame_index": 45584,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519500.0,
+          "frame_index": 45585,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519533.3333333333,
+          "frame_index": 45586,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519566.6666666665,
+          "frame_index": 45587,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519600.0,
+          "frame_index": 45588,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519633.3333333333,
+          "frame_index": 45589,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519666.6666666667,
+          "frame_index": 45590,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519700.0,
+          "frame_index": 45591,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519733.3333333333,
+          "frame_index": 45592,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519766.6666666667,
+          "frame_index": 45593,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519800.0,
+          "frame_index": 45594,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519833.3333333333,
+          "frame_index": 45595,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519866.6666666665,
+          "frame_index": 45596,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519900.0,
+          "frame_index": 45597,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519933.3333333335,
+          "frame_index": 45598,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1519966.6666666667,
+          "frame_index": 45599,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520000.0,
+          "frame_index": 45600,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520033.3333333333,
+          "frame_index": 45601,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520066.6666666665,
+          "frame_index": 45602,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520100.0,
+          "frame_index": 45603,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520133.3333333333,
+          "frame_index": 45604,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520166.6666666667,
+          "frame_index": 45605,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520200.0,
+          "frame_index": 45606,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520233.3333333333,
+          "frame_index": 45607,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520266.6666666667,
+          "frame_index": 45608,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520300.0,
+          "frame_index": 45609,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520333.3333333333,
+          "frame_index": 45610,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520366.6666666665,
+          "frame_index": 45611,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520400.0,
+          "frame_index": 45612,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520433.3333333335,
+          "frame_index": 45613,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520466.6666666667,
+          "frame_index": 45614,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520500.0,
+          "frame_index": 45615,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520533.3333333333,
+          "frame_index": 45616,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520566.6666666665,
+          "frame_index": 45617,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520600.0,
+          "frame_index": 45618,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520633.3333333333,
+          "frame_index": 45619,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520666.6666666667,
+          "frame_index": 45620,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520700.0,
+          "frame_index": 45621,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520733.3333333333,
+          "frame_index": 45622,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520766.6666666667,
+          "frame_index": 45623,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520800.0,
+          "frame_index": 45624,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520833.3333333333,
+          "frame_index": 45625,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520866.6666666665,
+          "frame_index": 45626,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1520900.0,
+          "frame_index": 45627,
+          "reason": "invalid_required_feature"
+        }
+      ],
+      "inconclusive_reasons": [
+        "observation_interrupted_or_cycle_timed_out",
+        "unilateral_or_alternating_motion_in_bilateral_mode"
+      ],
+      "baseline_seen": true,
+      "final_state": "unarmed",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w17-row026",
+    "participant_id": 6,
+    "split": "validation",
+    "exercise": "bicep_curls",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[INCONCLUSIVE] observation_interrupted_or_cycle_timed_out",
+      "[INCONCLUSIVE] unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        2,
+        3
+      ],
+      "valid_frames": 63,
+      "valid_fraction": 0.525,
+      "longest_continuous_observation_seconds": 1.7999999999999545,
+      "reset_frames": 58,
+      "reset_events": [
+        {
+          "timestamp_msec": 1607933.3333333335,
+          "frame_index": 48238,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1607966.6666666667,
+          "frame_index": 48239,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608000.0,
+          "frame_index": 48240,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608033.3333333333,
+          "frame_index": 48241,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608066.6666666665,
+          "frame_index": 48242,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608100.0,
+          "frame_index": 48243,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608133.3333333333,
+          "frame_index": 48244,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608166.6666666667,
+          "frame_index": 48245,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608200.0,
+          "frame_index": 48246,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608233.3333333333,
+          "frame_index": 48247,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608266.6666666667,
+          "frame_index": 48248,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608300.0,
+          "frame_index": 48249,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608333.3333333333,
+          "frame_index": 48250,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608366.6666666665,
+          "frame_index": 48251,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608400.0,
+          "frame_index": 48252,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608433.3333333335,
+          "frame_index": 48253,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608466.6666666667,
+          "frame_index": 48254,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608500.0,
+          "frame_index": 48255,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608533.3333333333,
+          "frame_index": 48256,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608566.6666666665,
+          "frame_index": 48257,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608600.0,
+          "frame_index": 48258,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608633.3333333333,
+          "frame_index": 48259,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608666.6666666667,
+          "frame_index": 48260,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608700.0,
+          "frame_index": 48261,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608733.3333333333,
+          "frame_index": 48262,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608766.6666666667,
+          "frame_index": 48263,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608800.0,
+          "frame_index": 48264,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608833.3333333333,
+          "frame_index": 48265,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608866.6666666665,
+          "frame_index": 48266,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608900.0,
+          "frame_index": 48267,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608933.3333333335,
+          "frame_index": 48268,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1608966.6666666667,
+          "frame_index": 48269,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609000.0,
+          "frame_index": 48270,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609033.3333333333,
+          "frame_index": 48271,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609066.6666666665,
+          "frame_index": 48272,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609100.0,
+          "frame_index": 48273,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609133.3333333333,
+          "frame_index": 48274,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609166.6666666667,
+          "frame_index": 48275,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609200.0,
+          "frame_index": 48276,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609233.3333333333,
+          "frame_index": 48277,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609266.6666666667,
+          "frame_index": 48278,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609300.0,
+          "frame_index": 48279,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609333.3333333333,
+          "frame_index": 48280,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609366.6666666665,
+          "frame_index": 48281,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609400.0,
+          "frame_index": 48282,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609433.3333333335,
+          "frame_index": 48283,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609466.6666666667,
+          "frame_index": 48284,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609500.0,
+          "frame_index": 48285,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609533.3333333333,
+          "frame_index": 48286,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609566.6666666665,
+          "frame_index": 48287,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609600.0,
+          "frame_index": 48288,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609633.3333333333,
+          "frame_index": 48289,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609666.6666666667,
+          "frame_index": 48290,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609700.0,
+          "frame_index": 48291,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609733.3333333333,
+          "frame_index": 48292,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609766.6666666667,
+          "frame_index": 48293,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609800.0,
+          "frame_index": 48294,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1609833.3333333333,
+          "frame_index": 48295,
+          "reason": "unreliable_temporal_link"
+        }
+      ],
+      "inconclusive_reasons": [
+        "observation_interrupted_or_cycle_timed_out",
+        "unilateral_or_alternating_motion_in_bilateral_mode"
+      ],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w17-row027",
+    "participant_id": 6,
+    "split": "validation",
+    "exercise": "bicep_curls",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[INCONCLUSIVE] observation_interrupted_or_cycle_timed_out",
+      "[INCONCLUSIVE] unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        2,
+        3
+      ],
+      "valid_frames": 68,
+      "valid_fraction": 0.5666666666666667,
+      "longest_continuous_observation_seconds": 1.7333333333333485,
+      "reset_frames": 55,
+      "reset_events": [
+        {
+          "timestamp_msec": 1651866.6666666665,
+          "frame_index": 49556,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1651899.9999999998,
+          "frame_index": 49557,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1651933.3333333335,
+          "frame_index": 49558,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1651966.6666666667,
+          "frame_index": 49559,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652000.0,
+          "frame_index": 49560,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652033.3333333333,
+          "frame_index": 49561,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652066.6666666665,
+          "frame_index": 49562,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652100.0,
+          "frame_index": 49563,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652133.3333333333,
+          "frame_index": 49564,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652166.6666666667,
+          "frame_index": 49565,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652200.0,
+          "frame_index": 49566,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652233.3333333333,
+          "frame_index": 49567,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652266.6666666667,
+          "frame_index": 49568,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652300.0,
+          "frame_index": 49569,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652333.3333333333,
+          "frame_index": 49570,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652366.6666666665,
+          "frame_index": 49571,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652399.9999999998,
+          "frame_index": 49572,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652433.3333333335,
+          "frame_index": 49573,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652466.6666666667,
+          "frame_index": 49574,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652500.0,
+          "frame_index": 49575,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652533.3333333333,
+          "frame_index": 49576,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652566.6666666665,
+          "frame_index": 49577,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652600.0,
+          "frame_index": 49578,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652633.3333333333,
+          "frame_index": 49579,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652666.6666666667,
+          "frame_index": 49580,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652700.0,
+          "frame_index": 49581,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652733.3333333333,
+          "frame_index": 49582,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652766.6666666667,
+          "frame_index": 49583,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652800.0,
+          "frame_index": 49584,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652833.3333333333,
+          "frame_index": 49585,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652866.6666666665,
+          "frame_index": 49586,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652899.9999999998,
+          "frame_index": 49587,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652933.3333333335,
+          "frame_index": 49588,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1652966.6666666667,
+          "frame_index": 49589,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1653000.0,
+          "frame_index": 49590,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1653033.3333333333,
+          "frame_index": 49591,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1653066.6666666665,
+          "frame_index": 49592,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1653100.0,
+          "frame_index": 49593,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1653133.3333333333,
+          "frame_index": 49594,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1653166.6666666667,
+          "frame_index": 49595,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1653200.0,
+          "frame_index": 49596,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1653233.3333333333,
+          "frame_index": 49597,
+          "reason": "unreliable_temporal_link"
+        },
+        {
+          "timestamp_msec": 1655000.0,
+          "frame_index": 49650,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1655033.3333333333,
+          "frame_index": 49651,
+          "reason": "unreliable_temporal_link"
+        },
+        {
+          "timestamp_msec": 1655133.3333333333,
+          "frame_index": 49654,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1655166.6666666667,
+          "frame_index": 49655,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1655200.0,
+          "frame_index": 49656,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1655233.3333333333,
+          "frame_index": 49657,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1655266.6666666667,
+          "frame_index": 49658,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1655300.0,
+          "frame_index": 49659,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1655333.3333333333,
+          "frame_index": 49660,
+          "reason": "unreliable_temporal_link"
+        },
+        {
+          "timestamp_msec": 1655733.3333333333,
+          "frame_index": 49672,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1655766.6666666667,
+          "frame_index": 49673,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1655800.0,
+          "frame_index": 49674,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1655833.3333333333,
+          "frame_index": 49675,
+          "reason": "invalid_required_feature"
+        }
+      ],
+      "inconclusive_reasons": [
+        "observation_interrupted_or_cycle_timed_out",
+        "unilateral_or_alternating_motion_in_bilateral_mode"
+      ],
+      "baseline_seen": true,
+      "final_state": "unarmed",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w17-row032",
+    "participant_id": 6,
+    "split": "validation",
+    "exercise": "jumping_jacks",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[INCONCLUSIVE] no_confirmed_baseline"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        4,
+        5,
+        6
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [
+        "no_confirmed_baseline"
+      ],
+      "baseline_seen": false,
+      "final_state": "unarmed",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w17-row033",
+    "participant_id": 6,
+    "split": "validation",
+    "exercise": "jumping_jacks",
+    "status": "ok",
+    "repetitions": 3,
+    "observed_complete_cycles": 3,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 65400,
+        "end_frame": 65423,
+        "start_timestamp_msec": 2180000.0,
+        "target_timestamp_msec": 2180266.6666666665,
+        "completion_timestamp_msec": 2180766.6666666665,
+        "cycle_seconds": 0.7666666666664241
+      },
+      {
+        "number": 2,
+        "start_frame": 65432,
+        "end_frame": 65454,
+        "start_timestamp_msec": 2181066.6666666665,
+        "target_timestamp_msec": 2181366.666666667,
+        "completion_timestamp_msec": 2181800.0,
+        "cycle_seconds": 0.7333333333335759
+      },
+      {
+        "number": 3,
+        "start_frame": 65463,
+        "end_frame": 65486,
+        "start_timestamp_msec": 2182100.0,
+        "target_timestamp_msec": 2182366.666666667,
+        "completion_timestamp_msec": 2182866.666666667,
+        "cycle_seconds": 0.7666666666668789
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        4,
+        5,
+        6
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.9666666666662422,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w17-row034",
+    "participant_id": 6,
+    "split": "validation",
+    "exercise": "jumping_jacks",
+    "status": "ok",
+    "repetitions": 3,
+    "observed_complete_cycles": 3,
+    "events": [
+      {
+        "number": 1,
+        "start_frame": 66422,
+        "end_frame": 66442,
+        "start_timestamp_msec": 2214066.6666666665,
+        "target_timestamp_msec": 2214300.0,
+        "completion_timestamp_msec": 2214733.333333333,
+        "cycle_seconds": 0.6666666666665151
+      },
+      {
+        "number": 2,
+        "start_frame": 66453,
+        "end_frame": 66474,
+        "start_timestamp_msec": 2215100.0,
+        "target_timestamp_msec": 2215333.3333333335,
+        "completion_timestamp_msec": 2215800.0,
+        "cycle_seconds": 0.7000000000002728
+      },
+      {
+        "number": 3,
+        "start_frame": 66483,
+        "end_frame": 66503,
+        "start_timestamp_msec": 2216100.0,
+        "target_timestamp_msec": 2216333.3333333335,
+        "completion_timestamp_msec": 2216766.6666666665,
+        "cycle_seconds": 0.6666666666665151
+      }
+    ],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        4,
+        5,
+        6
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w19-row001",
+    "participant_id": 8,
+    "split": "train",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 0,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.9666666666666686,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "outbound",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w19-row002",
+    "participant_id": 8,
+    "split": "train",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 0,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.9666666666666544,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "outbound",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w19-row003",
+    "participant_id": 8,
+    "split": "train",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 0,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.9666666666666686,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w19-row022",
+    "participant_id": 8,
+    "split": "train",
+    "exercise": "bicep_curls",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base.",
+      "[INCONCLUSIVE] unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        2,
+        3
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [
+        "unilateral_or_alternating_motion_in_bilateral_mode"
+      ],
+      "baseline_seen": true,
+      "final_state": "outbound",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w19-row023",
+    "participant_id": 8,
+    "split": "train",
+    "exercise": "bicep_curls",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base.",
+      "[INCONCLUSIVE] observation_interrupted_or_cycle_timed_out",
+      "[INCONCLUSIVE] unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        2,
+        3
+      ],
+      "valid_frames": 105,
+      "valid_fraction": 0.875,
+      "longest_continuous_observation_seconds": 2.2999999999999545,
+      "reset_frames": 16,
+      "reset_events": [
+        {
+          "timestamp_msec": 1515033.3333333333,
+          "frame_index": 45451,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1515066.6666666665,
+          "frame_index": 45452,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1515100.0,
+          "frame_index": 45453,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1515133.3333333333,
+          "frame_index": 45454,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1515166.6666666667,
+          "frame_index": 45455,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1515200.0,
+          "frame_index": 45456,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1515233.3333333333,
+          "frame_index": 45457,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1515266.6666666667,
+          "frame_index": 45458,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1515300.0,
+          "frame_index": 45459,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1515333.3333333333,
+          "frame_index": 45460,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1515366.6666666665,
+          "frame_index": 45461,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1515400.0,
+          "frame_index": 45462,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1515433.3333333335,
+          "frame_index": 45463,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1515466.6666666667,
+          "frame_index": 45464,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1515500.0,
+          "frame_index": 45465,
+          "reason": "invalid_required_feature"
+        },
+        {
+          "timestamp_msec": 1515533.3333333333,
+          "frame_index": 45466,
+          "reason": "unreliable_temporal_link"
+        }
+      ],
+      "inconclusive_reasons": [
+        "observation_interrupted_or_cycle_timed_out",
+        "unilateral_or_alternating_motion_in_bilateral_mode"
+      ],
+      "baseline_seen": true,
+      "final_state": "outbound",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w19-row024",
+    "participant_id": 8,
+    "split": "train",
+    "exercise": "bicep_curls",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base.",
+      "[INCONCLUSIVE] unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        2,
+        3
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [
+        "unilateral_or_alternating_motion_in_bilateral_mode"
+      ],
+      "baseline_seen": true,
+      "final_state": "outbound",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w19-row025",
+    "participant_id": 8,
+    "split": "train",
+    "exercise": "bicep_curls",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[PARTIAL_TAIL] Um movimento final não completou retorno confirmado à base.",
+      "[INCONCLUSIVE] unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        2,
+        3
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [
+        "unilateral_or_alternating_motion_in_bilateral_mode"
+      ],
+      "baseline_seen": true,
+      "final_state": "outbound",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w12-row001",
+    "participant_id": 3,
+    "split": "validation",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 0,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.9666666666666686,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w12-row002",
+    "participant_id": 3,
+    "split": "validation",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 0,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.9666666666666686,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w12-row003",
+    "participant_id": 3,
+    "split": "validation",
+    "exercise": "squats",
+    "status": "ok",
+    "repetitions": 0,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa."
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        0,
+        1
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  },
+  {
+    "segment_id": "w12-row022",
+    "participant_id": 3,
+    "split": "validation",
+    "exercise": "bicep_curls",
+    "status": "inconclusive",
+    "repetitions": null,
+    "observed_complete_cycles": 0,
+    "events": [],
+    "warnings": [
+      "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+      "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa.",
+      "[INCONCLUSIVE] unilateral_or_alternating_motion_in_bilateral_mode"
+    ],
+    "config": {
+      "version": "RA04-preliminary-v1",
+      "squat_bottom_deg": 110.0,
+      "squat_top_deg": 160.0,
+      "curl_flexed_deg": 60.0,
+      "curl_extended_deg": 150.0,
+      "jack_closed_shoulder_deg": 40.0,
+      "jack_open_shoulder_deg": 100.0,
+      "jack_closed_ankles_body": 0.5,
+      "jack_open_ankles_body": 0.9,
+      "smoothing_seconds": 0.067,
+      "minimum_state_seconds": 0.06,
+      "minimum_cycle_seconds": 0.4,
+      "minimum_between_reps_seconds": 0.4,
+      "maximum_cycle_seconds": 8.0,
+      "maximum_gap_seconds": 0.2,
+      "minimum_observation_seconds": 0.5,
+      "curl_mode": "bilateral"
+    },
+    "preliminary": true,
+    "diagnostics": {
+      "frames": 120,
+      "required_feature_indices": [
+        2,
+        3
+      ],
+      "valid_frames": 120,
+      "valid_fraction": 1.0,
+      "longest_continuous_observation_seconds": 3.966666666666697,
+      "reset_frames": 0,
+      "reset_events": [],
+      "inconclusive_reasons": [
+        "unilateral_or_alternating_motion_in_bilateral_mode"
+      ],
+      "baseline_seen": true,
+      "final_state": "baseline",
+      "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+      "no_activity_or_technique_assessment": true
+    }
+  }
+]

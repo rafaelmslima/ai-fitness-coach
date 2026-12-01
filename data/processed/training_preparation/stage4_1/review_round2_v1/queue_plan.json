@@ -1,0 +1,2046 @@
+{
+  "schema_version": 1,
+  "round_id": "mmfit-stage4_1-review-round2-v1",
+  "created_at_utc": "2026-11-16T13:01:32.374963+00:00",
+  "generation_status": "in_progress",
+  "human_feedback_source": "docs/reports/stage4_1_human_review_v1.json",
+  "human_feedback_sha256": "3ef9a2c4fa59d2195fa7f40cb43bd60c71ad82dc3e6bc4e7aca931741d6903db",
+  "source_validations": [
+    {
+      "manifest": "docs/manifests/stage4_1/w05_selection_v2.json",
+      "sha256": "d3cec1fe72ce595304d3cb9c803e3fe58c68da2c4e40f86659e47424af0ae1cf",
+      "result": {
+        "entries": 9,
+        "pending_human": 6,
+        "approved_human": 3,
+        "rejected_human": 0,
+        "candidates": 7,
+        "sources_verified": true,
+        "approved_segments": [
+          {
+            "id": "w05-row001",
+            "session": "w05",
+            "exercise": "squats",
+            "video_frames": {
+              "start": 3033,
+              "end": 3152
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w05-row022",
+            "session": "w05",
+            "exercise": "bicep_curls",
+            "video_frames": {
+              "start": 46449,
+              "end": 46568
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w05-row028",
+            "session": "w05",
+            "exercise": "jumping_jacks",
+            "video_frames": {
+              "start": 56703,
+              "end": 56822
+            },
+            "repetitions": null
+          }
+        ]
+      }
+    },
+    {
+      "manifest": "docs/manifests/stage4_1/w11_selection_v2.json",
+      "sha256": "fc45a0add64cf1d0c7dfb8f2350c41d7885dc32dd2b1260d6de20aa9adf2d0a1",
+      "result": {
+        "entries": 9,
+        "pending_human": 6,
+        "approved_human": 3,
+        "rejected_human": 0,
+        "candidates": 9,
+        "sources_verified": true,
+        "approved_segments": [
+          {
+            "id": "w11-row001",
+            "session": "w11",
+            "exercise": "squats",
+            "video_frames": {
+              "start": 3384,
+              "end": 3503
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w11-row022",
+            "session": "w11",
+            "exercise": "bicep_curls",
+            "video_frames": {
+              "start": 50383,
+              "end": 50502
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w11-row028",
+            "session": "w11",
+            "exercise": "jumping_jacks",
+            "video_frames": {
+              "start": 61565,
+              "end": 61684
+            },
+            "repetitions": null
+          }
+        ]
+      }
+    },
+    {
+      "manifest": "docs/manifests/stage4_1/w14_selection_v2.json",
+      "sha256": "55ff679afa001aed24e00fd22d6ca1333c559e1a2c343b13e414997d24a88d38",
+      "result": {
+        "entries": 9,
+        "pending_human": 6,
+        "approved_human": 3,
+        "rejected_human": 0,
+        "candidates": 9,
+        "sources_verified": true,
+        "approved_segments": [
+          {
+            "id": "w14-row001",
+            "session": "w14",
+            "exercise": "squats",
+            "video_frames": {
+              "start": 1821,
+              "end": 1940
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w14-row019",
+            "session": "w14",
+            "exercise": "bicep_curls",
+            "video_frames": {
+              "start": 33534,
+              "end": 33653
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w14-row028",
+            "session": "w14",
+            "exercise": "jumping_jacks",
+            "video_frames": {
+              "start": 47001,
+              "end": 47120
+            },
+            "repetitions": null
+          }
+        ]
+      }
+    },
+    {
+      "manifest": "docs/manifests/stage4_1/w17_selection_v2.json",
+      "sha256": "a07ca88043eec23b7d5bcc3be1180549096ffcd0ab5dd41a82ed53e0756f73a2",
+      "result": {
+        "entries": 11,
+        "pending_human": 8,
+        "approved_human": 3,
+        "rejected_human": 0,
+        "candidates": 10,
+        "sources_verified": true,
+        "approved_segments": [
+          {
+            "id": "w17-row001",
+            "session": "w17",
+            "exercise": "squats",
+            "video_frames": {
+              "start": 2589,
+              "end": 2708
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w17-row025",
+            "session": "w17",
+            "exercise": "bicep_curls",
+            "video_frames": {
+              "start": 45508,
+              "end": 45627
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w17-row032",
+            "session": "w17",
+            "exercise": "jumping_jacks",
+            "video_frames": {
+              "start": 61578,
+              "end": 61697
+            },
+            "repetitions": null
+          }
+        ]
+      }
+    },
+    {
+      "manifest": "docs/manifests/stage4_1/w18_selection_v2.json",
+      "sha256": "6f2c9eedcd79469ca26b0ceee0ec1ed01bed2335b6af70b23421555733be0fd8",
+      "result": {
+        "entries": 9,
+        "pending_human": 7,
+        "approved_human": 2,
+        "rejected_human": 0,
+        "candidates": 9,
+        "sources_verified": true,
+        "approved_segments": [
+          {
+            "id": "w18-row001",
+            "session": "w18",
+            "exercise": "squats",
+            "video_frames": {
+              "start": 2083,
+              "end": 2202
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w18-row022",
+            "session": "w18",
+            "exercise": "bicep_curls",
+            "video_frames": {
+              "start": 88957,
+              "end": 89076
+            },
+            "repetitions": null
+          }
+        ]
+      }
+    },
+    {
+      "manifest": "docs/manifests/stage4_1/w19_selection_v2.json",
+      "sha256": "f86fee72fbc984cc6fd3355fe750c342cb4251c8a7c7925e289564d6bc9df859",
+      "result": {
+        "entries": 7,
+        "pending_human": 5,
+        "approved_human": 2,
+        "rejected_human": 0,
+        "candidates": 7,
+        "sources_verified": true,
+        "approved_segments": [
+          {
+            "id": "w19-row001",
+            "session": "w19",
+            "exercise": "squats",
+            "video_frames": {
+              "start": 1202,
+              "end": 1321
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w19-row022",
+            "session": "w19",
+            "exercise": "bicep_curls",
+            "video_frames": {
+              "start": 44110,
+              "end": 44229
+            },
+            "repetitions": null
+          }
+        ]
+      }
+    },
+    {
+      "manifest": "docs/manifests/stage4_1/w20_selection_v2.json",
+      "sha256": "d23a975f4e6575765beecd6962e1f225e89343775ea708ce7fcdb0855d3d6134",
+      "result": {
+        "entries": 9,
+        "pending_human": 6,
+        "approved_human": 3,
+        "rejected_human": 0,
+        "candidates": 9,
+        "sources_verified": true,
+        "approved_segments": [
+          {
+            "id": "w20-row001",
+            "session": "w20",
+            "exercise": "squats",
+            "video_frames": {
+              "start": 2517,
+              "end": 2636
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w20-row019",
+            "session": "w20",
+            "exercise": "bicep_curls",
+            "video_frames": {
+              "start": 67423,
+              "end": 67542
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w20-row025",
+            "session": "w20",
+            "exercise": "jumping_jacks",
+            "video_frames": {
+              "start": 89404,
+              "end": 89523
+            },
+            "repetitions": null
+          }
+        ]
+      }
+    },
+    {
+      "manifest": "docs/manifests/w16_selection_v2.json",
+      "sha256": "4c898dfa60cadf6b6da4003c0ff3c28e028b89743980c66bf1a04e2a7fdf8ed6",
+      "result": {
+        "entries": 10,
+        "pending_human": 7,
+        "approved_human": 3,
+        "rejected_human": 0,
+        "candidates": 9,
+        "sources_verified": true,
+        "approved_segments": [
+          {
+            "id": "w16-row001",
+            "session": "w16",
+            "exercise": "squats",
+            "video_frames": {
+              "start": 4045,
+              "end": 4164
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w16-row024",
+            "session": "w16",
+            "exercise": "bicep_curls",
+            "video_frames": {
+              "start": 61052,
+              "end": 61171
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w16-row031",
+            "session": "w16",
+            "exercise": "jumping_jacks",
+            "video_frames": {
+              "start": 76604,
+              "end": 76723
+            },
+            "repetitions": null
+          }
+        ]
+      }
+    }
+  ],
+  "protected_prior_files": {
+    "docs/manifests/w16_participant_provenance.json": "d4ac575a0671fcbadc457ace0f5de99ef52dbcdb2246c7b23d28f278de9bd567",
+    "docs/manifests/w16_selection_v1.json": "728e0f9460a304a033da643b59eb30c5d5f975be8ec86e624911033ca6abafc6",
+    "docs/manifests/w16_selection_v2.json": "4c898dfa60cadf6b6da4003c0ff3c28e028b89743980c66bf1a04e2a7fdf8ed6",
+    "docs/manifests/stage4_1/w05_selection_pending_v1.json": "e605776a02ce09ec89bcdce31aab35d1ea1a68e600de87b484bf3ddd00206ee4",
+    "docs/manifests/stage4_1/w05_selection_v2.json": "d3cec1fe72ce595304d3cb9c803e3fe58c68da2c4e40f86659e47424af0ae1cf",
+    "docs/manifests/stage4_1/w11_selection_pending_v1.json": "c540fce3aae801ecf8b18b460bddde1badf97e92e490320003a8bc4ec84ac22a",
+    "docs/manifests/stage4_1/w11_selection_v2.json": "fc45a0add64cf1d0c7dfb8f2350c41d7885dc32dd2b1260d6de20aa9adf2d0a1",
+    "docs/manifests/stage4_1/w14_selection_pending_v1.json": "cb41b64d5a33cfd3e5c40ee31fe21de3875d512ef528138a914f74cdf0bd848d",
+    "docs/manifests/stage4_1/w14_selection_v2.json": "55ff679afa001aed24e00fd22d6ca1333c559e1a2c343b13e414997d24a88d38",
+    "docs/manifests/stage4_1/w17_selection_pending_v1.json": "3913b3aa4efda23ac899526077f3cee5123ada02bed85f21002baa7176111af8",
+    "docs/manifests/stage4_1/w17_selection_v2.json": "a07ca88043eec23b7d5bcc3be1180549096ffcd0ab5dd41a82ed53e0756f73a2",
+    "docs/manifests/stage4_1/w18_selection_pending_v1.json": "4d67c033fb826a25628794596ad4c59e13720252fcf7d6302d0a782bf88103f1",
+    "docs/manifests/stage4_1/w18_selection_v2.json": "6f2c9eedcd79469ca26b0ceee0ec1ed01bed2335b6af70b23421555733be0fd8",
+    "docs/manifests/stage4_1/w19_selection_pending_v1.json": "a45b5dabf1b17036ce75fc82f12e3e8b4e9b36e5d18c4372b2a51aafb552ed5c",
+    "docs/manifests/stage4_1/w19_selection_v2.json": "f86fee72fbc984cc6fd3355fe750c342cb4251c8a7c7925e289564d6bc9df859",
+    "docs/manifests/stage4_1/w20_selection_pending_v1.json": "6ffd5b0ce99fd9d44a6ef6f85b77e93c5d749c21a204b78ed2eb50a37ed28177",
+    "docs/manifests/stage4_1/w20_selection_v2.json": "d23a975f4e6575765beecd6962e1f225e89343775ea708ce7fcdb0855d3d6134",
+    "docs/reports/stage4_1_dataset_report.md": "2c3da7248fa55819a1dcaab64766de9860d039943c108cc32932e51683c030d7",
+    "docs/reports/stage4_1_human_review_v1.json": "3ef9a2c4fa59d2195fa7f40cb43bd60c71ad82dc3e6bc4e7aca931741d6903db",
+    "docs/reports/stage4_1_human_review_v1.md": "106fbf719623da808d67fc1a25f8d82b83f518d42fcc2e131b7724a55ca0c2cf",
+    "docs/reports/stage4_1_review_playback_fix.md": "56b996016fa4e111dc91dd1d69be2ac01ae40803db1461c9f6d9be22271fe422",
+    "docs/reports/w16_features_analysis_v1.md": "0374e6c76b4beaadb3b2a5016bd498def92ec19bf8a357a96b589713b06c1521",
+    "docs/reports/w16_features_human_review_v1.json": "4909d5af688723b4b95616ce8e44a8ae84979ebf42648492b370bacb76c35805",
+    "docs/reports/w16_features_human_review_v1.md": "7d60fd84dcb893a89a615ec7c38e2909bf471e2194ae98fab7a0997eaa6ee54d",
+    "docs/reports/w16_pose_quality_analysis_v1.md": "65b9cba98d5fa366cd645ca4732bf36a2286f5f9d1325871649126b0d29313cb",
+    "docs/reports/w16_pose_quality_human_review_v1.json": "84bab69f26b1a607c4be55fe0a6de26e7a0abdb902a75af2b0f9e86bf321a84f",
+    "docs/reports/w16_pose_quality_human_review_v1.md": "8c33a57f8659aa4b386031c078689e49e4d314313e87538efb479b39532103dd",
+    "docs/reports/w16_quality_partial_review_v1.json": "09326b1f651a236c59b635972bbb147ae8b5c9ec3c3ac99942a6472bb8838c2e",
+    "data/processed/training_preparation/stage4_1/consolidated_inventory.json": "ce052ce441626791e7a828792e6b20dbddf9c7941b19bc6e3222b02fa96b17a6",
+    "data/processed/training_preparation/stage4_1/review_index.html": "b359d55360720c3cfec9fa453ca17dc2694b2552c502572204ec4151c24f1b1e",
+    "data/raw/mmfit_acquisition/stage4_1/budget.json": "43aea9d271d72e4ce83c3e5c9a904535afe708d8954e261a10f5810d5cbb7fc7"
+  },
+  "entries": [
+    {
+      "segment_id": "w05-row002",
+      "session": "w05",
+      "participant_id": 2,
+      "exercise": "squats",
+      "original_frames": {
+        "start": 3635,
+        "end": 4153
+      },
+      "previous_candidate_frames": {
+        "start": 3834,
+        "end": 3953
+      },
+      "proposed_video_frames": {
+        "start": 3834,
+        "end": 3953
+      },
+      "display_video_frames": {
+        "start": 3834,
+        "end": 3953
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w05_selection_v2.json",
+      "source_manifest_sha256": "d3cec1fe72ce595304d3cb9c803e3fe58c68da2c4e40f86659e47424af0ae1cf",
+      "video_path": "data/raw/mm-fit/w05/w05_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w05-row003",
+      "session": "w05",
+      "participant_id": 2,
+      "exercise": "squats",
+      "original_frames": {
+        "start": 5112,
+        "end": 5711
+      },
+      "previous_candidate_frames": {
+        "start": 5352,
+        "end": 5471
+      },
+      "proposed_video_frames": {
+        "start": 5352,
+        "end": 5471
+      },
+      "display_video_frames": {
+        "start": 5352,
+        "end": 5471
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w05_selection_v2.json",
+      "source_manifest_sha256": "d3cec1fe72ce595304d3cb9c803e3fe58c68da2c4e40f86659e47424af0ae1cf",
+      "video_path": "data/raw/mm-fit/w05/w05_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w05-row023",
+      "session": "w05",
+      "participant_id": 2,
+      "exercise": "bicep_curls",
+      "original_frames": {
+        "start": 47380,
+        "end": 47858
+      },
+      "previous_candidate_frames": {
+        "start": 47559,
+        "end": 47678
+      },
+      "proposed_video_frames": {
+        "start": 47559,
+        "end": 47678
+      },
+      "display_video_frames": {
+        "start": 47559,
+        "end": 47678
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w05_selection_v2.json",
+      "source_manifest_sha256": "d3cec1fe72ce595304d3cb9c803e3fe58c68da2c4e40f86659e47424af0ae1cf",
+      "video_path": "data/raw/mm-fit/w05/w05_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w05-row024",
+      "session": "w05",
+      "participant_id": 2,
+      "exercise": "bicep_curls",
+      "original_frames": {
+        "start": 48482,
+        "end": 49003
+      },
+      "previous_candidate_frames": {
+        "start": 48683,
+        "end": 48802
+      },
+      "proposed_video_frames": {
+        "start": 48683,
+        "end": 48802
+      },
+      "display_video_frames": {
+        "start": 48683,
+        "end": 48802
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w05_selection_v2.json",
+      "source_manifest_sha256": "d3cec1fe72ce595304d3cb9c803e3fe58c68da2c4e40f86659e47424af0ae1cf",
+      "video_path": "data/raw/mm-fit/w05/w05_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w05-row029",
+      "session": "w05",
+      "participant_id": 2,
+      "exercise": "jumping_jacks",
+      "original_frames": {
+        "start": 57768,
+        "end": 57981
+      },
+      "previous_candidate_frames": null,
+      "proposed_video_frames": {
+        "start": 57830,
+        "end": 57919
+      },
+      "display_video_frames": {
+        "start": 57830,
+        "end": 57919
+      },
+      "mode": "shorter_candidate",
+      "reason": "Nova sugestão central de 3 segundos, com margem; não modifica o manifesto anterior.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w05_selection_v2.json",
+      "source_manifest_sha256": "d3cec1fe72ce595304d3cb9c803e3fe58c68da2c4e40f86659e47424af0ae1cf",
+      "video_path": "data/raw/mm-fit/w05/w05_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w05-row030",
+      "session": "w05",
+      "participant_id": 2,
+      "exercise": "jumping_jacks",
+      "original_frames": {
+        "start": 58928,
+        "end": 59156
+      },
+      "previous_candidate_frames": null,
+      "proposed_video_frames": {
+        "start": 58997,
+        "end": 59086
+      },
+      "display_video_frames": {
+        "start": 58997,
+        "end": 59086
+      },
+      "mode": "shorter_candidate",
+      "reason": "Nova sugestão central de 3 segundos, com margem; não modifica o manifesto anterior.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w05_selection_v2.json",
+      "source_manifest_sha256": "d3cec1fe72ce595304d3cb9c803e3fe58c68da2c4e40f86659e47424af0ae1cf",
+      "video_path": "data/raw/mm-fit/w05/w05_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w11-row002",
+      "session": "w11",
+      "participant_id": 1,
+      "exercise": "squats",
+      "original_frames": {
+        "start": 5889,
+        "end": 6636
+      },
+      "previous_candidate_frames": {
+        "start": 6203,
+        "end": 6322
+      },
+      "proposed_video_frames": {
+        "start": 6203,
+        "end": 6322
+      },
+      "display_video_frames": {
+        "start": 6203,
+        "end": 6322
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w11_selection_v2.json",
+      "source_manifest_sha256": "fc45a0add64cf1d0c7dfb8f2350c41d7885dc32dd2b1260d6de20aa9adf2d0a1",
+      "video_path": "data/raw/mm-fit/w11/w11_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w11-row003",
+      "session": "w11",
+      "participant_id": 1,
+      "exercise": "squats",
+      "original_frames": {
+        "start": 8727,
+        "end": 9426
+      },
+      "previous_candidate_frames": {
+        "start": 9017,
+        "end": 9136
+      },
+      "proposed_video_frames": {
+        "start": 9017,
+        "end": 9136
+      },
+      "display_video_frames": {
+        "start": 9017,
+        "end": 9136
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w11_selection_v2.json",
+      "source_manifest_sha256": "fc45a0add64cf1d0c7dfb8f2350c41d7885dc32dd2b1260d6de20aa9adf2d0a1",
+      "video_path": "data/raw/mm-fit/w11/w11_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w11-row023",
+      "session": "w11",
+      "participant_id": 1,
+      "exercise": "bicep_curls",
+      "original_frames": {
+        "start": 51945,
+        "end": 52561
+      },
+      "previous_candidate_frames": {
+        "start": 52193,
+        "end": 52312
+      },
+      "proposed_video_frames": {
+        "start": 52193,
+        "end": 52312
+      },
+      "display_video_frames": {
+        "start": 52193,
+        "end": 52312
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w11_selection_v2.json",
+      "source_manifest_sha256": "fc45a0add64cf1d0c7dfb8f2350c41d7885dc32dd2b1260d6de20aa9adf2d0a1",
+      "video_path": "data/raw/mm-fit/w11/w11_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w11-row024",
+      "session": "w11",
+      "participant_id": 1,
+      "exercise": "bicep_curls",
+      "original_frames": {
+        "start": 53350,
+        "end": 53939
+      },
+      "previous_candidate_frames": {
+        "start": 53585,
+        "end": 53704
+      },
+      "proposed_video_frames": {
+        "start": 53585,
+        "end": 53704
+      },
+      "display_video_frames": {
+        "start": 53585,
+        "end": 53704
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w11_selection_v2.json",
+      "source_manifest_sha256": "fc45a0add64cf1d0c7dfb8f2350c41d7885dc32dd2b1260d6de20aa9adf2d0a1",
+      "video_path": "data/raw/mm-fit/w11/w11_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w11-row029",
+      "session": "w11",
+      "participant_id": 1,
+      "exercise": "jumping_jacks",
+      "original_frames": {
+        "start": 62345,
+        "end": 62656
+      },
+      "previous_candidate_frames": {
+        "start": 62441,
+        "end": 62560
+      },
+      "proposed_video_frames": {
+        "start": 62441,
+        "end": 62560
+      },
+      "display_video_frames": {
+        "start": 62441,
+        "end": 62560
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w11_selection_v2.json",
+      "source_manifest_sha256": "fc45a0add64cf1d0c7dfb8f2350c41d7885dc32dd2b1260d6de20aa9adf2d0a1",
+      "video_path": "data/raw/mm-fit/w11/w11_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w11-row030",
+      "session": "w11",
+      "participant_id": 1,
+      "exercise": "jumping_jacks",
+      "original_frames": {
+        "start": 64079,
+        "end": 64390
+      },
+      "previous_candidate_frames": {
+        "start": 64175,
+        "end": 64294
+      },
+      "proposed_video_frames": {
+        "start": 64175,
+        "end": 64294
+      },
+      "display_video_frames": {
+        "start": 64175,
+        "end": 64294
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w11_selection_v2.json",
+      "source_manifest_sha256": "fc45a0add64cf1d0c7dfb8f2350c41d7885dc32dd2b1260d6de20aa9adf2d0a1",
+      "video_path": "data/raw/mm-fit/w11/w11_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w14-row002",
+      "session": "w14",
+      "participant_id": 0,
+      "exercise": "squats",
+      "original_frames": {
+        "start": 2938,
+        "end": 3451
+      },
+      "previous_candidate_frames": {
+        "start": 3135,
+        "end": 3254
+      },
+      "proposed_video_frames": {
+        "start": 3135,
+        "end": 3254
+      },
+      "display_video_frames": {
+        "start": 3135,
+        "end": 3254
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w14_selection_v2.json",
+      "source_manifest_sha256": "55ff679afa001aed24e00fd22d6ca1333c559e1a2c343b13e414997d24a88d38",
+      "video_path": "data/raw/mm-fit/w14/w14_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w14-row003",
+      "session": "w14",
+      "participant_id": 0,
+      "exercise": "squats",
+      "original_frames": {
+        "start": 4660,
+        "end": 5167
+      },
+      "previous_candidate_frames": {
+        "start": 4854,
+        "end": 4973
+      },
+      "proposed_video_frames": {
+        "start": 4854,
+        "end": 4973
+      },
+      "display_video_frames": {
+        "start": 4854,
+        "end": 4973
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w14_selection_v2.json",
+      "source_manifest_sha256": "55ff679afa001aed24e00fd22d6ca1333c559e1a2c343b13e414997d24a88d38",
+      "video_path": "data/raw/mm-fit/w14/w14_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w14-row020",
+      "session": "w14",
+      "participant_id": 0,
+      "exercise": "bicep_curls",
+      "original_frames": {
+        "start": 34493,
+        "end": 35080
+      },
+      "previous_candidate_frames": {
+        "start": 34727,
+        "end": 34846
+      },
+      "proposed_video_frames": {
+        "start": 34727,
+        "end": 34846
+      },
+      "display_video_frames": {
+        "start": 34727,
+        "end": 34846
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w14_selection_v2.json",
+      "source_manifest_sha256": "55ff679afa001aed24e00fd22d6ca1333c559e1a2c343b13e414997d24a88d38",
+      "video_path": "data/raw/mm-fit/w14/w14_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w14-row021",
+      "session": "w14",
+      "participant_id": 0,
+      "exercise": "bicep_curls",
+      "original_frames": {
+        "start": 35770,
+        "end": 36356
+      },
+      "previous_candidate_frames": {
+        "start": 36003,
+        "end": 36122
+      },
+      "proposed_video_frames": {
+        "start": 36003,
+        "end": 36122
+      },
+      "display_video_frames": {
+        "start": 36003,
+        "end": 36122
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w14_selection_v2.json",
+      "source_manifest_sha256": "55ff679afa001aed24e00fd22d6ca1333c559e1a2c343b13e414997d24a88d38",
+      "video_path": "data/raw/mm-fit/w14/w14_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w14-row029",
+      "session": "w14",
+      "participant_id": 0,
+      "exercise": "jumping_jacks",
+      "original_frames": {
+        "start": 47813,
+        "end": 48131
+      },
+      "previous_candidate_frames": {
+        "start": 47912,
+        "end": 48031
+      },
+      "proposed_video_frames": {
+        "start": 47912,
+        "end": 48031
+      },
+      "display_video_frames": {
+        "start": 47912,
+        "end": 48031
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w14_selection_v2.json",
+      "source_manifest_sha256": "55ff679afa001aed24e00fd22d6ca1333c559e1a2c343b13e414997d24a88d38",
+      "video_path": "data/raw/mm-fit/w14/w14_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w14-row030",
+      "session": "w14",
+      "participant_id": 0,
+      "exercise": "jumping_jacks",
+      "original_frames": {
+        "start": 48921,
+        "end": 49214
+      },
+      "previous_candidate_frames": {
+        "start": 49008,
+        "end": 49127
+      },
+      "proposed_video_frames": {
+        "start": 49008,
+        "end": 49127
+      },
+      "display_video_frames": {
+        "start": 49008,
+        "end": 49127
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w14_selection_v2.json",
+      "source_manifest_sha256": "55ff679afa001aed24e00fd22d6ca1333c559e1a2c343b13e414997d24a88d38",
+      "video_path": "data/raw/mm-fit/w14/w14_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w17-row002",
+      "session": "w17",
+      "participant_id": 6,
+      "exercise": "squats",
+      "original_frames": {
+        "start": 4028,
+        "end": 4439
+      },
+      "previous_candidate_frames": {
+        "start": 4174,
+        "end": 4293
+      },
+      "proposed_video_frames": {
+        "start": 4174,
+        "end": 4293
+      },
+      "display_video_frames": {
+        "start": 4174,
+        "end": 4293
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w17_selection_v2.json",
+      "source_manifest_sha256": "a07ca88043eec23b7d5bcc3be1180549096ffcd0ab5dd41a82ed53e0756f73a2",
+      "video_path": "data/raw/mm-fit/w17/w17_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w17-row003",
+      "session": "w17",
+      "participant_id": 6,
+      "exercise": "squats",
+      "original_frames": {
+        "start": 5285,
+        "end": 5934
+      },
+      "previous_candidate_frames": {
+        "start": 5550,
+        "end": 5669
+      },
+      "proposed_video_frames": {
+        "start": 5550,
+        "end": 5669
+      },
+      "display_video_frames": {
+        "start": 5550,
+        "end": 5669
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w17_selection_v2.json",
+      "source_manifest_sha256": "a07ca88043eec23b7d5bcc3be1180549096ffcd0ab5dd41a82ed53e0756f73a2",
+      "video_path": "data/raw/mm-fit/w17/w17_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w17-row004",
+      "session": "w17",
+      "participant_id": 6,
+      "exercise": "squats",
+      "original_frames": {
+        "start": 6606,
+        "end": 7205
+      },
+      "previous_candidate_frames": {
+        "start": 6846,
+        "end": 6965
+      },
+      "proposed_video_frames": {
+        "start": 6846,
+        "end": 6965
+      },
+      "display_video_frames": {
+        "start": 6846,
+        "end": 6965
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w17_selection_v2.json",
+      "source_manifest_sha256": "a07ca88043eec23b7d5bcc3be1180549096ffcd0ab5dd41a82ed53e0756f73a2",
+      "video_path": "data/raw/mm-fit/w17/w17_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w17-row026",
+      "session": "w17",
+      "participant_id": 6,
+      "exercise": "bicep_curls",
+      "original_frames": {
+        "start": 47995,
+        "end": 48584
+      },
+      "previous_candidate_frames": {
+        "start": 48230,
+        "end": 48349
+      },
+      "proposed_video_frames": {
+        "start": 48230,
+        "end": 48349
+      },
+      "display_video_frames": {
+        "start": 48230,
+        "end": 48349
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w17_selection_v2.json",
+      "source_manifest_sha256": "a07ca88043eec23b7d5bcc3be1180549096ffcd0ab5dd41a82ed53e0756f73a2",
+      "video_path": "data/raw/mm-fit/w17/w17_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w17-row027",
+      "session": "w17",
+      "participant_id": 6,
+      "exercise": "bicep_curls",
+      "original_frames": {
+        "start": 49339,
+        "end": 49893
+      },
+      "previous_candidate_frames": {
+        "start": 49556,
+        "end": 49675
+      },
+      "proposed_video_frames": {
+        "start": 49556,
+        "end": 49675
+      },
+      "display_video_frames": {
+        "start": 49556,
+        "end": 49675
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w17_selection_v2.json",
+      "source_manifest_sha256": "a07ca88043eec23b7d5bcc3be1180549096ffcd0ab5dd41a82ed53e0756f73a2",
+      "video_path": "data/raw/mm-fit/w17/w17_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w17-row031",
+      "session": "w17",
+      "participant_id": 6,
+      "exercise": "jumping_jacks",
+      "original_frames": {
+        "start": 61209,
+        "end": 61409
+      },
+      "previous_candidate_frames": null,
+      "proposed_video_frames": {
+        "start": 61264,
+        "end": 61353
+      },
+      "display_video_frames": {
+        "start": 61264,
+        "end": 61353
+      },
+      "mode": "shorter_candidate",
+      "reason": "Nova sugestão central de 3 segundos, com margem; não modifica o manifesto anterior.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w17_selection_v2.json",
+      "source_manifest_sha256": "a07ca88043eec23b7d5bcc3be1180549096ffcd0ab5dd41a82ed53e0756f73a2",
+      "video_path": "data/raw/mm-fit/w17/w17_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w17-row033",
+      "session": "w17",
+      "participant_id": 6,
+      "exercise": "jumping_jacks",
+      "original_frames": {
+        "start": 65275,
+        "end": 65602
+      },
+      "previous_candidate_frames": {
+        "start": 65379,
+        "end": 65498
+      },
+      "proposed_video_frames": {
+        "start": 65379,
+        "end": 65498
+      },
+      "display_video_frames": {
+        "start": 65379,
+        "end": 65498
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w17_selection_v2.json",
+      "source_manifest_sha256": "a07ca88043eec23b7d5bcc3be1180549096ffcd0ab5dd41a82ed53e0756f73a2",
+      "video_path": "data/raw/mm-fit/w17/w17_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w17-row034",
+      "session": "w17",
+      "participant_id": 6,
+      "exercise": "jumping_jacks",
+      "original_frames": {
+        "start": 66308,
+        "end": 66620
+      },
+      "previous_candidate_frames": {
+        "start": 66404,
+        "end": 66523
+      },
+      "proposed_video_frames": {
+        "start": 66404,
+        "end": 66523
+      },
+      "display_video_frames": {
+        "start": 66404,
+        "end": 66523
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w17_selection_v2.json",
+      "source_manifest_sha256": "a07ca88043eec23b7d5bcc3be1180549096ffcd0ab5dd41a82ed53e0756f73a2",
+      "video_path": "data/raw/mm-fit/w17/w17_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w18-row002",
+      "session": "w18",
+      "participant_id": 7,
+      "exercise": "squats",
+      "original_frames": {
+        "start": 3566,
+        "end": 4325
+      },
+      "previous_candidate_frames": {
+        "start": 3886,
+        "end": 4005
+      },
+      "proposed_video_frames": {
+        "start": 3886,
+        "end": 4005
+      },
+      "display_video_frames": {
+        "start": 3886,
+        "end": 4005
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w18_selection_v2.json",
+      "source_manifest_sha256": "6f2c9eedcd79469ca26b0ceee0ec1ed01bed2335b6af70b23421555733be0fd8",
+      "video_path": "data/raw/mm-fit/w18/w18_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w18-row003",
+      "session": "w18",
+      "participant_id": 7,
+      "exercise": "squats",
+      "original_frames": {
+        "start": 7663,
+        "end": 8406
+      },
+      "previous_candidate_frames": {
+        "start": 7975,
+        "end": 8094
+      },
+      "proposed_video_frames": {
+        "start": 7975,
+        "end": 8094
+      },
+      "display_video_frames": {
+        "start": 7975,
+        "end": 8094
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w18_selection_v2.json",
+      "source_manifest_sha256": "6f2c9eedcd79469ca26b0ceee0ec1ed01bed2335b6af70b23421555733be0fd8",
+      "video_path": "data/raw/mm-fit/w18/w18_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w18-row023",
+      "session": "w18",
+      "participant_id": 7,
+      "exercise": "bicep_curls",
+      "original_frames": {
+        "start": 96987,
+        "end": 97563
+      },
+      "previous_candidate_frames": {
+        "start": 97215,
+        "end": 97334
+      },
+      "proposed_video_frames": {
+        "start": 97215,
+        "end": 97334
+      },
+      "display_video_frames": {
+        "start": 97215,
+        "end": 97334
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w18_selection_v2.json",
+      "source_manifest_sha256": "6f2c9eedcd79469ca26b0ceee0ec1ed01bed2335b6af70b23421555733be0fd8",
+      "video_path": "data/raw/mm-fit/w18/w18_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w18-row024",
+      "session": "w18",
+      "participant_id": 7,
+      "exercise": "bicep_curls",
+      "original_frames": {
+        "start": 102140,
+        "end": 102705
+      },
+      "previous_candidate_frames": {
+        "start": 102363,
+        "end": 102482
+      },
+      "proposed_video_frames": {
+        "start": 102363,
+        "end": 102482
+      },
+      "display_video_frames": {
+        "start": 102363,
+        "end": 102482
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w18_selection_v2.json",
+      "source_manifest_sha256": "6f2c9eedcd79469ca26b0ceee0ec1ed01bed2335b6af70b23421555733be0fd8",
+      "video_path": "data/raw/mm-fit/w18/w18_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w18-row028",
+      "session": "w18",
+      "participant_id": 7,
+      "exercise": "jumping_jacks",
+      "original_frames": {
+        "start": 117011,
+        "end": 117334
+      },
+      "previous_candidate_frames": {
+        "start": 117113,
+        "end": 117232
+      },
+      "proposed_video_frames": null,
+      "display_video_frames": {
+        "start": 116951,
+        "end": 117394
+      },
+      "mode": "context_reselection",
+      "reason": "Revisão anterior encontrou execução seguida de pausa/conversa; selecionar novos limites manualmente.",
+      "requires_manual_frame_selection": true,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w18_selection_v2.json",
+      "source_manifest_sha256": "6f2c9eedcd79469ca26b0ceee0ec1ed01bed2335b6af70b23421555733be0fd8",
+      "video_path": "data/raw/mm-fit/w18/w18_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w18-row029",
+      "session": "w18",
+      "participant_id": 7,
+      "exercise": "jumping_jacks",
+      "original_frames": {
+        "start": 118625,
+        "end": 118948
+      },
+      "previous_candidate_frames": {
+        "start": 118727,
+        "end": 118846
+      },
+      "proposed_video_frames": {
+        "start": 118727,
+        "end": 118846
+      },
+      "display_video_frames": {
+        "start": 118727,
+        "end": 118846
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w18_selection_v2.json",
+      "source_manifest_sha256": "6f2c9eedcd79469ca26b0ceee0ec1ed01bed2335b6af70b23421555733be0fd8",
+      "video_path": "data/raw/mm-fit/w18/w18_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w18-row030",
+      "session": "w18",
+      "participant_id": 7,
+      "exercise": "jumping_jacks",
+      "original_frames": {
+        "start": 121292,
+        "end": 121612
+      },
+      "previous_candidate_frames": {
+        "start": 121392,
+        "end": 121511
+      },
+      "proposed_video_frames": {
+        "start": 121392,
+        "end": 121511
+      },
+      "display_video_frames": {
+        "start": 121392,
+        "end": 121511
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w18_selection_v2.json",
+      "source_manifest_sha256": "6f2c9eedcd79469ca26b0ceee0ec1ed01bed2335b6af70b23421555733be0fd8",
+      "video_path": "data/raw/mm-fit/w18/w18_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w19-row002",
+      "session": "w19",
+      "participant_id": 8,
+      "exercise": "squats",
+      "original_frames": {
+        "start": 2469,
+        "end": 2955
+      },
+      "previous_candidate_frames": {
+        "start": 2652,
+        "end": 2771
+      },
+      "proposed_video_frames": {
+        "start": 2652,
+        "end": 2771
+      },
+      "display_video_frames": {
+        "start": 2652,
+        "end": 2771
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w19_selection_v2.json",
+      "source_manifest_sha256": "f86fee72fbc984cc6fd3355fe750c342cb4251c8a7c7925e289564d6bc9df859",
+      "video_path": "data/raw/mm-fit/w19/w19_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w19-row003",
+      "session": "w19",
+      "participant_id": 8,
+      "exercise": "squats",
+      "original_frames": {
+        "start": 3869,
+        "end": 4343
+      },
+      "previous_candidate_frames": {
+        "start": 4046,
+        "end": 4165
+      },
+      "proposed_video_frames": {
+        "start": 4046,
+        "end": 4165
+      },
+      "display_video_frames": {
+        "start": 4046,
+        "end": 4165
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w19_selection_v2.json",
+      "source_manifest_sha256": "f86fee72fbc984cc6fd3355fe750c342cb4251c8a7c7925e289564d6bc9df859",
+      "video_path": "data/raw/mm-fit/w19/w19_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w19-row023",
+      "session": "w19",
+      "participant_id": 8,
+      "exercise": "bicep_curls",
+      "original_frames": {
+        "start": 45120,
+        "end": 45761
+      },
+      "previous_candidate_frames": {
+        "start": 45381,
+        "end": 45500
+      },
+      "proposed_video_frames": {
+        "start": 45381,
+        "end": 45500
+      },
+      "display_video_frames": {
+        "start": 45381,
+        "end": 45500
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w19_selection_v2.json",
+      "source_manifest_sha256": "f86fee72fbc984cc6fd3355fe750c342cb4251c8a7c7925e289564d6bc9df859",
+      "video_path": "data/raw/mm-fit/w19/w19_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w19-row024",
+      "session": "w19",
+      "participant_id": 8,
+      "exercise": "bicep_curls",
+      "original_frames": {
+        "start": 48102,
+        "end": 48685
+      },
+      "previous_candidate_frames": {
+        "start": 48334,
+        "end": 48453
+      },
+      "proposed_video_frames": {
+        "start": 48334,
+        "end": 48453
+      },
+      "display_video_frames": {
+        "start": 48334,
+        "end": 48453
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w19_selection_v2.json",
+      "source_manifest_sha256": "f86fee72fbc984cc6fd3355fe750c342cb4251c8a7c7925e289564d6bc9df859",
+      "video_path": "data/raw/mm-fit/w19/w19_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w19-row025",
+      "session": "w19",
+      "participant_id": 8,
+      "exercise": "bicep_curls",
+      "original_frames": {
+        "start": 49214,
+        "end": 49838
+      },
+      "previous_candidate_frames": {
+        "start": 49466,
+        "end": 49585
+      },
+      "proposed_video_frames": {
+        "start": 49466,
+        "end": 49585
+      },
+      "display_video_frames": {
+        "start": 49466,
+        "end": 49585
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w19_selection_v2.json",
+      "source_manifest_sha256": "f86fee72fbc984cc6fd3355fe750c342cb4251c8a7c7925e289564d6bc9df859",
+      "video_path": "data/raw/mm-fit/w19/w19_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w20-row002",
+      "session": "w20",
+      "participant_id": 9,
+      "exercise": "squats",
+      "original_frames": {
+        "start": 4027,
+        "end": 4819
+      },
+      "previous_candidate_frames": {
+        "start": 4363,
+        "end": 4482
+      },
+      "proposed_video_frames": {
+        "start": 4363,
+        "end": 4482
+      },
+      "display_video_frames": {
+        "start": 4363,
+        "end": 4482
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w20_selection_v2.json",
+      "source_manifest_sha256": "d23a975f4e6575765beecd6962e1f225e89343775ea708ce7fcdb0855d3d6134",
+      "video_path": "data/raw/mm-fit/w20/w20_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w20-row003",
+      "session": "w20",
+      "participant_id": 9,
+      "exercise": "squats",
+      "original_frames": {
+        "start": 6599,
+        "end": 7448
+      },
+      "previous_candidate_frames": {
+        "start": 6964,
+        "end": 7083
+      },
+      "proposed_video_frames": {
+        "start": 6964,
+        "end": 7083
+      },
+      "display_video_frames": {
+        "start": 6964,
+        "end": 7083
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w20_selection_v2.json",
+      "source_manifest_sha256": "d23a975f4e6575765beecd6962e1f225e89343775ea708ce7fcdb0855d3d6134",
+      "video_path": "data/raw/mm-fit/w20/w20_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w20-row020",
+      "session": "w20",
+      "participant_id": 9,
+      "exercise": "bicep_curls",
+      "original_frames": {
+        "start": 69715,
+        "end": 70503
+      },
+      "previous_candidate_frames": {
+        "start": 70049,
+        "end": 70168
+      },
+      "proposed_video_frames": {
+        "start": 70049,
+        "end": 70168
+      },
+      "display_video_frames": {
+        "start": 70049,
+        "end": 70168
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w20_selection_v2.json",
+      "source_manifest_sha256": "d23a975f4e6575765beecd6962e1f225e89343775ea708ce7fcdb0855d3d6134",
+      "video_path": "data/raw/mm-fit/w20/w20_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w20-row021",
+      "session": "w20",
+      "participant_id": 9,
+      "exercise": "bicep_curls",
+      "original_frames": {
+        "start": 72723,
+        "end": 73508
+      },
+      "previous_candidate_frames": {
+        "start": 73056,
+        "end": 73175
+      },
+      "proposed_video_frames": {
+        "start": 73056,
+        "end": 73175
+      },
+      "display_video_frames": {
+        "start": 73056,
+        "end": 73175
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w20_selection_v2.json",
+      "source_manifest_sha256": "d23a975f4e6575765beecd6962e1f225e89343775ea708ce7fcdb0855d3d6134",
+      "video_path": "data/raw/mm-fit/w20/w20_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w20-row026",
+      "session": "w20",
+      "participant_id": 9,
+      "exercise": "jumping_jacks",
+      "original_frames": {
+        "start": 91978,
+        "end": 92341
+      },
+      "previous_candidate_frames": {
+        "start": 92100,
+        "end": 92219
+      },
+      "proposed_video_frames": {
+        "start": 92100,
+        "end": 92219
+      },
+      "display_video_frames": {
+        "start": 92100,
+        "end": 92219
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w20_selection_v2.json",
+      "source_manifest_sha256": "d23a975f4e6575765beecd6962e1f225e89343775ea708ce7fcdb0855d3d6134",
+      "video_path": "data/raw/mm-fit/w20/w20_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w20-row027",
+      "session": "w20",
+      "participant_id": 9,
+      "exercise": "jumping_jacks",
+      "original_frames": {
+        "start": 94498,
+        "end": 94869
+      },
+      "previous_candidate_frames": {
+        "start": 94624,
+        "end": 94743
+      },
+      "proposed_video_frames": {
+        "start": 94624,
+        "end": 94743
+      },
+      "display_video_frames": {
+        "start": 94624,
+        "end": 94743
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/stage4_1/w20_selection_v2.json",
+      "source_manifest_sha256": "d23a975f4e6575765beecd6962e1f225e89343775ea708ce7fcdb0855d3d6134",
+      "video_path": "data/raw/mm-fit/w20/w20_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w16-row002",
+      "session": "w16",
+      "participant_id": 5,
+      "exercise": "squats",
+      "original_frames": {
+        "start": 5819,
+        "end": 6385
+      },
+      "previous_candidate_frames": {
+        "start": 6042,
+        "end": 6161
+      },
+      "proposed_video_frames": {
+        "start": 6042,
+        "end": 6161
+      },
+      "display_video_frames": {
+        "start": 6042,
+        "end": 6161
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/w16_selection_v2.json",
+      "source_manifest_sha256": "4c898dfa60cadf6b6da4003c0ff3c28e028b89743980c66bf1a04e2a7fdf8ed6",
+      "video_path": "data/raw/mm-fit/w16/w16_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w16-row003",
+      "session": "w16",
+      "participant_id": 5,
+      "exercise": "squats",
+      "original_frames": {
+        "start": 7413,
+        "end": 7950
+      },
+      "previous_candidate_frames": {
+        "start": 7622,
+        "end": 7741
+      },
+      "proposed_video_frames": {
+        "start": 7622,
+        "end": 7741
+      },
+      "display_video_frames": {
+        "start": 7622,
+        "end": 7741
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/w16_selection_v2.json",
+      "source_manifest_sha256": "4c898dfa60cadf6b6da4003c0ff3c28e028b89743980c66bf1a04e2a7fdf8ed6",
+      "video_path": "data/raw/mm-fit/w16/w16_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w16-row025",
+      "session": "w16",
+      "participant_id": 5,
+      "exercise": "bicep_curls",
+      "original_frames": {
+        "start": 63421,
+        "end": 64136
+      },
+      "previous_candidate_frames": {
+        "start": 63719,
+        "end": 63838
+      },
+      "proposed_video_frames": {
+        "start": 63719,
+        "end": 63838
+      },
+      "display_video_frames": {
+        "start": 63719,
+        "end": 63838
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/w16_selection_v2.json",
+      "source_manifest_sha256": "4c898dfa60cadf6b6da4003c0ff3c28e028b89743980c66bf1a04e2a7fdf8ed6",
+      "video_path": "data/raw/mm-fit/w16/w16_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w16-row026",
+      "session": "w16",
+      "participant_id": 5,
+      "exercise": "bicep_curls",
+      "original_frames": {
+        "start": 66033,
+        "end": 66793
+      },
+      "previous_candidate_frames": {
+        "start": 66353,
+        "end": 66472
+      },
+      "proposed_video_frames": {
+        "start": 66353,
+        "end": 66472
+      },
+      "display_video_frames": {
+        "start": 66353,
+        "end": 66472
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/w16_selection_v2.json",
+      "source_manifest_sha256": "4c898dfa60cadf6b6da4003c0ff3c28e028b89743980c66bf1a04e2a7fdf8ed6",
+      "video_path": "data/raw/mm-fit/w16/w16_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w16-row030",
+      "session": "w16",
+      "participant_id": 5,
+      "exercise": "jumping_jacks",
+      "original_frames": {
+        "start": 76070,
+        "end": 76109
+      },
+      "previous_candidate_frames": null,
+      "proposed_video_frames": null,
+      "display_video_frames": {
+        "start": 76010,
+        "end": 76169
+      },
+      "mode": "context_short_annotation",
+      "reason": "Anotação muito curta para a regra de margem; contexto para decisão manual, sem aprovação automática.",
+      "requires_manual_frame_selection": true,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/w16_selection_v2.json",
+      "source_manifest_sha256": "4c898dfa60cadf6b6da4003c0ff3c28e028b89743980c66bf1a04e2a7fdf8ed6",
+      "video_path": "data/raw/mm-fit/w16/w16_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w16-row032",
+      "session": "w16",
+      "participant_id": 5,
+      "exercise": "jumping_jacks",
+      "original_frames": {
+        "start": 78177,
+        "end": 78527
+      },
+      "previous_candidate_frames": {
+        "start": 78292,
+        "end": 78411
+      },
+      "proposed_video_frames": {
+        "start": 78292,
+        "end": 78411
+      },
+      "display_video_frames": {
+        "start": 78292,
+        "end": 78411
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/w16_selection_v2.json",
+      "source_manifest_sha256": "4c898dfa60cadf6b6da4003c0ff3c28e028b89743980c66bf1a04e2a7fdf8ed6",
+      "video_path": "data/raw/mm-fit/w16/w16_rgb.mp4",
+      "fps": 30.0
+    },
+    {
+      "segment_id": "w16-row033",
+      "session": "w16",
+      "participant_id": 5,
+      "exercise": "jumping_jacks",
+      "original_frames": {
+        "start": 80046,
+        "end": 80400
+      },
+      "previous_candidate_frames": {
+        "start": 80163,
+        "end": 80282
+      },
+      "proposed_video_frames": {
+        "start": 80163,
+        "end": 80282
+      },
+      "display_video_frames": {
+        "start": 80163,
+        "end": 80282
+      },
+      "mode": "existing_candidate",
+      "reason": "Candidato central existente, ainda não revisado.",
+      "requires_manual_frame_selection": false,
+      "status": "pending_human",
+      "usable_for_pose": false,
+      "selection_is_complete_series": false,
+      "selection_repetitions": null,
+      "source_manifest_path": "docs/manifests/w16_selection_v2.json",
+      "source_manifest_sha256": "4c898dfa60cadf6b6da4003c0ff3c28e028b89743980c66bf1a04e2a7fdf8ed6",
+      "video_path": "data/raw/mm-fit/w16/w16_rgb.mp4",
+      "fps": 30.0
+    }
+  ],
+  "no_new_human_approvals": true,
+  "no_new_downloads": true,
+  "no_pose_or_feature_extraction": true,
+  "global_alignment_calibrated": false
+}

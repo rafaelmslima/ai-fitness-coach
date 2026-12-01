@@ -1,0 +1,3794 @@
+[
+  {
+    "segment_id": "w05-row001",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w05-row002",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w05-row003",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w05-row022",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w05-row023",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w05-row024",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w05-row028",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w05-row029",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w05-row030",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w11-row001",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 11,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 11
+        }
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 11,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 11
+        }
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w11-row002",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w11-row003",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w11-row022",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w11-row023",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w11-row024",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w11-row028",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 7,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 7
+        }
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 3,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 3
+        }
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w11-row029",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 2,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 2
+        }
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 2,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 2
+        }
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w11-row030",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w14-row001",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w14-row002",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w14-row003",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w14-row019",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w14-row020",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w14-row021",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 16,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 16
+        }
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 16,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 16
+        }
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w14-row028",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w14-row029",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w14-row030",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w16-row001",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w16-row002",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w16-row003",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w16-row024",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w16-row025",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w16-row026",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w16-row031",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 37,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 37
+        }
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 28,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 28
+        }
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w16-row032",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 39,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 39
+        }
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 34,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 34
+        }
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w16-row033",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 1,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 1
+        }
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 49,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 49
+        }
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 45,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 45
+        }
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 1,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 1
+        }
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w17-row001",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w17-row002",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w17-row003",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w17-row004",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w17-row025",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 66,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 66
+        }
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 66,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 66
+        }
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w17-row026",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 57,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 57
+        }
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 57,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 57
+        }
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w17-row027",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 52,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 52
+        }
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 52,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 52
+        }
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w17-row032",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w17-row033",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w17-row034",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w18-row001",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w18-row002",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w18-row003",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 8,
+        "primary_causes": {
+          "degenerate_geometry_or_too_short_vector": 8
+        }
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 8,
+        "primary_causes": {
+          "degenerate_geometry_or_too_short_vector": 8
+        }
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w18-row022",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w18-row023",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w18-row024",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w18-row028",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w19-row001",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 4,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 4
+        }
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 4,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 4
+        }
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w19-row002",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 4,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 4
+        }
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 4,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 4
+        }
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w19-row003",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 7,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 7
+        }
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 7,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 7
+        }
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w19-row022",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w19-row023",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 15,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 15
+        }
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 15,
+        "primary_causes": {
+          "landmark_mask_rejected_required_point": 15
+        }
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w19-row024",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w19-row025",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w20-row001",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w20-row002",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w20-row003",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w20-row019",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w20-row020",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w20-row021",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w20-row025",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w20-row026",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  },
+  {
+    "segment_id": "w20-row027",
+    "features": [
+      {
+        "feature": "left_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_knee_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_elbow_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "left_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "right_shoulder_angle_deg",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "ankle_distance_body",
+        "nan_frames": 0,
+        "primary_causes": {}
+      },
+      {
+        "feature": "hip_vertical_displacement_body",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      },
+      {
+        "feature": "hip_vertical_velocity_body_per_s",
+        "nan_frames": 1,
+        "primary_causes": {
+          "no_previous_frame_at_segment_start": 1
+        }
+      }
+    ]
+  }
+]

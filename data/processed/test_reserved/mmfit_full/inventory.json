@@ -1,0 +1,38 @@
+[
+  {
+    "workout": "w13",
+    "participant": 4,
+    "frames": 75398,
+    "duration_seconds": 2513.266666666667,
+    "extraction_seconds": 3758.403972,
+    "width": 960,
+    "height": 540,
+    "cache_bytes": 82988505,
+    "model_sha256": "4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad",
+    "source_bytes": 2458296787
+  },
+  {
+    "workout": "w18",
+    "participant": 7,
+    "frames": 123089,
+    "duration_seconds": 4102.966666666666,
+    "extraction_seconds": 6582.264256300055,
+    "width": 960,
+    "height": 540,
+    "cache_bytes": 139297147,
+    "model_sha256": "4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad",
+    "source_bytes": 1298572253
+  },
+  {
+    "workout": "w20",
+    "participant": 9,
+    "frames": 96097,
+    "duration_seconds": 3203.233333333333,
+    "extraction_seconds": 5145.658978799998,
+    "width": 960,
+    "height": 540,
+    "cache_bytes": 110518154,
+    "model_sha256": "4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad",
+    "source_bytes": 962022405
+  }
+]

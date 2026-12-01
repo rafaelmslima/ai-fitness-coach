@@ -1,0 +1,481 @@
+{
+  "schema_version": 1,
+  "dataset_report_sha256": "106f4adff36f07f42787b62d2ccdbe3aa08d6fcb06825f6001ce74db806d0630",
+  "scope": "new_pose_overlays_only; raw video decisions remain separate",
+  "allowed_statuses": [
+    "pendente",
+    "aprovado",
+    "aprovado_com_ressalvas",
+    "reprovado"
+  ],
+  "instructions": "Copiar para novo arquivo e preencher somente após revisão explícita; não editar o histórico.",
+  "new_overlays": [
+    {
+      "segment_id": "w05-row001",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w05-row002",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w05-row003",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w05-row022",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w05-row023",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w05-row024",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w05-row028",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w05-row029",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w05-row030",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w11-row001",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w11-row002",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w11-row003",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w11-row022",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w11-row023",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w11-row024",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w11-row028",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w11-row029",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w11-row030",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w14-row001",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w14-row002",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w14-row003",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w14-row019",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w14-row020",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w14-row021",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w14-row028",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w14-row029",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w14-row030",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w16-row002",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w16-row003",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w16-row025",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w16-row026",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w16-row032",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w16-row033",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w17-row001",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w17-row002",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w17-row003",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w17-row004",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w17-row025",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w17-row026",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w17-row027",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w17-row032",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w17-row033",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w17-row034",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w18-row001",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w18-row002",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w18-row003",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w18-row022",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w18-row023",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w18-row024",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w18-row028",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w19-row001",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w19-row002",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w19-row003",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w19-row022",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w19-row023",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w19-row024",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w19-row025",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w20-row001",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w20-row002",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w20-row003",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w20-row019",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w20-row020",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w20-row021",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w20-row025",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w20-row026",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w20-row027",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    }
+  ],
+  "reused_prior_review": [
+    "w16-row001",
+    "w16-row024",
+    "w16-row031"
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "segment": {
+    "id": "w16-row026",
+    "session": "w16",
+    "exercise": "bicep_curls",
+    "video_frames": {
+      "start": 66353,
+      "end": 66472
+    },
+    "repetitions": null
+  },
+  "participant_id": 5,
+  "split": "train",
+  "source_csv_record": 26,
+  "status": "completed",
+  "reused_original_pose_and_features": false,
+  "pose_path": "data/processed/supervised_preparation/stage4_3/v1/segments/w16-row026/pose",
+  "preview_path": "data/processed/supervised_preparation/stage4_3/v1/segments/w16-row026/pose/overlay.webm",
+  "preview_sheet": "data/processed/supervised_preparation/stage4_3/v1/segments/w16-row026/pose/temporal_review.jpg",
+  "pose_visual_review_status": "pending_human",
+  "manifest_path": "docs/manifests/w16_selection_v3.json",
+  "manifest_sha256": "622f47f4f72db7648411ae11466d2bf1d912789e57a387163c85fa28586b11fa",
+  "human_clip_review": {
+    "reviewer": "User of this conversation; name not supplied",
+    "reviewed_at": "2026-11-16T13:23:21.780342+00:00",
+    "timestamp_basis": "Time this explicit decision was recorded, not the unknown video viewing time.",
+    "actual_viewing_time": null,
+    "reason": "Explicit user approval of the exact reviewed partial clip.",
+    "outcome": "aprovado",
+    "notes_verbatim": "",
+    "decision_source": "Explicit user summary in this conversation; source text and clip hashes preserved in round-2 report.",
+    "review_report": "docs/reports/stage4_1_human_review_round2_v1.json",
+    "scope": "Exact displayed partial interval only; no approval of full original series, global alignment, landmarks, or model accuracy.",
+    "reviewed_material_frames": {
+      "start": 66353,
+      "end": 66472
+    },
+    "reported_video_frames": {
+      "start": 66353,
+      "end": 66472
+    },
+    "accepted_video_frames": {
+      "start": 66353,
+      "end": 66472
+    },
+    "motion_interruption_reported": false,
+    "uniform_active_exercise_throughout_interval_confirmed": null,
+    "partial_selection_repetitions": null
+  },
+  "normalization": {
+    "method": "first_valid_causal_torso_anchor_per_segment",
+    "reference_landmarks": [
+      11,
+      12,
+      23,
+      24
+    ],
+    "reference_frame": 66353,
+    "reference_timestamp_msec": 2211766.6666666665,
+    "scale_px": 218.6521879562966,
+    "future_frames_or_other_segments_used": false
+  },
+  "quality": {
+    "frames": 120,
+    "frames_with_pose": 120,
+    "landmark_observations": 3960,
+    "valid_landmark_observations": 3951,
+    "flag_counts": {
+      "no_pose": 0,
+      "nonfinite_xyz": 0,
+      "missing_score": 0,
+      "low_visibility": 0,
+      "low_presence": 0,
+      "outside_image": 9,
+      "score_out_of_range": 0
+    },
+    "candidate_transitions": 4,
+    "candidate_frame_transitions": 2,
+    "candidate_xy": 0,
+    "candidate_z": 4,
+    "time_source": "opencv_pts"
+  },
+  "frames": 120,
+  "windows": 4,
+  "pose_detected_frames": 120,
+  "uncovered_frames": [],
+  "feature_valid_frame_counts": [
+    120,
+    120,
+    120,
+    120,
+    120,
+    120,
+    120,
+    119,
+    119
+  ],
+  "feature_window_eligible_counts": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "timestamp_sources": {
+    "opencv_pos_msec": 120
+  },
+  "timing_seconds": 9.413723200000277,
+  "inference_seconds": 3.0875264999958745,
+  "original_pose_npz_sha256": "73276c5ee4de5facf3f735cba6b4ff20c49933417883cb762c6746aa14ed1c04",
+  "files": {
+    "features/frame_features.npz": {
+      "size_bytes": 11618,
+      "sha256": "1ffef4266e033bf6b3cf61e9c3c1092e73566fd923a0441b344ce6b40e565146"
+    },
+    "features/window_features.npz": {
+      "size_bytes": 4667,
+      "sha256": "be5fee3b4dfb7a23bea28c15d99d466d639bbda01b2a66903bbab1625046653b"
+    },
+    "pose/frame_66353.jpg": {
+      "size_bytes": 65559,
+      "sha256": "c441cd668f2749a67908cbd7d884d5dba0c2adbffb69019511fc0c9bc28631bd"
+    },
+    "pose/frame_66359.jpg": {
+      "size_bytes": 65343,
+      "sha256": "cc4011c0ae7c6db978f42f33d0ad416c3d5d36a4e20efdc5cace23745915165f"
+    },
+    "pose/frame_66362.jpg": {
+      "size_bytes": 65225,
+      "sha256": "3ac2e544a1f548083e53c4127b7e271016bdc9cfdf5f59454211db89458c757b"
+    },
+    "pose/frame_66363.jpg": {
+      "size_bytes": 65423,
+      "sha256": "9e70ef26d8712c9ca86b4822c6d0f5681d7eb7d0618e87b907008072ab3d7c47"
+    },
+    "pose/frame_66412.jpg": {
+      "size_bytes": 65799,
+      "sha256": "95dacadad0bded0d9eff89f7f74fc65bfef746a69ef2d5a20f23822f8b5ea3ae"
+    },
+    "pose/frame_66472.jpg": {
+      "size_bytes": 66161,
+      "sha256": "3af3f3588f04259171a930f1c794d2dcc7029d1250f92dc96611c69f27043883"
+    },
+    "pose/landmarks.npz": {
+      "size_bytes": 161442,
+      "sha256": "73276c5ee4de5facf3f735cba6b4ff20c49933417883cb762c6746aa14ed1c04"
+    },
+    "pose/metadata.json": {
+      "size_bytes": 17843,
+      "sha256": "e546454d028952ea737e061e7dc423604340e7088ce3c9a6c2de25c34fc3a69d"
+    },
+    "pose/overlay.webm": {
+      "size_bytes": 2246986,
+      "sha256": "f8168843bdef45a87184e0db17c04f770c263a09f9455341df41678e5b0e1c35"
+    },
+    "pose/raw_results.jsonl": {
+      "size_bytes": 1311980,
+      "sha256": "8a5e49739abd72dd95f3bead6b256ff0e4e9df756f1174cbc0d7144dbccf15f5"
+    },
+    "pose/review.jpg": {
+      "size_bytes": 392359,
+      "sha256": "ad4c6b2561d23173b05b01b9b5a56be0fd1abcd795f95cc3e972c28d1f3ae93e"
+    },
+    "pose/temporal_review.jpg": {
+      "size_bytes": 287637,
+      "sha256": "0101291bbdba26fccf0f044fc4c832d35566c4558a262557eb04f676a24fd32b"
+    },
+    "quality/masks.npz": {
+      "size_bytes": 2885,
+      "sha256": "7cf3439b787bdcc3e018dee5964eb660a0aa41f4dcf16a4f5e367be139445d1f"
+    },
+    "quality/motion_review.npz": {
+      "size_bytes": 1626,
+      "sha256": "e4d1280484cc6aac982c983efacdd665c7dd4accf30bb5700d71f7a702e9ec52"
+    },
+    "quality/quality.json": {
+      "size_bytes": 188992,
+      "sha256": "88b420f608fa840aca4d0d56eb5bb7591fe5e2ce661d4f37cb250d7ff6f12c6a"
+    },
+    "quality/window_label_review.json": {
+      "size_bytes": 1562,
+      "sha256": "6881e8a4e4148c3d356986c29bd6e3bd43803e0a249b2dea514349ecd611fa21"
+    }
+  }
+}

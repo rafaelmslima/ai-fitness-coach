@@ -1,0 +1,68 @@
+[
+  {
+    "segment_id": "w05-row022",
+    "participant_id": 2,
+    "split": "train",
+    "explicit_curl_mode": "left",
+    "status": "ok",
+    "estimated_repetitions": 1,
+    "observed_algorithmic_cycles": 1,
+    "reference_count": null,
+    "mode_chosen_to_minimize_error": false
+  },
+  {
+    "segment_id": "w05-row022",
+    "participant_id": 2,
+    "split": "train",
+    "explicit_curl_mode": "right",
+    "status": "ok",
+    "estimated_repetitions": 1,
+    "observed_algorithmic_cycles": 1,
+    "reference_count": null,
+    "mode_chosen_to_minimize_error": false
+  },
+  {
+    "segment_id": "w16-row024",
+    "participant_id": 5,
+    "split": "train",
+    "explicit_curl_mode": "left",
+    "status": "ok",
+    "estimated_repetitions": 1,
+    "observed_algorithmic_cycles": 1,
+    "reference_count": null,
+    "mode_chosen_to_minimize_error": false
+  },
+  {
+    "segment_id": "w16-row024",
+    "participant_id": 5,
+    "split": "train",
+    "explicit_curl_mode": "right",
+    "status": "ok",
+    "estimated_repetitions": 1,
+    "observed_algorithmic_cycles": 1,
+    "reference_count": null,
+    "mode_chosen_to_minimize_error": false
+  },
+  {
+    "segment_id": "w12-row022",
+    "participant_id": 3,
+    "split": "validation",
+    "explicit_curl_mode": "left",
+    "status": "ok",
+    "estimated_repetitions": 2,
+    "observed_algorithmic_cycles": 2,
+    "reference_count": null,
+    "mode_chosen_to_minimize_error": false
+  },
+  {
+    "segment_id": "w12-row022",
+    "participant_id": 3,
+    "split": "validation",
+    "explicit_curl_mode": "right",
+    "status": "ok",
+    "estimated_repetitions": 1,
+    "observed_algorithmic_cycles": 1,
+    "reference_count": null,
+    "mode_chosen_to_minimize_error": false
+  }
+]

@@ -1,0 +1,204 @@
+{
+  "segment": {
+    "id": "w17-row034",
+    "session": "w17",
+    "exercise": "jumping_jacks",
+    "video_frames": {
+      "start": 66404,
+      "end": 66523
+    },
+    "repetitions": null
+  },
+  "participant_id": 6,
+  "split": "validation",
+  "source_csv_record": 34,
+  "status": "completed",
+  "reused_original_pose_and_features": false,
+  "pose_path": "data/processed/supervised_preparation/stage4_3/v1/segments/w17-row034/pose",
+  "preview_path": "data/processed/supervised_preparation/stage4_3/v1/segments/w17-row034/pose/overlay.webm",
+  "preview_sheet": "data/processed/supervised_preparation/stage4_3/v1/segments/w17-row034/pose/temporal_review.jpg",
+  "pose_visual_review_status": "pending_human",
+  "manifest_path": "docs/manifests/stage4_1/w17_selection_v3.json",
+  "manifest_sha256": "29c1d90caad06622fe4df07b3ead793c4e933b46116eaa842c5dae2ce46604f6",
+  "human_clip_review": {
+    "reviewer": "User of this conversation; name not supplied",
+    "reviewed_at": "2026-11-16T13:23:21.780342+00:00",
+    "timestamp_basis": "Time this explicit decision was recorded, not the unknown video viewing time.",
+    "actual_viewing_time": null,
+    "reason": "Nos 3 segundos ele para, mas o video acaba antes desse movimento ser muito problematico.",
+    "outcome": "aprovado_com_ressalvas",
+    "notes_verbatim": "Nos 3 segundos ele para, mas o video acaba antes desse movimento ser muito problematico.",
+    "decision_source": "Explicit user summary in this conversation; source text and clip hashes preserved in round-2 report.",
+    "review_report": "docs/reports/stage4_1_human_review_round2_v1.json",
+    "scope": "Exact displayed partial interval only; no approval of full original series, global alignment, landmarks, or model accuracy.",
+    "reviewed_material_frames": {
+      "start": 66404,
+      "end": 66523
+    },
+    "reported_video_frames": {
+      "start": 66404,
+      "end": 66523
+    },
+    "accepted_video_frames": {
+      "start": 66404,
+      "end": 66523
+    },
+    "motion_interruption_reported": true,
+    "uniform_active_exercise_throughout_interval_confirmed": false,
+    "partial_selection_repetitions": null
+  },
+  "normalization": {
+    "method": "first_valid_causal_torso_anchor_per_segment",
+    "reference_landmarks": [
+      11,
+      12,
+      23,
+      24
+    ],
+    "reference_frame": 66404,
+    "reference_timestamp_msec": 2213466.6666666665,
+    "scale_px": 172.68426040327464,
+    "future_frames_or_other_segments_used": false
+  },
+  "quality": {
+    "frames": 120,
+    "frames_with_pose": 120,
+    "landmark_observations": 3960,
+    "valid_landmark_observations": 3960,
+    "flag_counts": {
+      "no_pose": 0,
+      "nonfinite_xyz": 0,
+      "missing_score": 0,
+      "low_visibility": 0,
+      "low_presence": 0,
+      "outside_image": 0,
+      "score_out_of_range": 0
+    },
+    "candidate_transitions": 10,
+    "candidate_frame_transitions": 5,
+    "candidate_xy": 0,
+    "candidate_z": 10,
+    "time_source": "opencv_pts"
+  },
+  "frames": 120,
+  "windows": 4,
+  "pose_detected_frames": 120,
+  "uncovered_frames": [],
+  "feature_valid_frame_counts": [
+    120,
+    120,
+    120,
+    120,
+    120,
+    120,
+    120,
+    119,
+    119
+  ],
+  "feature_window_eligible_counts": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "timestamp_sources": {
+    "opencv_pos_msec": 120
+  },
+  "timing_seconds": 9.586860999999772,
+  "inference_seconds": 3.2523406000009345,
+  "original_pose_npz_sha256": "ef677b14c2ab5bb6ed90e1760aa2893958232957375144d772b727a159311f2c",
+  "files": {
+    "features/frame_features.npz": {
+      "size_bytes": 11700,
+      "sha256": "8b0ab0c8e16db54bb427838b79e6300553042b059b698cd9e5112d3d29731c70"
+    },
+    "features/window_features.npz": {
+      "size_bytes": 4678,
+      "sha256": "fc9b468532ac9f00f1e9ede0e099491c68a51f21757cdd8615bc90c1673896d6"
+    },
+    "pose/frame_66404.jpg": {
+      "size_bytes": 61233,
+      "sha256": "97f72f6e06dd20fbf526ab4799170c13c761603efce9f345f7544a121ae9f185"
+    },
+    "pose/frame_66463.jpg": {
+      "size_bytes": 62151,
+      "sha256": "6c82487c8f574533b5975024b0a81b1434b45038b13644448df801a6651ef173"
+    },
+    "pose/frame_66523.jpg": {
+      "size_bytes": 60493,
+      "sha256": "19ffb2356eb8956e325953030d6c9285b8705880f662ae880338b9db8688a0b6"
+    },
+    "pose/landmarks.npz": {
+      "size_bytes": 162514,
+      "sha256": "ef677b14c2ab5bb6ed90e1760aa2893958232957375144d772b727a159311f2c"
+    },
+    "pose/metadata.json": {
+      "size_bytes": 17326,
+      "sha256": "d4fd9cb205b98814714570334799fa5b88ff27030561db5bde9d19c168dfda79"
+    },
+    "pose/overlay.webm": {
+      "size_bytes": 2289186,
+      "sha256": "952659c738df0a3bb7dc9e15d79dca551a0d52753a28785f59c41aecc1a62439"
+    },
+    "pose/raw_results.jsonl": {
+      "size_bytes": 1308995,
+      "sha256": "d5ba8062b4d2d3e55d694c95c6a4ed78150a2b06a03eadf6b6fa47589f4904b9"
+    },
+    "pose/review.jpg": {
+      "size_bytes": 183426,
+      "sha256": "34018752a2cb53cf43229855d3b61f5ea2394f242e769c4998e5419493672451"
+    },
+    "pose/temporal_review.jpg": {
+      "size_bytes": 263161,
+      "sha256": "2c530ba41acdb8867a8c9866a4e0e621d7a60b6026c4bf0d4997bbd539869683"
+    },
+    "quality/masks.npz": {
+      "size_bytes": 2857,
+      "sha256": "ed8c37e801dc386416708a305e20bc092c9bc15f50caea47d2b0d8d01ea364ed"
+    },
+    "quality/motion_review.npz": {
+      "size_bytes": 1644,
+      "sha256": "9b3b63e9478c043f2d9084e7a040b9f153067fa9eb70dc3ed61ea3a48332c8ad"
+    },
+    "quality/quality.json": {
+      "size_bytes": 190564,
+      "sha256": "a508a8927caf5b3e080c247ef102efab3d3f384c4797a1563a9fc4e0241903d8"
+    },
+    "quality/window_label_review.json": {
+      "size_bytes": 1748,
+      "sha256": "8ae3bfac56ef1d9236187ef30b387f690f544572d3c5289a9d922542dac9d10b"
+    }
+  }
+}

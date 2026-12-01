@@ -1,0 +1,14 @@
+{
+  "stage": "complete",
+  "updated_utc": "2026-11-30T17:44:21.546525+00:00",
+  "commit": "77acc87694c0531253d6078a8f2350f99389eb87",
+  "mmfit_ready": [
+    "w13",
+    "w18",
+    "w20"
+  ],
+  "mendeley_ready": 1042,
+  "mendeley_expected": 1042,
+  "mendeley_errors": 0,
+  "inventory_ready": true
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "verified_at_utc": "2026-11-17T10:46:28.218122+00:00",
+  "stage": "5.3 / RA-04",
+  "status": "preliminary implementation; human exact-clip references pending",
+  "protected_files_verified_unchanged": 2439,
+  "trained_rf_sha256": "fe74bece36c79d29e397fe7344f0977b40aa88d27f283a41c6991fabfc35e359",
+  "frozen_experiment_sha256": "40079661ac14ff48fca69a3aa8883e06d59f7618fc46042109d65517eb44a899",
+  "processed_segments": 57,
+  "processed_existing_feature_frames": 6780,
+  "train_segments": 43,
+  "validation_segments": 14,
+  "conclusive_algorithmic_results": 33,
+  "inconclusive_algorithmic_results": 24,
+  "human_reference_clips": 0,
+  "mae": null,
+  "exact_match_fraction": null,
+  "count_outputs_and_diagnostics_reproduced": true,
+  "no_counted_cycle_crosses_a_reset": true,
+  "test_participants_loaded": [],
+  "parameter_selection_people": [
+    0,
+    1,
+    2,
+    5,
+    8
+  ],
+  "pose_inference_calls": 0,
+  "classifier_inference_calls": 0,
+  "new_download_bytes": 0,
+  "new_human_approvals": 0,
+  "no_model_or_public_contract_changes": true,
+  "reference_template_entries_pending": 9,
+  "reference_validator_passed": true,
+  "html_local_links_verified": 21,
+  "pytest": {
+    "passed": 381,
+    "exit_code": 0,
+    "elapsed_seconds": 9.56,
+    "new_tests": 33
+  },
+  "pip_check": {
+    "exit_code": 0,
+    "stdout": "No broken requirements found."
+  },
+  "config_file_sha256": "64e421fa1385371a0570a6ce1f38dac4c556255da08d2717827c02d077380e45",
+  "output_manifest_sha256": "7b2c08967f00413195241c02e6de819988dbf720a6c40aac642f82d8a1cf462c",
+  "implementation_sha256": {
+    "src/counting/counter.py": "a9679d569d459ded2bed25acfd99c07950c1df316b431150512ba23838e7654e",
+    "src/counting/audit.py": "3acea005eb2471b578c17c23678eaed57f1d762da6670351e198e1217c03a76c",
+    "src/counting/references.py": "21a69c6e7db3dc582d633d39aa1e6792eddd44c4255a57d1da2162efb8519a79",
+    "src/counting/review_report.py": "2c7b32f9e4eab6151d1fe1034e6f48412a6ae46eadc0e8cb7ecc7f93a2c763d5",
+    "scripts/count_repetitions.py": "68ebf5b4ef805bd44c48aad2c456b6fe1bcaf5c2e71b0921acef86e975d6fb05",
+    "tests/test_counting.py": "c1a7aa493bb6beed1f165e4f588913622af9e9b4b19512de1a546ac106dc3e58"
+  },
+  "documentation_sha256": "fed8f438569e7b1c468607368df22b954db8ea82d9e0b1a0a95296726861cda0",
+  "ra04_issue": {
+    "url": "https://github.com/rafaelmslima/ai-fitness-coach/issues/4",
+    "progress_comment": "https://github.com/rafaelmslima/ai-fitness-coach/issues/4#issuecomment-6945857648",
+    "status": "progress published; issue not closed; reference counts and code publication pending"
+  },
+  "final_verified_at_utc": "2026-11-17T10:48:08.948095+00:00",
+  "task_document_sha256": "652aeb8e1a995e518ed37406dc84acffcca8a4766a7943a30f4b39f1cf4b9585"
+}

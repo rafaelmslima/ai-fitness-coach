@@ -1,0 +1,80 @@
+{
+  "entries": 7,
+  "pending_human": 0,
+  "approved_human": 7,
+  "rejected_human": 0,
+  "candidates": 7,
+  "sources_verified": true,
+  "approved_segments": [
+    {
+      "id": "w19-row001",
+      "session": "w19",
+      "exercise": "squats",
+      "video_frames": {
+        "start": 1202,
+        "end": 1321
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w19-row002",
+      "session": "w19",
+      "exercise": "squats",
+      "video_frames": {
+        "start": 2652,
+        "end": 2771
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w19-row003",
+      "session": "w19",
+      "exercise": "squats",
+      "video_frames": {
+        "start": 4046,
+        "end": 4165
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w19-row022",
+      "session": "w19",
+      "exercise": "bicep_curls",
+      "video_frames": {
+        "start": 44110,
+        "end": 44229
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w19-row023",
+      "session": "w19",
+      "exercise": "bicep_curls",
+      "video_frames": {
+        "start": 45381,
+        "end": 45500
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w19-row024",
+      "session": "w19",
+      "exercise": "bicep_curls",
+      "video_frames": {
+        "start": 48334,
+        "end": 48453
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w19-row025",
+      "session": "w19",
+      "exercise": "bicep_curls",
+      "video_frames": {
+        "start": 49466,
+        "end": 49585
+      },
+      "repetitions": null
+    }
+  ]
+}

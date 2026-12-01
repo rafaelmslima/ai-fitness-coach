@@ -1,0 +1,45 @@
+{
+  "verified_at_utc": "2026-11-16T13:05:40.025438+00:00",
+  "queue_manifest_sha256": "1bc083cc3a14439131d7a1f952e51d14643b5ad72d4725688531d1c6f5020f75",
+  "html_sha256": "0a65fbab16b5f6d0210e8bd1bffdfccccf752dd0d0690385f0653cf0eb8586c7",
+  "counts": {
+    "entries": 51,
+    "by_class": {
+      "squats": 17,
+      "bicep_curls": 17,
+      "jumping_jacks": 17
+    },
+    "by_mode": {
+      "existing_candidate": 46,
+      "shorter_candidate": 3,
+      "context_reselection": 1,
+      "context_short_annotation": 1
+    },
+    "frames_decoded": 6394
+  },
+  "videos": 51,
+  "local_links_and_anchors_verified": 161,
+  "historical_files_unchanged": 31,
+  "all_preview_hashes_verified": true,
+  "frame_counts_and_source_indices_verified": true,
+  "javascript_syntax_exit_code": 0,
+  "response_validation_probe_only_not_human_feedback": {
+    "response_valid": true,
+    "statuses": {
+      "pendente": 51
+    },
+    "manifests_modified": false,
+    "human_approvals_written": 0
+  },
+  "pytest": {
+    "passed": 221,
+    "elapsed_seconds": 5.42,
+    "exit_code": 0
+  },
+  "pip_check": "No broken requirements found.",
+  "downloads_bytes": 0,
+  "new_approvals": 0,
+  "mediapipe_or_features_run": false,
+  "preview_video_bytes": 120215857,
+  "visual_review_status": "pending_user; local decoding and syntax checks do not certify visual correctness"
+}

@@ -1,0 +1,157 @@
+{
+  "segment": {
+    "id": "w16-row024",
+    "session": "w16",
+    "exercise": "bicep_curls",
+    "video_frames": {
+      "start": 61052,
+      "end": 61171
+    },
+    "repetitions": null
+  },
+  "participant_id": 5,
+  "split": "train",
+  "source_csv_record": 24,
+  "status": "completed",
+  "reused_original_pose_and_features": true,
+  "pose_path": "data/processed/poses/w16/mediapipe_full_run03/w16-row024",
+  "preview_path": "data/processed/supervised_preparation/stage4_3/v1/segments/w16-row024/audit/overlay.webm",
+  "preview_sheet": "data/processed/poses/w16/mediapipe_full_run03/w16-row024/temporal_review.jpg",
+  "pose_visual_review_status": "prior_user_review_preserved",
+  "manifest_path": "docs/manifests/w16_selection_v3.json",
+  "manifest_sha256": "622f47f4f72db7648411ae11466d2bf1d912789e57a387163c85fa28586b11fa",
+  "human_clip_review": {
+    "reviewer": "Usuário desta conversa (nome não informado)",
+    "reviewed_at": "2026-11-15T21:44:09.672577+00:00",
+    "timestamp_basis": "Time the user decision was recorded; exact viewing time was not supplied.",
+    "reason": "O usuário confirmou rosca bíceps, somente execução e movimento bem visível e reconhecível.",
+    "decision_source": "Explicit user feedback in this conversation about the candidate clip.",
+    "scope": "Candidate partial clip only: exercise identity, execution and sufficient visibility."
+  },
+  "normalization": {
+    "method": "first_valid_causal_torso_anchor_per_segment",
+    "reference_landmarks": [
+      11,
+      12,
+      23,
+      24
+    ],
+    "reference_frame": 61052,
+    "reference_timestamp_msec": 2035066.6666666665,
+    "scale_px": 211.15261681545007,
+    "future_frames_or_other_segments_used": false
+  },
+  "quality": {
+    "frames": 120,
+    "frames_with_pose": 120,
+    "landmark_observations": 3960,
+    "valid_landmark_observations": 3960,
+    "flag_counts": {
+      "no_pose": 0,
+      "nonfinite_xyz": 0,
+      "missing_score": 0,
+      "low_visibility": 0,
+      "low_presence": 0,
+      "outside_image": 0,
+      "score_out_of_range": 0
+    },
+    "candidate_transitions": 4,
+    "candidate_frame_transitions": 1,
+    "candidate_xy": 0,
+    "candidate_z": 4,
+    "time_source": "opencv_pts"
+  },
+  "frames": 120,
+  "windows": 4,
+  "pose_detected_frames": 120,
+  "uncovered_frames": [],
+  "feature_valid_frame_counts": [
+    120,
+    120,
+    120,
+    120,
+    120,
+    120,
+    120,
+    119,
+    119
+  ],
+  "feature_window_eligible_counts": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "timestamp_sources": {
+    "opencv_pos_msec": 120
+  },
+  "timing_seconds": 5.19157770000038,
+  "inference_seconds": 0.0,
+  "original_pose_npz_sha256": "c067398043637345e62cbb766a3cbaf22364b8cca5f4f0212226d800a6b09bbd",
+  "files": {
+    "audit/overlay.webm": {
+      "size_bytes": 2339003,
+      "sha256": "10c1e4d830af973b1e5b64ea21bd767b6c61845090370fe7b80d8a74e8150a37"
+    },
+    "audit/poster.jpg": {
+      "size_bytes": 44972,
+      "sha256": "6b488581d3bd0bbc890dd43589e8619fe43fb8510a2b3fa64d0cebcff4fb492c"
+    },
+    "features/frame_features.npz": {
+      "size_bytes": 11676,
+      "sha256": "946da44abb482b0a77d895a45bb9f9899c65a261bb6fe815e50b7100c84827af"
+    },
+    "features/window_features.npz": {
+      "size_bytes": 4671,
+      "sha256": "6a5b4e84448ffc9a46d651638eecaf5d3b1d6bcf15c3e709676c1285bc5010cd"
+    },
+    "quality/masks.npz": {
+      "size_bytes": 2841,
+      "sha256": "e532e2ced4469dd5eae8ef1af157267d4e5530cbf4f8a147cd6aae0d70695e48"
+    },
+    "quality/motion_review.npz": {
+      "size_bytes": 1642,
+      "sha256": "f66867230d19ffc6d82273d160f8c3a5e1a08da26bee016dfae633b3bc5a55e7"
+    },
+    "quality/quality.json": {
+      "size_bytes": 188927,
+      "sha256": "bebb958992b40fd46e22cd657b3d3585098f19f6924051e731c4b179e36f7b59"
+    },
+    "quality/window_label_review.json": {
+      "size_bytes": 1577,
+      "sha256": "b6d00151e9bbcc5871f6d0ee24d21de74643056be40dbae97ed000f45de66767"
+    }
+  }
+}

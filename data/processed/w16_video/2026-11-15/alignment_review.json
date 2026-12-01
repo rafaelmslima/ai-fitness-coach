@@ -1,0 +1,106 @@
+{
+  "reviewed_at_utc": "2026-11-15T15:07:06.503923+00:00",
+  "method": "Assistant visual inspection of sampled contact sheets, including denser boundary contexts; no automated exercise classifier and no full repetition count validation.",
+  "source_video": {
+    "path": "data/raw/mm-fit/w16/w16_rgb.mp4",
+    "size_bytes": 693408886,
+    "md5": "fb72897e28c1481a0ca93a0716b3e238",
+    "sha256": "4fcd63e9d4b0a0758841224b9c45391c4ba02d9093aafc65232ab67975191966",
+    "source_url": "https://zenodo.org/api/records/7672767/files/w16_rgb.mp4/content",
+    "license": "CC BY 4.0",
+    "record": "Zenodo 7672767 v2"
+  },
+  "source_labels": {
+    "path": "data\\raw\\mm-fit\\w16\\w16_labels.csv",
+    "extension": ".csv",
+    "size_bytes": 919,
+    "sha256": "cb8bbff394f1321d39d8acd2770985ce83a4379e53770d020ff5c58fe7a1eeb5"
+  },
+  "technical_validation": {
+    "all_source_frames_decoded": 81640,
+    "timestamps_monotonic": true,
+    "seek_samples_verified_against_sequential": 70,
+    "video_unchanged_after_processing": true,
+    "all_21_csv_hashes_unchanged": true
+  },
+  "validated_interior_examples": [
+    {
+      "activity": "squats",
+      "csv_record": 1,
+      "video_start_index": 4105,
+      "video_end_index": 4224,
+      "clip_path": "data\\processed\\w16_video\\2026-11-15\\previews\\squats_preview.mp4",
+      "duration_seconds": 4,
+      "visual_class_confirmed": true,
+      "exact_annotation_boundaries_confirmed": false
+    },
+    {
+      "activity": "bicep_curls",
+      "csv_record": 24,
+      "video_start_index": 61112,
+      "video_end_index": 61231,
+      "clip_path": "data\\processed\\w16_video\\2026-11-15\\previews\\bicep_curls_preview.mp4",
+      "duration_seconds": 4,
+      "visual_class_confirmed": true,
+      "exact_annotation_boundaries_confirmed": false
+    },
+    {
+      "activity": "jumping_jacks",
+      "csv_record": 31,
+      "video_start_index": 76664,
+      "video_end_index": 76783,
+      "clip_path": "data\\processed\\w16_video\\2026-11-15\\previews\\jumping_jacks_preview.mp4",
+      "duration_seconds": 4,
+      "visual_class_confirmed": true,
+      "exact_annotation_boundaries_confirmed": false
+    }
+  ],
+  "alignment": {
+    "tested_mapping": "video_index = csv_frame (origin hypothesis 0, offset 0)",
+    "status": "Interior exercise correspondence confirmed for examples; exact global annotation alignment not established.",
+    "zero_vs_one_based_csv_origin_resolved": false,
+    "constant_offset_estimated": null,
+    "time_scale_estimated": null,
+    "observations": [
+      {
+        "activity": "squats",
+        "csv_record": 1,
+        "annotation_start": 3772,
+        "evidence": "Upright at 3770, descending at 3785 in 15-frame-spaced context; start approximately near visible onset.",
+        "contact_sheet": "data\\processed\\w16_video\\2026-11-15\\boundaries\\squats_start_context.jpg"
+      },
+      {
+        "activity": "bicep_curls",
+        "csv_record": 24,
+        "annotation_start": 60804,
+        "annotation_end": 61420,
+        "evidence": "Arm flexion with dumbbells visible at 60765/60774 before annotated start. At 61400/61420 participant bends to put dumbbells down.",
+        "contact_sheets": [
+          "data\\processed\\w16_video\\2026-11-15\\boundaries\\bicep_start_context.jpg",
+          "data\\processed\\w16_video\\2026-11-15\\boundaries\\bicep_curls_boundaries.jpg"
+        ]
+      },
+      {
+        "activity": "jumping_jacks",
+        "csv_record": 30,
+        "annotation_start": 76070,
+        "annotation_end": 76109,
+        "evidence": "Opening/closing movement visible around video indices 75980-76010; dense samples within 76070-76109 mainly show standing and hand movement.",
+        "decision": "Do not use this short annotation as a temporally validated positive without further review.",
+        "contact_sheets": [
+          "data\\processed\\w16_video\\2026-11-15\\boundaries\\jumping_short_wide_context.jpg",
+          "data\\processed\\w16_video\\2026-11-15\\boundaries\\jumping_jacks_short_record30.jpg"
+        ]
+      }
+    ],
+    "interpretation": "Observed mismatches vary with event/time. They do not establish a universal correction or a cause. Possible drift/scaling, annotation imprecision or export/reference differences require independent calibration.",
+    "source_csv_modified": false
+  },
+  "framing_observation": "In sampled frames, portions of the head or raised hands can leave the upper image boundary; no reconstruction or pose extraction performed.",
+  "rep_counts": "Counts remain original CSV annotations, not visually recounted or algorithmically verified.",
+  "next_steps_before_training": [
+    "Review/calibrate annotation-to-video mapping and short/inexact boundaries without overwriting originals.",
+    "Define consistent features/pose representation and missing-point handling.",
+    "Define evaluation by participant; one participant/session is insufficient for a generalization claim."
+  ]
+}

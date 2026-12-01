@@ -1,0 +1,36 @@
+{
+  "seed": 42,
+  "order": "IDs ordenados antes de default_rng(42).permutation",
+  "train": [
+    "subject_008",
+    "subject_016",
+    "subject_022",
+    "subject_021",
+    "subject_018",
+    "subject_006",
+    "subject_019",
+    "subject_026",
+    "subject_011",
+    "subject_010",
+    "subject_007",
+    "subject_017",
+    "subject_004",
+    "subject_001",
+    "subject_023",
+    "subject_020"
+  ],
+  "validation": [
+    "subject_013",
+    "subject_012",
+    "subject_015",
+    "subject_025"
+  ],
+  "test": [
+    "subject_003",
+    "subject_005",
+    "subject_024",
+    "subject_002",
+    "subject_014",
+    "subject_009"
+  ]
+}

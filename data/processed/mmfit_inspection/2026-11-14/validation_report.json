@@ -1,0 +1,200 @@
+{
+  "checked_at_utc": "2026-11-14T19:53:27.619848+00:00",
+  "file_count": 21,
+  "total_series": 616,
+  "results": [
+    {
+      "path": "data/raw/mm-fit/w00/w00_labels.csv",
+      "sha256_verified": true,
+      "zip_crc32_verified": true,
+      "original_bytes_unchanged": true,
+      "schema_valid": true,
+      "series_count": 30,
+      "fields_per_record": 4
+    },
+    {
+      "path": "data/raw/mm-fit/w01/w01_labels.csv",
+      "sha256_verified": true,
+      "zip_crc32_verified": true,
+      "original_bytes_unchanged": true,
+      "schema_valid": true,
+      "series_count": 32,
+      "fields_per_record": 4
+    },
+    {
+      "path": "data/raw/mm-fit/w02/w02_labels.csv",
+      "sha256_verified": true,
+      "zip_crc32_verified": true,
+      "original_bytes_unchanged": true,
+      "schema_valid": true,
+      "series_count": 30,
+      "fields_per_record": 4
+    },
+    {
+      "path": "data/raw/mm-fit/w03/w03_labels.csv",
+      "sha256_verified": true,
+      "zip_crc32_verified": true,
+      "original_bytes_unchanged": true,
+      "schema_valid": true,
+      "series_count": 30,
+      "fields_per_record": 4
+    },
+    {
+      "path": "data/raw/mm-fit/w04/w04_labels.csv",
+      "sha256_verified": true,
+      "zip_crc32_verified": true,
+      "original_bytes_unchanged": true,
+      "schema_valid": true,
+      "series_count": 21,
+      "fields_per_record": 4
+    },
+    {
+      "path": "data/raw/mm-fit/w05/w05_labels.csv",
+      "sha256_verified": true,
+      "zip_crc32_verified": true,
+      "original_bytes_unchanged": true,
+      "schema_valid": true,
+      "series_count": 30,
+      "fields_per_record": 4
+    },
+    {
+      "path": "data/raw/mm-fit/w06/w06_labels.csv",
+      "sha256_verified": true,
+      "zip_crc32_verified": true,
+      "original_bytes_unchanged": true,
+      "schema_valid": true,
+      "series_count": 30,
+      "fields_per_record": 4
+    },
+    {
+      "path": "data/raw/mm-fit/w07/w07_labels.csv",
+      "sha256_verified": true,
+      "zip_crc32_verified": true,
+      "original_bytes_unchanged": true,
+      "schema_valid": true,
+      "series_count": 29,
+      "fields_per_record": 4
+    },
+    {
+      "path": "data/raw/mm-fit/w08/w08_labels.csv",
+      "sha256_verified": true,
+      "zip_crc32_verified": true,
+      "original_bytes_unchanged": true,
+      "schema_valid": true,
+      "series_count": 32,
+      "fields_per_record": 4
+    },
+    {
+      "path": "data/raw/mm-fit/w09/w09_labels.csv",
+      "sha256_verified": true,
+      "zip_crc32_verified": true,
+      "original_bytes_unchanged": true,
+      "schema_valid": true,
+      "series_count": 30,
+      "fields_per_record": 4
+    },
+    {
+      "path": "data/raw/mm-fit/w10/w10_labels.csv",
+      "sha256_verified": true,
+      "zip_crc32_verified": true,
+      "original_bytes_unchanged": true,
+      "schema_valid": true,
+      "series_count": 30,
+      "fields_per_record": 4
+    },
+    {
+      "path": "data/raw/mm-fit/w11/w11_labels.csv",
+      "sha256_verified": true,
+      "zip_crc32_verified": true,
+      "original_bytes_unchanged": true,
+      "schema_valid": true,
+      "series_count": 30,
+      "fields_per_record": 4
+    },
+    {
+      "path": "data/raw/mm-fit/w12/w12_labels.csv",
+      "sha256_verified": true,
+      "zip_crc32_verified": true,
+      "original_bytes_unchanged": true,
+      "schema_valid": true,
+      "series_count": 22,
+      "fields_per_record": 4
+    },
+    {
+      "path": "data/raw/mm-fit/w13/w13_labels.csv",
+      "sha256_verified": true,
+      "zip_crc32_verified": true,
+      "original_bytes_unchanged": true,
+      "schema_valid": true,
+      "series_count": 30,
+      "fields_per_record": 4
+    },
+    {
+      "path": "data/raw/mm-fit/w14/w14_labels.csv",
+      "sha256_verified": true,
+      "zip_crc32_verified": true,
+      "original_bytes_unchanged": true,
+      "schema_valid": true,
+      "series_count": 30,
+      "fields_per_record": 4
+    },
+    {
+      "path": "data/raw/mm-fit/w15/w15_labels.csv",
+      "sha256_verified": true,
+      "zip_crc32_verified": true,
+      "original_bytes_unchanged": true,
+      "schema_valid": true,
+      "series_count": 30,
+      "fields_per_record": 4
+    },
+    {
+      "path": "data/raw/mm-fit/w16/w16_labels.csv",
+      "sha256_verified": true,
+      "zip_crc32_verified": true,
+      "original_bytes_unchanged": true,
+      "schema_valid": true,
+      "series_count": 33,
+      "fields_per_record": 4
+    },
+    {
+      "path": "data/raw/mm-fit/w17/w17_labels.csv",
+      "sha256_verified": true,
+      "zip_crc32_verified": true,
+      "original_bytes_unchanged": true,
+      "schema_valid": true,
+      "series_count": 34,
+      "fields_per_record": 4
+    },
+    {
+      "path": "data/raw/mm-fit/w18/w18_labels.csv",
+      "sha256_verified": true,
+      "zip_crc32_verified": true,
+      "original_bytes_unchanged": true,
+      "schema_valid": true,
+      "series_count": 30,
+      "fields_per_record": 4
+    },
+    {
+      "path": "data/raw/mm-fit/w19/w19_labels.csv",
+      "sha256_verified": true,
+      "zip_crc32_verified": true,
+      "original_bytes_unchanged": true,
+      "schema_valid": true,
+      "series_count": 26,
+      "fields_per_record": 4
+    },
+    {
+      "path": "data/raw/mm-fit/w20/w20_labels.csv",
+      "sha256_verified": true,
+      "zip_crc32_verified": true,
+      "original_bytes_unchanged": true,
+      "schema_valid": true,
+      "series_count": 27,
+      "fields_per_record": 4
+    }
+  ],
+  "video_frame_alignment_verified": false,
+  "video_checksum_verified": false,
+  "pytest_result": "27 passed in 0.71s",
+  "pip_check": "No broken requirements found."
+}

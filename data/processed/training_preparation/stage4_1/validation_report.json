@@ -1,0 +1,60 @@
+{
+  "validated_at_utc": "2026-11-16T05:17:08.904836+00:00",
+  "download_body_bytes_observed": 8819968913,
+  "download_GB_decimal": 8.819968913,
+  "charged_conservative_bytes": 8859552657,
+  "protocol_margin_bytes": 100000000,
+  "limit_bytes": 10000000000,
+  "within_budget": true,
+  "video_sessions_verified": [
+    "w05",
+    "w11",
+    "w14",
+    "w16",
+    "w17",
+    "w18",
+    "w19",
+    "w20"
+  ],
+  "new_video_sessions": [
+    "w05",
+    "w11",
+    "w14",
+    "w17",
+    "w18",
+    "w19",
+    "w20"
+  ],
+  "npy_members_crc_verified": 2,
+  "csvs_crc_verified": 21,
+  "file_inventory_count": 39,
+  "all_local_hashes_verified": true,
+  "historical_files_unchanged": 291,
+  "approved_segments": 3,
+  "pending_records": 70,
+  "pending_candidate_segments": 66,
+  "priority_clips": 20,
+  "no_pending_segment_in_approved_dataset": true,
+  "no_classifier_training": true,
+  "split_has_no_participant_overlap": true,
+  "acquisition_errors": [
+    {
+      "request_id": 125,
+      "at_utc": "2026-11-16T04:51:54.032867+00:00",
+      "error": "PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\rafae\\\\Documents\\\\AI Fitness Coach\\\\data\\\\raw\\\\mmfit_acquisition\\\\stage4_1\\\\budget.json.checkpoint' -> 'C:\\\\Users\\\\rafae\\\\Documents\\\\AI Fitness Coach\\\\data\\\\raw\\\\mmfit_acquisition\\\\stage4_1\\\\budget.json'"
+    }
+  ],
+  "http_error_count": 0,
+  "local_checkpoint_error_count": 1,
+  "pytest": {
+    "passed": 204,
+    "elapsed_seconds": 8.78,
+    "exit_code": 0
+  },
+  "pip_check": {
+    "exit_code": 0,
+    "stdout": "No broken requirements found."
+  },
+  "free_disk_bytes_after": 25994338304,
+  "consolidated_inventory_sha256": "ce052ce441626791e7a828792e6b20dbddf9c7941b19bc6e3222b02fa96b17a6"
+}

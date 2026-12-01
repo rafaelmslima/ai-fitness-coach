@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "verified_at_utc": "2026-11-17T02:17:54.460428+00:00",
+  "manifest_sha256": "40079661ac14ff48fca69a3aa8883e06d59f7618fc46042109d65517eb44a899",
+  "historical_files_verified_unchanged": 2413,
+  "protected_history_unchanged": true,
+  "all_feature_and_source_hash_checks_passed": true,
+  "participant_overlap": false,
+  "groups": {
+    "0": "train",
+    "1": "train",
+    "2": "train",
+    "5": "train",
+    "8": "train",
+    "6": "validation",
+    "7": "test",
+    "9": "test",
+    "3": "validation",
+    "4": "test"
+  },
+  "distribution": {
+    "train": {
+      "squats": 59,
+      "bicep_curls": 62,
+      "jumping_jacks": 34
+    },
+    "validation": {
+      "squats": 28,
+      "bicep_curls": 9,
+      "jumping_jacks": 8
+    },
+    "test": {
+      "squats": 36,
+      "bicep_curls": 36,
+      "jumping_jacks": 10
+    }
+  },
+  "freeze_before_fitting_and_final_test": true,
+  "selected_model_unchanged_after_test": true,
+  "official_test_evaluations_per_estimator": 1,
+  "metrics_independently_verified_from_saved_predictions_only": true,
+  "test_model_not_called_during_final_checks": true,
+  "predictor_validation_reproduction_passed_in_pytest": true,
+  "pytest": {
+    "passed": 319,
+    "skipped": 0,
+    "elapsed_seconds": 28.24,
+    "exit_code": 0
+  },
+  "pip_check": {
+    "exit_code": 0,
+    "stdout": "No broken requirements found."
+  },
+  "new_download_bytes": 0,
+  "offline_package_installation": true,
+  "package_versions": {
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.0",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.6.0",
+    "narwhals": "2.28.0",
+    "cloudpickle": "3.1.2"
+  },
+  "output_index_sha256": "f9db42d8ac49447a016253978df11957cf68a2de38a9854b1ac4c5ab932425bc",
+  "bundle_index_sha256": "079a894a4003d269655bb7f443e3dff3273be86e7d78efbe0c63c2ea0012b4f8",
+  "documentation_sha256": "5c233a52fb1116b7a3578ea9dd30e891e1c39bef8ff584abca07641042b55da0",
+  "new_test_code_sha256": "55808e66ca2eb3eac604f8ff8e81a03d1cb4d26a7e108d9962f0d9f750131181"
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "segment_id": "w05-row028",
+    "reasons": [
+      "alerta temporal XY"
+    ],
+    "pose_visual_review_status": "pending_human"
+  },
+  {
+    "segment_id": "w05-row029",
+    "reasons": [
+      "alerta temporal XY"
+    ],
+    "pose_visual_review_status": "pending_human"
+  },
+  {
+    "segment_id": "w05-row030",
+    "reasons": [
+      "alerta temporal XY"
+    ],
+    "pose_visual_review_status": "pending_human"
+  },
+  {
+    "segment_id": "w16-row031",
+    "reasons": [
+      "atributo com cobertura inferior a 80%",
+      "janela com rótulo incerto"
+    ],
+    "pose_visual_review_status": "prior_user_review_preserved"
+  },
+  {
+    "segment_id": "w16-row032",
+    "reasons": [
+      "atributo com cobertura inferior a 80%",
+      "alerta temporal XY",
+      "janela com rótulo incerto"
+    ],
+    "pose_visual_review_status": "pending_human"
+  },
+  {
+    "segment_id": "w16-row033",
+    "reasons": [
+      "atributo com cobertura inferior a 80%",
+      "alerta temporal XY",
+      "janela com rótulo incerto"
+    ],
+    "pose_visual_review_status": "pending_human"
+  },
+  {
+    "segment_id": "w17-row025",
+    "reasons": [
+      "atributo com cobertura inferior a 80%"
+    ],
+    "pose_visual_review_status": "pending_human"
+  },
+  {
+    "segment_id": "w17-row026",
+    "reasons": [
+      "atributo com cobertura inferior a 80%"
+    ],
+    "pose_visual_review_status": "pending_human"
+  },
+  {
+    "segment_id": "w17-row027",
+    "reasons": [
+      "atributo com cobertura inferior a 80%"
+    ],
+    "pose_visual_review_status": "pending_human"
+  },
+  {
+    "segment_id": "w17-row034",
+    "reasons": [
+      "pausa relatada pelo usuário",
+      "janela com rótulo incerto"
+    ],
+    "pose_visual_review_status": "pending_human"
+  },
+  {
+    "segment_id": "w18-row023",
+    "reasons": [
+      "alerta temporal XY"
+    ],
+    "pose_visual_review_status": "pending_human"
+  },
+  {
+    "segment_id": "w18-row028",
+    "reasons": [
+      "pausa relatada pelo usuário",
+      "janela com rótulo incerto"
+    ],
+    "pose_visual_review_status": "pending_human"
+  },
+  {
+    "segment_id": "w20-row025",
+    "reasons": [
+      "alerta temporal XY"
+    ],
+    "pose_visual_review_status": "pending_human"
+  },
+  {
+    "segment_id": "w20-row026",
+    "reasons": [
+      "alerta temporal XY"
+    ],
+    "pose_visual_review_status": "pending_human"
+  },
+  {
+    "segment_id": "w20-row027",
+    "reasons": [
+      "alerta temporal XY"
+    ],
+    "pose_visual_review_status": "pending_human"
+  }
+]

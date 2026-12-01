@@ -1,0 +1,42 @@
+{
+  "validated_at_utc": "2026-11-16T19:26:55.054425+00:00",
+  "report_path": "docs/reports/stage4_3_overlay_human_review_v1.json",
+  "report_sha256": "f2489a158822bcdc2bf238544cddda65015c0630cf5c92d93b3cedff9181afe5",
+  "source_template_hash_verified": true,
+  "source_artifacts_for_14_decisions_verified": true,
+  "all_66_new_overlay_ids_preserved": true,
+  "unreviewed_52_statuses_preserved": true,
+  "prior_three_reviews_preserved": true,
+  "protected_files_unchanged": 1218,
+  "resolved_w18_id_confirmed_by_user": true,
+  "no_automatic_pause_limits": true,
+  "revised_subset_values_equal_original_rows": true,
+  "new_training": false,
+  "additional_download_bytes": 0,
+  "final_verified_at_utc": "2026-11-16T19:29:13.748521+00:00",
+  "pytest": {
+    "passed": 235,
+    "elapsed_seconds": 8.25,
+    "exit_code": 0
+  },
+  "pip_check": {
+    "exit_code": 0,
+    "stdout": "No broken requirements found."
+  },
+  "source_code_changed": false,
+  "markdown_report_sha256": "6f1dfbed8dd8f421331ad92b3f0503e91e5f012899b40fca9a4d36bce5a26d96",
+  "new_subset_files": {
+    "candidates_complete_case.npz": {
+      "sha256": "a4d82ffeb7bb26c8c2a047d9ae3a706fefac19b70418b431930e8f77db52cbe7",
+      "size_bytes": 76354
+    },
+    "candidates_with_missing.npz": {
+      "sha256": "160f9bee8bd619af3f3731c6944b47eedb42ff4cfb2e95764c6d0fde70dc756c",
+      "size_bytes": 78866
+    },
+    "uncertain_windows.npz": {
+      "sha256": "58e9dc972386be79f7f12dda08fc9f4885af80ed43b0159092e237faba7a01d1",
+      "size_bytes": 13517
+    }
+  }
+}

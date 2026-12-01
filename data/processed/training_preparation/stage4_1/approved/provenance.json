@@ -1,0 +1,37 @@
+{
+  "approved_segments": 3,
+  "approved_frames": 360,
+  "participant_ids": [
+    5
+  ],
+  "session_ids": [
+    "w16"
+  ],
+  "all_approved_windows": {
+    "rows": 12,
+    "class_counts": {
+      "squats": 4,
+      "bicep_curls": 4,
+      "jumping_jacks": 4
+    },
+    "sha256": "d2d06acfcd84b179ab3328d5cb961f9265962ed0d5929676e01ceb93dbbc6bc5",
+    "path": "data/processed/training_preparation/stage4_1/approved/approved_windows_with_missing.npz"
+  },
+  "complete_case_subset": {
+    "rows": 9,
+    "class_counts": {
+      "squats": 4,
+      "bicep_curls": 4,
+      "jumping_jacks": 1
+    },
+    "sha256": "5b81d7a857b5ba5838b633cf96a2014d88288ceecb8dc5836fd3e812a62cf36e",
+    "path": "data/processed/training_preparation/stage4_1/approved/approved_complete_windows.npz"
+  },
+  "pending_segments_included": 0,
+  "raw_values_imputed": false,
+  "training_performed": false,
+  "validation_and_test_have_no_approved_windows_yet": true,
+  "source_window_features_sha256": "69ebd5fc43c22eaa672bbfbe72eb5c92ff8a7fee7d51c7cdc1dced2c20717ebc",
+  "source_manifest_sha256": "4c898dfa60cadf6b6da4003c0ff3c28e028b89743980c66bf1a04e2a7fdf8ed6",
+  "note": "Reuses previously generated MediaPipe/XY features; no redundant inference. Complete-case subset is explicitly derived, not an overwrite or imputation."
+}

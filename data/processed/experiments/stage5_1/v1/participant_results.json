@@ -1,0 +1,42 @@
+[
+  {
+    "split": "validation",
+    "participant_id": 3,
+    "windows": 16,
+    "segments": 4,
+    "dummy_correct": 4,
+    "random_forest_correct": 16
+  },
+  {
+    "split": "validation",
+    "participant_id": 6,
+    "windows": 29,
+    "segments": 9,
+    "dummy_correct": 5,
+    "random_forest_correct": 23
+  },
+  {
+    "split": "test",
+    "participant_id": 4,
+    "windows": 30,
+    "segments": 9,
+    "dummy_correct": 12,
+    "random_forest_correct": 30
+  },
+  {
+    "split": "test",
+    "participant_id": 7,
+    "windows": 24,
+    "segments": 6,
+    "dummy_correct": 12,
+    "random_forest_correct": 22
+  },
+  {
+    "split": "test",
+    "participant_id": 9,
+    "windows": 28,
+    "segments": 7,
+    "dummy_correct": 12,
+    "random_forest_correct": 27
+  }
+]

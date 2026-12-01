@@ -1,0 +1,379 @@
+{
+  "exercise": "bicep_curls",
+  "status": "ok",
+  "repetitions": 2,
+  "observed_complete_cycles": 2,
+  "events": [
+    {
+      "number": 1,
+      "start_frame": 61065,
+      "end_frame": 61099,
+      "start_timestamp_msec": 2035500.0,
+      "target_timestamp_msec": 2035700.0,
+      "completion_timestamp_msec": 2036633.3333333333,
+      "cycle_seconds": 1.133333333333212,
+      "arms": [
+        "right"
+      ]
+    },
+    {
+      "number": 2,
+      "start_frame": 61129,
+      "end_frame": 61155,
+      "start_timestamp_msec": 2037633.3333333333,
+      "target_timestamp_msec": 2037700.0,
+      "completion_timestamp_msec": 2038500.0,
+      "cycle_seconds": 0.8666666666667879,
+      "arms": [
+        "left"
+      ]
+    }
+  ],
+  "warnings": [
+    "[PRELIMINARY] Rodada adaptativa única; não é avaliação externa independente.",
+    "[BATCH_ADAPTATION] Quantis usam apenas pontos válidos de cada trecho contínuo completo, sem rótulos; não é streaming causal.",
+    "[BOUNDARIES] Não completar ciclos artificiais nas bordas para reproduzir contagens humanas."
+  ],
+  "config": {
+    "version": "RA04-adaptive-v2",
+    "lower_quantile": 0.1,
+    "upper_quantile": 0.9,
+    "target_fraction": 0.3,
+    "baseline_fraction": 0.7,
+    "minimum_knee_range_deg": 25.0,
+    "minimum_elbow_range_deg": 35.0,
+    "minimum_shoulder_range_deg": 35.0,
+    "minimum_ankle_range_body": 0.35,
+    "smoothing_seconds": 0.034,
+    "minimum_state_seconds": 0.02,
+    "minimum_cycle_seconds": 0.35,
+    "minimum_between_reps_seconds": 0.35,
+    "maximum_cycle_seconds": 8.0,
+    "maximum_gap_seconds": 0.2,
+    "minimum_observation_seconds": 0.5,
+    "bilateral_sync_seconds": 0.2,
+    "curl_mode": "auto"
+  },
+  "preliminary": true,
+  "diagnostics": {
+    "frames": 120,
+    "required_feature_indices": [
+      2,
+      3
+    ],
+    "valid_frames": 120,
+    "valid_fraction": 1.0,
+    "inconclusive_reasons": [],
+    "adaptive_ranges": {
+      "left": {
+        "repetitions": 1,
+        "observed_complete_cycles": 1,
+        "events": [
+          {
+            "number": 1,
+            "start_frame": 61129,
+            "end_frame": 61155,
+            "start_timestamp_msec": 2037633.3333333333,
+            "target_timestamp_msec": 2037700.0,
+            "completion_timestamp_msec": 2038500.0,
+            "cycle_seconds": 0.8666666666667879
+          }
+        ],
+        "issues": [],
+        "calibrations": [
+          {
+            "frame_start": 61052,
+            "frame_end": 61171,
+            "low": [
+              6.2820932207982425
+            ],
+            "high": [
+              176.94246547743873
+            ],
+            "span": [
+              170.6603722566405
+            ],
+            "minimum_ranges": [
+              35.0
+            ],
+            "dynamic_range_sufficient": true,
+            "whole_contiguous_chunk_used_without_labels": true
+          }
+        ],
+        "extrema": [
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61058,
+            "timestamp_msec": 2035266.6666666667
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61104,
+            "timestamp_msec": 2036800.0
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61106,
+            "timestamp_msec": 2036866.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61110,
+            "timestamp_msec": 2037000.0
+          },
+          {
+            "kind": "target_valley",
+            "frame_index": 61131,
+            "timestamp_msec": 2037700.0
+          },
+          {
+            "kind": "target_valley",
+            "frame_index": 61138,
+            "timestamp_msec": 2037933.3333333335
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61164,
+            "timestamp_msec": 2038800.0
+          }
+        ]
+      },
+      "right": {
+        "repetitions": 1,
+        "observed_complete_cycles": 1,
+        "events": [
+          {
+            "number": 1,
+            "start_frame": 61065,
+            "end_frame": 61099,
+            "start_timestamp_msec": 2035500.0,
+            "target_timestamp_msec": 2035700.0,
+            "completion_timestamp_msec": 2036633.3333333333,
+            "cycle_seconds": 1.133333333333212
+          }
+        ],
+        "issues": [],
+        "calibrations": [
+          {
+            "frame_start": 61052,
+            "frame_end": 61171,
+            "low": [
+              19.820191060517086
+            ],
+            "high": [
+              171.48307444398245
+            ],
+            "span": [
+              151.66288338346536
+            ],
+            "minimum_ranges": [
+              35.0
+            ],
+            "dynamic_range_sufficient": true,
+            "whole_contiguous_chunk_used_without_labels": true
+          }
+        ],
+        "extrema": [
+          {
+            "kind": "target_valley",
+            "frame_index": 61076,
+            "timestamp_msec": 2035866.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61114,
+            "timestamp_msec": 2037133.3333333333
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61121,
+            "timestamp_msec": 2037366.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61128,
+            "timestamp_msec": 2037600.0
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61140,
+            "timestamp_msec": 2038000.0
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61155,
+            "timestamp_msec": 2038500.0
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61157,
+            "timestamp_msec": 2038566.6666666665
+          },
+          {
+            "kind": "baseline_peak",
+            "frame_index": 61165,
+            "timestamp_msec": 2038833.3333333333
+          }
+        ]
+      }
+    },
+    "extrema_candidates": [],
+    "baseline_seen": true,
+    "reset_frames": 0,
+    "rule": "normalized amplitude + hysteresis + independent FSMs; no interpolation across gaps"
+  },
+  "per_arm": {
+    "left": {
+      "repetitions": 1,
+      "observed_complete_cycles": 1,
+      "events": [
+        {
+          "number": 1,
+          "start_frame": 61129,
+          "end_frame": 61155,
+          "start_timestamp_msec": 2037633.3333333333,
+          "target_timestamp_msec": 2037700.0,
+          "completion_timestamp_msec": 2038500.0,
+          "cycle_seconds": 0.8666666666667879
+        }
+      ],
+      "issues": [],
+      "calibrations": [
+        {
+          "frame_start": 61052,
+          "frame_end": 61171,
+          "low": [
+            6.2820932207982425
+          ],
+          "high": [
+            176.94246547743873
+          ],
+          "span": [
+            170.6603722566405
+          ],
+          "minimum_ranges": [
+            35.0
+          ],
+          "dynamic_range_sufficient": true,
+          "whole_contiguous_chunk_used_without_labels": true
+        }
+      ],
+      "extrema": [
+        {
+          "kind": "baseline_peak",
+          "frame_index": 61058,
+          "timestamp_msec": 2035266.6666666667
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 61104,
+          "timestamp_msec": 2036800.0
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 61106,
+          "timestamp_msec": 2036866.6666666665
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 61110,
+          "timestamp_msec": 2037000.0
+        },
+        {
+          "kind": "target_valley",
+          "frame_index": 61131,
+          "timestamp_msec": 2037700.0
+        },
+        {
+          "kind": "target_valley",
+          "frame_index": 61138,
+          "timestamp_msec": 2037933.3333333335
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 61164,
+          "timestamp_msec": 2038800.0
+        }
+      ]
+    },
+    "right": {
+      "repetitions": 1,
+      "observed_complete_cycles": 1,
+      "events": [
+        {
+          "number": 1,
+          "start_frame": 61065,
+          "end_frame": 61099,
+          "start_timestamp_msec": 2035500.0,
+          "target_timestamp_msec": 2035700.0,
+          "completion_timestamp_msec": 2036633.3333333333,
+          "cycle_seconds": 1.133333333333212
+        }
+      ],
+      "issues": [],
+      "calibrations": [
+        {
+          "frame_start": 61052,
+          "frame_end": 61171,
+          "low": [
+            19.820191060517086
+          ],
+          "high": [
+            171.48307444398245
+          ],
+          "span": [
+            151.66288338346536
+          ],
+          "minimum_ranges": [
+            35.0
+          ],
+          "dynamic_range_sufficient": true,
+          "whole_contiguous_chunk_used_without_labels": true
+        }
+      ],
+      "extrema": [
+        {
+          "kind": "target_valley",
+          "frame_index": 61076,
+          "timestamp_msec": 2035866.6666666665
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 61114,
+          "timestamp_msec": 2037133.3333333333
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 61121,
+          "timestamp_msec": 2037366.6666666665
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 61128,
+          "timestamp_msec": 2037600.0
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 61140,
+          "timestamp_msec": 2038000.0
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 61155,
+          "timestamp_msec": 2038500.0
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 61157,
+          "timestamp_msec": 2038566.6666666665
+        },
+        {
+          "kind": "baseline_peak",
+          "frame_index": 61165,
+          "timestamp_msec": 2038833.3333333333
+        }
+      ]
+    }
+  },
+  "motion_mode": "alternating"
+}

@@ -1,0 +1,752 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-11-17T01:22:23.137434+00:00",
+  "segments": 82,
+  "reused_segments": 69,
+  "new_segments": 13,
+  "new_frames": 1560,
+  "frames": 9862,
+  "new_detected_pose_frames": 1560,
+  "new_pose_inference_seconds": 30.00719250002294,
+  "counts": {
+    "all_windows": 328,
+    "candidates_complete_case": 282,
+    "candidates_with_missing": 294,
+    "uncertain_windows": 34,
+    "incomplete_candidates": 12,
+    "no_eligible_features": 0
+  },
+  "before_counts": {
+    "all_windows": 276,
+    "candidates_complete_case": 236,
+    "candidates_with_missing": 246,
+    "uncertain_windows": 30,
+    "incomplete_candidates": 10,
+    "no_eligible_features": 0
+  },
+  "complete_numerical_windows_all_labels": 302,
+  "incomplete_numerical_windows_all_labels": 26,
+  "coverage_by_split_class": {
+    "all_windows": {
+      "train": {
+        "squats": 60,
+        "bicep_curls": 64,
+        "jumping_jacks": 46
+      },
+      "validation": {
+        "squats": 28,
+        "bicep_curls": 16,
+        "jumping_jacks": 12
+      },
+      "test": {
+        "squats": 36,
+        "bicep_curls": 36,
+        "jumping_jacks": 30
+      }
+    },
+    "candidates_complete_case": {
+      "train": {
+        "squats": 59,
+        "bicep_curls": 62,
+        "jumping_jacks": 34
+      },
+      "validation": {
+        "squats": 28,
+        "bicep_curls": 9,
+        "jumping_jacks": 8
+      },
+      "test": {
+        "squats": 36,
+        "bicep_curls": 36,
+        "jumping_jacks": 10
+      }
+    },
+    "candidates_with_missing": {
+      "train": {
+        "squats": 60,
+        "bicep_curls": 64,
+        "jumping_jacks": 34
+      },
+      "validation": {
+        "squats": 28,
+        "bicep_curls": 16,
+        "jumping_jacks": 8
+      },
+      "test": {
+        "squats": 36,
+        "bicep_curls": 36,
+        "jumping_jacks": 12
+      }
+    },
+    "uncertain_windows": {
+      "train": {
+        "squats": 0,
+        "bicep_curls": 0,
+        "jumping_jacks": 12
+      },
+      "validation": {
+        "squats": 0,
+        "bicep_curls": 0,
+        "jumping_jacks": 4
+      },
+      "test": {
+        "squats": 0,
+        "bicep_curls": 0,
+        "jumping_jacks": 18
+      }
+    },
+    "incomplete_candidates": {
+      "train": {
+        "squats": 1,
+        "bicep_curls": 2,
+        "jumping_jacks": 0
+      },
+      "validation": {
+        "squats": 0,
+        "bicep_curls": 7,
+        "jumping_jacks": 0
+      },
+      "test": {
+        "squats": 0,
+        "bicep_curls": 0,
+        "jumping_jacks": 2
+      }
+    },
+    "no_eligible_features": {
+      "train": {
+        "squats": 0,
+        "bicep_curls": 0,
+        "jumping_jacks": 0
+      },
+      "validation": {
+        "squats": 0,
+        "bicep_curls": 0,
+        "jumping_jacks": 0
+      },
+      "test": {
+        "squats": 0,
+        "bicep_curls": 0,
+        "jumping_jacks": 0
+      }
+    }
+  },
+  "before_by_split_class": {
+    "all_windows": {
+      "train": {
+        "squats": 60,
+        "bicep_curls": 64,
+        "jumping_jacks": 46
+      },
+      "validation": {
+        "squats": 16,
+        "bicep_curls": 12,
+        "jumping_jacks": 12
+      },
+      "test": {
+        "squats": 24,
+        "bicep_curls": 24,
+        "jumping_jacks": 18
+      }
+    },
+    "candidates_complete_case": {
+      "train": {
+        "squats": 59,
+        "bicep_curls": 62,
+        "jumping_jacks": 34
+      },
+      "validation": {
+        "squats": 16,
+        "bicep_curls": 5,
+        "jumping_jacks": 8
+      },
+      "test": {
+        "squats": 24,
+        "bicep_curls": 24,
+        "jumping_jacks": 4
+      }
+    },
+    "candidates_with_missing": {
+      "train": {
+        "squats": 60,
+        "bicep_curls": 64,
+        "jumping_jacks": 34
+      },
+      "validation": {
+        "squats": 16,
+        "bicep_curls": 12,
+        "jumping_jacks": 8
+      },
+      "test": {
+        "squats": 24,
+        "bicep_curls": 24,
+        "jumping_jacks": 4
+      }
+    },
+    "uncertain_windows": {
+      "train": {
+        "squats": 0,
+        "bicep_curls": 0,
+        "jumping_jacks": 12
+      },
+      "validation": {
+        "squats": 0,
+        "bicep_curls": 0,
+        "jumping_jacks": 4
+      },
+      "test": {
+        "squats": 0,
+        "bicep_curls": 0,
+        "jumping_jacks": 14
+      }
+    },
+    "incomplete_candidates": {
+      "train": {
+        "squats": 1,
+        "bicep_curls": 2,
+        "jumping_jacks": 0
+      },
+      "validation": {
+        "squats": 0,
+        "bicep_curls": 7,
+        "jumping_jacks": 0
+      },
+      "test": {
+        "squats": 0,
+        "bicep_curls": 0,
+        "jumping_jacks": 0
+      }
+    },
+    "no_eligible_features": {
+      "train": {
+        "squats": 0,
+        "bicep_curls": 0,
+        "jumping_jacks": 0
+      },
+      "validation": {
+        "squats": 0,
+        "bicep_curls": 0,
+        "jumping_jacks": 0
+      },
+      "test": {
+        "squats": 0,
+        "bicep_curls": 0,
+        "jumping_jacks": 0
+      }
+    }
+  },
+  "participants": {
+    "2": "train",
+    "1": "train",
+    "0": "train",
+    "5": "train",
+    "6": "validation",
+    "7": "test",
+    "8": "train",
+    "9": "test",
+    "3": "validation",
+    "4": "test"
+  },
+  "split_decision": "explicit_proposal_for_this_version_only; previous_dataset_unchanged; no_training_activation",
+  "old_groups_preserved": true,
+  "participant_overlap": false,
+  "participant_class_inventory": [
+    {
+      "participant_id": 0,
+      "split_proposal": "train",
+      "exercise": "squats",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 12,
+      "candidates_with_missing": 12,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 0,
+      "split_proposal": "train",
+      "exercise": "bicep_curls",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 11,
+      "candidates_with_missing": 12,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 1,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 0,
+      "split_proposal": "train",
+      "exercise": "jumping_jacks",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 12,
+      "candidates_with_missing": 12,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 1,
+      "split_proposal": "train",
+      "exercise": "squats",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 11,
+      "candidates_with_missing": 12,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 1,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 1,
+      "split_proposal": "train",
+      "exercise": "bicep_curls",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 12,
+      "candidates_with_missing": 12,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 1,
+      "split_proposal": "train",
+      "exercise": "jumping_jacks",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 12,
+      "candidates_with_missing": 12,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 2,
+      "split_proposal": "train",
+      "exercise": "squats",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 12,
+      "candidates_with_missing": 12,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 2,
+      "split_proposal": "train",
+      "exercise": "bicep_curls",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 12,
+      "candidates_with_missing": 12,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 2,
+      "split_proposal": "train",
+      "exercise": "jumping_jacks",
+      "segments": 3,
+      "all_windows": 10,
+      "candidates_complete_case": 10,
+      "candidates_with_missing": 10,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 3,
+      "split_proposal": "validation",
+      "exercise": "squats",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 12,
+      "candidates_with_missing": 12,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 3,
+      "split_proposal": "validation",
+      "exercise": "bicep_curls",
+      "segments": 1,
+      "all_windows": 4,
+      "candidates_complete_case": 4,
+      "candidates_with_missing": 4,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 3,
+      "split_proposal": "validation",
+      "exercise": "jumping_jacks",
+      "segments": 0,
+      "all_windows": 0,
+      "candidates_complete_case": 0,
+      "candidates_with_missing": 0,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 4,
+      "split_proposal": "test",
+      "exercise": "squats",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 12,
+      "candidates_with_missing": 12,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 4,
+      "split_proposal": "test",
+      "exercise": "bicep_curls",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 12,
+      "candidates_with_missing": 12,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 4,
+      "split_proposal": "test",
+      "exercise": "jumping_jacks",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 6,
+      "candidates_with_missing": 8,
+      "uncertain_windows": 4,
+      "incomplete_candidates": 2,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 5,
+      "split_proposal": "train",
+      "exercise": "squats",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 12,
+      "candidates_with_missing": 12,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 5,
+      "split_proposal": "train",
+      "exercise": "bicep_curls",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 12,
+      "candidates_with_missing": 12,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 5,
+      "split_proposal": "train",
+      "exercise": "jumping_jacks",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 0,
+      "candidates_with_missing": 0,
+      "uncertain_windows": 12,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 6,
+      "split_proposal": "validation",
+      "exercise": "squats",
+      "segments": 4,
+      "all_windows": 16,
+      "candidates_complete_case": 16,
+      "candidates_with_missing": 16,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 6,
+      "split_proposal": "validation",
+      "exercise": "bicep_curls",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 5,
+      "candidates_with_missing": 12,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 7,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 6,
+      "split_proposal": "validation",
+      "exercise": "jumping_jacks",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 8,
+      "candidates_with_missing": 8,
+      "uncertain_windows": 4,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 7,
+      "split_proposal": "test",
+      "exercise": "squats",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 12,
+      "candidates_with_missing": 12,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 7,
+      "split_proposal": "test",
+      "exercise": "bicep_curls",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 12,
+      "candidates_with_missing": 12,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 7,
+      "split_proposal": "test",
+      "exercise": "jumping_jacks",
+      "segments": 1,
+      "all_windows": 6,
+      "candidates_complete_case": 0,
+      "candidates_with_missing": 0,
+      "uncertain_windows": 6,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 8,
+      "split_proposal": "train",
+      "exercise": "squats",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 12,
+      "candidates_with_missing": 12,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 8,
+      "split_proposal": "train",
+      "exercise": "bicep_curls",
+      "segments": 4,
+      "all_windows": 16,
+      "candidates_complete_case": 15,
+      "candidates_with_missing": 16,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 1,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 8,
+      "split_proposal": "train",
+      "exercise": "jumping_jacks",
+      "segments": 0,
+      "all_windows": 0,
+      "candidates_complete_case": 0,
+      "candidates_with_missing": 0,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 9,
+      "split_proposal": "test",
+      "exercise": "squats",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 12,
+      "candidates_with_missing": 12,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 9,
+      "split_proposal": "test",
+      "exercise": "bicep_curls",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 12,
+      "candidates_with_missing": 12,
+      "uncertain_windows": 0,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    },
+    {
+      "participant_id": 9,
+      "split_proposal": "test",
+      "exercise": "jumping_jacks",
+      "segments": 3,
+      "all_windows": 12,
+      "candidates_complete_case": 4,
+      "candidates_with_missing": 4,
+      "uncertain_windows": 8,
+      "incomplete_candidates": 0,
+      "no_eligible_features": 0
+    }
+  ],
+  "frame_feature_coverage": {
+    "all": {
+      "left_knee_angle_deg": 0.9997972013790306,
+      "right_knee_angle_deg": 1.0,
+      "left_elbow_angle_deg": 0.9754613668627053,
+      "right_elbow_angle_deg": 0.9624822551206652,
+      "left_shoulder_angle_deg": 0.9963496248225512,
+      "right_shoulder_angle_deg": 0.9791117420401542,
+      "ankle_distance_body": 0.9998986006895153,
+      "hip_vertical_displacement_body": 0.9916852565402555,
+      "hip_vertical_velocity_body_per_s": 0.9916852565402555
+    },
+    "new": {
+      "left_knee_angle_deg": 0.9993589743589744,
+      "right_knee_angle_deg": 1.0,
+      "left_elbow_angle_deg": 0.9532051282051283,
+      "right_elbow_angle_deg": 0.966025641025641,
+      "left_shoulder_angle_deg": 0.9993589743589744,
+      "right_shoulder_angle_deg": 1.0,
+      "ankle_distance_body": 1.0,
+      "hip_vertical_displacement_body": 0.9916666666666667,
+      "hip_vertical_velocity_body_per_s": 0.9916666666666667
+    },
+    "train": {
+      "left_knee_angle_deg": 0.9998039215686274,
+      "right_knee_angle_deg": 1.0,
+      "left_elbow_angle_deg": 0.9684313725490196,
+      "right_elbow_angle_deg": 0.972156862745098,
+      "left_shoulder_angle_deg": 0.9947058823529412,
+      "right_shoulder_angle_deg": 0.993921568627451,
+      "ankle_distance_body": 0.9998039215686274,
+      "hip_vertical_displacement_body": 0.9915686274509804,
+      "hip_vertical_velocity_body_per_s": 0.9915686274509804
+    },
+    "validation": {
+      "left_knee_angle_deg": 1.0,
+      "right_knee_angle_deg": 1.0,
+      "left_elbow_angle_deg": 0.9994047619047619,
+      "right_elbow_angle_deg": 0.8958333333333334,
+      "left_shoulder_angle_deg": 0.9994047619047619,
+      "right_shoulder_angle_deg": 0.8958333333333334,
+      "ankle_distance_body": 1.0,
+      "hip_vertical_displacement_body": 0.9916666666666667,
+      "hip_vertical_velocity_body_per_s": 0.9916666666666667
+    },
+    "test": {
+      "left_knee_angle_deg": 0.999675535366645,
+      "right_knee_angle_deg": 1.0,
+      "left_elbow_angle_deg": 0.9740428293316029,
+      "right_elbow_angle_deg": 0.9828033744321869,
+      "left_shoulder_angle_deg": 0.9974042829331603,
+      "right_shoulder_angle_deg": 1.0,
+      "ankle_distance_body": 1.0,
+      "hip_vertical_displacement_body": 0.9918883841661259,
+      "hip_vertical_velocity_body_per_s": 0.9918883841661259
+    }
+  },
+  "new_overlay_review": "pending_human",
+  "new_overlay_review_windows": 52,
+  "historical_overlay_reviews_preserved": true,
+  "historical_uncertain_windows_preserved": 30,
+  "new_uncertain_windows": 4,
+  "new_review_reasons": {
+    "insufficient_motion_observability": 4
+  },
+  "remainder_frames": {
+    "w18-row028": [
+      117131,
+      117132,
+      117133,
+      117134,
+      117135,
+      117136,
+      117137,
+      117138,
+      117139,
+      117140,
+      117141,
+      117142,
+      117143,
+      117144,
+      117145,
+      117146,
+      117147,
+      117148,
+      117149,
+      117150,
+      117151,
+      117152
+    ]
+  },
+  "notes": "Complete-case candidates are computational subsets, not new human approvals. New overlays require directed review. No imputation/scaling/classifier fitted.",
+  "model": {
+    "schema_version": 1,
+    "acquired_at_utc": "2026-11-15T21:59:46.696813+00:00",
+    "local_path": "models/pretrained/pose_landmarker_full_float16_official.task",
+    "model_type": "MediaPipe Tasks Pose Landmarker Full",
+    "precision": "float16",
+    "asset_version": "latest alias; pinned by local SHA-256 and HTTP generation, not assumed to equal version 1",
+    "source_url": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task",
+    "documentation_url": "https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker?tab=Python",
+    "model_card_url": "https://storage.googleapis.com/mediapipe-assets/Model%20Card%20BlazePose%20GHUM%203D.pdf",
+    "license": "Apache-2.0",
+    "license_evidence": "Official linked BlazePose GHUM 3D model card, page 2: LICENSED UNDER Apache License, Version 2.0. Separate from MM-Fit dataset terms.",
+    "size_bytes": 9398198,
+    "sha256": "4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad",
+    "http_status": 200,
+    "response_headers": {
+      "Content-Type": "application/octet-stream",
+      "X-GUploader-UploadID": "AFy3sg2bQYZtLnWNC628mbfRdopwkqqw7RnTVMFf1CQOfDyVuNHk7ppR3gxTx0W5NODk1ZgjiJYTFQI",
+      "Expires": "Sun, 15 Nov 2026 22:59:44 GMT",
+      "Date": "Sun, 15 Nov 2026 21:59:44 GMT",
+      "Cache-Control": "public, max-age=3600",
+      "Last-Modified": "Fri, 28 Apr 2023 00:46:27 GMT",
+      "ETag": "\"5a9ad88919b2231d02b1fdf4a54090ec\"",
+      "x-goog-generation": "1682642787774579",
+      "x-goog-metageneration": "1",
+      "x-goog-stored-content-encoding": "identity",
+      "x-goog-stored-content-length": "9398198",
+      "x-goog-hash": "crc32c=RZtYSg==",
+      "x-goog-storage-class": "STANDARD",
+      "Accept-Ranges": "bytes",
+      "Content-Length": "9398198",
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Expose-Headers": "Content-Type",
+      "Server": "UploadServer",
+      "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+      "Connection": "close"
+    },
+    "bundle_entries": [
+      "pose_detector.tflite",
+      "pose_landmarks_detector.tflite"
+    ],
+    "bundle_crc_verified": true,
+    "checksum_note": "SHA-256 calculated locally; no publisher SHA-256 asserted. Version 1 and latest HEAD ETags differed; acquired the documented latest URL without claiming version 1."
+  },
+  "new_download_bytes": 0,
+  "classifier_trained": false
+}

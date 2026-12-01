@@ -1,0 +1,15 @@
+{
+  "review_report": "docs/reports/w16_features_human_review_v1.json",
+  "json_valid": true,
+  "artifact_hashes_match": true,
+  "plots_bound_to_decision": 5,
+  "previous_files_checked": 286,
+  "previous_files_unchanged": true,
+  "markdown_links_valid": true,
+  "qualitative_scope_and_limits_explicit": true,
+  "previous_quality_policy_still_pending": true,
+  "new_review_sha256": "4909d5af688723b4b95616ce8e44a8ae84979ebf42648492b370bacb76c35805",
+  "new_markdown_sha256": "7d60fd84dcb893a89a615ec7c38e2909bf471e2194ae98fab7a0997eaa6ee54d",
+  "pytest_rerun": false,
+  "reason": "Review records only; no executable code or dependencies changed."
+}

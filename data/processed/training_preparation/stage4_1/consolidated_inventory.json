@@ -1,0 +1,5855 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-11-16T05:13:47.787104+00:00",
+  "all_sessions": [
+    {
+      "session": "w00",
+      "participant_id": 2,
+      "series_count": 30,
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 3,
+        "jumping_jacks": 3
+      },
+      "all_series_by_class": {
+        "bicep_curls": 3,
+        "dumbbell_rows": 3,
+        "dumbbell_shoulder_press": 3,
+        "jumping_jacks": 3,
+        "lateral_shoulder_raises": 3,
+        "lunges": 3,
+        "pushups": 3,
+        "situps": 3,
+        "squats": 3,
+        "tricep_extensions": 3
+      },
+      "labels_path": "data/raw/mm-fit/w00/w00_labels.csv",
+      "annotations": [
+        {
+          "csv_record": 1,
+          "start_frame": 4040,
+          "end_frame": 4500,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 2,
+          "start_frame": 5435,
+          "end_frame": 5928,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 3,
+          "start_frame": 7200,
+          "end_frame": 7685,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 4,
+          "start_frame": 8770,
+          "end_frame": 9197,
+          "repetitions": 11,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 5,
+          "start_frame": 11160,
+          "end_frame": 11586,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 6,
+          "start_frame": 13620,
+          "end_frame": 14000,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 7,
+          "start_frame": 15034,
+          "end_frame": 15545,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 8,
+          "start_frame": 17570,
+          "end_frame": 18127,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 9,
+          "start_frame": 20482,
+          "end_frame": 20908,
+          "repetitions": 9,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 10,
+          "start_frame": 22147,
+          "end_frame": 22990,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 11,
+          "start_frame": 25391,
+          "end_frame": 26226,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 12,
+          "start_frame": 29277,
+          "end_frame": 30156,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 13,
+          "start_frame": 31680,
+          "end_frame": 32205,
+          "repetitions": 11,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 14,
+          "start_frame": 34605,
+          "end_frame": 35060,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 15,
+          "start_frame": 38000,
+          "end_frame": 38500,
+          "repetitions": 11,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 16,
+          "start_frame": 39430,
+          "end_frame": 39994,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 17,
+          "start_frame": 42068,
+          "end_frame": 42630,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 18,
+          "start_frame": 44223,
+          "end_frame": 44850,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 19,
+          "start_frame": 46229,
+          "end_frame": 46625,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 20,
+          "start_frame": 47389,
+          "end_frame": 47712,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 21,
+          "start_frame": 49341,
+          "end_frame": 49663,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 22,
+          "start_frame": 50955,
+          "end_frame": 51469,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 23,
+          "start_frame": 52054,
+          "end_frame": 52528,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 24,
+          "start_frame": 52966,
+          "end_frame": 53405,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 25,
+          "start_frame": 54880,
+          "end_frame": 55303,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 26,
+          "start_frame": 57634,
+          "end_frame": 58061,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 27,
+          "start_frame": 59858,
+          "end_frame": 60277,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 28,
+          "start_frame": 61147,
+          "end_frame": 61432,
+          "repetitions": 11,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 29,
+          "start_frame": 64859,
+          "end_frame": 65148,
+          "repetitions": 11,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 30,
+          "start_frame": 67393,
+          "end_frame": 67650,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        }
+      ],
+      "video_name": "w00_rgb.mp4",
+      "video_size_bytes": 2169262910,
+      "video_checksum": "md5:faa0eadb0766a982d6c58f9a900dba48",
+      "video_url": "https://zenodo.org/api/records/7672767/files/w00_rgb.mp4/content",
+      "labels_sha256": "7a5622d8895d154ad4e9c1b3f4116f581470bb484e5ea8bd38cd6e796be4133a",
+      "selected_video": false,
+      "proposed_split": "train"
+    },
+    {
+      "session": "w01",
+      "participant_id": 0,
+      "series_count": 32,
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 3,
+        "jumping_jacks": 3
+      },
+      "all_series_by_class": {
+        "bicep_curls": 3,
+        "dumbbell_rows": 4,
+        "dumbbell_shoulder_press": 3,
+        "jumping_jacks": 3,
+        "lateral_shoulder_raises": 3,
+        "lunges": 3,
+        "pushups": 3,
+        "situps": 3,
+        "squats": 3,
+        "tricep_extensions": 4
+      },
+      "labels_path": "data/raw/mm-fit/w01/w01_labels.csv",
+      "annotations": [
+        {
+          "csv_record": 1,
+          "start_frame": 2113,
+          "end_frame": 2598,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 2,
+          "start_frame": 3210,
+          "end_frame": 3737,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 3,
+          "start_frame": 5086,
+          "end_frame": 5615,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 4,
+          "start_frame": 11960,
+          "end_frame": 12316,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 5,
+          "start_frame": 15150,
+          "end_frame": 15604,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 6,
+          "start_frame": 18065,
+          "end_frame": 18545,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 7,
+          "start_frame": 20509,
+          "end_frame": 21307,
+          "repetitions": 11,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 8,
+          "start_frame": 21864,
+          "end_frame": 22424,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 9,
+          "start_frame": 22819,
+          "end_frame": 23491,
+          "repetitions": 11,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 10,
+          "start_frame": 24360,
+          "end_frame": 25215,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 11,
+          "start_frame": 29060,
+          "end_frame": 29765,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 12,
+          "start_frame": 33364,
+          "end_frame": 34129,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 13,
+          "start_frame": 34650,
+          "end_frame": 35244,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 14,
+          "start_frame": 35503,
+          "end_frame": 36070,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 15,
+          "start_frame": 36684,
+          "end_frame": 37260,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 16,
+          "start_frame": 37940,
+          "end_frame": 38553,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 17,
+          "start_frame": 39171,
+          "end_frame": 39797,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 18,
+          "start_frame": 40294,
+          "end_frame": 40914,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 19,
+          "start_frame": 46449,
+          "end_frame": 46981,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 20,
+          "start_frame": 47520,
+          "end_frame": 48160,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 21,
+          "start_frame": 49681,
+          "end_frame": 50310,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 22,
+          "start_frame": 52658,
+          "end_frame": 53302,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 23,
+          "start_frame": 53815,
+          "end_frame": 54368,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 24,
+          "start_frame": 54733,
+          "end_frame": 55237,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 25,
+          "start_frame": 63019,
+          "end_frame": 63514,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 26,
+          "start_frame": 64099,
+          "end_frame": 64584,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 27,
+          "start_frame": 65618,
+          "end_frame": 66249,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 28,
+          "start_frame": 68735,
+          "end_frame": 69542,
+          "repetitions": 11,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 29,
+          "start_frame": 71282,
+          "end_frame": 71944,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 30,
+          "start_frame": 72751,
+          "end_frame": 73157,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 31,
+          "start_frame": 73498,
+          "end_frame": 73925,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 32,
+          "start_frame": 74188,
+          "end_frame": 74529,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        }
+      ],
+      "video_name": "w01_rgb.mp4",
+      "video_size_bytes": 2436104958,
+      "video_checksum": "md5:e2cd7332fbd22535b2bd606c15be6cb5",
+      "video_url": "https://zenodo.org/api/records/7672767/files/w01_rgb.mp4/content",
+      "labels_sha256": "51ecfdbcb6df623aa36178f72436f16c0556c39198a21c297969ff95d27690c5",
+      "selected_video": false,
+      "proposed_split": "train"
+    },
+    {
+      "session": "w02",
+      "participant_id": 1,
+      "series_count": 30,
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 3,
+        "jumping_jacks": 3
+      },
+      "all_series_by_class": {
+        "bicep_curls": 3,
+        "dumbbell_rows": 3,
+        "dumbbell_shoulder_press": 3,
+        "jumping_jacks": 3,
+        "lateral_shoulder_raises": 3,
+        "lunges": 3,
+        "pushups": 3,
+        "situps": 3,
+        "squats": 3,
+        "tricep_extensions": 3
+      },
+      "labels_path": "data/raw/mm-fit/w02/w02_labels.csv",
+      "annotations": [
+        {
+          "csv_record": 1,
+          "start_frame": 2495,
+          "end_frame": 3144,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 2,
+          "start_frame": 3520,
+          "end_frame": 4182,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 3,
+          "start_frame": 5109,
+          "end_frame": 5770,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 4,
+          "start_frame": 6238,
+          "end_frame": 6705,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 5,
+          "start_frame": 7984,
+          "end_frame": 8433,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 6,
+          "start_frame": 10958,
+          "end_frame": 11370,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 7,
+          "start_frame": 16302,
+          "end_frame": 17074,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 8,
+          "start_frame": 19903,
+          "end_frame": 20615,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 9,
+          "start_frame": 22550,
+          "end_frame": 23283,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 10,
+          "start_frame": 24072,
+          "end_frame": 24865,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 11,
+          "start_frame": 27535,
+          "end_frame": 28379,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 12,
+          "start_frame": 29067,
+          "end_frame": 29919,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 13,
+          "start_frame": 30615,
+          "end_frame": 31184,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 14,
+          "start_frame": 34467,
+          "end_frame": 34984,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 15,
+          "start_frame": 37062,
+          "end_frame": 37542,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 16,
+          "start_frame": 39873,
+          "end_frame": 40690,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 17,
+          "start_frame": 41223,
+          "end_frame": 42110,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 18,
+          "start_frame": 47206,
+          "end_frame": 48112,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 19,
+          "start_frame": 51038,
+          "end_frame": 51697,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 20,
+          "start_frame": 56994,
+          "end_frame": 57576,
+          "repetitions": 9,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 21,
+          "start_frame": 58730,
+          "end_frame": 59292,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 22,
+          "start_frame": 59663,
+          "end_frame": 60253,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 23,
+          "start_frame": 60918,
+          "end_frame": 61508,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 24,
+          "start_frame": 62391,
+          "end_frame": 62975,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 25,
+          "start_frame": 64065,
+          "end_frame": 65049,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 26,
+          "start_frame": 67901,
+          "end_frame": 68815,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 27,
+          "start_frame": 70289,
+          "end_frame": 71241,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 28,
+          "start_frame": 71833,
+          "end_frame": 72150,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 29,
+          "start_frame": 73784,
+          "end_frame": 74103,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 30,
+          "start_frame": 75495,
+          "end_frame": 75804,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        }
+      ],
+      "video_name": "w02_rgb.mp4",
+      "video_size_bytes": 2503286677,
+      "video_checksum": "md5:fc468d615d6924afc94650f92fe4dbca",
+      "video_url": "https://zenodo.org/api/records/7672767/files/w02_rgb.mp4/content",
+      "labels_sha256": "7832c5455bed3b8180c7bb4ac61e0a29cf4891ddbcf77ef602a900fe675a2f06",
+      "selected_video": false,
+      "proposed_split": "train"
+    },
+    {
+      "session": "w03",
+      "participant_id": 0,
+      "series_count": 30,
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 3,
+        "jumping_jacks": 3
+      },
+      "all_series_by_class": {
+        "bicep_curls": 3,
+        "dumbbell_rows": 3,
+        "dumbbell_shoulder_press": 3,
+        "jumping_jacks": 3,
+        "lateral_shoulder_raises": 3,
+        "lunges": 3,
+        "pushups": 3,
+        "situps": 3,
+        "squats": 3,
+        "tricep_extensions": 3
+      },
+      "labels_path": "data/raw/mm-fit/w03/w03_labels.csv",
+      "annotations": [
+        {
+          "csv_record": 1,
+          "start_frame": 3803,
+          "end_frame": 4301,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 2,
+          "start_frame": 4708,
+          "end_frame": 5200,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 3,
+          "start_frame": 5575,
+          "end_frame": 6053,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 4,
+          "start_frame": 6384,
+          "end_frame": 6852,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 5,
+          "start_frame": 13510,
+          "end_frame": 14006,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 6,
+          "start_frame": 15224,
+          "end_frame": 15674,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 7,
+          "start_frame": 18054,
+          "end_frame": 18612,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 8,
+          "start_frame": 20140,
+          "end_frame": 20723,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 9,
+          "start_frame": 21843,
+          "end_frame": 22408,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 10,
+          "start_frame": 24345,
+          "end_frame": 25130,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 11,
+          "start_frame": 26046,
+          "end_frame": 26831,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 12,
+          "start_frame": 27337,
+          "end_frame": 28126,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 13,
+          "start_frame": 28813,
+          "end_frame": 29356,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 14,
+          "start_frame": 29953,
+          "end_frame": 30487,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 15,
+          "start_frame": 31515,
+          "end_frame": 32065,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 16,
+          "start_frame": 36095,
+          "end_frame": 36778,
+          "repetitions": 12,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 17,
+          "start_frame": 37997,
+          "end_frame": 38551,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 18,
+          "start_frame": 39403,
+          "end_frame": 39966,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 19,
+          "start_frame": 40800,
+          "end_frame": 41430,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 20,
+          "start_frame": 41911,
+          "end_frame": 42561,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 21,
+          "start_frame": 45505,
+          "end_frame": 46167,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 22,
+          "start_frame": 47813,
+          "end_frame": 48362,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 23,
+          "start_frame": 49509,
+          "end_frame": 50065,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 24,
+          "start_frame": 51635,
+          "end_frame": 52176,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 25,
+          "start_frame": 53666,
+          "end_frame": 54343,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 26,
+          "start_frame": 55078,
+          "end_frame": 55688,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 27,
+          "start_frame": 56260,
+          "end_frame": 56867,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 28,
+          "start_frame": 61950,
+          "end_frame": 62270,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 29,
+          "start_frame": 62649,
+          "end_frame": 62962,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 30,
+          "start_frame": 64752,
+          "end_frame": 65060,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        }
+      ],
+      "video_name": "w03_rgb.mp4",
+      "video_size_bytes": 2175623293,
+      "video_checksum": "md5:aa72110b5628207d2af09b9f44d8e456",
+      "video_url": "https://zenodo.org/api/records/7672767/files/w03_rgb.mp4/content",
+      "labels_sha256": "687b6d86c654a404101b76a3b034aafc647d85afadda7374e3690f7c0b828829",
+      "selected_video": false,
+      "proposed_split": "train"
+    },
+    {
+      "session": "w04",
+      "participant_id": 1,
+      "series_count": 21,
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 1,
+        "jumping_jacks": 0
+      },
+      "all_series_by_class": {
+        "bicep_curls": 1,
+        "dumbbell_rows": 3,
+        "dumbbell_shoulder_press": 3,
+        "lunges": 2,
+        "pushups": 3,
+        "situps": 3,
+        "squats": 3,
+        "tricep_extensions": 3
+      },
+      "labels_path": "data/raw/mm-fit/w04/w04_labels.csv",
+      "annotations": [
+        {
+          "csv_record": 1,
+          "start_frame": 2899,
+          "end_frame": 3614,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 2,
+          "start_frame": 4070,
+          "end_frame": 4858,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 3,
+          "start_frame": 6042,
+          "end_frame": 6774,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 4,
+          "start_frame": 7791,
+          "end_frame": 8247,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 5,
+          "start_frame": 10471,
+          "end_frame": 10918,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 6,
+          "start_frame": 12032,
+          "end_frame": 12506,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 7,
+          "start_frame": 13350,
+          "end_frame": 14225,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 8,
+          "start_frame": 18970,
+          "end_frame": 19857,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 9,
+          "start_frame": 20887,
+          "end_frame": 21722,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 10,
+          "start_frame": 22307,
+          "end_frame": 23211,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 11,
+          "start_frame": 27679,
+          "end_frame": 28572,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 12,
+          "start_frame": 29449,
+          "end_frame": 30012,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 13,
+          "start_frame": 34017,
+          "end_frame": 34540,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 14,
+          "start_frame": 35788,
+          "end_frame": 36304,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 15,
+          "start_frame": 37206,
+          "end_frame": 38093,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 16,
+          "start_frame": 42416,
+          "end_frame": 43341,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 17,
+          "start_frame": 45722,
+          "end_frame": 46672,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 18,
+          "start_frame": 47474,
+          "end_frame": 48150,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 19,
+          "start_frame": 49368,
+          "end_frame": 50126,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 20,
+          "start_frame": 50851,
+          "end_frame": 51545,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 21,
+          "start_frame": 52140,
+          "end_frame": 52814,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        }
+      ],
+      "video_name": "w04_rgb.mp4",
+      "video_size_bytes": 1911549364,
+      "video_checksum": "md5:10d50220d63aba111e5234ce92444499",
+      "video_url": "https://zenodo.org/api/records/7672767/files/w04_rgb.mp4/content",
+      "labels_sha256": "6fcd0c060eba5f4e75dde0a2b500ae524caf4eee1b86e0f31b50025ead266b59",
+      "selected_video": false,
+      "proposed_split": "train"
+    },
+    {
+      "session": "w05",
+      "participant_id": 2,
+      "series_count": 30,
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 3,
+        "jumping_jacks": 3
+      },
+      "all_series_by_class": {
+        "bicep_curls": 3,
+        "dumbbell_rows": 3,
+        "dumbbell_shoulder_press": 3,
+        "jumping_jacks": 3,
+        "lateral_shoulder_raises": 3,
+        "lunges": 3,
+        "pushups": 3,
+        "situps": 3,
+        "squats": 3,
+        "tricep_extensions": 3
+      },
+      "labels_path": "data/raw/mm-fit/w05/w05_labels.csv",
+      "annotations": [
+        {
+          "csv_record": 1,
+          "start_frame": 2830,
+          "end_frame": 3355,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 2,
+          "start_frame": 3635,
+          "end_frame": 4153,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 3,
+          "start_frame": 5112,
+          "end_frame": 5711,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 4,
+          "start_frame": 6353,
+          "end_frame": 6780,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 5,
+          "start_frame": 7897,
+          "end_frame": 8360,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 6,
+          "start_frame": 9365,
+          "end_frame": 9761,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 7,
+          "start_frame": 10827,
+          "end_frame": 11280,
+          "repetitions": 9,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 8,
+          "start_frame": 12724,
+          "end_frame": 13163,
+          "repetitions": 9,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 9,
+          "start_frame": 15003,
+          "end_frame": 15433,
+          "repetitions": 9,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 10,
+          "start_frame": 16821,
+          "end_frame": 17640,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 11,
+          "start_frame": 19636,
+          "end_frame": 20483,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 12,
+          "start_frame": 22735,
+          "end_frame": 23606,
+          "repetitions": 11,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 13,
+          "start_frame": 25085,
+          "end_frame": 25574,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 14,
+          "start_frame": 28325,
+          "end_frame": 28786,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 15,
+          "start_frame": 32611,
+          "end_frame": 33005,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 16,
+          "start_frame": 33685,
+          "end_frame": 34307,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 17,
+          "start_frame": 36225,
+          "end_frame": 36709,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 18,
+          "start_frame": 39240,
+          "end_frame": 39650,
+          "repetitions": 9,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 19,
+          "start_frame": 40292,
+          "end_frame": 40711,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 20,
+          "start_frame": 42667,
+          "end_frame": 43095,
+          "repetitions": 11,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 21,
+          "start_frame": 44208,
+          "end_frame": 44595,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 22,
+          "start_frame": 46262,
+          "end_frame": 46756,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 23,
+          "start_frame": 47380,
+          "end_frame": 47858,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 24,
+          "start_frame": 48482,
+          "end_frame": 49003,
+          "repetitions": 11,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 25,
+          "start_frame": 50035,
+          "end_frame": 50450,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 26,
+          "start_frame": 52965,
+          "end_frame": 53402,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 27,
+          "start_frame": 55565,
+          "end_frame": 55988,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 28,
+          "start_frame": 56616,
+          "end_frame": 56910,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 29,
+          "start_frame": 57768,
+          "end_frame": 57981,
+          "repetitions": 11,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 30,
+          "start_frame": 58928,
+          "end_frame": 59156,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        }
+      ],
+      "video_name": "w05_rgb.mp4",
+      "video_size_bytes": 1911888546,
+      "video_checksum": "md5:d1dc24a6de76c7242c88f30a9974b353",
+      "video_url": "https://zenodo.org/api/records/7672767/files/w05_rgb.mp4/content",
+      "labels_sha256": "434fe0aea308fe00b9e98c0d16a0753b4d62b424bc9d42aaf6a9de8df79d3a2b",
+      "selected_video": true,
+      "proposed_split": "train"
+    },
+    {
+      "session": "w06",
+      "participant_id": 0,
+      "series_count": 30,
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 3,
+        "jumping_jacks": 3
+      },
+      "all_series_by_class": {
+        "bicep_curls": 3,
+        "dumbbell_rows": 3,
+        "dumbbell_shoulder_press": 3,
+        "jumping_jacks": 3,
+        "lateral_shoulder_raises": 3,
+        "lunges": 3,
+        "pushups": 3,
+        "situps": 3,
+        "squats": 3,
+        "tricep_extensions": 3
+      },
+      "labels_path": "data/raw/mm-fit/w06/w06_labels.csv",
+      "annotations": [
+        {
+          "csv_record": 1,
+          "start_frame": 1874,
+          "end_frame": 2426,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 2,
+          "start_frame": 3079,
+          "end_frame": 3651,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 3,
+          "start_frame": 4289,
+          "end_frame": 4880,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 4,
+          "start_frame": 5324,
+          "end_frame": 5777,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 5,
+          "start_frame": 6367,
+          "end_frame": 6911,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 6,
+          "start_frame": 7753,
+          "end_frame": 8270,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 7,
+          "start_frame": 9076,
+          "end_frame": 9770,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 8,
+          "start_frame": 10778,
+          "end_frame": 11517,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 9,
+          "start_frame": 12113,
+          "end_frame": 12899,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 10,
+          "start_frame": 13448,
+          "end_frame": 14331,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 11,
+          "start_frame": 19541,
+          "end_frame": 20324,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 12,
+          "start_frame": 21002,
+          "end_frame": 21833,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 13,
+          "start_frame": 22904,
+          "end_frame": 23486,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 14,
+          "start_frame": 26761,
+          "end_frame": 27283,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 15,
+          "start_frame": 27937,
+          "end_frame": 28465,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 16,
+          "start_frame": 29057,
+          "end_frame": 29617,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 17,
+          "start_frame": 30238,
+          "end_frame": 30849,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 18,
+          "start_frame": 31584,
+          "end_frame": 32190,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 19,
+          "start_frame": 39685,
+          "end_frame": 40259,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 20,
+          "start_frame": 41103,
+          "end_frame": 41734,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 21,
+          "start_frame": 42346,
+          "end_frame": 42940,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 22,
+          "start_frame": 43486,
+          "end_frame": 44091,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 23,
+          "start_frame": 44671,
+          "end_frame": 45245,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 24,
+          "start_frame": 45820,
+          "end_frame": 46415,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 25,
+          "start_frame": 47870,
+          "end_frame": 48539,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 26,
+          "start_frame": 48995,
+          "end_frame": 49563,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 27,
+          "start_frame": 52800,
+          "end_frame": 53296,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 28,
+          "start_frame": 53738,
+          "end_frame": 54001,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 29,
+          "start_frame": 54371,
+          "end_frame": 54663,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 30,
+          "start_frame": 55069,
+          "end_frame": 55382,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        }
+      ],
+      "video_name": "w06_rgb.mp4",
+      "video_size_bytes": 1659247631,
+      "video_checksum": "md5:4086843b14853e11020575679bc7c131",
+      "video_url": "https://zenodo.org/api/records/7672767/files/w06_rgb.mp4/content",
+      "labels_sha256": "3f1ec98d72eb0f922af31f396630a8cf5401897398ffe720059a15b8238b3339",
+      "selected_video": false,
+      "proposed_split": "train"
+    },
+    {
+      "session": "w07",
+      "participant_id": 1,
+      "series_count": 29,
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 2,
+        "jumping_jacks": 3
+      },
+      "all_series_by_class": {
+        "bicep_curls": 2,
+        "dumbbell_rows": 3,
+        "dumbbell_shoulder_press": 3,
+        "jumping_jacks": 3,
+        "lateral_shoulder_raises": 3,
+        "lunges": 3,
+        "pushups": 3,
+        "situps": 3,
+        "squats": 3,
+        "tricep_extensions": 3
+      },
+      "labels_path": "data/raw/mm-fit/w07/w07_labels.csv",
+      "annotations": [
+        {
+          "csv_record": 1,
+          "start_frame": 2750,
+          "end_frame": 3533,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 2,
+          "start_frame": 4482,
+          "end_frame": 5169,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 3,
+          "start_frame": 5659,
+          "end_frame": 6345,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 4,
+          "start_frame": 6835,
+          "end_frame": 7348,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 5,
+          "start_frame": 8298,
+          "end_frame": 8847,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 6,
+          "start_frame": 11432,
+          "end_frame": 11940,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 7,
+          "start_frame": 12975,
+          "end_frame": 13685,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 8,
+          "start_frame": 15036,
+          "end_frame": 15931,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 9,
+          "start_frame": 22796,
+          "end_frame": 23569,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 10,
+          "start_frame": 24457,
+          "end_frame": 25354,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 11,
+          "start_frame": 26510,
+          "end_frame": 27355,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 12,
+          "start_frame": 31538,
+          "end_frame": 32383,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 13,
+          "start_frame": 33040,
+          "end_frame": 34021,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 14,
+          "start_frame": 37870,
+          "end_frame": 38800,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 15,
+          "start_frame": 41972,
+          "end_frame": 42969,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 16,
+          "start_frame": 44075,
+          "end_frame": 44591,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 17,
+          "start_frame": 45834,
+          "end_frame": 46318,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 18,
+          "start_frame": 47330,
+          "end_frame": 47827,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 19,
+          "start_frame": 48702,
+          "end_frame": 49365,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 20,
+          "start_frame": 54034,
+          "end_frame": 54626,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 21,
+          "start_frame": 56087,
+          "end_frame": 56631,
+          "repetitions": 9,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 22,
+          "start_frame": 57291,
+          "end_frame": 57869,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 23,
+          "start_frame": 61004,
+          "end_frame": 61564,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 24,
+          "start_frame": 63113,
+          "end_frame": 64045,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 25,
+          "start_frame": 65466,
+          "end_frame": 66354,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 26,
+          "start_frame": 68129,
+          "end_frame": 68948,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 27,
+          "start_frame": 70291,
+          "end_frame": 70609,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 28,
+          "start_frame": 71240,
+          "end_frame": 71558,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 29,
+          "start_frame": 72166,
+          "end_frame": 72493,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        }
+      ],
+      "video_name": "w07_rgb.mp4",
+      "video_size_bytes": 2118692043,
+      "video_checksum": "md5:5b1c4323dc96f66c0d8114d8a03b8193",
+      "video_url": "https://zenodo.org/api/records/7672767/files/w07_rgb.mp4/content",
+      "labels_sha256": "411731eb7c9d2c8c341c6f9c62c929f2892a524019765b73e992a30ec6c64433",
+      "selected_video": false,
+      "proposed_split": "train"
+    },
+    {
+      "session": "w08",
+      "participant_id": 0,
+      "series_count": 32,
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 3,
+        "jumping_jacks": 4
+      },
+      "all_series_by_class": {
+        "bicep_curls": 3,
+        "dumbbell_rows": 3,
+        "dumbbell_shoulder_press": 3,
+        "jumping_jacks": 4,
+        "lateral_shoulder_raises": 4,
+        "lunges": 3,
+        "pushups": 3,
+        "situps": 3,
+        "squats": 3,
+        "tricep_extensions": 3
+      },
+      "labels_path": "data/raw/mm-fit/w08/w08_labels.csv",
+      "annotations": [
+        {
+          "csv_record": 1,
+          "start_frame": 1978,
+          "end_frame": 2495,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 2,
+          "start_frame": 3006,
+          "end_frame": 3531,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 3,
+          "start_frame": 4239,
+          "end_frame": 4752,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 4,
+          "start_frame": 5133,
+          "end_frame": 5539,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 5,
+          "start_frame": 6166,
+          "end_frame": 6648,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 6,
+          "start_frame": 16727,
+          "end_frame": 17169,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 7,
+          "start_frame": 18542,
+          "end_frame": 19196,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 8,
+          "start_frame": 19674,
+          "end_frame": 20367,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 9,
+          "start_frame": 20860,
+          "end_frame": 21544,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 10,
+          "start_frame": 22849,
+          "end_frame": 23477,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 11,
+          "start_frame": 24040,
+          "end_frame": 24644,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 12,
+          "start_frame": 26116,
+          "end_frame": 26767,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 13,
+          "start_frame": 27625,
+          "end_frame": 28182,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 14,
+          "start_frame": 29516,
+          "end_frame": 30086,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 15,
+          "start_frame": 31153,
+          "end_frame": 31768,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 16,
+          "start_frame": 32514,
+          "end_frame": 33146,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 17,
+          "start_frame": 34046,
+          "end_frame": 34694,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 18,
+          "start_frame": 35261,
+          "end_frame": 35862,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 19,
+          "start_frame": 36541,
+          "end_frame": 37140,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 20,
+          "start_frame": 37732,
+          "end_frame": 38333,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 21,
+          "start_frame": 40065,
+          "end_frame": 40771,
+          "repetitions": 11,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 22,
+          "start_frame": 41398,
+          "end_frame": 42333,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 23,
+          "start_frame": 43294,
+          "end_frame": 44166,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 24,
+          "start_frame": 44711,
+          "end_frame": 45527,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 25,
+          "start_frame": 46882,
+          "end_frame": 47570,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 26,
+          "start_frame": 49854,
+          "end_frame": 50597,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 27,
+          "start_frame": 52518,
+          "end_frame": 53248,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 28,
+          "start_frame": 53789,
+          "end_frame": 54465,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 29,
+          "start_frame": 55048,
+          "end_frame": 55350,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 30,
+          "start_frame": 56345,
+          "end_frame": 56650,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 31,
+          "start_frame": 57799,
+          "end_frame": 58094,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 32,
+          "start_frame": 58478,
+          "end_frame": 58771,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        }
+      ],
+      "video_name": "w08_rgb.mp4",
+      "video_size_bytes": 1786236070,
+      "video_checksum": "md5:c979c65627c5eb494cdf308345af295f",
+      "video_url": "https://zenodo.org/api/records/7672767/files/w08_rgb.mp4/content",
+      "labels_sha256": "dcc9812f1d25076e70223ab999a123d97b9f77d3e1955f0cfa8e65ddfa62cca6",
+      "selected_video": false,
+      "proposed_split": "train"
+    },
+    {
+      "session": "w09",
+      "participant_id": 1,
+      "series_count": 30,
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 3,
+        "jumping_jacks": 3
+      },
+      "all_series_by_class": {
+        "bicep_curls": 3,
+        "dumbbell_rows": 3,
+        "dumbbell_shoulder_press": 3,
+        "jumping_jacks": 3,
+        "lateral_shoulder_raises": 3,
+        "lunges": 3,
+        "pushups": 3,
+        "situps": 3,
+        "squats": 3,
+        "tricep_extensions": 3
+      },
+      "labels_path": "data/raw/mm-fit/w09/w09_labels.csv",
+      "annotations": [
+        {
+          "csv_record": 1,
+          "start_frame": 3755,
+          "end_frame": 4513,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 2,
+          "start_frame": 7836,
+          "end_frame": 8475,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 3,
+          "start_frame": 11469,
+          "end_frame": 12187,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 4,
+          "start_frame": 12843,
+          "end_frame": 13340,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 5,
+          "start_frame": 14161,
+          "end_frame": 14729,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 6,
+          "start_frame": 15442,
+          "end_frame": 16036,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 7,
+          "start_frame": 17462,
+          "end_frame": 18247,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 8,
+          "start_frame": 19300,
+          "end_frame": 20126,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 9,
+          "start_frame": 27827,
+          "end_frame": 28506,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 10,
+          "start_frame": 29726,
+          "end_frame": 30615,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 11,
+          "start_frame": 32564,
+          "end_frame": 33430,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 12,
+          "start_frame": 38005,
+          "end_frame": 38842,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 13,
+          "start_frame": 41220,
+          "end_frame": 41705,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 14,
+          "start_frame": 43877,
+          "end_frame": 44384,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 15,
+          "start_frame": 45146,
+          "end_frame": 45695,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 16,
+          "start_frame": 58175,
+          "end_frame": 59045,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 17,
+          "start_frame": 66830,
+          "end_frame": 67716,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 18,
+          "start_frame": 68290,
+          "end_frame": 69239,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 19,
+          "start_frame": 70034,
+          "end_frame": 70747,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 20,
+          "start_frame": 72890,
+          "end_frame": 73577,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 21,
+          "start_frame": 74310,
+          "end_frame": 75003,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 22,
+          "start_frame": 82836,
+          "end_frame": 83672,
+          "repetitions": 14,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 23,
+          "start_frame": 85581,
+          "end_frame": 86111,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 24,
+          "start_frame": 91110,
+          "end_frame": 91593,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 25,
+          "start_frame": 100926,
+          "end_frame": 101495,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 26,
+          "start_frame": 102180,
+          "end_frame": 102750,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 27,
+          "start_frame": 103239,
+          "end_frame": 103774,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 28,
+          "start_frame": 104660,
+          "end_frame": 104970,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 29,
+          "start_frame": 105823,
+          "end_frame": 106142,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 30,
+          "start_frame": 107065,
+          "end_frame": 107382,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        }
+      ],
+      "video_name": "w09_rgb.mp4",
+      "video_size_bytes": 3073088948,
+      "video_checksum": "md5:a6342991353b6dea5f2d92928dc0bbd7",
+      "video_url": "https://zenodo.org/api/records/7672767/files/w09_rgb.mp4/content",
+      "labels_sha256": "d317c6398b4dce1ee68f2104c467f325735404efc3924d5a3d0aa08627eaab2c",
+      "selected_video": false,
+      "proposed_split": "train"
+    },
+    {
+      "session": "w10",
+      "participant_id": 0,
+      "series_count": 30,
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 3,
+        "jumping_jacks": 3
+      },
+      "all_series_by_class": {
+        "bicep_curls": 3,
+        "dumbbell_rows": 3,
+        "dumbbell_shoulder_press": 3,
+        "jumping_jacks": 3,
+        "lateral_shoulder_raises": 3,
+        "lunges": 3,
+        "pushups": 3,
+        "situps": 3,
+        "squats": 3,
+        "tricep_extensions": 3
+      },
+      "labels_path": "data/raw/mm-fit/w10/w10_labels.csv",
+      "annotations": [
+        {
+          "csv_record": 1,
+          "start_frame": 2704,
+          "end_frame": 3283,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 2,
+          "start_frame": 3761,
+          "end_frame": 4310,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 3,
+          "start_frame": 4850,
+          "end_frame": 5469,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 4,
+          "start_frame": 6285,
+          "end_frame": 6795,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 5,
+          "start_frame": 11703,
+          "end_frame": 12204,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 6,
+          "start_frame": 13002,
+          "end_frame": 13525,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 7,
+          "start_frame": 17935,
+          "end_frame": 18644,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 8,
+          "start_frame": 22543,
+          "end_frame": 23277,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 9,
+          "start_frame": 24121,
+          "end_frame": 24874,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 10,
+          "start_frame": 26349,
+          "end_frame": 27300,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 11,
+          "start_frame": 28172,
+          "end_frame": 29112,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 12,
+          "start_frame": 29816,
+          "end_frame": 30717,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 13,
+          "start_frame": 31726,
+          "end_frame": 32368,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 14,
+          "start_frame": 33087,
+          "end_frame": 33735,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 15,
+          "start_frame": 48584,
+          "end_frame": 49192,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 16,
+          "start_frame": 52587,
+          "end_frame": 53205,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 17,
+          "start_frame": 53923,
+          "end_frame": 54558,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 18,
+          "start_frame": 54995,
+          "end_frame": 55641,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 19,
+          "start_frame": 56985,
+          "end_frame": 57626,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 20,
+          "start_frame": 58606,
+          "end_frame": 59251,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 21,
+          "start_frame": 62534,
+          "end_frame": 63175,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 22,
+          "start_frame": 63823,
+          "end_frame": 64492,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 23,
+          "start_frame": 69635,
+          "end_frame": 70281,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 24,
+          "start_frame": 70875,
+          "end_frame": 71564,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 25,
+          "start_frame": 73428,
+          "end_frame": 74144,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 26,
+          "start_frame": 74898,
+          "end_frame": 75577,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 27,
+          "start_frame": 76110,
+          "end_frame": 76785,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 28,
+          "start_frame": 77255,
+          "end_frame": 77569,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 29,
+          "start_frame": 77984,
+          "end_frame": 78280,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 30,
+          "start_frame": 78709,
+          "end_frame": 79016,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        }
+      ],
+      "video_name": "w10_rgb.mp4",
+      "video_size_bytes": 2290787890,
+      "video_checksum": "md5:59177e4f4d5aa23f8b97f1440a4167e4",
+      "video_url": "https://zenodo.org/api/records/7672767/files/w10_rgb.mp4/content",
+      "labels_sha256": "c09ea4cf737d262e9658512dcb45638c90f43d254399ea3b1118ccf82fefe764",
+      "selected_video": false,
+      "proposed_split": "train"
+    },
+    {
+      "session": "w11",
+      "participant_id": 1,
+      "series_count": 30,
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 3,
+        "jumping_jacks": 3
+      },
+      "all_series_by_class": {
+        "bicep_curls": 3,
+        "dumbbell_rows": 3,
+        "dumbbell_shoulder_press": 3,
+        "jumping_jacks": 3,
+        "lateral_shoulder_raises": 3,
+        "lunges": 3,
+        "pushups": 3,
+        "situps": 3,
+        "squats": 3,
+        "tricep_extensions": 3
+      },
+      "labels_path": "data/raw/mm-fit/w11/w11_labels.csv",
+      "annotations": [
+        {
+          "csv_record": 1,
+          "start_frame": 3062,
+          "end_frame": 3826,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 2,
+          "start_frame": 5889,
+          "end_frame": 6636,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 3,
+          "start_frame": 8727,
+          "end_frame": 9426,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 4,
+          "start_frame": 9936,
+          "end_frame": 10490,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 5,
+          "start_frame": 11552,
+          "end_frame": 12129,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 6,
+          "start_frame": 14616,
+          "end_frame": 15121,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 7,
+          "start_frame": 16770,
+          "end_frame": 17542,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 8,
+          "start_frame": 20375,
+          "end_frame": 21113,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 9,
+          "start_frame": 22987,
+          "end_frame": 23731,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 10,
+          "start_frame": 24818,
+          "end_frame": 25759,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 11,
+          "start_frame": 26730,
+          "end_frame": 27623,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 12,
+          "start_frame": 29686,
+          "end_frame": 30532,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 13,
+          "start_frame": 31556,
+          "end_frame": 32148,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 14,
+          "start_frame": 34003,
+          "end_frame": 34554,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 15,
+          "start_frame": 36035,
+          "end_frame": 36582,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 16,
+          "start_frame": 37498,
+          "end_frame": 38405,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 17,
+          "start_frame": 39015,
+          "end_frame": 39986,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 18,
+          "start_frame": 40758,
+          "end_frame": 41804,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 19,
+          "start_frame": 43195,
+          "end_frame": 43921,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 20,
+          "start_frame": 45997,
+          "end_frame": 46721,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 21,
+          "start_frame": 48316,
+          "end_frame": 49022,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 22,
+          "start_frame": 50125,
+          "end_frame": 50760,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 23,
+          "start_frame": 51945,
+          "end_frame": 52561,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 24,
+          "start_frame": 53350,
+          "end_frame": 53939,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 25,
+          "start_frame": 54579,
+          "end_frame": 55525,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 26,
+          "start_frame": 57191,
+          "end_frame": 57988,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 27,
+          "start_frame": 59340,
+          "end_frame": 60155,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 28,
+          "start_frame": 61469,
+          "end_frame": 61780,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 29,
+          "start_frame": 62345,
+          "end_frame": 62656,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 30,
+          "start_frame": 64079,
+          "end_frame": 64390,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        }
+      ],
+      "video_name": "w11_rgb.mp4",
+      "video_size_bytes": 1855302528,
+      "video_checksum": "md5:b72f32ae0e03c160a79cf5d03b2a379d",
+      "video_url": "https://zenodo.org/api/records/7672767/files/w11_rgb.mp4/content",
+      "labels_sha256": "1940630c6aa48f3be48416d9954ee7a01c4e03f73e429078f00498cc72d86f0a",
+      "selected_video": true,
+      "proposed_split": "train"
+    },
+    {
+      "session": "w12",
+      "participant_id": 3,
+      "series_count": 22,
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 1,
+        "jumping_jacks": 0
+      },
+      "all_series_by_class": {
+        "bicep_curls": 1,
+        "dumbbell_rows": 3,
+        "dumbbell_shoulder_press": 3,
+        "lunges": 3,
+        "pushups": 3,
+        "situps": 3,
+        "squats": 3,
+        "tricep_extensions": 3
+      },
+      "labels_path": "data/raw/mm-fit/w12/w12_labels.csv",
+      "annotations": [
+        {
+          "csv_record": 1,
+          "start_frame": 5812,
+          "end_frame": 6360,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 2,
+          "start_frame": 7213,
+          "end_frame": 7735,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 3,
+          "start_frame": 8965,
+          "end_frame": 9505,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 4,
+          "start_frame": 10994,
+          "end_frame": 11331,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 5,
+          "start_frame": 12370,
+          "end_frame": 12740,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 6,
+          "start_frame": 13776,
+          "end_frame": 14190,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 7,
+          "start_frame": 14934,
+          "end_frame": 15569,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 8,
+          "start_frame": 17592,
+          "end_frame": 18134,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 9,
+          "start_frame": 20678,
+          "end_frame": 21165,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 10,
+          "start_frame": 22081,
+          "end_frame": 22765,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 11,
+          "start_frame": 24908,
+          "end_frame": 25535,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 12,
+          "start_frame": 28118,
+          "end_frame": 28750,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 13,
+          "start_frame": 34870,
+          "end_frame": 35305,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 14,
+          "start_frame": 38503,
+          "end_frame": 38855,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 15,
+          "start_frame": 42945,
+          "end_frame": 43304,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 16,
+          "start_frame": 46755,
+          "end_frame": 47442,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 17,
+          "start_frame": 51991,
+          "end_frame": 52604,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 18,
+          "start_frame": 55231,
+          "end_frame": 55840,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 19,
+          "start_frame": 57410,
+          "end_frame": 57780,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 20,
+          "start_frame": 61322,
+          "end_frame": 61691,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 21,
+          "start_frame": 65990,
+          "end_frame": 66360,
+          "repetitions": 11,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 22,
+          "start_frame": 70103,
+          "end_frame": 70467,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        }
+      ],
+      "video_name": "w12_rgb.mp4",
+      "video_size_bytes": 3090983399,
+      "video_checksum": "md5:e36092104fc685b87e4a53f5e35f151e",
+      "video_url": "https://zenodo.org/api/records/7672767/files/w12_rgb.mp4/content",
+      "labels_sha256": "dfa9dc4efe4a90672df15cafcd5d0ea441879b628a06fa673fb837020b17e641",
+      "selected_video": false,
+      "proposed_split": "not_selected"
+    },
+    {
+      "session": "w13",
+      "participant_id": 4,
+      "series_count": 30,
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 3,
+        "jumping_jacks": 3
+      },
+      "all_series_by_class": {
+        "bicep_curls": 3,
+        "dumbbell_rows": 3,
+        "dumbbell_shoulder_press": 3,
+        "jumping_jacks": 3,
+        "lateral_shoulder_raises": 3,
+        "lunges": 3,
+        "pushups": 3,
+        "situps": 3,
+        "squats": 3,
+        "tricep_extensions": 3
+      },
+      "labels_path": "data/raw/mm-fit/w13/w13_labels.csv",
+      "annotations": [
+        {
+          "csv_record": 1,
+          "start_frame": 5487,
+          "end_frame": 6034,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 2,
+          "start_frame": 6920,
+          "end_frame": 7475,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 3,
+          "start_frame": 9238,
+          "end_frame": 9743,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 4,
+          "start_frame": 10513,
+          "end_frame": 10902,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 5,
+          "start_frame": 12415,
+          "end_frame": 12790,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 6,
+          "start_frame": 15326,
+          "end_frame": 15677,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 7,
+          "start_frame": 17529,
+          "end_frame": 18063,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 8,
+          "start_frame": 19536,
+          "end_frame": 20047,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 9,
+          "start_frame": 22298,
+          "end_frame": 22773,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 10,
+          "start_frame": 23865,
+          "end_frame": 24648,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 11,
+          "start_frame": 26003,
+          "end_frame": 26838,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 12,
+          "start_frame": 29792,
+          "end_frame": 30485,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 13,
+          "start_frame": 31581,
+          "end_frame": 31942,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 14,
+          "start_frame": 34932,
+          "end_frame": 35258,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 15,
+          "start_frame": 36980,
+          "end_frame": 37351,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 16,
+          "start_frame": 38549,
+          "end_frame": 39310,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 17,
+          "start_frame": 41935,
+          "end_frame": 42622,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 18,
+          "start_frame": 47110,
+          "end_frame": 47860,
+          "repetitions": 11,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 19,
+          "start_frame": 48994,
+          "end_frame": 49470,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 20,
+          "start_frame": 50492,
+          "end_frame": 50993,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 21,
+          "start_frame": 54070,
+          "end_frame": 54523,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 22,
+          "start_frame": 55781,
+          "end_frame": 56199,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 23,
+          "start_frame": 57079,
+          "end_frame": 57460,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 24,
+          "start_frame": 58786,
+          "end_frame": 59379,
+          "repetitions": 12,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 25,
+          "start_frame": 61430,
+          "end_frame": 61903,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 26,
+          "start_frame": 63821,
+          "end_frame": 64308,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 27,
+          "start_frame": 66921,
+          "end_frame": 67441,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 28,
+          "start_frame": 69316,
+          "end_frame": 69665,
+          "repetitions": 11,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 29,
+          "start_frame": 71250,
+          "end_frame": 71560,
+          "repetitions": 11,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 30,
+          "start_frame": 72690,
+          "end_frame": 73024,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        }
+      ],
+      "video_name": "w13_rgb.mp4",
+      "video_size_bytes": 2458296787,
+      "video_checksum": "md5:7b4b668bfee34adb9eef6002c0ef3957",
+      "video_url": "https://zenodo.org/api/records/7672767/files/w13_rgb.mp4/content",
+      "labels_sha256": "accef54b1d92cc694bfa968ec8325c30f936dad6fabbd49490fd37c5fb32e724",
+      "selected_video": false,
+      "proposed_split": "not_selected"
+    },
+    {
+      "session": "w14",
+      "participant_id": 0,
+      "series_count": 30,
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 3,
+        "jumping_jacks": 3
+      },
+      "all_series_by_class": {
+        "bicep_curls": 3,
+        "dumbbell_rows": 3,
+        "dumbbell_shoulder_press": 3,
+        "jumping_jacks": 3,
+        "lateral_shoulder_raises": 3,
+        "lunges": 3,
+        "pushups": 3,
+        "situps": 3,
+        "squats": 3,
+        "tricep_extensions": 3
+      },
+      "labels_path": "data/raw/mm-fit/w14/w14_labels.csv",
+      "annotations": [
+        {
+          "csv_record": 1,
+          "start_frame": 1626,
+          "end_frame": 2136,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 2,
+          "start_frame": 2938,
+          "end_frame": 3451,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 3,
+          "start_frame": 4660,
+          "end_frame": 5167,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 4,
+          "start_frame": 5592,
+          "end_frame": 6084,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 5,
+          "start_frame": 6584,
+          "end_frame": 7009,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 6,
+          "start_frame": 7960,
+          "end_frame": 8409,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 7,
+          "start_frame": 9071,
+          "end_frame": 9724,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 8,
+          "start_frame": 10602,
+          "end_frame": 11277,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 9,
+          "start_frame": 13788,
+          "end_frame": 14465,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 10,
+          "start_frame": 16689,
+          "end_frame": 17252,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 11,
+          "start_frame": 17820,
+          "end_frame": 18365,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 12,
+          "start_frame": 19343,
+          "end_frame": 19900,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 13,
+          "start_frame": 20806,
+          "end_frame": 21376,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 14,
+          "start_frame": 22398,
+          "end_frame": 22992,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 15,
+          "start_frame": 24044,
+          "end_frame": 24610,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 16,
+          "start_frame": 25213,
+          "end_frame": 25854,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 17,
+          "start_frame": 27678,
+          "end_frame": 28276,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 18,
+          "start_frame": 32136,
+          "end_frame": 32771,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 19,
+          "start_frame": 33305,
+          "end_frame": 33882,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 20,
+          "start_frame": 34493,
+          "end_frame": 35080,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 21,
+          "start_frame": 35770,
+          "end_frame": 36356,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 22,
+          "start_frame": 37448,
+          "end_frame": 38096,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 23,
+          "start_frame": 38609,
+          "end_frame": 39300,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 24,
+          "start_frame": 39785,
+          "end_frame": 40425,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 25,
+          "start_frame": 40789,
+          "end_frame": 41622,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 26,
+          "start_frame": 44003,
+          "end_frame": 44813,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 27,
+          "start_frame": 45380,
+          "end_frame": 46161,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 28,
+          "start_frame": 46917,
+          "end_frame": 47205,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 29,
+          "start_frame": 47813,
+          "end_frame": 48131,
+          "repetitions": 11,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 30,
+          "start_frame": 48921,
+          "end_frame": 49214,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        }
+      ],
+      "video_name": "w14_rgb.mp4",
+      "video_size_bytes": 1595405911,
+      "video_checksum": "md5:1ab99377cdf25903a06fcc2c60125077",
+      "video_url": "https://zenodo.org/api/records/7672767/files/w14_rgb.mp4/content",
+      "labels_sha256": "11f1d664d87890654a461983a2373eb728603bba1e5997113ffd90a6a831b118",
+      "selected_video": true,
+      "proposed_split": "train"
+    },
+    {
+      "session": "w15",
+      "participant_id": 1,
+      "series_count": 30,
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 3,
+        "jumping_jacks": 3
+      },
+      "all_series_by_class": {
+        "bicep_curls": 3,
+        "dumbbell_rows": 3,
+        "dumbbell_shoulder_press": 3,
+        "jumping_jacks": 3,
+        "lateral_shoulder_raises": 3,
+        "lunges": 3,
+        "pushups": 3,
+        "situps": 3,
+        "squats": 3,
+        "tricep_extensions": 3
+      },
+      "labels_path": "data/raw/mm-fit/w15/w15_labels.csv",
+      "annotations": [
+        {
+          "csv_record": 1,
+          "start_frame": 4078,
+          "end_frame": 4789,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 2,
+          "start_frame": 7004,
+          "end_frame": 7737,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 3,
+          "start_frame": 9295,
+          "end_frame": 9938,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 4,
+          "start_frame": 10564,
+          "end_frame": 11010,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 5,
+          "start_frame": 11887,
+          "end_frame": 12344,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 6,
+          "start_frame": 13469,
+          "end_frame": 13917,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 7,
+          "start_frame": 14562,
+          "end_frame": 15347,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 8,
+          "start_frame": 16179,
+          "end_frame": 16962,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 9,
+          "start_frame": 17945,
+          "end_frame": 18759,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 10,
+          "start_frame": 19631,
+          "end_frame": 20434,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 11,
+          "start_frame": 21915,
+          "end_frame": 22731,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 12,
+          "start_frame": 25332,
+          "end_frame": 26138,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 13,
+          "start_frame": 28202,
+          "end_frame": 28703,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 14,
+          "start_frame": 29663,
+          "end_frame": 30192,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 15,
+          "start_frame": 31062,
+          "end_frame": 31572,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 16,
+          "start_frame": 32862,
+          "end_frame": 33788,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 17,
+          "start_frame": 34720,
+          "end_frame": 35712,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 18,
+          "start_frame": 36637,
+          "end_frame": 37612,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 19,
+          "start_frame": 38369,
+          "end_frame": 38973,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 20,
+          "start_frame": 41492,
+          "end_frame": 42086,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 21,
+          "start_frame": 42805,
+          "end_frame": 43378,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 22,
+          "start_frame": 44319,
+          "end_frame": 44870,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 23,
+          "start_frame": 45345,
+          "end_frame": 45901,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 24,
+          "start_frame": 46597,
+          "end_frame": 47145,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 25,
+          "start_frame": 47829,
+          "end_frame": 48704,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 26,
+          "start_frame": 50788,
+          "end_frame": 51590,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 27,
+          "start_frame": 52328,
+          "end_frame": 53058,
+          "repetitions": 9,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 28,
+          "start_frame": 56403,
+          "end_frame": 56720,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 29,
+          "start_frame": 58526,
+          "end_frame": 58834,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 30,
+          "start_frame": 59330,
+          "end_frame": 59640,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        }
+      ],
+      "video_name": "w15_rgb.mp4",
+      "video_size_bytes": 1961867098,
+      "video_checksum": "md5:d032b203f0b5f534046e0b60d5d5a486",
+      "video_url": "https://zenodo.org/api/records/7672767/files/w15_rgb.mp4/content",
+      "labels_sha256": "b36db24d8aeeb1b4604698669197c84e896827a230581bcde244b007b5cc73cc",
+      "selected_video": false,
+      "proposed_split": "train"
+    },
+    {
+      "session": "w16",
+      "participant_id": 5,
+      "series_count": 33,
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 3,
+        "jumping_jacks": 4
+      },
+      "all_series_by_class": {
+        "bicep_curls": 3,
+        "dumbbell_rows": 3,
+        "dumbbell_shoulder_press": 3,
+        "jumping_jacks": 4,
+        "lateral_shoulder_raises": 3,
+        "lunges": 3,
+        "pushups": 4,
+        "situps": 4,
+        "squats": 3,
+        "tricep_extensions": 3
+      },
+      "labels_path": "data/raw/mm-fit/w16/w16_labels.csv",
+      "annotations": [
+        {
+          "csv_record": 1,
+          "start_frame": 3772,
+          "end_frame": 4438,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 2,
+          "start_frame": 5819,
+          "end_frame": 6385,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 3,
+          "start_frame": 7413,
+          "end_frame": 7950,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 4,
+          "start_frame": 9557,
+          "end_frame": 9951,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 5,
+          "start_frame": 11735,
+          "end_frame": 12465,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 6,
+          "start_frame": 13696,
+          "end_frame": 14306,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 7,
+          "start_frame": 15543,
+          "end_frame": 16189,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 8,
+          "start_frame": 17903,
+          "end_frame": 18709,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 9,
+          "start_frame": 19977,
+          "end_frame": 20722,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 10,
+          "start_frame": 22128,
+          "end_frame": 22869,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 11,
+          "start_frame": 26293,
+          "end_frame": 27211,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 12,
+          "start_frame": 28479,
+          "end_frame": 29321,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 13,
+          "start_frame": 31545,
+          "end_frame": 32488,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 14,
+          "start_frame": 34400,
+          "end_frame": 35003,
+          "repetitions": 12,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 15,
+          "start_frame": 36338,
+          "end_frame": 36920,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 16,
+          "start_frame": 38449,
+          "end_frame": 38977,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 17,
+          "start_frame": 45035,
+          "end_frame": 45777,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 18,
+          "start_frame": 46903,
+          "end_frame": 47600,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 19,
+          "start_frame": 49726,
+          "end_frame": 50157,
+          "repetitions": 6,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 20,
+          "start_frame": 51339,
+          "end_frame": 52029,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 21,
+          "start_frame": 54362,
+          "end_frame": 55185,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 22,
+          "start_frame": 56206,
+          "end_frame": 56978,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 23,
+          "start_frame": 58296,
+          "end_frame": 59000,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 24,
+          "start_frame": 60804,
+          "end_frame": 61420,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 25,
+          "start_frame": 63421,
+          "end_frame": 64136,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 26,
+          "start_frame": 66033,
+          "end_frame": 66793,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 27,
+          "start_frame": 67542,
+          "end_frame": 68645,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 28,
+          "start_frame": 70267,
+          "end_frame": 71193,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 29,
+          "start_frame": 73521,
+          "end_frame": 74600,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 30,
+          "start_frame": 76070,
+          "end_frame": 76109,
+          "repetitions": 1,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 31,
+          "start_frame": 76490,
+          "end_frame": 76838,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 32,
+          "start_frame": 78177,
+          "end_frame": 78527,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 33,
+          "start_frame": 80046,
+          "end_frame": 80400,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        }
+      ],
+      "video_name": "w16_rgb.mp4",
+      "video_size_bytes": 693408886,
+      "video_checksum": "md5:fb72897e28c1481a0ca93a0716b3e238",
+      "video_url": "https://zenodo.org/api/records/7672767/files/w16_rgb.mp4/content",
+      "labels_sha256": "cb8bbff394f1321d39d8acd2770985ce83a4379e53770d020ff5c58fe7a1eeb5",
+      "selected_video": true,
+      "proposed_split": "train"
+    },
+    {
+      "session": "w17",
+      "participant_id": 6,
+      "series_count": 34,
+      "series_by_class": {
+        "squats": 4,
+        "bicep_curls": 3,
+        "jumping_jacks": 4
+      },
+      "all_series_by_class": {
+        "bicep_curls": 3,
+        "dumbbell_rows": 3,
+        "dumbbell_shoulder_press": 3,
+        "jumping_jacks": 4,
+        "lateral_shoulder_raises": 3,
+        "lunges": 3,
+        "pushups": 4,
+        "situps": 4,
+        "squats": 4,
+        "tricep_extensions": 3
+      },
+      "labels_path": "data/raw/mm-fit/w17/w17_labels.csv",
+      "annotations": [
+        {
+          "csv_record": 1,
+          "start_frame": 2295,
+          "end_frame": 3003,
+          "repetitions": 11,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 2,
+          "start_frame": 4028,
+          "end_frame": 4439,
+          "repetitions": 7,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 3,
+          "start_frame": 5285,
+          "end_frame": 5934,
+          "repetitions": 11,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 4,
+          "start_frame": 6606,
+          "end_frame": 7205,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 5,
+          "start_frame": 8684,
+          "end_frame": 9105,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 6,
+          "start_frame": 10018,
+          "end_frame": 10454,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 7,
+          "start_frame": 11633,
+          "end_frame": 11986,
+          "repetitions": 9,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 8,
+          "start_frame": 12902,
+          "end_frame": 13345,
+          "repetitions": 12,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 9,
+          "start_frame": 15687,
+          "end_frame": 16209,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 10,
+          "start_frame": 17120,
+          "end_frame": 17602,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 11,
+          "start_frame": 18757,
+          "end_frame": 19295,
+          "repetitions": 11,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 12,
+          "start_frame": 20035,
+          "end_frame": 20803,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 13,
+          "start_frame": 21841,
+          "end_frame": 22563,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 14,
+          "start_frame": 24253,
+          "end_frame": 25302,
+          "repetitions": 14,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 15,
+          "start_frame": 26802,
+          "end_frame": 27222,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 16,
+          "start_frame": 27935,
+          "end_frame": 28287,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 17,
+          "start_frame": 29634,
+          "end_frame": 29989,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 18,
+          "start_frame": 31828,
+          "end_frame": 31970,
+          "repetitions": 2,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 19,
+          "start_frame": 32480,
+          "end_frame": 33383,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 20,
+          "start_frame": 35225,
+          "end_frame": 36120,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 21,
+          "start_frame": 38653,
+          "end_frame": 39528,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 22,
+          "start_frame": 40609,
+          "end_frame": 41070,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 23,
+          "start_frame": 41760,
+          "end_frame": 42300,
+          "repetitions": 12,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 24,
+          "start_frame": 43590,
+          "end_frame": 43972,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 25,
+          "start_frame": 45270,
+          "end_frame": 45866,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 26,
+          "start_frame": 47995,
+          "end_frame": 48584,
+          "repetitions": 11,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 27,
+          "start_frame": 49339,
+          "end_frame": 49893,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 28,
+          "start_frame": 51395,
+          "end_frame": 52104,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 29,
+          "start_frame": 53577,
+          "end_frame": 54234,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 30,
+          "start_frame": 56524,
+          "end_frame": 57161,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 31,
+          "start_frame": 61209,
+          "end_frame": 61409,
+          "repetitions": 6,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 32,
+          "start_frame": 61486,
+          "end_frame": 61790,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 33,
+          "start_frame": 65275,
+          "end_frame": 65602,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 34,
+          "start_frame": 66308,
+          "end_frame": 66620,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        }
+      ],
+      "video_name": "w17_rgb.mp4",
+      "video_size_bytes": 742972491,
+      "video_checksum": "md5:97b36eff9989b797368040d1ef8d4ebb",
+      "video_url": "https://zenodo.org/api/records/7672767/files/w17_rgb.mp4/content",
+      "labels_sha256": "23c8c0fd7f3774532cb3e93acd8ec05fc4348f4cf89453346d16d1d6d35999e2",
+      "selected_video": true,
+      "proposed_split": "validation"
+    },
+    {
+      "session": "w18",
+      "participant_id": 7,
+      "series_count": 30,
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 3,
+        "jumping_jacks": 3
+      },
+      "all_series_by_class": {
+        "bicep_curls": 3,
+        "dumbbell_rows": 3,
+        "dumbbell_shoulder_press": 3,
+        "jumping_jacks": 3,
+        "lateral_shoulder_raises": 3,
+        "lunges": 3,
+        "pushups": 3,
+        "situps": 3,
+        "squats": 3,
+        "tricep_extensions": 3
+      },
+      "labels_path": "data/raw/mm-fit/w18/w18_labels.csv",
+      "annotations": [
+        {
+          "csv_record": 1,
+          "start_frame": 1785,
+          "end_frame": 2500,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 2,
+          "start_frame": 3566,
+          "end_frame": 4325,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 3,
+          "start_frame": 7663,
+          "end_frame": 8406,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 4,
+          "start_frame": 9629,
+          "end_frame": 10111,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 5,
+          "start_frame": 13444,
+          "end_frame": 13974,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 6,
+          "start_frame": 17455,
+          "end_frame": 18010,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 7,
+          "start_frame": 22387,
+          "end_frame": 22825,
+          "repetitions": 9,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 8,
+          "start_frame": 26753,
+          "end_frame": 27263,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 9,
+          "start_frame": 29212,
+          "end_frame": 29659,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 10,
+          "start_frame": 30819,
+          "end_frame": 31743,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 11,
+          "start_frame": 38546,
+          "end_frame": 39400,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 12,
+          "start_frame": 45218,
+          "end_frame": 46080,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 13,
+          "start_frame": 48910,
+          "end_frame": 49477,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 14,
+          "start_frame": 56150,
+          "end_frame": 56746,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 15,
+          "start_frame": 61484,
+          "end_frame": 62071,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 16,
+          "start_frame": 63671,
+          "end_frame": 64648,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 17,
+          "start_frame": 68617,
+          "end_frame": 69604,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 18,
+          "start_frame": 74858,
+          "end_frame": 75834,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 19,
+          "start_frame": 77321,
+          "end_frame": 77903,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 20,
+          "start_frame": 81625,
+          "end_frame": 82191,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 21,
+          "start_frame": 86883,
+          "end_frame": 87503,
+          "repetitions": 11,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 22,
+          "start_frame": 88761,
+          "end_frame": 89273,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 23,
+          "start_frame": 96987,
+          "end_frame": 97563,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 24,
+          "start_frame": 102140,
+          "end_frame": 102705,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 25,
+          "start_frame": 104611,
+          "end_frame": 105213,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 26,
+          "start_frame": 111226,
+          "end_frame": 111843,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 27,
+          "start_frame": 115230,
+          "end_frame": 115820,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 28,
+          "start_frame": 117011,
+          "end_frame": 117334,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 29,
+          "start_frame": 118625,
+          "end_frame": 118948,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 30,
+          "start_frame": 121292,
+          "end_frame": 121612,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        }
+      ],
+      "video_name": "w18_rgb.mp4",
+      "video_size_bytes": 1298572253,
+      "video_checksum": "md5:9f20bdd81af23c9e5205ecb5514660ee",
+      "video_url": "https://zenodo.org/api/records/7672767/files/w18_rgb.mp4/content",
+      "labels_sha256": "b99d8e69fd0331abe1ea39d2c50e270decea4e40f56bdef6f4efa78f6dd4279b",
+      "selected_video": true,
+      "proposed_split": "test"
+    },
+    {
+      "session": "w19",
+      "participant_id": 8,
+      "series_count": 26,
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 4,
+        "jumping_jacks": 0
+      },
+      "all_series_by_class": {
+        "bicep_curls": 4,
+        "dumbbell_rows": 3,
+        "dumbbell_shoulder_press": 3,
+        "lateral_shoulder_raises": 1,
+        "lunges": 3,
+        "pushups": 3,
+        "situps": 3,
+        "squats": 3,
+        "tricep_extensions": 3
+      },
+      "labels_path": "data/raw/mm-fit/w19/w19_labels.csv",
+      "annotations": [
+        {
+          "csv_record": 1,
+          "start_frame": 1014,
+          "end_frame": 1510,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 2,
+          "start_frame": 2469,
+          "end_frame": 2955,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 3,
+          "start_frame": 3869,
+          "end_frame": 4343,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 4,
+          "start_frame": 5420,
+          "end_frame": 6088,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 5,
+          "start_frame": 7845,
+          "end_frame": 8730,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 6,
+          "start_frame": 11910,
+          "end_frame": 12654,
+          "repetitions": 7,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 7,
+          "start_frame": 14571,
+          "end_frame": 15366,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 8,
+          "start_frame": 16246,
+          "end_frame": 16988,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 9,
+          "start_frame": 17778,
+          "end_frame": 18635,
+          "repetitions": 10,
+          "activity": "dumbbell_shoulder_press"
+        },
+        {
+          "csv_record": 10,
+          "start_frame": 19930,
+          "end_frame": 20954,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 11,
+          "start_frame": 21726,
+          "end_frame": 22551,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 12,
+          "start_frame": 23396,
+          "end_frame": 24170,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 13,
+          "start_frame": 25843,
+          "end_frame": 26283,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 14,
+          "start_frame": 26980,
+          "end_frame": 27460,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 15,
+          "start_frame": 29220,
+          "end_frame": 29671,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 16,
+          "start_frame": 31640,
+          "end_frame": 32443,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 17,
+          "start_frame": 33443,
+          "end_frame": 34240,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 18,
+          "start_frame": 34859,
+          "end_frame": 35658,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 19,
+          "start_frame": 37836,
+          "end_frame": 38433,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 20,
+          "start_frame": 40513,
+          "end_frame": 41132,
+          "repetitions": 11,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 21,
+          "start_frame": 42365,
+          "end_frame": 42950,
+          "repetitions": 11,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 22,
+          "start_frame": 43830,
+          "end_frame": 44509,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 23,
+          "start_frame": 45120,
+          "end_frame": 45761,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 24,
+          "start_frame": 48102,
+          "end_frame": 48685,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 25,
+          "start_frame": 49214,
+          "end_frame": 49838,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 26,
+          "start_frame": 52134,
+          "end_frame": 52560,
+          "repetitions": 9,
+          "activity": "lateral_shoulder_raises"
+        }
+      ],
+      "video_name": "w19_rgb.mp4",
+      "video_size_bytes": 415360385,
+      "video_checksum": "md5:5d5f8dd6434deffba8842cfefe0101db",
+      "video_url": "https://zenodo.org/api/records/7672767/files/w19_rgb.mp4/content",
+      "labels_sha256": "b3e4467df3aaaa2349a0fdfc6bad8fb86e09858bbf3af3fa0bdeb5001ae60887",
+      "selected_video": true,
+      "proposed_split": "train"
+    },
+    {
+      "session": "w20",
+      "participant_id": 9,
+      "series_count": 27,
+      "series_by_class": {
+        "squats": 3,
+        "bicep_curls": 3,
+        "jumping_jacks": 3
+      },
+      "all_series_by_class": {
+        "bicep_curls": 3,
+        "dumbbell_rows": 3,
+        "jumping_jacks": 3,
+        "lateral_shoulder_raises": 3,
+        "lunges": 3,
+        "pushups": 3,
+        "situps": 3,
+        "squats": 3,
+        "tricep_extensions": 3
+      },
+      "labels_path": "data/raw/mm-fit/w20/w20_labels.csv",
+      "annotations": [
+        {
+          "csv_record": 1,
+          "start_frame": 2178,
+          "end_frame": 2976,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 2,
+          "start_frame": 4027,
+          "end_frame": 4819,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 3,
+          "start_frame": 6599,
+          "end_frame": 7448,
+          "repetitions": 10,
+          "activity": "squats"
+        },
+        {
+          "csv_record": 4,
+          "start_frame": 10093,
+          "end_frame": 10621,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 5,
+          "start_frame": 12592,
+          "end_frame": 13225,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 6,
+          "start_frame": 15603,
+          "end_frame": 16331,
+          "repetitions": 10,
+          "activity": "pushups"
+        },
+        {
+          "csv_record": 7,
+          "start_frame": 20425,
+          "end_frame": 21429,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 8,
+          "start_frame": 22940,
+          "end_frame": 23846,
+          "repetitions": 9,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 9,
+          "start_frame": 26392,
+          "end_frame": 27375,
+          "repetitions": 10,
+          "activity": "lunges"
+        },
+        {
+          "csv_record": 10,
+          "start_frame": 31643,
+          "end_frame": 32235,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 11,
+          "start_frame": 33867,
+          "end_frame": 34568,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 12,
+          "start_frame": 36462,
+          "end_frame": 37081,
+          "repetitions": 10,
+          "activity": "dumbbell_rows"
+        },
+        {
+          "csv_record": 13,
+          "start_frame": 45744,
+          "end_frame": 46577,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 14,
+          "start_frame": 49814,
+          "end_frame": 50592,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 15,
+          "start_frame": 53021,
+          "end_frame": 53785,
+          "repetitions": 10,
+          "activity": "situps"
+        },
+        {
+          "csv_record": 16,
+          "start_frame": 56904,
+          "end_frame": 57640,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 17,
+          "start_frame": 60225,
+          "end_frame": 60934,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 18,
+          "start_frame": 62285,
+          "end_frame": 62960,
+          "repetitions": 10,
+          "activity": "tricep_extensions"
+        },
+        {
+          "csv_record": 19,
+          "start_frame": 67093,
+          "end_frame": 67873,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 20,
+          "start_frame": 69715,
+          "end_frame": 70503,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 21,
+          "start_frame": 72723,
+          "end_frame": 73508,
+          "repetitions": 10,
+          "activity": "bicep_curls"
+        },
+        {
+          "csv_record": 22,
+          "start_frame": 77008,
+          "end_frame": 77909,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 23,
+          "start_frame": 80244,
+          "end_frame": 81138,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 24,
+          "start_frame": 84763,
+          "end_frame": 85691,
+          "repetitions": 10,
+          "activity": "lateral_shoulder_raises"
+        },
+        {
+          "csv_record": 25,
+          "start_frame": 89297,
+          "end_frame": 89630,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 26,
+          "start_frame": 91978,
+          "end_frame": 92341,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        },
+        {
+          "csv_record": 27,
+          "start_frame": 94498,
+          "end_frame": 94869,
+          "repetitions": 10,
+          "activity": "jumping_jacks"
+        }
+      ],
+      "video_name": "w20_rgb.mp4",
+      "video_size_bytes": 962022405,
+      "video_checksum": "md5:83ca04239fb6d6d6db90092f43776bb4",
+      "video_url": "https://zenodo.org/api/records/7672767/files/w20_rgb.mp4/content",
+      "labels_sha256": "08ad69125041ae2478b391e38814a77019b06b9ebc35e34d91c7f3b05f54ab0c",
+      "selected_video": true,
+      "proposed_split": "test"
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/mm-fit/w00/w00_labels.csv",
+      "size_bytes": 846,
+      "sha256": "7a5622d8895d154ad4e9c1b3f4116f581470bb484e5ea8bd38cd6e796be4133a",
+      "session": "w00",
+      "kind": "csv"
+    },
+    {
+      "path": "data/raw/mm-fit/w01/w01_labels.csv",
+      "size_bytes": 911,
+      "sha256": "51ecfdbcb6df623aa36178f72436f16c0556c39198a21c297969ff95d27690c5",
+      "session": "w01",
+      "kind": "csv"
+    },
+    {
+      "path": "data/raw/mm-fit/w02/w02_labels.csv",
+      "size_bytes": 844,
+      "sha256": "7832c5455bed3b8180c7bb4ac61e0a29cf4891ddbcf77ef602a900fe675a2f06",
+      "session": "w02",
+      "kind": "csv"
+    },
+    {
+      "path": "data/raw/mm-fit/w03/w03_labels.csv",
+      "size_bytes": 847,
+      "sha256": "687b6d86c654a404101b76a3b034aafc647d85afadda7374e3690f7c0b828829",
+      "session": "w03",
+      "kind": "csv"
+    },
+    {
+      "path": "data/raw/mm-fit/w04/w04_labels.csv",
+      "size_bytes": 567,
+      "sha256": "6fcd0c060eba5f4e75dde0a2b500ae524caf4eee1b86e0f31b50025ead266b59",
+      "session": "w04",
+      "kind": "csv"
+    },
+    {
+      "path": "data/raw/mm-fit/w05/w05_labels.csv",
+      "size_bytes": 839,
+      "sha256": "434fe0aea308fe00b9e98c0d16a0753b4d62b424bc9d42aaf6a9de8df79d3a2b",
+      "session": "w05",
+      "kind": "csv"
+    },
+    {
+      "path": "data/raw/mm-fit/w05/w05_rgb.mp4",
+      "size_bytes": 1911888546,
+      "sha256": "612b3f4f4ba09c558bc53bc7e99df1a1ff0b9201d806db5fff6bf12fdbd3a835",
+      "session": "w05",
+      "kind": "mp4"
+    },
+    {
+      "path": "data/raw/mm-fit/w06/w06_labels.csv",
+      "size_bytes": 841,
+      "sha256": "3f1ec98d72eb0f922af31f396630a8cf5401897398ffe720059a15b8238b3339",
+      "session": "w06",
+      "kind": "csv"
+    },
+    {
+      "path": "data/raw/mm-fit/w07/w07_labels.csv",
+      "size_bytes": 817,
+      "sha256": "411731eb7c9d2c8c341c6f9c62c929f2892a524019765b73e992a30ec6c64433",
+      "session": "w07",
+      "kind": "csv"
+    },
+    {
+      "path": "data/raw/mm-fit/w08/w08_labels.csv",
+      "size_bytes": 913,
+      "sha256": "dcc9812f1d25076e70223ab999a123d97b9f77d3e1955f0cfa8e65ddfa62cca6",
+      "session": "w08",
+      "kind": "csv"
+    },
+    {
+      "path": "data/raw/mm-fit/w09/w09_labels.csv",
+      "size_bytes": 863,
+      "sha256": "d317c6398b4dce1ee68f2104c467f325735404efc3924d5a3d0aa08627eaab2c",
+      "session": "w09",
+      "kind": "csv"
+    },
+    {
+      "path": "data/raw/mm-fit/w10/w10_labels.csv",
+      "size_bytes": 847,
+      "sha256": "c09ea4cf737d262e9658512dcb45638c90f43d254399ea3b1118ccf82fefe764",
+      "session": "w10",
+      "kind": "csv"
+    },
+    {
+      "path": "data/raw/mm-fit/w11/w11_labels.csv",
+      "size_bytes": 848,
+      "sha256": "1940630c6aa48f3be48416d9954ee7a01c4e03f73e429078f00498cc72d86f0a",
+      "session": "w11",
+      "kind": "csv"
+    },
+    {
+      "path": "data/raw/mm-fit/w11/w11_rgb.mp4",
+      "size_bytes": 1855302528,
+      "sha256": "d395b299545c12dbd4cbaacd5f434139d913af063fbef4b7d057d83ff8a72116",
+      "session": "w11",
+      "kind": "mp4"
+    },
+    {
+      "path": "data/raw/mm-fit/w12/w12_labels.csv",
+      "size_bytes": 591,
+      "sha256": "dfa9dc4efe4a90672df15cafcd5d0ea441879b628a06fa673fb837020b17e641",
+      "session": "w12",
+      "kind": "csv"
+    },
+    {
+      "path": "data/raw/mm-fit/w13/w13_labels.csv",
+      "size_bytes": 849,
+      "sha256": "accef54b1d92cc694bfa968ec8325c30f936dad6fabbd49490fd37c5fb32e724",
+      "session": "w13",
+      "kind": "csv"
+    },
+    {
+      "path": "data/raw/mm-fit/w14/w14_labels.csv",
+      "size_bytes": 841,
+      "sha256": "11f1d664d87890654a461983a2373eb728603bba1e5997113ffd90a6a831b118",
+      "session": "w14",
+      "kind": "csv"
+    },
+    {
+      "path": "data/raw/mm-fit/w14/w14_rgb.mp4",
+      "size_bytes": 1595405911,
+      "sha256": "1a569b314fd3b45cd9c4996555348d2b8f5effa2042280fbe9d32afbf1a13259",
+      "session": "w14",
+      "kind": "mp4"
+    },
+    {
+      "path": "data/raw/mm-fit/w15/w15_labels.csv",
+      "size_bytes": 848,
+      "sha256": "b36db24d8aeeb1b4604698669197c84e896827a230581bcde244b007b5cc73cc",
+      "session": "w15",
+      "kind": "csv"
+    },
+    {
+      "path": "data/raw/mm-fit/w16/w16_labels.csv",
+      "size_bytes": 919,
+      "sha256": "cb8bbff394f1321d39d8acd2770985ce83a4379e53770d020ff5c58fe7a1eeb5",
+      "session": "w16",
+      "kind": "csv"
+    },
+    {
+      "path": "data/raw/mm-fit/w16/w16_pose_2d.npy",
+      "size_bytes": 23557392,
+      "sha256": "4d0e311a5abfdb188d9c34f946226ef94783b5aeabb6fe3aea179aaa4b5a66ab",
+      "session": "w16",
+      "kind": "npy"
+    },
+    {
+      "path": "data/raw/mm-fit/w16/w16_pose_3d.npy",
+      "size_bytes": 33476240,
+      "sha256": "8d86abf66ad461d8df7d7ad845e7d5df3d929244cb8130fd2a2da00a6380f748",
+      "session": "w16",
+      "kind": "npy"
+    },
+    {
+      "path": "data/raw/mm-fit/w16/w16_rgb.mp4",
+      "size_bytes": 693408886,
+      "sha256": "4fcd63e9d4b0a0758841224b9c45391c4ba02d9093aafc65232ab67975191966",
+      "session": "w16",
+      "kind": "mp4"
+    },
+    {
+      "path": "data/raw/mm-fit/w17/w17_labels.csv",
+      "size_bytes": 937,
+      "sha256": "23c8c0fd7f3774532cb3e93acd8ec05fc4348f4cf89453346d16d1d6d35999e2",
+      "session": "w17",
+      "kind": "csv"
+    },
+    {
+      "path": "data/raw/mm-fit/w17/w17_rgb.mp4",
+      "size_bytes": 742972491,
+      "sha256": "c874595e95bbaee1d29e011bd71513449eccd5b1f44a35118475a105d7f554b9",
+      "session": "w17",
+      "kind": "mp4"
+    },
+    {
+      "path": "data/raw/mm-fit/w18/w18_labels.csv",
+      "size_bytes": 861,
+      "sha256": "b99d8e69fd0331abe1ea39d2c50e270decea4e40f56bdef6f4efa78f6dd4279b",
+      "session": "w18",
+      "kind": "csv"
+    },
+    {
+      "path": "data/raw/mm-fit/w18/w18_rgb.mp4",
+      "size_bytes": 1298572253,
+      "sha256": "d9dd2cd890c3f3da66de20cc42019f46a51d9951ebf605e6266ed4a2462963d8",
+      "session": "w18",
+      "kind": "mp4"
+    },
+    {
+      "path": "data/raw/mm-fit/w19/w19_labels.csv",
+      "size_bytes": 705,
+      "sha256": "b3e4467df3aaaa2349a0fdfc6bad8fb86e09858bbf3af3fa0bdeb5001ae60887",
+      "session": "w19",
+      "kind": "csv"
+    },
+    {
+      "path": "data/raw/mm-fit/w19/w19_rgb.mp4",
+      "size_bytes": 415360385,
+      "sha256": "8f387910a830757ce91df0301ed4d8b607c589d355ba3158917185823635fd36",
+      "session": "w19",
+      "kind": "mp4"
+    },
+    {
+      "path": "data/raw/mm-fit/w20/w20_labels.csv",
+      "size_bytes": 731,
+      "sha256": "08ad69125041ae2478b391e38814a77019b06b9ebc35e34d91c7f3b05f54ab0c",
+      "session": "w20",
+      "kind": "csv"
+    },
+    {
+      "path": "data/raw/mm-fit/w20/w20_rgb.mp4",
+      "size_bytes": 962022405,
+      "sha256": "32f5581b2e4f096d915b4c04ade6eccd3e12796d7e0732efe13636964cd4dd7f",
+      "session": "w20",
+      "kind": "mp4"
+    }
+  ],
+  "selected_sessions": [
+    "w05",
+    "w11",
+    "w14",
+    "w16",
+    "w17",
+    "w18",
+    "w19",
+    "w20"
+  ],
+  "selected_participants": [
+    0,
+    1,
+    2,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "all_csv_sessions": 21,
+  "all_csv_series": 616,
+  "selected_mvp_series_by_class": {
+    "squats": 25,
+    "bicep_curls": 25,
+    "jumping_jacks": 23
+  },
+  "selected_mvp_series": 73,
+  "proposed_split": {
+    "participants": {
+      "train": [
+        0,
+        1,
+        2,
+        5,
+        8
+      ],
+      "validation": [
+        6
+      ],
+      "test": [
+        7,
+        9
+      ]
+    },
+    "session_split": {
+      "w05": "train",
+      "w11": "train",
+      "w14": "train",
+      "w16": "train",
+      "w17": "validation",
+      "w18": "test",
+      "w19": "train",
+      "w20": "test"
+    },
+    "reason": "Participant groups fixed before feature/model evaluation; all sessions of one person stay together. Participant 8 lacks jumping jacks and stays in training.",
+    "status": "proposal_pending_human_data_review; no classifier fitted"
+  },
+  "review_preparations": [
+    {
+      "session": "w05",
+      "participant_id": 2,
+      "status": "pending_human",
+      "manifest_path": "docs/manifests/stage4_1/w05_selection_pending_v1.json",
+      "manifest_sha256": "e605776a02ce09ec89bcdce31aab35d1ea1a68e600de87b484bf3ddd00206ee4",
+      "report_path": "data/processed/training_preparation/stage4_1/review/w05/review.html",
+      "metadata": {
+        "path": "C:\\Users\\rafae\\Documents\\AI Fitness Coach\\data\\raw\\mm-fit\\w05\\w05_rgb.mp4",
+        "extension": ".mp4",
+        "size_bytes": 1911888546,
+        "opencv_version": "5.0.0",
+        "backend": "FFMPEG",
+        "fps_reported": 30.0,
+        "frame_count_reported": 61304,
+        "width": 1280,
+        "height": 720,
+        "duration_nominal_seconds": 2043.4666666666667,
+        "last_frame_nominal_seconds": 2043.4333333333334,
+        "duration_note": "count/FPS é duração nominal; timestamps são auditados separadamente."
+      },
+      "summary": {
+        "entries": 9,
+        "pending_human": 9,
+        "approved_human": 0,
+        "rejected_human": 0,
+        "candidates": 7
+      },
+      "pending_records": 9,
+      "approved_records": 0,
+      "candidate_segments": 7,
+      "priority_clips": [
+        {
+          "segment_id": "w05-row001",
+          "exercise_hypothesis_from_csv": "squats",
+          "frames": {
+            "start": 3033,
+            "end": 3152
+          },
+          "path": "data/processed/training_preparation/stage4_1/review/w05/priority_clips/w05-row001.mp4",
+          "frames_decoded": 120,
+          "sha256": "8cfe6cc1063a010116f2c6f1a5ebee97e14f69cca5e00f031e84ce14d8d53db4",
+          "status": "pending_human",
+          "selection_is_complete_series": false,
+          "selection_repetitions": null
+        },
+        {
+          "segment_id": "w05-row022",
+          "exercise_hypothesis_from_csv": "bicep_curls",
+          "frames": {
+            "start": 46449,
+            "end": 46568
+          },
+          "path": "data/processed/training_preparation/stage4_1/review/w05/priority_clips/w05-row022.mp4",
+          "frames_decoded": 120,
+          "sha256": "6f6de91f65de83a11473dbfb979e1119500fdcb2350a11f905200def9e88a99f",
+          "status": "pending_human",
+          "selection_is_complete_series": false,
+          "selection_repetitions": null
+        },
+        {
+          "segment_id": "w05-row028",
+          "exercise_hypothesis_from_csv": "jumping_jacks",
+          "frames": {
+            "start": 56703,
+            "end": 56822
+          },
+          "path": "data/processed/training_preparation/stage4_1/review/w05/priority_clips/w05-row028.mp4",
+          "frames_decoded": 120,
+          "sha256": "97efb164f13add617e6f9ba6165f4d5707b83179976f2b143b2d84d992628b0b",
+          "status": "pending_human",
+          "selection_is_complete_series": false,
+          "selection_repetitions": null
+        }
+      ],
+      "alignment_status": "unresolved; identity only used for inspection neighborhoods",
+      "pose_features_generated": false
+    },
+    {
+      "session": "w11",
+      "participant_id": 1,
+      "status": "pending_human",
+      "manifest_path": "docs/manifests/stage4_1/w11_selection_pending_v1.json",
+      "manifest_sha256": "c540fce3aae801ecf8b18b460bddde1badf97e92e490320003a8bc4ec84ac22a",
+      "report_path": "data/processed/training_preparation/stage4_1/review/w11/review.html",
+      "metadata": {
+        "path": "C:\\Users\\rafae\\Documents\\AI Fitness Coach\\data\\raw\\mm-fit\\w11\\w11_rgb.mp4",
+        "extension": ".mp4",
+        "size_bytes": 1855302528,
+        "opencv_version": "5.0.0",
+        "backend": "FFMPEG",
+        "fps_reported": 30.0,
+        "frame_count_reported": 67553,
+        "width": 1280,
+        "height": 720,
+        "duration_nominal_seconds": 2251.766666666667,
+        "last_frame_nominal_seconds": 2251.733333333333,
+        "duration_note": "count/FPS é duração nominal; timestamps são auditados separadamente."
+      },
+      "summary": {
+        "entries": 9,
+        "pending_human": 9,
+        "approved_human": 0,
+        "rejected_human": 0,
+        "candidates": 9
+      },
+      "pending_records": 9,
+      "approved_records": 0,
+      "candidate_segments": 9,
+      "priority_clips": [
+        {
+          "segment_id": "w11-row001",
+          "exercise_hypothesis_from_csv": "squats",
+          "frames": {
+            "start": 3384,
+            "end": 3503
+          },
+          "path": "data/processed/training_preparation/stage4_1/review/w11/priority_clips/w11-row001.mp4",
+          "frames_decoded": 120,
+          "sha256": "c4c92bb8b4ebcd621300bd8b2093daf1265c1eae927e49a41ba178e5492b3f36",
+          "status": "pending_human",
+          "selection_is_complete_series": false,
+          "selection_repetitions": null
+        },
+        {
+          "segment_id": "w11-row022",
+          "exercise_hypothesis_from_csv": "bicep_curls",
+          "frames": {
+            "start": 50383,
+            "end": 50502
+          },
+          "path": "data/processed/training_preparation/stage4_1/review/w11/priority_clips/w11-row022.mp4",
+          "frames_decoded": 120,
+          "sha256": "d094da78c7a39927a5ff6e60341205353d530e9d5078d2bb82db087b69480b4f",
+          "status": "pending_human",
+          "selection_is_complete_series": false,
+          "selection_repetitions": null
+        },
+        {
+          "segment_id": "w11-row028",
+          "exercise_hypothesis_from_csv": "jumping_jacks",
+          "frames": {
+            "start": 61565,
+            "end": 61684
+          },
+          "path": "data/processed/training_preparation/stage4_1/review/w11/priority_clips/w11-row028.mp4",
+          "frames_decoded": 120,
+          "sha256": "382b502cf88b7f2d3428a04baec01e7ef4fe43a93862b91f3da65d5517dea5f3",
+          "status": "pending_human",
+          "selection_is_complete_series": false,
+          "selection_repetitions": null
+        }
+      ],
+      "alignment_status": "unresolved; identity only used for inspection neighborhoods",
+      "pose_features_generated": false
+    },
+    {
+      "session": "w14",
+      "participant_id": 0,
+      "status": "pending_human",
+      "manifest_path": "docs/manifests/stage4_1/w14_selection_pending_v1.json",
+      "manifest_sha256": "cb41b64d5a33cfd3e5c40ee31fe21de3875d512ef528138a914f74cdf0bd848d",
+      "report_path": "data/processed/training_preparation/stage4_1/review/w14/review.html",
+      "metadata": {
+        "path": "C:\\Users\\rafae\\Documents\\AI Fitness Coach\\data\\raw\\mm-fit\\w14\\w14_rgb.mp4",
+        "extension": ".mp4",
+        "size_bytes": 1595405911,
+        "opencv_version": "5.0.0",
+        "backend": "FFMPEG",
+        "fps_reported": 30.0,
+        "frame_count_reported": 50505,
+        "width": 1280,
+        "height": 720,
+        "duration_nominal_seconds": 1683.5,
+        "last_frame_nominal_seconds": 1683.4666666666667,
+        "duration_note": "count/FPS é duração nominal; timestamps são auditados separadamente."
+      },
+      "summary": {
+        "entries": 9,
+        "pending_human": 9,
+        "approved_human": 0,
+        "rejected_human": 0,
+        "candidates": 9
+      },
+      "pending_records": 9,
+      "approved_records": 0,
+      "candidate_segments": 9,
+      "priority_clips": [
+        {
+          "segment_id": "w14-row001",
+          "exercise_hypothesis_from_csv": "squats",
+          "frames": {
+            "start": 1821,
+            "end": 1940
+          },
+          "path": "data/processed/training_preparation/stage4_1/review/w14/priority_clips/w14-row001.mp4",
+          "frames_decoded": 120,
+          "sha256": "0ef7de0c3b973cd4ddeba254d7e6cb3f57b2afce8061eaaca50256b425cb7543",
+          "status": "pending_human",
+          "selection_is_complete_series": false,
+          "selection_repetitions": null
+        },
+        {
+          "segment_id": "w14-row019",
+          "exercise_hypothesis_from_csv": "bicep_curls",
+          "frames": {
+            "start": 33534,
+            "end": 33653
+          },
+          "path": "data/processed/training_preparation/stage4_1/review/w14/priority_clips/w14-row019.mp4",
+          "frames_decoded": 120,
+          "sha256": "e81e449601b6f11aae7f24525445bc76426574119a3ba432743b47559a4808dd",
+          "status": "pending_human",
+          "selection_is_complete_series": false,
+          "selection_repetitions": null
+        },
+        {
+          "segment_id": "w14-row028",
+          "exercise_hypothesis_from_csv": "jumping_jacks",
+          "frames": {
+            "start": 47001,
+            "end": 47120
+          },
+          "path": "data/processed/training_preparation/stage4_1/review/w14/priority_clips/w14-row028.mp4",
+          "frames_decoded": 120,
+          "sha256": "9d0670245857d09c97f0442ac3bbcd09103c40db69ac6d35864d2650d1777d57",
+          "status": "pending_human",
+          "selection_is_complete_series": false,
+          "selection_repetitions": null
+        }
+      ],
+      "alignment_status": "unresolved; identity only used for inspection neighborhoods",
+      "pose_features_generated": false
+    },
+    {
+      "session": "w17",
+      "participant_id": 6,
+      "status": "pending_human",
+      "manifest_path": "docs/manifests/stage4_1/w17_selection_pending_v1.json",
+      "manifest_sha256": "3913b3aa4efda23ac899526077f3cee5123ada02bed85f21002baa7176111af8",
+      "report_path": "data/processed/training_preparation/stage4_1/review/w17/review.html",
+      "metadata": {
+        "path": "C:\\Users\\rafae\\Documents\\AI Fitness Coach\\data\\raw\\mm-fit\\w17\\w17_rgb.mp4",
+        "extension": ".mp4",
+        "size_bytes": 742972491,
+        "opencv_version": "5.0.0",
+        "backend": "FFMPEG",
+        "fps_reported": 30.0,
+        "frame_count_reported": 67558,
+        "width": 1280,
+        "height": 720,
+        "duration_nominal_seconds": 2251.9333333333334,
+        "last_frame_nominal_seconds": 2251.9,
+        "duration_note": "count/FPS é duração nominal; timestamps são auditados separadamente."
+      },
+      "summary": {
+        "entries": 11,
+        "pending_human": 11,
+        "approved_human": 0,
+        "rejected_human": 0,
+        "candidates": 10
+      },
+      "pending_records": 11,
+      "approved_records": 0,
+      "candidate_segments": 10,
+      "priority_clips": [
+        {
+          "segment_id": "w17-row001",
+          "exercise_hypothesis_from_csv": "squats",
+          "frames": {
+            "start": 2589,
+            "end": 2708
+          },
+          "path": "data/processed/training_preparation/stage4_1/review/w17/priority_clips/w17-row001.mp4",
+          "frames_decoded": 120,
+          "sha256": "3071edc2e02f5b2e3b79850b457453516fb225a22f9f619a1f3f366cb8b8b279",
+          "status": "pending_human",
+          "selection_is_complete_series": false,
+          "selection_repetitions": null
+        },
+        {
+          "segment_id": "w17-row025",
+          "exercise_hypothesis_from_csv": "bicep_curls",
+          "frames": {
+            "start": 45508,
+            "end": 45627
+          },
+          "path": "data/processed/training_preparation/stage4_1/review/w17/priority_clips/w17-row025.mp4",
+          "frames_decoded": 120,
+          "sha256": "1c21556c59a90ef39ee25a9396315f8bc340c32efc53d2bad97931658ee1de1c",
+          "status": "pending_human",
+          "selection_is_complete_series": false,
+          "selection_repetitions": null
+        },
+        {
+          "segment_id": "w17-row032",
+          "exercise_hypothesis_from_csv": "jumping_jacks",
+          "frames": {
+            "start": 61578,
+            "end": 61697
+          },
+          "path": "data/processed/training_preparation/stage4_1/review/w17/priority_clips/w17-row032.mp4",
+          "frames_decoded": 120,
+          "sha256": "fed8ca7bf03217c975901b90be44213b739f3e8106b374847983e1a1c4d2bc9d",
+          "status": "pending_human",
+          "selection_is_complete_series": false,
+          "selection_repetitions": null
+        }
+      ],
+      "alignment_status": "unresolved; identity only used for inspection neighborhoods",
+      "pose_features_generated": false
+    },
+    {
+      "session": "w18",
+      "participant_id": 7,
+      "status": "pending_human",
+      "manifest_path": "docs/manifests/stage4_1/w18_selection_pending_v1.json",
+      "manifest_sha256": "4d67c033fb826a25628794596ad4c59e13720252fcf7d6302d0a782bf88103f1",
+      "report_path": "data/processed/training_preparation/stage4_1/review/w18/review.html",
+      "metadata": {
+        "path": "C:\\Users\\rafae\\Documents\\AI Fitness Coach\\data\\raw\\mm-fit\\w18\\w18_rgb.mp4",
+        "extension": ".mp4",
+        "size_bytes": 1298572253,
+        "opencv_version": "5.0.0",
+        "backend": "FFMPEG",
+        "fps_reported": 30.0,
+        "frame_count_reported": 123089,
+        "width": 1280,
+        "height": 720,
+        "duration_nominal_seconds": 4102.966666666666,
+        "last_frame_nominal_seconds": 4102.933333333333,
+        "duration_note": "count/FPS é duração nominal; timestamps são auditados separadamente."
+      },
+      "summary": {
+        "entries": 9,
+        "pending_human": 9,
+        "approved_human": 0,
+        "rejected_human": 0,
+        "candidates": 9
+      },
+      "pending_records": 9,
+      "approved_records": 0,
+      "candidate_segments": 9,
+      "priority_clips": [
+        {
+          "segment_id": "w18-row001",
+          "exercise_hypothesis_from_csv": "squats",
+          "frames": {
+            "start": 2083,
+            "end": 2202
+          },
+          "path": "data/processed/training_preparation/stage4_1/review/w18/priority_clips/w18-row001.mp4",
+          "frames_decoded": 120,
+          "sha256": "fa918a11b278fc62c6bfc80322668b295bda2c9326fe2d8eab3df92c82b5e4fa",
+          "status": "pending_human",
+          "selection_is_complete_series": false,
+          "selection_repetitions": null
+        },
+        {
+          "segment_id": "w18-row022",
+          "exercise_hypothesis_from_csv": "bicep_curls",
+          "frames": {
+            "start": 88957,
+            "end": 89076
+          },
+          "path": "data/processed/training_preparation/stage4_1/review/w18/priority_clips/w18-row022.mp4",
+          "frames_decoded": 120,
+          "sha256": "dfac2c93ce4473a1d747a4d4fc3a239f9beea3440feee6df7f86bae4c88b446a",
+          "status": "pending_human",
+          "selection_is_complete_series": false,
+          "selection_repetitions": null
+        },
+        {
+          "segment_id": "w18-row028",
+          "exercise_hypothesis_from_csv": "jumping_jacks",
+          "frames": {
+            "start": 117113,
+            "end": 117232
+          },
+          "path": "data/processed/training_preparation/stage4_1/review/w18/priority_clips/w18-row028.mp4",
+          "frames_decoded": 120,
+          "sha256": "5bca9ec8a33c4451888975de768d361b881daa6b9887f45a433c7acf864ab2cd",
+          "status": "pending_human",
+          "selection_is_complete_series": false,
+          "selection_repetitions": null
+        }
+      ],
+      "alignment_status": "unresolved; identity only used for inspection neighborhoods",
+      "pose_features_generated": false
+    },
+    {
+      "session": "w19",
+      "participant_id": 8,
+      "status": "pending_human",
+      "manifest_path": "docs/manifests/stage4_1/w19_selection_pending_v1.json",
+      "manifest_sha256": "a45b5dabf1b17036ce75fc82f12e3e8b4e9b36e5d18c4372b2a51aafb552ed5c",
+      "report_path": "data/processed/training_preparation/stage4_1/review/w19/review.html",
+      "metadata": {
+        "path": "C:\\Users\\rafae\\Documents\\AI Fitness Coach\\data\\raw\\mm-fit\\w19\\w19_rgb.mp4",
+        "extension": ".mp4",
+        "size_bytes": 415360385,
+        "opencv_version": "5.0.0",
+        "backend": "FFMPEG",
+        "fps_reported": 30.0,
+        "frame_count_reported": 52561,
+        "width": 1280,
+        "height": 720,
+        "duration_nominal_seconds": 1752.0333333333333,
+        "last_frame_nominal_seconds": 1752.0,
+        "duration_note": "count/FPS é duração nominal; timestamps são auditados separadamente."
+      },
+      "summary": {
+        "entries": 7,
+        "pending_human": 7,
+        "approved_human": 0,
+        "rejected_human": 0,
+        "candidates": 7
+      },
+      "pending_records": 7,
+      "approved_records": 0,
+      "candidate_segments": 7,
+      "priority_clips": [
+        {
+          "segment_id": "w19-row001",
+          "exercise_hypothesis_from_csv": "squats",
+          "frames": {
+            "start": 1202,
+            "end": 1321
+          },
+          "path": "data/processed/training_preparation/stage4_1/review/w19/priority_clips/w19-row001.mp4",
+          "frames_decoded": 120,
+          "sha256": "aa6f2cc4e063d425771064cfc1d6975b2ef1fcd6d6b803d64085a760102a6937",
+          "status": "pending_human",
+          "selection_is_complete_series": false,
+          "selection_repetitions": null
+        },
+        {
+          "segment_id": "w19-row022",
+          "exercise_hypothesis_from_csv": "bicep_curls",
+          "frames": {
+            "start": 44110,
+            "end": 44229
+          },
+          "path": "data/processed/training_preparation/stage4_1/review/w19/priority_clips/w19-row022.mp4",
+          "frames_decoded": 120,
+          "sha256": "c85eb4bc3f188d19b009424fcf36a83979340cbac75fa1ea96d143de3c5be01c",
+          "status": "pending_human",
+          "selection_is_complete_series": false,
+          "selection_repetitions": null
+        }
+      ],
+      "alignment_status": "unresolved; identity only used for inspection neighborhoods",
+      "pose_features_generated": false
+    },
+    {
+      "session": "w20",
+      "participant_id": 9,
+      "status": "pending_human",
+      "manifest_path": "docs/manifests/stage4_1/w20_selection_pending_v1.json",
+      "manifest_sha256": "6ffd5b0ce99fd9d44a6ef6f85b77e93c5d749c21a204b78ed2eb50a37ed28177",
+      "report_path": "data/processed/training_preparation/stage4_1/review/w20/review.html",
+      "metadata": {
+        "path": "C:\\Users\\rafae\\Documents\\AI Fitness Coach\\data\\raw\\mm-fit\\w20\\w20_rgb.mp4",
+        "extension": ".mp4",
+        "size_bytes": 962022405,
+        "opencv_version": "5.0.0",
+        "backend": "FFMPEG",
+        "fps_reported": 30.0,
+        "frame_count_reported": 96097,
+        "width": 1280,
+        "height": 720,
+        "duration_nominal_seconds": 3203.233333333333,
+        "last_frame_nominal_seconds": 3203.2,
+        "duration_note": "count/FPS é duração nominal; timestamps são auditados separadamente."
+      },
+      "summary": {
+        "entries": 9,
+        "pending_human": 9,
+        "approved_human": 0,
+        "rejected_human": 0,
+        "candidates": 9
+      },
+      "pending_records": 9,
+      "approved_records": 0,
+      "candidate_segments": 9,
+      "priority_clips": [
+        {
+          "segment_id": "w20-row001",
+          "exercise_hypothesis_from_csv": "squats",
+          "frames": {
+            "start": 2517,
+            "end": 2636
+          },
+          "path": "data/processed/training_preparation/stage4_1/review/w20/priority_clips/w20-row001.mp4",
+          "frames_decoded": 120,
+          "sha256": "ff2622ba737a5536bac7de1ca5e352194b60ec88157de97c4fca825051134481",
+          "status": "pending_human",
+          "selection_is_complete_series": false,
+          "selection_repetitions": null
+        },
+        {
+          "segment_id": "w20-row019",
+          "exercise_hypothesis_from_csv": "bicep_curls",
+          "frames": {
+            "start": 67423,
+            "end": 67542
+          },
+          "path": "data/processed/training_preparation/stage4_1/review/w20/priority_clips/w20-row019.mp4",
+          "frames_decoded": 120,
+          "sha256": "da2c949d8f02d50a6f853bb93eb94b53f3a0227cd1ecee275025477389357ee3",
+          "status": "pending_human",
+          "selection_is_complete_series": false,
+          "selection_repetitions": null
+        },
+        {
+          "segment_id": "w20-row025",
+          "exercise_hypothesis_from_csv": "jumping_jacks",
+          "frames": {
+            "start": 89404,
+            "end": 89523
+          },
+          "path": "data/processed/training_preparation/stage4_1/review/w20/priority_clips/w20-row025.mp4",
+          "frames_decoded": 120,
+          "sha256": "ff4b7a7f6f8fc6873902e4d8051f5b58ccd119a38499e0f1718c4a47033d7d79",
+          "status": "pending_human",
+          "selection_is_complete_series": false,
+          "selection_repetitions": null
+        }
+      ],
+      "alignment_status": "unresolved; identity only used for inspection neighborhoods",
+      "pose_features_generated": false
+    }
+  ],
+  "approved_dataset": {
+    "approved_segments": 3,
+    "approved_frames": 360,
+    "participant_ids": [
+      5
+    ],
+    "session_ids": [
+      "w16"
+    ],
+    "all_approved_windows": {
+      "rows": 12,
+      "class_counts": {
+        "squats": 4,
+        "bicep_curls": 4,
+        "jumping_jacks": 4
+      },
+      "sha256": "d2d06acfcd84b179ab3328d5cb961f9265962ed0d5929676e01ceb93dbbc6bc5",
+      "path": "data/processed/training_preparation/stage4_1/approved/approved_windows_with_missing.npz"
+    },
+    "complete_case_subset": {
+      "rows": 9,
+      "class_counts": {
+        "squats": 4,
+        "bicep_curls": 4,
+        "jumping_jacks": 1
+      },
+      "sha256": "5b81d7a857b5ba5838b633cf96a2014d88288ceecb8dc5836fd3e812a62cf36e",
+      "path": "data/processed/training_preparation/stage4_1/approved/approved_complete_windows.npz"
+    },
+    "pending_segments_included": 0,
+    "raw_values_imputed": false,
+    "training_performed": false,
+    "validation_and_test_have_no_approved_windows_yet": true,
+    "source_window_features_sha256": "69ebd5fc43c22eaa672bbfbe72eb5c92ff8a7fee7d51c7cdc1dced2c20717ebc",
+    "source_manifest_sha256": "4c898dfa60cadf6b6da4003c0ff3c28e028b89743980c66bf1a04e2a7fdf8ed6",
+    "note": "Reuses previously generated MediaPipe/XY features; no redundant inference. Complete-case subset is explicitly derived, not an overwrite or imputation."
+  },
+  "new_pending_records": 63,
+  "existing_w16_pending_records": 7,
+  "pending_records_total": 70,
+  "new_pending_candidate_segments": 60,
+  "existing_w16_pending_candidates": 6,
+  "priority_review_clips": 20,
+  "network": {
+    "limit_bytes": 10000000000,
+    "protocol_margin_bytes": 100000000,
+    "observed_body_bytes": 8819968913,
+    "charged_body_bytes": 8859552657,
+    "errors": [
+      {
+        "request_id": 125,
+        "at_utc": "2026-11-16T04:51:54.032867+00:00",
+        "error": "PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\rafae\\\\Documents\\\\AI Fitness Coach\\\\data\\\\raw\\\\mmfit_acquisition\\\\stage4_1\\\\budget.json.checkpoint' -> 'C:\\\\Users\\\\rafae\\\\Documents\\\\AI Fitness Coach\\\\data\\\\raw\\\\mmfit_acquisition\\\\stage4_1\\\\budget.json'"
+      }
+    ]
+  },
+  "history_files_unchanged": 291,
+  "no_new_human_approvals": true,
+  "no_new_pending_pose_extraction": true,
+  "mediapipe_processing_policy": "Reuse verified w16; new sessions withheld until explicit temporal/visual review; existing approved manifests unchanged."
+}

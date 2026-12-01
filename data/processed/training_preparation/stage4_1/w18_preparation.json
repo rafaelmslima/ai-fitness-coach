@@ -1,0 +1,78 @@
+{
+  "session": "w18",
+  "participant_id": 7,
+  "status": "pending_human",
+  "manifest_path": "docs/manifests/stage4_1/w18_selection_pending_v1.json",
+  "manifest_sha256": "4d67c033fb826a25628794596ad4c59e13720252fcf7d6302d0a782bf88103f1",
+  "report_path": "data/processed/training_preparation/stage4_1/review/w18/review.html",
+  "metadata": {
+    "path": "C:\\Users\\rafae\\Documents\\AI Fitness Coach\\data\\raw\\mm-fit\\w18\\w18_rgb.mp4",
+    "extension": ".mp4",
+    "size_bytes": 1298572253,
+    "opencv_version": "5.0.0",
+    "backend": "FFMPEG",
+    "fps_reported": 30.0,
+    "frame_count_reported": 123089,
+    "width": 1280,
+    "height": 720,
+    "duration_nominal_seconds": 4102.966666666666,
+    "last_frame_nominal_seconds": 4102.933333333333,
+    "duration_note": "count/FPS é duração nominal; timestamps são auditados separadamente."
+  },
+  "summary": {
+    "entries": 9,
+    "pending_human": 9,
+    "approved_human": 0,
+    "rejected_human": 0,
+    "candidates": 9
+  },
+  "pending_records": 9,
+  "approved_records": 0,
+  "candidate_segments": 9,
+  "priority_clips": [
+    {
+      "segment_id": "w18-row001",
+      "exercise_hypothesis_from_csv": "squats",
+      "frames": {
+        "start": 2083,
+        "end": 2202
+      },
+      "path": "data/processed/training_preparation/stage4_1/review/w18/priority_clips/w18-row001.mp4",
+      "frames_decoded": 120,
+      "sha256": "fa918a11b278fc62c6bfc80322668b295bda2c9326fe2d8eab3df92c82b5e4fa",
+      "status": "pending_human",
+      "selection_is_complete_series": false,
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w18-row022",
+      "exercise_hypothesis_from_csv": "bicep_curls",
+      "frames": {
+        "start": 88957,
+        "end": 89076
+      },
+      "path": "data/processed/training_preparation/stage4_1/review/w18/priority_clips/w18-row022.mp4",
+      "frames_decoded": 120,
+      "sha256": "dfac2c93ce4473a1d747a4d4fc3a239f9beea3440feee6df7f86bae4c88b446a",
+      "status": "pending_human",
+      "selection_is_complete_series": false,
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w18-row028",
+      "exercise_hypothesis_from_csv": "jumping_jacks",
+      "frames": {
+        "start": 117113,
+        "end": 117232
+      },
+      "path": "data/processed/training_preparation/stage4_1/review/w18/priority_clips/w18-row028.mp4",
+      "frames_decoded": 120,
+      "sha256": "5bca9ec8a33c4451888975de768d361b881daa6b9887f45a433c7acf864ab2cd",
+      "status": "pending_human",
+      "selection_is_complete_series": false,
+      "selection_repetitions": null
+    }
+  ],
+  "alignment_status": "unresolved; identity only used for inspection neighborhoods",
+  "pose_features_generated": false
+}

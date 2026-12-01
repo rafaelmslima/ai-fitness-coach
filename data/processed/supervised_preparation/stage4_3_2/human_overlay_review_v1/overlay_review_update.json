@@ -1,0 +1,48 @@
+{
+  "recorded_at_utc": "2026-11-17T01:57:26.212507+00:00",
+  "human_report": {
+    "path": "docs/reports/stage4_3_2_overlay_human_review_v1.json",
+    "sha256": "deeef228026554db16d8dbc695758ee755b82dfecd18839b3093792ef504ca2d"
+  },
+  "source_window_features": {
+    "path": "data/processed/supervised_preparation/stage4_3_2/v1/dataset/window_features.npz",
+    "sha256": "4672816cb96c964fa00aeab9e1390e0c285529da8cb18a86bf84cb268319516d"
+  },
+  "changed_columns": [
+    "pose_visual_review_status"
+  ],
+  "numeric_features_and_masks_unchanged": true,
+  "window_label_status_unchanged": true,
+  "counts_unchanged": {
+    "all_windows": 328,
+    "candidates_complete_case": 282,
+    "candidates_with_missing": 294,
+    "uncertain_windows": 34,
+    "incomplete_candidates": 12,
+    "no_eligible_features": 0
+  },
+  "new_overlays_reviewed": 13,
+  "new_uncertain_windows_preserved": 4,
+  "all_uncertain_windows_preserved": 34,
+  "groups_unchanged": true,
+  "new_training_performed": false,
+  "additional_download_bytes": 0,
+  "new_files": {
+    "candidates_complete_case.npz": {
+      "size_bytes": 90309,
+      "sha256": "016a27a26b8f81ae0d71fe4dd1ed2445f80de4f32dbe1fb95cee18cd7e962db8"
+    },
+    "candidates_with_missing.npz": {
+      "size_bytes": 93422,
+      "sha256": "6147dfcacb5fad7138a99d14d209ddaee3ef23fd48c385e2947d05fc490dbb09"
+    },
+    "uncertain_windows.npz": {
+      "size_bytes": 14764,
+      "sha256": "77df13b37de12a9a3b85837bc61fcf8403b2461387919b6d55cadf5f021943da"
+    },
+    "window_features.npz": {
+      "size_bytes": 102431,
+      "sha256": "46616d8b815bd1ece62f9d22001cca5e3ace1af57079f3bd812d3723556e0158"
+    }
+  }
+}

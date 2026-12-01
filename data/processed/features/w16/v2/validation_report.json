@@ -1,0 +1,33 @@
+{
+  "validated_at_utc": "2026-11-16T00:13:41.885329+00:00",
+  "frames_shape": [
+    360,
+    9
+  ],
+  "windows_shape": [
+    12,
+    36
+  ],
+  "maximum_angle_difference_arccos_vs_atan2_degrees": 1.5432988220709376e-11,
+  "independent_geometric_and_temporal_formulas_match": true,
+  "window_statistics_and_coverage_match": true,
+  "csv_matches_npz": true,
+  "participant_id": 5,
+  "missing_aggregate_entries": 20,
+  "complete_rows_of_aggregates": 9,
+  "protected_files_unchanged": 263,
+  "pngs_checked": 5,
+  "partial_review_valid": true,
+  "reviewed_plots": 3,
+  "unreviewed_plots": 7,
+  "full_policy_status": "pendente",
+  "pytest": {
+    "passed": 179,
+    "failed": 0,
+    "elapsed_seconds": 7.54
+  },
+  "pip_check": "No broken requirements found.",
+  "predictive_input_excludes_labels_and_ids": true,
+  "no_training_or_classification_metrics": true,
+  "features_metadata_sha256": "7260dd0a5c5bdb6cc7b9a2057f4b48cda58eeb810912743a95ad828c5d1573b6"
+}

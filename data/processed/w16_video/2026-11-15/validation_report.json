@@ -1,0 +1,25 @@
+{
+  "checked_at_utc": "2026-11-15T15:13:48.289661+00:00",
+  "python": "3.14.7",
+  "pytest": "9.2.0",
+  "numpy": "2.5.4",
+  "opencv_python": "5.0.0.93",
+  "pytest_result": "44 passed in 1.80s",
+  "pytest_exit_code": 0,
+  "pip_check": "No broken requirements found.",
+  "pip_check_exit_code": 0,
+  "source_video_md5_matches_zenodo_after_processing": true,
+  "original_21_csv_hashes_unchanged": true,
+  "real_decoded_frames": 81640,
+  "seek_samples_matching_sequential_decode": 70,
+  "all_11_derivative_hashes_verified": true,
+  "only_authorized_source_video_present": [
+    "data/raw/mm-fit/w16/w16_rgb.mp4"
+  ],
+  "alignment_globally_calibrated": false,
+  "visual_class_examples_confirmed": [
+    "squats",
+    "bicep_curls",
+    "jumping_jacks"
+  ]
+}

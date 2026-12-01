@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "quality_report_sha256": "9119e6ef8e2fd6dade44195bd228cc60c819abfc1de61838fdc24ac3a10c7973",
+  "scope": "new_overlays_only; numerical quality policy and original clip decisions remain separate",
+  "priority_ids": [
+    "w13-row028",
+    "w13-row029",
+    "w13-row030",
+    "w12-row022",
+    "w12-row001"
+  ],
+  "segments": [
+    {
+      "segment_id": "w12-row001",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w12-row002",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w12-row003",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w12-row022",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w13-row001",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w13-row002",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w13-row003",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w13-row022",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w13-row023",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w13-row024",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w13-row028",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w13-row029",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    },
+    {
+      "segment_id": "w13-row030",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null
+    }
+  ]
+}

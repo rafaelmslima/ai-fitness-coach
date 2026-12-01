@@ -1,0 +1,156 @@
+{
+  "source_video": {
+    "path": "data/raw/mm-fit/w16/w16_rgb.mp4",
+    "size_bytes": 693408886,
+    "md5": "fb72897e28c1481a0ca93a0716b3e238",
+    "sha256": "4fcd63e9d4b0a0758841224b9c45391c4ba02d9093aafc65232ab67975191966",
+    "source_url": "https://zenodo.org/api/records/7672767/files/w16_rgb.mp4/content",
+    "license": "CC BY 4.0",
+    "record": "Zenodo 7672767 v2"
+  },
+  "authors": [
+    "David Str?mb?ck",
+    "Sangxia Huang",
+    "Valentin Radu"
+  ],
+  "dataset_paper_doi": "10.1145/3432701",
+  "video_record_doi": "10.5281/zenodo.7672767",
+  "modifications": "Resized/recompressed derivatives, text overlays, silent short clips. Original unchanged.",
+  "artifacts": [
+    {
+      "path": "data\\processed\\w16_video\\2026-11-15\\previews\\squats_contact.jpg",
+      "kind": "contact_sheet",
+      "activity": "squats",
+      "size_bytes": 365089,
+      "sha256": "620de6d76d6d2e11c68128e4d88bd85787ebacf8a2bfb99c1b8fa45b3c30e0da"
+    },
+    {
+      "path": "data\\processed\\w16_video\\2026-11-15\\previews\\squats_preview.mp4",
+      "kind": "clip",
+      "activity": "squats",
+      "csv_record": 1,
+      "video_start_index": 4105,
+      "video_end_index": 4224,
+      "frame_count": 120,
+      "duration_nominal_seconds": 4.0,
+      "note": "Derivado redimensionado/recomprimido, sem \u00e1udio; original preservado.",
+      "size_bytes": 885663,
+      "sha256": "c0a1d643525fc382a4c5f55f61a98920cd6964852708c4067198e0657d92b23a",
+      "metadata": {
+        "path": "data\\processed\\w16_video\\2026-11-15\\previews\\squats_preview.mp4",
+        "extension": ".mp4",
+        "size_bytes": 885663,
+        "opencv_version": "5.0.0",
+        "backend": "FFMPEG",
+        "fps_reported": 30.0,
+        "frame_count_reported": 120,
+        "width": 480,
+        "height": 270,
+        "duration_nominal_seconds": 4.0,
+        "last_frame_nominal_seconds": 3.966666666666667,
+        "duration_note": "count/FPS \u00e9 dura\u00e7\u00e3o nominal; timestamps s\u00e3o auditados separadamente."
+      },
+      "decoded_frame_count": 120
+    },
+    {
+      "path": "data\\processed\\w16_video\\2026-11-15\\previews\\bicep_curls_contact.jpg",
+      "kind": "contact_sheet",
+      "activity": "bicep_curls",
+      "size_bytes": 369067,
+      "sha256": "8153cfe2587818a82e5344255236a707c9c6e7866ebb0c126569299b5be9acf6"
+    },
+    {
+      "path": "data\\processed\\w16_video\\2026-11-15\\previews\\bicep_curls_preview.mp4",
+      "kind": "clip",
+      "activity": "bicep_curls",
+      "csv_record": 24,
+      "video_start_index": 61112,
+      "video_end_index": 61231,
+      "frame_count": 120,
+      "duration_nominal_seconds": 4.0,
+      "note": "Derivado redimensionado/recomprimido, sem \u00e1udio; original preservado.",
+      "size_bytes": 758433,
+      "sha256": "fdda583a4fc75eb6f47d903b39bae6e4a33d8b10a0a54b489070653bc06d8111",
+      "metadata": {
+        "path": "data\\processed\\w16_video\\2026-11-15\\previews\\bicep_curls_preview.mp4",
+        "extension": ".mp4",
+        "size_bytes": 758433,
+        "opencv_version": "5.0.0",
+        "backend": "FFMPEG",
+        "fps_reported": 30.0,
+        "frame_count_reported": 120,
+        "width": 480,
+        "height": 270,
+        "duration_nominal_seconds": 4.0,
+        "last_frame_nominal_seconds": 3.966666666666667,
+        "duration_note": "count/FPS \u00e9 dura\u00e7\u00e3o nominal; timestamps s\u00e3o auditados separadamente."
+      },
+      "decoded_frame_count": 120
+    },
+    {
+      "path": "data\\processed\\w16_video\\2026-11-15\\previews\\jumping_jacks_contact.jpg",
+      "kind": "contact_sheet",
+      "activity": "jumping_jacks",
+      "size_bytes": 495383,
+      "sha256": "a3ce517ccaead847eb3ac0344340d18e7a59c808eeb55ab9e3504eeb6cff5e87"
+    },
+    {
+      "path": "data\\processed\\w16_video\\2026-11-15\\previews\\jumping_jacks_preview.mp4",
+      "kind": "clip",
+      "activity": "jumping_jacks",
+      "csv_record": 31,
+      "video_start_index": 76664,
+      "video_end_index": 76783,
+      "frame_count": 120,
+      "duration_nominal_seconds": 4.0,
+      "note": "Derivado redimensionado/recomprimido, sem \u00e1udio; original preservado.",
+      "size_bytes": 990756,
+      "sha256": "e4a2685d4655841a0f4b78731c973b03a8bdaa2b8614029930507fb152da4641",
+      "metadata": {
+        "path": "data\\processed\\w16_video\\2026-11-15\\previews\\jumping_jacks_preview.mp4",
+        "extension": ".mp4",
+        "size_bytes": 990756,
+        "opencv_version": "5.0.0",
+        "backend": "FFMPEG",
+        "fps_reported": 30.0,
+        "frame_count_reported": 120,
+        "width": 480,
+        "height": 270,
+        "duration_nominal_seconds": 4.0,
+        "last_frame_nominal_seconds": 3.966666666666667,
+        "duration_note": "count/FPS \u00e9 dura\u00e7\u00e3o nominal; timestamps s\u00e3o auditados separadamente."
+      },
+      "decoded_frame_count": 120
+    },
+    {
+      "path": "data/processed/w16_video/2026-11-15/boundaries/bicep_curls_boundaries.jpg",
+      "kind": "boundary_contact_sheet",
+      "size_bytes": 244407,
+      "sha256": "8a9b1f5c405e6e22b3edea3394ac168d19624daed0afdd29c86422d37948966e"
+    },
+    {
+      "path": "data/processed/w16_video/2026-11-15/boundaries/bicep_start_context.jpg",
+      "kind": "boundary_contact_sheet",
+      "size_bytes": 478713,
+      "sha256": "26bf0a625fb33da66985dccaaa61b8b5dd682439aa0c2be969e36a14513d7a17"
+    },
+    {
+      "path": "data/processed/w16_video/2026-11-15/boundaries/jumping_jacks_short_record30.jpg",
+      "kind": "boundary_contact_sheet",
+      "size_bytes": 329790,
+      "sha256": "285b61e1a7ae7a45dad8d861e103c0e9ed6c6cc11bc4a4d145260ed5fc711ef0"
+    },
+    {
+      "path": "data/processed/w16_video/2026-11-15/boundaries/jumping_short_wide_context.jpg",
+      "kind": "boundary_contact_sheet",
+      "size_bytes": 669938,
+      "sha256": "d8017c798e1162069e5cfee2cc1dbd04856b61809bbdddc39cf2ecb28af4ed8e"
+    },
+    {
+      "path": "data/processed/w16_video/2026-11-15/boundaries/squats_start_context.jpg",
+      "kind": "boundary_contact_sheet",
+      "size_bytes": 445881,
+      "sha256": "e7894e9f058a531ba9186c8e36b3254998771f98eea3e649814c05f89d6c459b"
+    }
+  ]
+}

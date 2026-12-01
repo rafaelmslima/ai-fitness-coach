@@ -1,0 +1,40 @@
+{
+  "entries": 9,
+  "pending_human": 6,
+  "approved_human": 3,
+  "rejected_human": 0,
+  "candidates": 7,
+  "sources_verified": true,
+  "approved_segments": [
+    {
+      "id": "w05-row001",
+      "session": "w05",
+      "exercise": "squats",
+      "video_frames": {
+        "start": 3033,
+        "end": 3152
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w05-row022",
+      "session": "w05",
+      "exercise": "bicep_curls",
+      "video_frames": {
+        "start": 46449,
+        "end": 46568
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w05-row028",
+      "session": "w05",
+      "exercise": "jumping_jacks",
+      "video_frames": {
+        "start": 56703,
+        "end": 56822
+      },
+      "repetitions": null
+    }
+  ]
+}

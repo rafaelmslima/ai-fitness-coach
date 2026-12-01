@@ -1,0 +1,50 @@
+{
+  "session": "w14",
+  "status": "pending_human",
+  "clips": [
+    {
+      "segment_id": "w14-row001",
+      "exercise_hypothesis_from_csv": "squats",
+      "frames": {
+        "start": 1821,
+        "end": 1940
+      },
+      "path": "data/processed/training_preparation/stage4_1/review/w14/priority_clips/w14-row001.mp4",
+      "frames_decoded": 120,
+      "sha256": "0ef7de0c3b973cd4ddeba254d7e6cb3f57b2afce8061eaaca50256b425cb7543",
+      "status": "pending_human",
+      "selection_is_complete_series": false,
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w14-row019",
+      "exercise_hypothesis_from_csv": "bicep_curls",
+      "frames": {
+        "start": 33534,
+        "end": 33653
+      },
+      "path": "data/processed/training_preparation/stage4_1/review/w14/priority_clips/w14-row019.mp4",
+      "frames_decoded": 120,
+      "sha256": "e81e449601b6f11aae7f24525445bc76426574119a3ba432743b47559a4808dd",
+      "status": "pending_human",
+      "selection_is_complete_series": false,
+      "selection_repetitions": null
+    },
+    {
+      "segment_id": "w14-row028",
+      "exercise_hypothesis_from_csv": "jumping_jacks",
+      "frames": {
+        "start": 47001,
+        "end": 47120
+      },
+      "path": "data/processed/training_preparation/stage4_1/review/w14/priority_clips/w14-row028.mp4",
+      "frames_decoded": 120,
+      "sha256": "9d0670245857d09c97f0442ac3bbcd09103c40db69ac6d35864d2650d1777d57",
+      "status": "pending_human",
+      "selection_is_complete_series": false,
+      "selection_repetitions": null
+    }
+  ],
+  "no_alignment_correction": true,
+  "mediapipe_extraction_performed": false
+}

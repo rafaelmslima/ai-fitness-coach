@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "segment": {
+    "id": "w05-row024",
+    "session": "w05",
+    "exercise": "bicep_curls",
+    "video_frames": {
+      "start": 48683,
+      "end": 48802
+    },
+    "repetitions": null
+  },
+  "selection_is_complete_series": false,
+  "selection_repetitions": null,
+  "landmark_names": [
+    "nose",
+    "left_eye_inner",
+    "left_eye",
+    "left_eye_outer",
+    "right_eye_inner",
+    "right_eye",
+    "right_eye_outer",
+    "left_ear",
+    "right_ear",
+    "mouth_left",
+    "mouth_right",
+    "left_shoulder",
+    "right_shoulder",
+    "left_elbow",
+    "right_elbow",
+    "left_wrist",
+    "right_wrist",
+    "left_pinky",
+    "right_pinky",
+    "left_index",
+    "right_index",
+    "left_thumb",
+    "right_thumb",
+    "left_hip",
+    "right_hip",
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle",
+    "left_heel",
+    "right_heel",
+    "left_foot_index",
+    "right_foot_index"
+  ],
+  "coordinate_fields": [
+    "x",
+    "y",
+    "z",
+    "visibility",
+    "presence"
+  ],
+  "quality": {
+    "frames_processed": 120,
+    "frames_with_pose": 120,
+    "frames_without_pose": 0,
+    "detection_percent": 100.0,
+    "low_score_threshold": 0.5,
+    "joints": {
+      "nose": {
+        "visibility_min": 0.9999659657478333,
+        "visibility_mean": 0.9999889940023422,
+        "visibility_median": 0.9999903738498688,
+        "presence_min": 0.999700665473938,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "left_eye_inner": {
+        "visibility_min": 0.9998794794082642,
+        "visibility_mean": 0.9999597882231076,
+        "visibility_median": 0.9999667406082153,
+        "presence_min": 0.999291181564331,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "left_eye": {
+        "visibility_min": 0.9998897314071655,
+        "visibility_mean": 0.9999618386228879,
+        "visibility_median": 0.9999671578407288,
+        "presence_min": 0.999289870262146,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "left_eye_outer": {
+        "visibility_min": 0.9998718500137329,
+        "visibility_mean": 0.9999578525622685,
+        "visibility_median": 0.9999647438526154,
+        "presence_min": 0.999202311038971,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "right_eye_inner": {
+        "visibility_min": 0.9998517632484436,
+        "visibility_mean": 0.9999533812204997,
+        "visibility_median": 0.9999614059925079,
+        "presence_min": 0.9993022680282593,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "right_eye": {
+        "visibility_min": 0.9998610019683838,
+        "visibility_mean": 0.999953011671702,
+        "visibility_median": 0.9999603629112244,
+        "presence_min": 0.9993081092834473,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "right_eye_outer": {
+        "visibility_min": 0.9998551607131958,
+        "visibility_mean": 0.9999496440092722,
+        "visibility_median": 0.9999566078186035,
+        "presence_min": 0.9993427395820618,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "left_ear": {
+        "visibility_min": 0.9998865723609924,
+        "visibility_mean": 0.9999501576026281,
+        "visibility_median": 0.99995556473732,
+        "presence_min": 0.9992177486419678,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "right_ear": {
+        "visibility_min": 0.9995605945587158,
+        "visibility_mean": 0.9998658190170924,
+        "visibility_median": 0.9998974502086639,
+        "presence_min": 0.9994460940361023,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "mouth_left": {
+        "visibility_min": 0.9999319911003113,
+        "visibility_mean": 0.9999755079547564,
+        "visibility_median": 0.9999803900718689,
+        "presence_min": 0.9998008608818054,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "mouth_right": {
+        "visibility_min": 0.9998477101325989,
+        "visibility_mean": 0.999957038462162,
+        "visibility_median": 0.9999702274799347,
+        "presence_min": 0.9997941851615906,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "left_shoulder": {
+        "visibility_min": 0.9998917579650879,
+        "visibility_mean": 0.9999526565273603,
+        "visibility_median": 0.9999507963657379,
+        "presence_min": 0.99970942735672,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "right_shoulder": {
+        "visibility_min": 0.9997371435165405,
+        "visibility_mean": 0.9999105726679166,
+        "visibility_median": 0.9999463856220245,
+        "presence_min": 0.9994351267814636,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "left_elbow": {
+        "visibility_min": 0.9877809882164001,
+        "visibility_mean": 0.9906846399108569,
+        "visibility_median": 0.9904651343822479,
+        "presence_min": 0.9988579750061035,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "right_elbow": {
+        "visibility_min": 0.9394630193710327,
+        "visibility_mean": 0.97222740650177,
+        "visibility_median": 0.9741014242172241,
+        "presence_min": 0.998698353767395,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "left_wrist": {
+        "visibility_min": 0.9662271738052368,
+        "visibility_mean": 0.9826066086689631,
+        "visibility_median": 0.98110032081604,
+        "presence_min": 0.9964810609817505,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "right_wrist": {
+        "visibility_min": 0.923515260219574,
+        "visibility_mean": 0.9759553844730059,
+        "visibility_median": 0.9830744862556458,
+        "presence_min": 0.9989523887634277,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "left_pinky": {
+        "visibility_min": 0.931090235710144,
+        "visibility_mean": 0.9598598629236221,
+        "visibility_median": 0.9555126130580902,
+        "presence_min": 0.9929102063179016,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "right_pinky": {
+        "visibility_min": 0.8769456744194031,
+        "visibility_mean": 0.9560889745752017,
+        "visibility_median": 0.9644590616226196,
+        "presence_min": 0.9983999133110046,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "left_index": {
+        "visibility_min": 0.9370437860488892,
+        "visibility_mean": 0.9631568829218546,
+        "visibility_median": 0.959027111530304,
+        "presence_min": 0.9931981563568115,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "right_index": {
+        "visibility_min": 0.8841866254806519,
+        "visibility_mean": 0.9590973128875097,
+        "visibility_median": 0.9669301509857178,
+        "presence_min": 0.998281717300415,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "left_thumb": {
+        "visibility_min": 0.9260647892951965,
+        "visibility_mean": 0.9566108753283818,
+        "visibility_median": 0.9532760083675385,
+        "presence_min": 0.9956106543540955,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "right_thumb": {
+        "visibility_min": 0.8730320930480957,
+        "visibility_mean": 0.9521242658297221,
+        "visibility_median": 0.9605122804641724,
+        "presence_min": 0.9986466765403748,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "left_hip": {
+        "visibility_min": 0.9993299841880798,
+        "visibility_mean": 0.999534106751283,
+        "visibility_median": 0.9995142221450806,
+        "presence_min": 0.9990260601043701,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "right_hip": {
+        "visibility_min": 0.999546468257904,
+        "visibility_mean": 0.9996487180391948,
+        "visibility_median": 0.9996104538440704,
+        "presence_min": 0.9994126558303833,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "left_knee": {
+        "visibility_min": 0.9924156069755554,
+        "visibility_mean": 0.9951112945874532,
+        "visibility_median": 0.9953711628913879,
+        "presence_min": 0.9997093081474304,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "right_knee": {
+        "visibility_min": 0.995696485042572,
+        "visibility_mean": 0.9963706548015276,
+        "visibility_median": 0.996229350566864,
+        "presence_min": 0.9998100399971008,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "left_ankle": {
+        "visibility_min": 0.9935600757598877,
+        "visibility_mean": 0.9950265601277352,
+        "visibility_median": 0.9950778186321259,
+        "presence_min": 0.9988194108009338,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "right_ankle": {
+        "visibility_min": 0.9940884113311768,
+        "visibility_mean": 0.9954360509912173,
+        "visibility_median": 0.995284378528595,
+        "presence_min": 0.9988923668861389,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "left_heel": {
+        "visibility_min": 0.8994684219360352,
+        "visibility_mean": 0.9213611255089442,
+        "visibility_median": 0.9216311573982239,
+        "presence_min": 0.9977425336837769,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "right_heel": {
+        "visibility_min": 0.8887727856636047,
+        "visibility_mean": 0.9126865973075231,
+        "visibility_median": 0.9037145376205444,
+        "presence_min": 0.9976366758346558,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "left_foot_index": {
+        "visibility_min": 0.9881346821784973,
+        "visibility_mean": 0.991161684691906,
+        "visibility_median": 0.9910596609115601,
+        "presence_min": 0.9897848963737488,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      },
+      "right_foot_index": {
+        "visibility_min": 0.9889283776283264,
+        "visibility_mean": 0.9913751681645712,
+        "visibility_median": 0.991019070148468,
+        "presence_min": 0.9910963773727417,
+        "low_visibility_frames": 0,
+        "low_presence_frames": 0,
+        "visibility_not_provided_frames": 0,
+        "presence_not_provided_frames": 0,
+        "outside_image_frames": 0
+      }
+    },
+    "problem_example_frame_indices": [],
+    "frames_with_any_low_visibility": 0,
+    "frames_with_any_low_presence": 0,
+    "frames_with_any_outside_image_point": 0,
+    "interpretation": "Detection and scores are not accuracy; visual human review pending."
+  },
+  "preview_review_status": "pending_human",
+  "example_frame_indices": [
+    48683,
+    48742,
+    48802
+  ],
+  "preview_decoded_frames": 120,
+  "preview_format": {
+    "width": 640,
+    "height": 408,
+    "image_height": 360,
+    "header_height": 48,
+    "fps": 30.0,
+    "audio": false,
+    "codec": "VP8"
+  },
+  "timestamps": {
+    "strategy": "Audited CFR PTS -> round(ms); latched absolute frame/FPS fallback; explicit monotonic guard.",
+    "sources_counts": {
+      "opencv_pos_msec": 120
+    },
+    "first_ms": 1622767,
+    "last_ms": 1626733
+  },
+  "timing": {
+    "inference_seconds": 3.3068553999946744,
+    "segment_total_seconds": 10.729498200000307
+  },
+  "files": {
+    "frame_48683.jpg": {
+      "size_bytes": 63201,
+      "sha256": "8764db6248caf5936b2d82e6da6820e818cf505085b76ec4d8d308bcffef4d29"
+    },
+    "frame_48742.jpg": {
+      "size_bytes": 63314,
+      "sha256": "4d265ebb0718321ab681ddfd83605102324173b194a304115e75812b9e2e3bc4"
+    },
+    "frame_48802.jpg": {
+      "size_bytes": 63085,
+      "sha256": "3c06e8dabd500c4e073b7fc4723159f6141dbfec5209893efe17699c88e74625"
+    },
+    "landmarks.npz": {
+      "size_bytes": 158824,
+      "sha256": "a66246d5d95a21d16c6e97963b00a10b15580ec0dfd94dcad05fd0e2b0a158fc"
+    },
+    "overlay.webm": {
+      "size_bytes": 2731298,
+      "sha256": "e018f79e68d2867b5a6402f2113604f4e54af7f6558d669282cd8ea566cbb45b"
+    },
+    "raw_results.jsonl": {
+      "size_bytes": 1311538,
+      "sha256": "230afd4278687e901efa40d9085169bec5e3d5dc6b50da9ac36a3e0c91215adb"
+    },
+    "review.jpg": {
+      "size_bytes": 189201,
+      "sha256": "707eeb5f0be007b38ce62303f8aeb4a921e3167e4392bf1879c1fac7e1f06ca6"
+    },
+    "temporal_review.jpg": {
+      "size_bytes": 276162,
+      "sha256": "f4515e63f57a8374230dd9ec4731ce0029d4821831d129afe6cbfcca2fc397f7"
+    }
+  },
+  "participant_id": 2
+}

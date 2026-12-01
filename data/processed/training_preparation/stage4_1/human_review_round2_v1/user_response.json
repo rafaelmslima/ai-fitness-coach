@@ -1,0 +1,471 @@
+{
+  "schema_version": 1,
+  "round_id": "mmfit-stage4_1-review-round2-v1",
+  "queue_manifest_sha256": "1bc083cc3a14439131d7a1f952e51d14643b5ad72d4725688531d1c6f5020f75",
+  "recorded_at_utc": "2026-11-16T13:20:19.785596+00:00",
+  "actual_viewing_time": null,
+  "origin": "Explicit user summary pasted in this conversation; no synthetic decisions.",
+  "source_path": "docs/reports/stage4_1_human_review_round2_v1_input.txt",
+  "source_sha256": "36a26762ef0158e113644c68c0e36f0c4d3048a8fbc2b877a9d7cfed78cfdb2a",
+  "decisions": [
+    {
+      "segment_id": "w05-row002",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 3834,
+        "end": 3953
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w05-row003",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 5352,
+        "end": 5471
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w05-row023",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 47559,
+        "end": 47678
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w05-row024",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 48683,
+        "end": 48802
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w05-row029",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 57830,
+        "end": 57919
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w05-row030",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 58997,
+        "end": 59086
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w11-row002",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 6203,
+        "end": 6322
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w11-row003",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 9017,
+        "end": 9136
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w11-row023",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 52193,
+        "end": 52312
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w11-row024",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 53585,
+        "end": 53704
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w11-row029",
+      "status": "aprovado_com_ressalvas",
+      "selected_video_frames": {
+        "start": 62441,
+        "end": 62560
+      },
+      "notes": "Uma pequena parte da mão sai do frame."
+    },
+    {
+      "segment_id": "w11-row030",
+      "status": "aprovado_com_ressalvas",
+      "selected_video_frames": {
+        "start": 64175,
+        "end": 64294
+      },
+      "notes": "A mão sai do frame no polichinelo."
+    },
+    {
+      "segment_id": "w14-row002",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 3135,
+        "end": 3254
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w14-row003",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 4854,
+        "end": 4973
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w14-row020",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 34727,
+        "end": 34846
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w14-row021",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 36003,
+        "end": 36122
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w14-row029",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 47912,
+        "end": 48031
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w14-row030",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 49008,
+        "end": 49127
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w17-row002",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 4174,
+        "end": 4293
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w17-row003",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 5550,
+        "end": 5669
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w17-row004",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 6846,
+        "end": 6965
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w17-row026",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 48230,
+        "end": 48349
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w17-row027",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 49556,
+        "end": 49675
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w17-row031",
+      "status": "reprovado",
+      "selected_video_frames": {
+        "start": 61264,
+        "end": 61353
+      },
+      "notes": "Faz 1 movimento até 1s e depois para por algum problema que ocorreu."
+    },
+    {
+      "segment_id": "w17-row033",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 65379,
+        "end": 65498
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w17-row034",
+      "status": "aprovado_com_ressalvas",
+      "selected_video_frames": {
+        "start": 66404,
+        "end": 66523
+      },
+      "notes": "Nos 3 segundos ele para, mas o video acaba antes desse movimento ser muito problematico."
+    },
+    {
+      "segment_id": "w18-row002",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 3886,
+        "end": 4005
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w18-row003",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 7975,
+        "end": 8094
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w18-row023",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 97215,
+        "end": 97334
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w18-row024",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 102363,
+        "end": 102482
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w18-row028",
+      "status": "aprovado_com_ressalvas",
+      "selected_video_frames": {
+        "start": 116951,
+        "end": 117152
+      },
+      "notes": "Dos 0 aos 5 segundos ela está fazaendo o polichinelo, depois para."
+    },
+    {
+      "segment_id": "w18-row029",
+      "status": "reprovado",
+      "selected_video_frames": {
+        "start": 118727,
+        "end": 118846
+      },
+      "notes": "Faz um polichinelo e para de vez."
+    },
+    {
+      "segment_id": "w18-row030",
+      "status": "reprovado",
+      "selected_video_frames": {
+        "start": 121392,
+        "end": 121511
+      },
+      "notes": "FAz 1 polichinelo e para"
+    },
+    {
+      "segment_id": "w19-row002",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 2652,
+        "end": 2771
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w19-row003",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 4046,
+        "end": 4165
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w19-row023",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 45381,
+        "end": 45500
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w19-row024",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 48334,
+        "end": 48453
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w19-row025",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 49466,
+        "end": 49585
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w20-row002",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 4363,
+        "end": 4482
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w20-row003",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 6964,
+        "end": 7083
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w20-row020",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 70049,
+        "end": 70168
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w20-row021",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 73056,
+        "end": 73175
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w20-row026",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 92100,
+        "end": 92219
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w20-row027",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 94624,
+        "end": 94743
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w16-row002",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 6042,
+        "end": 6161
+      },
+      "notes": "Testa sendo cortada no inicio, mas o movimento em si está todo sendo visualizado"
+    },
+    {
+      "segment_id": "w16-row003",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 7622,
+        "end": 7741
+      },
+      "notes": "Testa sendo cortada no inicio, mas o movimento em si está todo sendo visualizado"
+    },
+    {
+      "segment_id": "w16-row025",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 63719,
+        "end": 63838
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w16-row026",
+      "status": "aprovado",
+      "selected_video_frames": {
+        "start": 66353,
+        "end": 66472
+      },
+      "notes": ""
+    },
+    {
+      "segment_id": "w16-row030",
+      "status": "reprovado",
+      "selected_video_frames": {
+        "start": 76010,
+        "end": 76010
+      },
+      "notes": "Não fez nada, pessoa parada"
+    },
+    {
+      "segment_id": "w16-row032",
+      "status": "aprovado_com_ressalvas",
+      "selected_video_frames": {
+        "start": 78292,
+        "end": 78411
+      },
+      "notes": "O movimento está aí, mas as mãos ficam cortadas até o braço e a cabeça também é cortada quando pula"
+    },
+    {
+      "segment_id": "w16-row033",
+      "status": "aprovado_com_ressalvas",
+      "selected_video_frames": {
+        "start": 80163,
+        "end": 80282
+      },
+      "notes": "O movimento está aí, mas as mãos ficam cortadas até o braço e a cabeça também é cortada quando pula"
+    }
+  ]
+}

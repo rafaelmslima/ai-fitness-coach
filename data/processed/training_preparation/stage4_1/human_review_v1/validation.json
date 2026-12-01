@@ -1,0 +1,334 @@
+{
+  "validated_at_utc": "2026-11-16T11:50:39.993470+00:00",
+  "report_path": "docs/reports/stage4_1_human_review_v1.json",
+  "report_sha256": "3ef9a2c4fa59d2195fa7f40cb43bd60c71ad82dc3e6bc4e7aca931741d6903db",
+  "commands": [
+    {
+      "command": [
+        "scripts/review_alignment.py",
+        "validate",
+        "--manifest",
+        "docs/manifests/stage4_1/w05_selection_v2.json"
+      ],
+      "exit_code": 0,
+      "result": {
+        "entries": 9,
+        "pending_human": 6,
+        "approved_human": 3,
+        "rejected_human": 0,
+        "candidates": 7,
+        "sources_verified": true,
+        "approved_segments": [
+          {
+            "id": "w05-row001",
+            "session": "w05",
+            "exercise": "squats",
+            "video_frames": {
+              "start": 3033,
+              "end": 3152
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w05-row022",
+            "session": "w05",
+            "exercise": "bicep_curls",
+            "video_frames": {
+              "start": 46449,
+              "end": 46568
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w05-row028",
+            "session": "w05",
+            "exercise": "jumping_jacks",
+            "video_frames": {
+              "start": 56703,
+              "end": 56822
+            },
+            "repetitions": null
+          }
+        ]
+      }
+    },
+    {
+      "command": [
+        "scripts/review_alignment.py",
+        "validate",
+        "--manifest",
+        "docs/manifests/stage4_1/w11_selection_v2.json"
+      ],
+      "exit_code": 0,
+      "result": {
+        "entries": 9,
+        "pending_human": 6,
+        "approved_human": 3,
+        "rejected_human": 0,
+        "candidates": 9,
+        "sources_verified": true,
+        "approved_segments": [
+          {
+            "id": "w11-row001",
+            "session": "w11",
+            "exercise": "squats",
+            "video_frames": {
+              "start": 3384,
+              "end": 3503
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w11-row022",
+            "session": "w11",
+            "exercise": "bicep_curls",
+            "video_frames": {
+              "start": 50383,
+              "end": 50502
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w11-row028",
+            "session": "w11",
+            "exercise": "jumping_jacks",
+            "video_frames": {
+              "start": 61565,
+              "end": 61684
+            },
+            "repetitions": null
+          }
+        ]
+      }
+    },
+    {
+      "command": [
+        "scripts/review_alignment.py",
+        "validate",
+        "--manifest",
+        "docs/manifests/stage4_1/w14_selection_v2.json"
+      ],
+      "exit_code": 0,
+      "result": {
+        "entries": 9,
+        "pending_human": 6,
+        "approved_human": 3,
+        "rejected_human": 0,
+        "candidates": 9,
+        "sources_verified": true,
+        "approved_segments": [
+          {
+            "id": "w14-row001",
+            "session": "w14",
+            "exercise": "squats",
+            "video_frames": {
+              "start": 1821,
+              "end": 1940
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w14-row019",
+            "session": "w14",
+            "exercise": "bicep_curls",
+            "video_frames": {
+              "start": 33534,
+              "end": 33653
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w14-row028",
+            "session": "w14",
+            "exercise": "jumping_jacks",
+            "video_frames": {
+              "start": 47001,
+              "end": 47120
+            },
+            "repetitions": null
+          }
+        ]
+      }
+    },
+    {
+      "command": [
+        "scripts/review_alignment.py",
+        "validate",
+        "--manifest",
+        "docs/manifests/stage4_1/w17_selection_v2.json"
+      ],
+      "exit_code": 0,
+      "result": {
+        "entries": 11,
+        "pending_human": 8,
+        "approved_human": 3,
+        "rejected_human": 0,
+        "candidates": 10,
+        "sources_verified": true,
+        "approved_segments": [
+          {
+            "id": "w17-row001",
+            "session": "w17",
+            "exercise": "squats",
+            "video_frames": {
+              "start": 2589,
+              "end": 2708
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w17-row025",
+            "session": "w17",
+            "exercise": "bicep_curls",
+            "video_frames": {
+              "start": 45508,
+              "end": 45627
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w17-row032",
+            "session": "w17",
+            "exercise": "jumping_jacks",
+            "video_frames": {
+              "start": 61578,
+              "end": 61697
+            },
+            "repetitions": null
+          }
+        ]
+      }
+    },
+    {
+      "command": [
+        "scripts/review_alignment.py",
+        "validate",
+        "--manifest",
+        "docs/manifests/stage4_1/w18_selection_v2.json"
+      ],
+      "exit_code": 0,
+      "result": {
+        "entries": 9,
+        "pending_human": 7,
+        "approved_human": 2,
+        "rejected_human": 0,
+        "candidates": 9,
+        "sources_verified": true,
+        "approved_segments": [
+          {
+            "id": "w18-row001",
+            "session": "w18",
+            "exercise": "squats",
+            "video_frames": {
+              "start": 2083,
+              "end": 2202
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w18-row022",
+            "session": "w18",
+            "exercise": "bicep_curls",
+            "video_frames": {
+              "start": 88957,
+              "end": 89076
+            },
+            "repetitions": null
+          }
+        ]
+      }
+    },
+    {
+      "command": [
+        "scripts/review_alignment.py",
+        "validate",
+        "--manifest",
+        "docs/manifests/stage4_1/w19_selection_v2.json"
+      ],
+      "exit_code": 0,
+      "result": {
+        "entries": 7,
+        "pending_human": 5,
+        "approved_human": 2,
+        "rejected_human": 0,
+        "candidates": 7,
+        "sources_verified": true,
+        "approved_segments": [
+          {
+            "id": "w19-row001",
+            "session": "w19",
+            "exercise": "squats",
+            "video_frames": {
+              "start": 1202,
+              "end": 1321
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w19-row022",
+            "session": "w19",
+            "exercise": "bicep_curls",
+            "video_frames": {
+              "start": 44110,
+              "end": 44229
+            },
+            "repetitions": null
+          }
+        ]
+      }
+    },
+    {
+      "command": [
+        "scripts/review_alignment.py",
+        "validate",
+        "--manifest",
+        "docs/manifests/stage4_1/w20_selection_v2.json"
+      ],
+      "exit_code": 0,
+      "result": {
+        "entries": 9,
+        "pending_human": 6,
+        "approved_human": 3,
+        "rejected_human": 0,
+        "candidates": 9,
+        "sources_verified": true,
+        "approved_segments": [
+          {
+            "id": "w20-row001",
+            "session": "w20",
+            "exercise": "squats",
+            "video_frames": {
+              "start": 2517,
+              "end": 2636
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w20-row019",
+            "session": "w20",
+            "exercise": "bicep_curls",
+            "video_frames": {
+              "start": 67423,
+              "end": 67542
+            },
+            "repetitions": null
+          },
+          {
+            "id": "w20-row025",
+            "session": "w20",
+            "exercise": "jumping_jacks",
+            "video_frames": {
+              "start": 89404,
+              "end": 89523
+            },
+            "repetitions": null
+          }
+        ]
+      }
+    }
+  ],
+  "protected_prior_files_unchanged": 12,
+  "new_approved_segments": 19,
+  "new_pending_segments_excluded": true,
+  "raw_or_existing_features_modified": false
+}

@@ -1,0 +1,12 @@
+{
+  "rf_v2_mmfit": {
+    "train_seconds": 0.5663797000306658,
+    "windows": 1166,
+    "parallel_vs_serial_identical_trees": true
+  },
+  "rf_v2": {
+    "train_seconds": 0.6157139000133611,
+    "windows": 6193,
+    "parallel_vs_serial_identical_trees": true
+  }
+}

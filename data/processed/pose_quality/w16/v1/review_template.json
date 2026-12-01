@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "quality_report_sha256": "0eaa7a3f0dbf1d2bfc5dc214a873f4ce2f21c34c989991d58dd2015051084fbc",
+  "scope": "new_quality_analysis_and_masking_policy; prior overlay decisions remain separate",
+  "allowed_statuses": [
+    "aprovado",
+    "aprovado_com_ressalvas",
+    "reprovado",
+    "pendente"
+  ],
+  "instructions": "Copiar para novo arquivo, preencher status/revisor/justificativa/data com fuso após decisão humana explícita. Não sobrescrever o histórico.",
+  "segments": [
+    {
+      "segment_id": "w16-row001",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null,
+      "decision_origin": null
+    },
+    {
+      "segment_id": "w16-row024",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null,
+      "decision_origin": null
+    },
+    {
+      "segment_id": "w16-row031",
+      "status": "pendente",
+      "reviewer": null,
+      "reason": null,
+      "recorded_at": null,
+      "decision_origin": null
+    }
+  ]
+}

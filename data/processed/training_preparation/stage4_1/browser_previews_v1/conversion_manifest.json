@@ -1,0 +1,416 @@
+{
+  "created_at_utc": "2026-11-16T11:18:35.378734+00:00",
+  "reason": "MP4 MPEG-4 Part 2 (FMP4/mp4v) previews lack browser compatibility",
+  "format": "WebM/VP8",
+  "original_index_backup": "data/processed/training_preparation/stage4_1/review_index_v1_mp4v.html",
+  "index_path": "data/processed/training_preparation/stage4_1/review_index.html",
+  "index_sha256": "b359d55360720c3cfec9fa453ca17dc2694b2552c502572204ec4151c24f1b1e",
+  "source_inventory_sha256": "ce052ce441626791e7a828792e6b20dbddf9c7941b19bc6e3222b02fa96b17a6",
+  "clips": [
+    {
+      "segment_id": "w05-row001",
+      "frames": {
+        "start": 3033,
+        "end": 3152
+      },
+      "source_path": "data/processed/training_preparation/stage4_1/review/w05/priority_clips/w05-row001.mp4",
+      "source_sha256": "8cfe6cc1063a010116f2c6f1a5ebee97e14f69cca5e00f031e84ce14d8d53db4",
+      "path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w05-row001.webm",
+      "sha256": "388c18ce8ac62f960161e425a739fc4ad43c2345e78d3e01037b5c1c618aa1a3",
+      "poster_path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w05-row001.jpg",
+      "poster_sha256": "db794cf0a3d71178be9141c09bdc656f0ce0cf9440063a52d6d16090b2ef599d",
+      "codec": "VP80",
+      "fps": 30.0,
+      "width": 640,
+      "height": 408,
+      "frames_decoded": 120,
+      "status": "pending_human",
+      "repetitions": null
+    },
+    {
+      "segment_id": "w05-row022",
+      "frames": {
+        "start": 46449,
+        "end": 46568
+      },
+      "source_path": "data/processed/training_preparation/stage4_1/review/w05/priority_clips/w05-row022.mp4",
+      "source_sha256": "6f6de91f65de83a11473dbfb979e1119500fdcb2350a11f905200def9e88a99f",
+      "path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w05-row022.webm",
+      "sha256": "17eb82f4afb2e50e69f883f9ced607904ef4d9aea8959af63eca7e112ce8f2ef",
+      "poster_path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w05-row022.jpg",
+      "poster_sha256": "11b7adff48381b0dd68132048a7adfc64b9465d49250318a95f38b108eb7853f",
+      "codec": "VP80",
+      "fps": 30.0,
+      "width": 640,
+      "height": 408,
+      "frames_decoded": 120,
+      "status": "pending_human",
+      "repetitions": null
+    },
+    {
+      "segment_id": "w05-row028",
+      "frames": {
+        "start": 56703,
+        "end": 56822
+      },
+      "source_path": "data/processed/training_preparation/stage4_1/review/w05/priority_clips/w05-row028.mp4",
+      "source_sha256": "97efb164f13add617e6f9ba6165f4d5707b83179976f2b143b2d84d992628b0b",
+      "path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w05-row028.webm",
+      "sha256": "40956daddedbf1f7a68024ca0ad234d17dd5b7796eaa0286ee1f794924d2e90b",
+      "poster_path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w05-row028.jpg",
+      "poster_sha256": "dbf2952e33a7890efd56d8217c404a1389b0d615f3704988defdd0f2900df02c",
+      "codec": "VP80",
+      "fps": 30.0,
+      "width": 640,
+      "height": 408,
+      "frames_decoded": 120,
+      "status": "pending_human",
+      "repetitions": null
+    },
+    {
+      "segment_id": "w11-row001",
+      "frames": {
+        "start": 3384,
+        "end": 3503
+      },
+      "source_path": "data/processed/training_preparation/stage4_1/review/w11/priority_clips/w11-row001.mp4",
+      "source_sha256": "c4c92bb8b4ebcd621300bd8b2093daf1265c1eae927e49a41ba178e5492b3f36",
+      "path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w11-row001.webm",
+      "sha256": "7b5dd2952d5c7037d38f32dba040d1eb0bf736f6428ae102c9d6f9851d1e2f7b",
+      "poster_path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w11-row001.jpg",
+      "poster_sha256": "af0532b246e4ac8fbfad148d9f95ae31f201bd5b8ed93b65dab2490b2e0dee72",
+      "codec": "VP80",
+      "fps": 30.0,
+      "width": 640,
+      "height": 408,
+      "frames_decoded": 120,
+      "status": "pending_human",
+      "repetitions": null
+    },
+    {
+      "segment_id": "w11-row022",
+      "frames": {
+        "start": 50383,
+        "end": 50502
+      },
+      "source_path": "data/processed/training_preparation/stage4_1/review/w11/priority_clips/w11-row022.mp4",
+      "source_sha256": "d094da78c7a39927a5ff6e60341205353d530e9d5078d2bb82db087b69480b4f",
+      "path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w11-row022.webm",
+      "sha256": "d64d037432830f47ba24861aff6c1ed281bfa3c4e83b607ecd42e4a8efb7d308",
+      "poster_path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w11-row022.jpg",
+      "poster_sha256": "22a3c8dee5c8388e5f752af3a8d171e4cb9fe133934b7971a128262db74758cf",
+      "codec": "VP80",
+      "fps": 30.0,
+      "width": 640,
+      "height": 408,
+      "frames_decoded": 120,
+      "status": "pending_human",
+      "repetitions": null
+    },
+    {
+      "segment_id": "w11-row028",
+      "frames": {
+        "start": 61565,
+        "end": 61684
+      },
+      "source_path": "data/processed/training_preparation/stage4_1/review/w11/priority_clips/w11-row028.mp4",
+      "source_sha256": "382b502cf88b7f2d3428a04baec01e7ef4fe43a93862b91f3da65d5517dea5f3",
+      "path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w11-row028.webm",
+      "sha256": "f8425bc62fa1b0cdeba549cf26bdd463b9199417df167848c0382e4b153cad52",
+      "poster_path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w11-row028.jpg",
+      "poster_sha256": "b5f835b366a6a91c9bf532775d2b45c5fe1a2c1d99c1f21a4e3cd523a356768e",
+      "codec": "VP80",
+      "fps": 30.0,
+      "width": 640,
+      "height": 408,
+      "frames_decoded": 120,
+      "status": "pending_human",
+      "repetitions": null
+    },
+    {
+      "segment_id": "w14-row001",
+      "frames": {
+        "start": 1821,
+        "end": 1940
+      },
+      "source_path": "data/processed/training_preparation/stage4_1/review/w14/priority_clips/w14-row001.mp4",
+      "source_sha256": "0ef7de0c3b973cd4ddeba254d7e6cb3f57b2afce8061eaaca50256b425cb7543",
+      "path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w14-row001.webm",
+      "sha256": "3ee1ed286381ddf34898170fd04d2ea9932d0c69f9c7479b3e8247d27d7d73c7",
+      "poster_path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w14-row001.jpg",
+      "poster_sha256": "d0eaca758f7973229da5aa6a92ca01ddd79f0810d5c5bb98eb512d91595922f9",
+      "codec": "VP80",
+      "fps": 30.0,
+      "width": 640,
+      "height": 408,
+      "frames_decoded": 120,
+      "status": "pending_human",
+      "repetitions": null
+    },
+    {
+      "segment_id": "w14-row019",
+      "frames": {
+        "start": 33534,
+        "end": 33653
+      },
+      "source_path": "data/processed/training_preparation/stage4_1/review/w14/priority_clips/w14-row019.mp4",
+      "source_sha256": "e81e449601b6f11aae7f24525445bc76426574119a3ba432743b47559a4808dd",
+      "path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w14-row019.webm",
+      "sha256": "40089e58ee8af977cbeb686a4cfea2c380e924d06507155f7b2c3cfad1763d17",
+      "poster_path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w14-row019.jpg",
+      "poster_sha256": "8fd24789903f9d317f84512382d6ab29494808ba55e6f14bb6dac6c742ba150a",
+      "codec": "VP80",
+      "fps": 30.0,
+      "width": 640,
+      "height": 408,
+      "frames_decoded": 120,
+      "status": "pending_human",
+      "repetitions": null
+    },
+    {
+      "segment_id": "w14-row028",
+      "frames": {
+        "start": 47001,
+        "end": 47120
+      },
+      "source_path": "data/processed/training_preparation/stage4_1/review/w14/priority_clips/w14-row028.mp4",
+      "source_sha256": "9d0670245857d09c97f0442ac3bbcd09103c40db69ac6d35864d2650d1777d57",
+      "path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w14-row028.webm",
+      "sha256": "ecc65ab3cdef47d8514cfcca12d9458b6d21b897e0f3870f50775832aea139d9",
+      "poster_path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w14-row028.jpg",
+      "poster_sha256": "f2445f1303fd8037fe8a445e185358516092bcb50681ac93319c9ac6f00b5b30",
+      "codec": "VP80",
+      "fps": 30.0,
+      "width": 640,
+      "height": 408,
+      "frames_decoded": 120,
+      "status": "pending_human",
+      "repetitions": null
+    },
+    {
+      "segment_id": "w17-row001",
+      "frames": {
+        "start": 2589,
+        "end": 2708
+      },
+      "source_path": "data/processed/training_preparation/stage4_1/review/w17/priority_clips/w17-row001.mp4",
+      "source_sha256": "3071edc2e02f5b2e3b79850b457453516fb225a22f9f619a1f3f366cb8b8b279",
+      "path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w17-row001.webm",
+      "sha256": "6ee880ee4e7968364f20c5e05e2e56201f804f1795de3ace3ac007b4d42a5217",
+      "poster_path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w17-row001.jpg",
+      "poster_sha256": "b1d938cc7f84badb65bccb3b9ae376f578f08738cab60efd83b975a92f0ef16b",
+      "codec": "VP80",
+      "fps": 30.0,
+      "width": 640,
+      "height": 408,
+      "frames_decoded": 120,
+      "status": "pending_human",
+      "repetitions": null
+    },
+    {
+      "segment_id": "w17-row025",
+      "frames": {
+        "start": 45508,
+        "end": 45627
+      },
+      "source_path": "data/processed/training_preparation/stage4_1/review/w17/priority_clips/w17-row025.mp4",
+      "source_sha256": "1c21556c59a90ef39ee25a9396315f8bc340c32efc53d2bad97931658ee1de1c",
+      "path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w17-row025.webm",
+      "sha256": "2375e9f943d3326ef2e1dfd642d74ae32913e38a8a3273f01f1e580f5ce3fe97",
+      "poster_path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w17-row025.jpg",
+      "poster_sha256": "abb8de5efb2c31066cc9c27d56b86aef2ea7a1305e45e8308fcf2fe7de5b9e34",
+      "codec": "VP80",
+      "fps": 30.0,
+      "width": 640,
+      "height": 408,
+      "frames_decoded": 120,
+      "status": "pending_human",
+      "repetitions": null
+    },
+    {
+      "segment_id": "w17-row032",
+      "frames": {
+        "start": 61578,
+        "end": 61697
+      },
+      "source_path": "data/processed/training_preparation/stage4_1/review/w17/priority_clips/w17-row032.mp4",
+      "source_sha256": "fed8ca7bf03217c975901b90be44213b739f3e8106b374847983e1a1c4d2bc9d",
+      "path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w17-row032.webm",
+      "sha256": "e4fba1acdc12e7ca35880a169c7a0713de349444397b1b90c225d1bb44c5e029",
+      "poster_path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w17-row032.jpg",
+      "poster_sha256": "ac283768af3b430f43aa188b9144b72bc2a148c1b2e149313ac848245b54a066",
+      "codec": "VP80",
+      "fps": 30.0,
+      "width": 640,
+      "height": 408,
+      "frames_decoded": 120,
+      "status": "pending_human",
+      "repetitions": null
+    },
+    {
+      "segment_id": "w18-row001",
+      "frames": {
+        "start": 2083,
+        "end": 2202
+      },
+      "source_path": "data/processed/training_preparation/stage4_1/review/w18/priority_clips/w18-row001.mp4",
+      "source_sha256": "fa918a11b278fc62c6bfc80322668b295bda2c9326fe2d8eab3df92c82b5e4fa",
+      "path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w18-row001.webm",
+      "sha256": "03b0308c9b6f8ff1d09d73fb39a69711c8e4a4208382b865df52b0430f5271cf",
+      "poster_path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w18-row001.jpg",
+      "poster_sha256": "781874dad7caa3d72e0070325267b4fb6ebf9bbe778e9af34228a17010987002",
+      "codec": "VP80",
+      "fps": 30.0,
+      "width": 640,
+      "height": 408,
+      "frames_decoded": 120,
+      "status": "pending_human",
+      "repetitions": null
+    },
+    {
+      "segment_id": "w18-row022",
+      "frames": {
+        "start": 88957,
+        "end": 89076
+      },
+      "source_path": "data/processed/training_preparation/stage4_1/review/w18/priority_clips/w18-row022.mp4",
+      "source_sha256": "dfac2c93ce4473a1d747a4d4fc3a239f9beea3440feee6df7f86bae4c88b446a",
+      "path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w18-row022.webm",
+      "sha256": "62cb1e8a50e4a2c23ef966580e846d8753ffa8dab3551eb11e56545aec601445",
+      "poster_path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w18-row022.jpg",
+      "poster_sha256": "6298e21e46eaebccb4d413134812abc72e28aa3df2d955db8aef0719d658eef5",
+      "codec": "VP80",
+      "fps": 30.0,
+      "width": 640,
+      "height": 408,
+      "frames_decoded": 120,
+      "status": "pending_human",
+      "repetitions": null
+    },
+    {
+      "segment_id": "w18-row028",
+      "frames": {
+        "start": 117113,
+        "end": 117232
+      },
+      "source_path": "data/processed/training_preparation/stage4_1/review/w18/priority_clips/w18-row028.mp4",
+      "source_sha256": "5bca9ec8a33c4451888975de768d361b881daa6b9887f45a433c7acf864ab2cd",
+      "path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w18-row028.webm",
+      "sha256": "faa7c6eaeebf4717f03dc27da3f1dfd14d4e9884a022706526743b0f9e134e13",
+      "poster_path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w18-row028.jpg",
+      "poster_sha256": "297bc2eb74f129bb42d4a3d1dcccd76470c480188024e88c17632033a9072677",
+      "codec": "VP80",
+      "fps": 30.0,
+      "width": 640,
+      "height": 408,
+      "frames_decoded": 120,
+      "status": "pending_human",
+      "repetitions": null
+    },
+    {
+      "segment_id": "w19-row001",
+      "frames": {
+        "start": 1202,
+        "end": 1321
+      },
+      "source_path": "data/processed/training_preparation/stage4_1/review/w19/priority_clips/w19-row001.mp4",
+      "source_sha256": "aa6f2cc4e063d425771064cfc1d6975b2ef1fcd6d6b803d64085a760102a6937",
+      "path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w19-row001.webm",
+      "sha256": "9bac13a419f94c829ed3351a221e0e99afaeba272361d74f3f0d35f12231e439",
+      "poster_path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w19-row001.jpg",
+      "poster_sha256": "7cb8eb40975d3c6693f2a170dbb906a947a2651f72822879b753b854a3b876f2",
+      "codec": "VP80",
+      "fps": 30.0,
+      "width": 640,
+      "height": 408,
+      "frames_decoded": 120,
+      "status": "pending_human",
+      "repetitions": null
+    },
+    {
+      "segment_id": "w19-row022",
+      "frames": {
+        "start": 44110,
+        "end": 44229
+      },
+      "source_path": "data/processed/training_preparation/stage4_1/review/w19/priority_clips/w19-row022.mp4",
+      "source_sha256": "c85eb4bc3f188d19b009424fcf36a83979340cbac75fa1ea96d143de3c5be01c",
+      "path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w19-row022.webm",
+      "sha256": "46bb408355d8eae92d02a7a1bb4aa979b5ce5f4bcba621d1f840e4c0c4193bdb",
+      "poster_path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w19-row022.jpg",
+      "poster_sha256": "390273c79cf9963122cbcd4354e5ff1a08ca374e3ea93afc66e2a15b5d4dc336",
+      "codec": "VP80",
+      "fps": 30.0,
+      "width": 640,
+      "height": 408,
+      "frames_decoded": 120,
+      "status": "pending_human",
+      "repetitions": null
+    },
+    {
+      "segment_id": "w20-row001",
+      "frames": {
+        "start": 2517,
+        "end": 2636
+      },
+      "source_path": "data/processed/training_preparation/stage4_1/review/w20/priority_clips/w20-row001.mp4",
+      "source_sha256": "ff2622ba737a5536bac7de1ca5e352194b60ec88157de97c4fca825051134481",
+      "path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w20-row001.webm",
+      "sha256": "82ecf567733ed72fc06c712b7920cf89f9a629d6c82e2f79c70351da6ac3662e",
+      "poster_path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w20-row001.jpg",
+      "poster_sha256": "44a7811b325280be0a4a8b17e10d98b3662ec85978c0a7817e2855695211c734",
+      "codec": "VP80",
+      "fps": 30.0,
+      "width": 640,
+      "height": 408,
+      "frames_decoded": 120,
+      "status": "pending_human",
+      "repetitions": null
+    },
+    {
+      "segment_id": "w20-row019",
+      "frames": {
+        "start": 67423,
+        "end": 67542
+      },
+      "source_path": "data/processed/training_preparation/stage4_1/review/w20/priority_clips/w20-row019.mp4",
+      "source_sha256": "da2c949d8f02d50a6f853bb93eb94b53f3a0227cd1ecee275025477389357ee3",
+      "path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w20-row019.webm",
+      "sha256": "fb381e08d47e9c87757c35682c6b3ac84b25cb57d8f0d6e54a32b4bf2fa0f222",
+      "poster_path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w20-row019.jpg",
+      "poster_sha256": "ff7e8102d5c445d00a5c03cd17b660f64a49ea0d25ac5a5b7d27b2b1ba4098d9",
+      "codec": "VP80",
+      "fps": 30.0,
+      "width": 640,
+      "height": 408,
+      "frames_decoded": 120,
+      "status": "pending_human",
+      "repetitions": null
+    },
+    {
+      "segment_id": "w20-row025",
+      "frames": {
+        "start": 89404,
+        "end": 89523
+      },
+      "source_path": "data/processed/training_preparation/stage4_1/review/w20/priority_clips/w20-row025.mp4",
+      "source_sha256": "ff4b7a7f6f8fc6873902e4d8051f5b58ccd119a38499e0f1718c4a47033d7d79",
+      "path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w20-row025.webm",
+      "sha256": "877c00c7ec25b22599461bea380fbd2762a5cb22b15fb49ff76d554d13e627c5",
+      "poster_path": "data/processed/training_preparation/stage4_1/browser_previews_v1/w20-row025.jpg",
+      "poster_sha256": "a22d4d5cda339ae1e49dfc656600536aedfc5501fc4c0917bc7bcae81d3a78f9",
+      "codec": "VP80",
+      "fps": 30.0,
+      "width": 640,
+      "height": 408,
+      "frames_decoded": 120,
+      "status": "pending_human",
+      "repetitions": null
+    }
+  ],
+  "original_clips_preserved": true,
+  "original_inventory_preserved": true,
+  "new_download_bytes": 0,
+  "new_human_approvals": 0,
+  "verification": "All preview frames decoded with OpenCV; browser UI unavailable in this session."
+}

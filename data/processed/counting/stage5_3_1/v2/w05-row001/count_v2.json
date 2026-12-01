@@ -1,0 +1,123 @@
+{
+  "exercise": "squats",
+  "status": "ok",
+  "repetitions": 2,
+  "observed_complete_cycles": 2,
+  "events": [
+    {
+      "number": 1,
+      "start_frame": 3036,
+      "end_frame": 3064,
+      "start_timestamp_msec": 101200.0,
+      "target_timestamp_msec": 101466.66666666667,
+      "completion_timestamp_msec": 102133.33333333333,
+      "cycle_seconds": 0.9333333333333229
+    },
+    {
+      "number": 2,
+      "start_frame": 3091,
+      "end_frame": 3120,
+      "start_timestamp_msec": 103033.33333333333,
+      "target_timestamp_msec": 103300.0,
+      "completion_timestamp_msec": 104000.0,
+      "cycle_seconds": 0.9666666666666686
+    }
+  ],
+  "warnings": [
+    "[PRELIMINARY] Rodada adaptativa única; não é avaliação externa independente.",
+    "[BATCH_ADAPTATION] Quantis usam apenas pontos válidos de cada trecho contínuo completo, sem rótulos; não é streaming causal.",
+    "[BOUNDARIES] Não completar ciclos artificiais nas bordas para reproduzir contagens humanas."
+  ],
+  "config": {
+    "version": "RA04-adaptive-v2",
+    "lower_quantile": 0.1,
+    "upper_quantile": 0.9,
+    "target_fraction": 0.3,
+    "baseline_fraction": 0.7,
+    "minimum_knee_range_deg": 25.0,
+    "minimum_elbow_range_deg": 35.0,
+    "minimum_shoulder_range_deg": 35.0,
+    "minimum_ankle_range_body": 0.35,
+    "smoothing_seconds": 0.034,
+    "minimum_state_seconds": 0.02,
+    "minimum_cycle_seconds": 0.35,
+    "minimum_between_reps_seconds": 0.35,
+    "maximum_cycle_seconds": 8.0,
+    "maximum_gap_seconds": 0.2,
+    "minimum_observation_seconds": 0.5,
+    "bilateral_sync_seconds": 0.2,
+    "curl_mode": "auto"
+  },
+  "preliminary": true,
+  "diagnostics": {
+    "frames": 120,
+    "required_feature_indices": [
+      0,
+      1
+    ],
+    "valid_frames": 120,
+    "valid_fraction": 1.0,
+    "inconclusive_reasons": [],
+    "adaptive_ranges": [
+      {
+        "frame_start": 3033,
+        "frame_end": 3152,
+        "low": [
+          95.66301819847783,
+          91.14503694720472
+        ],
+        "high": [
+          178.82616843592987,
+          179.36566924543706
+        ],
+        "span": [
+          83.16315023745204,
+          88.22063229823235
+        ],
+        "minimum_ranges": [
+          25.0,
+          25.0
+        ],
+        "dynamic_range_sufficient": true,
+        "whole_contiguous_chunk_used_without_labels": true
+      }
+    ],
+    "extrema_candidates": [
+      {
+        "kind": "target_valley",
+        "frame_index": 3047,
+        "timestamp_msec": 101566.66666666666
+      },
+      {
+        "kind": "baseline_peak",
+        "frame_index": 3076,
+        "timestamp_msec": 102533.33333333333
+      },
+      {
+        "kind": "baseline_peak",
+        "frame_index": 3083,
+        "timestamp_msec": 102766.66666666667
+      },
+      {
+        "kind": "target_valley",
+        "frame_index": 3102,
+        "timestamp_msec": 103399.99999999999
+      },
+      {
+        "kind": "baseline_peak",
+        "frame_index": 3130,
+        "timestamp_msec": 104333.33333333333
+      },
+      {
+        "kind": "baseline_peak",
+        "frame_index": 3135,
+        "timestamp_msec": 104500.0
+      }
+    ],
+    "baseline_seen": true,
+    "reset_frames": 0,
+    "rule": "normalized amplitude + hysteresis + independent FSMs; no interpolation across gaps"
+  },
+  "per_arm": {},
+  "motion_mode": null
+}

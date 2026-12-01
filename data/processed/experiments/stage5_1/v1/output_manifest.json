@@ -1,0 +1,54 @@
+{
+  "confusion_matrices.png": {
+    "sha256": "a1bdad2cd226b15adb079066585c83fa5dc756efff8b537d45a6a2ed730e9ba8",
+    "size_bytes": 113681
+  },
+  "freeze_receipt.json": {
+    "sha256": "45330e5756e63914eff9359be4a02554e14ec7a5639caf0a462edd4ec81ab40b",
+    "size_bytes": 387702
+  },
+  "participant_results.json": {
+    "sha256": "ecc85160c8359190981cfddd53da788dbfd715fca7ca341369a8a23d2ca4263c",
+    "size_bytes": 803
+  },
+  "selected_configuration.json": {
+    "sha256": "f53f06cbce3442ba62f0fef37803a56c506524f7740ac4126793b4eb7263945f",
+    "size_bytes": 1096
+  },
+  "test.npz": {
+    "sha256": "279da7820cc4771799c644cfa02816d444d634d64e541ddb0ea222ad2fcc5227",
+    "size_bytes": 29916
+  },
+  "test_metrics.json": {
+    "sha256": "d7c193279bbedd80cba28abcd4e5483d468e3d05bbb214e05b61df2ddc5fc839",
+    "size_bytes": 2993
+  },
+  "test_predictions.csv": {
+    "sha256": "6147ac81ad10e8984f46668324465786fa2b5ca5d9a5d94d905f47754359b197",
+    "size_bytes": 5672
+  },
+  "test_started.json": {
+    "sha256": "2f58e5fe1c8c86320a2a9992eb26e0ac096d4cafd17fe360ccc4d7f39ca97baa",
+    "size_bytes": 196
+  },
+  "train.npz": {
+    "sha256": "cb72f9a02c1e10dfe95eeebf6e756e2e726b855c3ead9f29836c404e722e0e38",
+    "size_bytes": 51874
+  },
+  "validation.npz": {
+    "sha256": "6571460b8c1a1dfd1eba72cd5b21ed0436688a24d1229ff067657315adc20ac0",
+    "size_bytes": 18588
+  },
+  "validation_metrics.json": {
+    "sha256": "fd1b47e1f0d73123a1f9da1486e6b2ab4fd3b21e0c4c25f1b9d88902485fd0bc",
+    "size_bytes": 2753
+  },
+  "validation_predictions.csv": {
+    "sha256": "7aa6f41e45310f0cdf17f12d4e0ff2be08cb4a4b898d0a42bdf4db4e3e6522ab",
+    "size_bytes": 3073
+  },
+  "matplotlib_cache/fontlist-v3.11.0.json": {
+    "sha256": "8887d7391fc0055f13404f04d514ff8849cb8de402f3784d44a4c0b22eb70775",
+    "size_bytes": 141121
+  }
+}

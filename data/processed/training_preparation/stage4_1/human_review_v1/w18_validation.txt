@@ -1,0 +1,30 @@
+{
+  "entries": 9,
+  "pending_human": 7,
+  "approved_human": 2,
+  "rejected_human": 0,
+  "candidates": 9,
+  "sources_verified": true,
+  "approved_segments": [
+    {
+      "id": "w18-row001",
+      "session": "w18",
+      "exercise": "squats",
+      "video_frames": {
+        "start": 2083,
+        "end": 2202
+      },
+      "repetitions": null
+    },
+    {
+      "id": "w18-row022",
+      "session": "w18",
+      "exercise": "bicep_curls",
+      "video_frames": {
+        "start": 88957,
+        "end": 89076
+      },
+      "repetitions": null
+    }
+  ]
+}

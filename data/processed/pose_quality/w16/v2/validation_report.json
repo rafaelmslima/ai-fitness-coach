@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "validated_at_utc": "2026-11-15T23:34:07.154007+00:00",
+  "quality_report_sha256": "b934f627c946c0ce383187ea2b82f9fd21bcd61dbfd45f7fc660ec624c15e1c4",
+  "segments": [
+    {
+      "segment": "w16-row001",
+      "schema_raw_equal": true,
+      "statistics_recomputed_equal": true,
+      "masks_recomputed_equal": true,
+      "files_hashes_match": true,
+      "pngs_valid": 3
+    },
+    {
+      "segment": "w16-row024",
+      "schema_raw_equal": true,
+      "statistics_recomputed_equal": true,
+      "masks_recomputed_equal": true,
+      "files_hashes_match": true,
+      "pngs_valid": 3
+    },
+    {
+      "segment": "w16-row031",
+      "schema_raw_equal": true,
+      "statistics_recomputed_equal": true,
+      "masks_recomputed_equal": true,
+      "files_hashes_match": true,
+      "pngs_valid": 4
+    }
+  ],
+  "protected_files_unchanged": 142,
+  "previous_reports_and_raw_extraction_preserved": true,
+  "review_template_valid_and_pending": true,
+  "pytest": {
+    "passed": 138,
+    "failed": 0,
+    "elapsed_seconds": 8.5
+  },
+  "pip_check": "No broken requirements found.",
+  "markdown_links_checked": true,
+  "human_approval_created": false,
+  "features_or_training_created": false
+}

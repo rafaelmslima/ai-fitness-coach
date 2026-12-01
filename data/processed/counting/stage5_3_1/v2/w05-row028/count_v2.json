@@ -1,0 +1,161 @@
+{
+  "exercise": "jumping_jacks",
+  "status": "ok",
+  "repetitions": 4,
+  "observed_complete_cycles": 4,
+  "events": [
+    {
+      "number": 1,
+      "start_frame": 56706,
+      "end_frame": 56723,
+      "start_timestamp_msec": 1890200.0,
+      "target_timestamp_msec": 1890333.3333333333,
+      "completion_timestamp_msec": 1890766.6666666667,
+      "cycle_seconds": 0.566666666666606
+    },
+    {
+      "number": 2,
+      "start_frame": 56732,
+      "end_frame": 56748,
+      "start_timestamp_msec": 1891066.6666666665,
+      "target_timestamp_msec": 1891200.0,
+      "completion_timestamp_msec": 1891600.0,
+      "cycle_seconds": 0.533333333333303
+    },
+    {
+      "number": 3,
+      "start_frame": 56757,
+      "end_frame": 56774,
+      "start_timestamp_msec": 1891899.9999999998,
+      "target_timestamp_msec": 1892066.6666666665,
+      "completion_timestamp_msec": 1892466.6666666667,
+      "cycle_seconds": 0.5666666666668334
+    },
+    {
+      "number": 4,
+      "start_frame": 56784,
+      "end_frame": 56799,
+      "start_timestamp_msec": 1892800.0,
+      "target_timestamp_msec": 1892933.3333333335,
+      "completion_timestamp_msec": 1893300.0,
+      "cycle_seconds": 0.5
+    }
+  ],
+  "warnings": [
+    "[PRELIMINARY] Rodada adaptativa única; não é avaliação externa independente.",
+    "[BATCH_ADAPTATION] Quantis usam apenas pontos válidos de cada trecho contínuo completo, sem rótulos; não é streaming causal.",
+    "[BOUNDARIES] Não completar ciclos artificiais nas bordas para reproduzir contagens humanas."
+  ],
+  "config": {
+    "version": "RA04-adaptive-v2",
+    "lower_quantile": 0.1,
+    "upper_quantile": 0.9,
+    "target_fraction": 0.3,
+    "baseline_fraction": 0.7,
+    "minimum_knee_range_deg": 25.0,
+    "minimum_elbow_range_deg": 35.0,
+    "minimum_shoulder_range_deg": 35.0,
+    "minimum_ankle_range_body": 0.35,
+    "smoothing_seconds": 0.034,
+    "minimum_state_seconds": 0.02,
+    "minimum_cycle_seconds": 0.35,
+    "minimum_between_reps_seconds": 0.35,
+    "maximum_cycle_seconds": 8.0,
+    "maximum_gap_seconds": 0.2,
+    "minimum_observation_seconds": 0.5,
+    "bilateral_sync_seconds": 0.2,
+    "curl_mode": "auto"
+  },
+  "preliminary": true,
+  "diagnostics": {
+    "frames": 120,
+    "required_feature_indices": [
+      4,
+      5,
+      6
+    ],
+    "valid_frames": 120,
+    "valid_fraction": 1.0,
+    "inconclusive_reasons": [],
+    "adaptive_ranges": [
+      {
+        "frame_start": 56703,
+        "frame_end": 56822,
+        "low": [
+          19.547298693233408,
+          20.408786227724878,
+          0.15856987004236356
+        ],
+        "high": [
+          145.5738598888963,
+          149.27319770980915,
+          1.2752109706480836
+        ],
+        "span": [
+          126.02656119566288,
+          128.86441148208428,
+          1.1166411006057202
+        ],
+        "minimum_ranges": [
+          35.0,
+          35.0,
+          0.35
+        ],
+        "dynamic_range_sufficient": true,
+        "whole_contiguous_chunk_used_without_labels": true
+      }
+    ],
+    "extrema_candidates": [
+      {
+        "kind": "target_valley",
+        "frame_index": 56713,
+        "timestamp_msec": 1890433.3333333335
+      },
+      {
+        "kind": "baseline_peak",
+        "frame_index": 56726,
+        "timestamp_msec": 1890866.6666666665
+      },
+      {
+        "kind": "target_valley",
+        "frame_index": 56739,
+        "timestamp_msec": 1891300.0
+      },
+      {
+        "kind": "baseline_peak",
+        "frame_index": 56752,
+        "timestamp_msec": 1891733.3333333333
+      },
+      {
+        "kind": "target_valley",
+        "frame_index": 56764,
+        "timestamp_msec": 1892133.3333333333
+      },
+      {
+        "kind": "baseline_peak",
+        "frame_index": 56777,
+        "timestamp_msec": 1892566.6666666665
+      },
+      {
+        "kind": "target_valley",
+        "frame_index": 56791,
+        "timestamp_msec": 1893033.3333333333
+      },
+      {
+        "kind": "baseline_peak",
+        "frame_index": 56802,
+        "timestamp_msec": 1893399.9999999998
+      },
+      {
+        "kind": "target_valley",
+        "frame_index": 56816,
+        "timestamp_msec": 1893866.6666666665
+      }
+    ],
+    "baseline_seen": true,
+    "reset_frames": 0,
+    "rule": "normalized amplitude + hysteresis + independent FSMs; no interpolation across gaps"
+  },
+  "per_arm": {},
+  "motion_mode": null
+}

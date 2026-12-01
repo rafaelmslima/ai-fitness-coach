@@ -1,0 +1,22 @@
+{
+  "entries": 10,
+  "pending_human": 10,
+  "approved_human": 0,
+  "rejected_human": 0,
+  "candidates": 9,
+  "sources_verified": true,
+  "approved_segments": [],
+  "pytest": "71 passed in 2.49s",
+  "pip_check": "No broken requirements found.",
+  "unique_decoded_review_indices": 447,
+  "jpeg_sheets": 39,
+  "assistant_visually_inspected": {
+    "boundary_sheets": 20,
+    "candidate_sheets": 9
+  },
+  "all_21_original_csv_hashes_unchanged": true,
+  "video_md5_sha256_unchanged": true,
+  "all_report_links_resolve": true,
+  "no_new_downloads": true,
+  "manifest_sha256": "728e0f9460a304a033da643b59eb30c5d5f975be8ec86e624911033ca6abafc6"
+}

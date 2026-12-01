@@ -1,0 +1,40 @@
+{
+  "current_unchanged": {
+    "0": "train",
+    "1": "train",
+    "2": "train",
+    "5": "train",
+    "6": "validation",
+    "7": "test",
+    "8": "train",
+    "9": "test"
+  },
+  "recommended_proposal_only": {
+    "0": "train",
+    "1": "train",
+    "2": "train",
+    "3": "validation",
+    "4": "test",
+    "5": "train",
+    "6": "validation",
+    "7": "test",
+    "8": "train",
+    "9": "test"
+  },
+  "alternative_validation_focus_only": {
+    "0": "train",
+    "1": "train",
+    "2": "train",
+    "3": "train",
+    "4": "validation",
+    "5": "train",
+    "6": "validation",
+    "7": "test",
+    "8": "train",
+    "9": "test"
+  },
+  "activated": false,
+  "recommendation_reason": "Participant 4 can add a third test person and three annotated jumping-jack series; participant 3 can add a second validation person for squats/curls, but has no jumping-jack labels. Existing eight participants keep their groups.",
+  "alternative_limit": "Putting participant 4 in validation improves validation coverage but does not directly repair the current jumping-jack test bottleneck.",
+  "not_selected_from_classifier_performance": true
+}

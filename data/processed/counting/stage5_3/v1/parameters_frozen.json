@@ -1,0 +1,579 @@
+{
+  "frozen_at_utc": "2026-11-17T10:37:32.213035+00:00",
+  "config": {
+    "version": "RA04-preliminary-v1",
+    "squat_bottom_deg": 110.0,
+    "squat_top_deg": 160.0,
+    "curl_flexed_deg": 60.0,
+    "curl_extended_deg": 150.0,
+    "jack_closed_shoulder_deg": 40.0,
+    "jack_open_shoulder_deg": 100.0,
+    "jack_closed_ankles_body": 0.5,
+    "jack_open_ankles_body": 0.9,
+    "smoothing_seconds": 0.067,
+    "minimum_state_seconds": 0.06,
+    "minimum_cycle_seconds": 0.4,
+    "minimum_between_reps_seconds": 0.4,
+    "maximum_cycle_seconds": 8.0,
+    "maximum_gap_seconds": 0.2,
+    "minimum_observation_seconds": 0.5,
+    "curl_mode": "bilateral"
+  },
+  "selection_participants": [
+    0,
+    1,
+    2,
+    5,
+    8
+  ],
+  "validation_participants": [
+    3,
+    6
+  ],
+  "excluded_test_participants": [
+    4,
+    7,
+    9
+  ],
+  "training_distributions": {
+    "squats": {
+      "left_knee_angle_deg": {
+        "count": 1800,
+        "p10_p25_p50_p75_p90": [
+          86.52243284863229,
+          118.90712085544752,
+          153.23394640683108,
+          176.3343114236871,
+          178.9037958836293
+        ]
+      },
+      "right_knee_angle_deg": {
+        "count": 1800,
+        "p10_p25_p50_p75_p90": [
+          101.4628201481441,
+          126.58696752393757,
+          156.79478526021586,
+          176.01024899128805,
+          178.73633388142613
+        ]
+      },
+      "left_elbow_angle_deg": {
+        "count": 1789,
+        "p10_p25_p50_p75_p90": [
+          28.56425557966326,
+          70.89798255687221,
+          137.2780907456144,
+          155.3189911350798,
+          172.0869887355275
+        ]
+      },
+      "right_elbow_angle_deg": {
+        "count": 1785,
+        "p10_p25_p50_p75_p90": [
+          32.4906190761587,
+          83.20593154525852,
+          145.65884973913268,
+          164.10000306292557,
+          170.30112572955224
+        ]
+      },
+      "left_shoulder_angle_deg": {
+        "count": 1789,
+        "p10_p25_p50_p75_p90": [
+          13.721191632800117,
+          23.10164575735989,
+          30.010903436381803,
+          75.67141246287352,
+          91.88887790392303
+        ]
+      },
+      "right_shoulder_angle_deg": {
+        "count": 1785,
+        "p10_p25_p50_p75_p90": [
+          13.371844560189475,
+          26.872128507269622,
+          41.40539838489584,
+          76.37530297851329,
+          101.47524468163387
+        ]
+      },
+      "ankle_distance_body": {
+        "count": 1800,
+        "p10_p25_p50_p75_p90": [
+          0.25975068129360024,
+          0.5046743071180767,
+          0.5686919498085917,
+          0.6733369482695171,
+          0.9186181241196967
+        ]
+      },
+      "hip_vertical_displacement_body": {
+        "count": 1785,
+        "p10_p25_p50_p75_p90": [
+          -0.052722757514951105,
+          -0.025796651430584034,
+          0.00023345832093413474,
+          0.030823647866263855,
+          0.05398510113331663
+        ]
+      },
+      "hip_vertical_velocity_body_per_s": {
+        "count": 1785,
+        "p10_p25_p50_p75_p90": [
+          -1.5816827254486243,
+          -0.7738995429176336,
+          0.007003749628025061,
+          0.9247094359884539,
+          1.6195530339995936
+        ]
+      }
+    },
+    "bicep_curls": {
+      "left_knee_angle_deg": {
+        "count": 1920,
+        "p10_p25_p50_p75_p90": [
+          172.54413456086266,
+          173.8539380640674,
+          175.6722804173321,
+          177.29218667897405,
+          178.77250862982402
+        ]
+      },
+      "right_knee_angle_deg": {
+        "count": 1920,
+        "p10_p25_p50_p75_p90": [
+          170.6489494806673,
+          173.60074941706932,
+          176.15412983962256,
+          178.6429744142415,
+          179.55902789388952
+        ]
+      },
+      "left_elbow_angle_deg": {
+        "count": 1904,
+        "p10_p25_p50_p75_p90": [
+          18.510131868283676,
+          138.19718185718767,
+          171.1611188991359,
+          175.25507926290783,
+          177.72398587605997
+        ]
+      },
+      "right_elbow_angle_deg": {
+        "count": 1905,
+        "p10_p25_p50_p75_p90": [
+          24.14589967285997,
+          112.82065840870035,
+          166.10642904477712,
+          174.3478458922074,
+          177.09294953948438
+        ]
+      },
+      "left_shoulder_angle_deg": {
+        "count": 1904,
+        "p10_p25_p50_p75_p90": [
+          7.857388414432736,
+          9.78706513535736,
+          12.428723771329173,
+          15.42286984034488,
+          21.107159196110725
+        ]
+      },
+      "right_shoulder_angle_deg": {
+        "count": 1905,
+        "p10_p25_p50_p75_p90": [
+          5.573801877838249,
+          11.4617095059836,
+          18.199408265497297,
+          21.355680162599317,
+          23.18524808193476
+        ]
+      },
+      "ankle_distance_body": {
+        "count": 1920,
+        "p10_p25_p50_p75_p90": [
+          0.21774584778200692,
+          0.3324680575406864,
+          0.3934046015705076,
+          0.469649463784,
+          0.4753798806433606
+        ]
+      },
+      "hip_vertical_displacement_body": {
+        "count": 1904,
+        "p10_p25_p50_p75_p90": [
+          -0.0022551816456592563,
+          -0.0007366089671784884,
+          2.1442162950297802e-05,
+          0.0008075905920271907,
+          0.0023455515391430874
+        ]
+      },
+      "hip_vertical_velocity_body_per_s": {
+        "count": 1904,
+        "p10_p25_p50_p75_p90": [
+          -0.06765544936993521,
+          -0.022098269015367454,
+          0.0006432648885104318,
+          0.024227717760914664,
+          0.07036654617460315
+        ]
+      }
+    },
+    "jumping_jacks": {
+      "left_knee_angle_deg": {
+        "count": 1379,
+        "p10_p25_p50_p75_p90": [
+          160.60685087952194,
+          170.5171128422171,
+          176.79947633989764,
+          178.40261996957167,
+          179.32086347408335
+        ]
+      },
+      "right_knee_angle_deg": {
+        "count": 1380,
+        "p10_p25_p50_p75_p90": [
+          166.0891214794782,
+          174.57461869556994,
+          177.12082741523488,
+          178.5705811709747,
+          179.33771231175828
+        ]
+      },
+      "left_elbow_angle_deg": {
+        "count": 1246,
+        "p10_p25_p50_p75_p90": [
+          119.3863553376221,
+          139.66287051553692,
+          157.91321872243088,
+          170.63896930211016,
+          176.52117156540055
+        ]
+      },
+      "right_elbow_angle_deg": {
+        "count": 1268,
+        "p10_p25_p50_p75_p90": [
+          115.34032903194363,
+          133.8309223354969,
+          157.98379420655272,
+          170.55294855979514,
+          175.47184532756967
+        ]
+      },
+      "left_shoulder_angle_deg": {
+        "count": 1380,
+        "p10_p25_p50_p75_p90": [
+          17.632280370350884,
+          29.47763654913602,
+          71.85740483673139,
+          123.8853575068378,
+          139.71608065255015
+        ]
+      },
+      "right_shoulder_angle_deg": {
+        "count": 1379,
+        "p10_p25_p50_p75_p90": [
+          14.389139511770315,
+          26.621913228270795,
+          71.40297300349187,
+          119.7466747911339,
+          140.17613502685282
+        ]
+      },
+      "ankle_distance_body": {
+        "count": 1379,
+        "p10_p25_p50_p75_p90": [
+          0.19673054994009467,
+          0.2617704979336476,
+          0.7251403187223385,
+          1.1231484347584653,
+          1.2738082956348786
+        ]
+      },
+      "hip_vertical_displacement_body": {
+        "count": 1368,
+        "p10_p25_p50_p75_p90": [
+          -0.08202307061776459,
+          -0.03681348677825584,
+          0.0009724160495302126,
+          0.0372569668161722,
+          0.0855516550338259
+        ]
+      },
+      "hip_vertical_velocity_body_per_s": {
+        "count": 1368,
+        "p10_p25_p50_p75_p90": [
+          -2.460692118521479,
+          -1.104404603346362,
+          0.029172481485974303,
+          1.1177090044819167,
+          2.5665496510082058
+        ]
+      }
+    }
+  },
+  "training_sources": [
+    {
+      "segment_id": "w05-row001",
+      "participant_id": 2,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w05-row001/features/frame_features.npz",
+      "sha256": "c2220f64e3ff47d0306e1aa94d1a4edf345f17d08253c2913fd069779e31e6ef"
+    },
+    {
+      "segment_id": "w05-row002",
+      "participant_id": 2,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w05-row002/features/frame_features.npz",
+      "sha256": "af9650e52cfb6d0548b515c3b1b85edbe2cff0c4936968c4c5947ff95835390f"
+    },
+    {
+      "segment_id": "w05-row003",
+      "participant_id": 2,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w05-row003/features/frame_features.npz",
+      "sha256": "c09ed1314f79d61790646ce88148812d2e81656c3e551a0323c348b5f7015066"
+    },
+    {
+      "segment_id": "w05-row022",
+      "participant_id": 2,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w05-row022/features/frame_features.npz",
+      "sha256": "7d4e55213f21fb0adc68e64126bf73f2642cc07cfc8c5f98ce6133e72a14853f"
+    },
+    {
+      "segment_id": "w05-row023",
+      "participant_id": 2,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w05-row023/features/frame_features.npz",
+      "sha256": "3a7926ae8426047dffdd9f2baeb8bfb64f8bc2ce2fca263fcbcd8ba9309447e8"
+    },
+    {
+      "segment_id": "w05-row024",
+      "participant_id": 2,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w05-row024/features/frame_features.npz",
+      "sha256": "a85ed967906b6c6b63f24e64dc6dd373706d0555046e631c2b49f1154cbacd1b"
+    },
+    {
+      "segment_id": "w05-row028",
+      "participant_id": 2,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w05-row028/features/frame_features.npz",
+      "sha256": "6fcf1e7b30085cd9036a981c789c0471db99327421e63d48e229a48812470b01"
+    },
+    {
+      "segment_id": "w05-row029",
+      "participant_id": 2,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w05-row029/features/frame_features.npz",
+      "sha256": "a77c96d3a4564eaa3204b674ed77ea2a23f8f99bc4e21ce65a55e0afcfee9caa"
+    },
+    {
+      "segment_id": "w05-row030",
+      "participant_id": 2,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w05-row030/features/frame_features.npz",
+      "sha256": "c6dc97182f788b11ac82b840bd6ef5caefe9b98f69b28fac4add1081581da85c"
+    },
+    {
+      "segment_id": "w11-row001",
+      "participant_id": 1,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w11-row001/features/frame_features.npz",
+      "sha256": "d84ad829215b8ebfdd82543352e424df1b0d39e13e0596406bf15e7e93edcac6"
+    },
+    {
+      "segment_id": "w11-row002",
+      "participant_id": 1,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w11-row002/features/frame_features.npz",
+      "sha256": "f3261c440939e30e79890d7dabb1838af590c54db9e670f857be00e5cf3c7cfe"
+    },
+    {
+      "segment_id": "w11-row003",
+      "participant_id": 1,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w11-row003/features/frame_features.npz",
+      "sha256": "09842e9d18be9a39f9baf2fbe13cf0e460f6ecaebfb8bf92e601cc74936a6cf7"
+    },
+    {
+      "segment_id": "w11-row022",
+      "participant_id": 1,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w11-row022/features/frame_features.npz",
+      "sha256": "7ff9007b3711d2e2211f98ade7eb4719a649477c7080e243461a35db20365e9b"
+    },
+    {
+      "segment_id": "w11-row023",
+      "participant_id": 1,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w11-row023/features/frame_features.npz",
+      "sha256": "cea7bf6f47a742781c2e65fda88453c169ba160aad65c86081db47928afe6668"
+    },
+    {
+      "segment_id": "w11-row024",
+      "participant_id": 1,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w11-row024/features/frame_features.npz",
+      "sha256": "584c4a0ce087198e68d811764dfc152d5339e7cf3c994168b293166eb13c8c86"
+    },
+    {
+      "segment_id": "w11-row028",
+      "participant_id": 1,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w11-row028/features/frame_features.npz",
+      "sha256": "a81949a2278888cc4c050237fa49c3172890208e4c575f8b175e598989f7b930"
+    },
+    {
+      "segment_id": "w11-row029",
+      "participant_id": 1,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w11-row029/features/frame_features.npz",
+      "sha256": "5a5c070c1ecee127b8c8d456b1efc5c450229b3f323a652de577b11ed444f837"
+    },
+    {
+      "segment_id": "w11-row030",
+      "participant_id": 1,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w11-row030/features/frame_features.npz",
+      "sha256": "64b98eb7bc98d585b7d988ecce5af126425d02915a96f492e7920ff3522a2fdf"
+    },
+    {
+      "segment_id": "w14-row001",
+      "participant_id": 0,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w14-row001/features/frame_features.npz",
+      "sha256": "133439ac044c5727a7d6678909ca45d57101c2fd4485cc35093c4c25adc51aaa"
+    },
+    {
+      "segment_id": "w14-row002",
+      "participant_id": 0,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w14-row002/features/frame_features.npz",
+      "sha256": "bca7e1f5bb7a4c616a6e203926fd25f6eaaaa15cd7d65b6e9c61c958295fbeba"
+    },
+    {
+      "segment_id": "w14-row003",
+      "participant_id": 0,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w14-row003/features/frame_features.npz",
+      "sha256": "07a33b3d6391dc2597f781fa9311c56eeb57db44cb42c28e80743f856870a99d"
+    },
+    {
+      "segment_id": "w14-row019",
+      "participant_id": 0,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w14-row019/features/frame_features.npz",
+      "sha256": "ec92a71665080a50e8e113e349572b6248c69ce62ebebe0bf88181935d8044f9"
+    },
+    {
+      "segment_id": "w14-row020",
+      "participant_id": 0,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w14-row020/features/frame_features.npz",
+      "sha256": "d447246287385ee54a4729c746be24c37a19e07a01ad47471ffb6cd473c8fbe0"
+    },
+    {
+      "segment_id": "w14-row021",
+      "participant_id": 0,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w14-row021/features/frame_features.npz",
+      "sha256": "bca84ccf1b2a3752f67e3878d6661049d27ae34854fca1f72f214127dd89c900"
+    },
+    {
+      "segment_id": "w14-row028",
+      "participant_id": 0,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w14-row028/features/frame_features.npz",
+      "sha256": "988601111c5a21f93218b0fb6be3ce6a0cfbd252e5184ff46292a4ff0cc4fd6e"
+    },
+    {
+      "segment_id": "w14-row029",
+      "participant_id": 0,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w14-row029/features/frame_features.npz",
+      "sha256": "67c709609e85cae67a9af5bd8c00e0d8dd17c8abc5a120282ab0899fe95b7f5b"
+    },
+    {
+      "segment_id": "w14-row030",
+      "participant_id": 0,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w14-row030/features/frame_features.npz",
+      "sha256": "8f0a75affc3bc17996221cacaa542758f120f6b995427b8554ed3f2b82ee1f31"
+    },
+    {
+      "segment_id": "w16-row001",
+      "participant_id": 5,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w16-row001/features/frame_features.npz",
+      "sha256": "4ff72ea089634ac2355aae79df3dfa1ee07451ba43aeaea994feeda9110b916e"
+    },
+    {
+      "segment_id": "w16-row002",
+      "participant_id": 5,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w16-row002/features/frame_features.npz",
+      "sha256": "970d308fd9c178f13d635c74b219abdd213a01da2e4063846214ae090365e8fc"
+    },
+    {
+      "segment_id": "w16-row003",
+      "participant_id": 5,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w16-row003/features/frame_features.npz",
+      "sha256": "d6cd5ae2cf85042c4a2989f85aecacade087dfec2dd9fb503a5af6cdab088e10"
+    },
+    {
+      "segment_id": "w16-row024",
+      "participant_id": 5,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w16-row024/features/frame_features.npz",
+      "sha256": "946da44abb482b0a77d895a45bb9f9899c65a261bb6fe815e50b7100c84827af"
+    },
+    {
+      "segment_id": "w16-row025",
+      "participant_id": 5,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w16-row025/features/frame_features.npz",
+      "sha256": "807fffa23894a1a99bfc0fbff0f20097b4bdaac5fcec7ae8c56781c3f5354b8f"
+    },
+    {
+      "segment_id": "w16-row026",
+      "participant_id": 5,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w16-row026/features/frame_features.npz",
+      "sha256": "1ffef4266e033bf6b3cf61e9c3c1092e73566fd923a0441b344ce6b40e565146"
+    },
+    {
+      "segment_id": "w16-row031",
+      "participant_id": 5,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w16-row031/features/frame_features.npz",
+      "sha256": "9dddec46c39cf408b2ac5710b52349d23b172900d8a91ae6c71a0e64a968340e"
+    },
+    {
+      "segment_id": "w16-row032",
+      "participant_id": 5,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w16-row032/features/frame_features.npz",
+      "sha256": "649860349c300a332440e72436e624d05193e25cc4bebd197207d77fffe00650"
+    },
+    {
+      "segment_id": "w16-row033",
+      "participant_id": 5,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w16-row033/features/frame_features.npz",
+      "sha256": "f5e91b0e5b6299d01781cc7c2a3223ac5de5ad66f1ba877f74b38ac2e8f77356"
+    },
+    {
+      "segment_id": "w19-row001",
+      "participant_id": 8,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w19-row001/features/frame_features.npz",
+      "sha256": "b7cd08d15fca4a84ebf7fbe5853c9503f84c74034f025532545384fca826ee6d"
+    },
+    {
+      "segment_id": "w19-row002",
+      "participant_id": 8,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w19-row002/features/frame_features.npz",
+      "sha256": "3a67683b421909908a0c3d9734ae180395205ceae371a4df5a3bd92ff244f125"
+    },
+    {
+      "segment_id": "w19-row003",
+      "participant_id": 8,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w19-row003/features/frame_features.npz",
+      "sha256": "9c18e18a4bad037ed6ea7b51feb889c100d7d54faac5da4c8bfbb36678d3f431"
+    },
+    {
+      "segment_id": "w19-row022",
+      "participant_id": 8,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w19-row022/features/frame_features.npz",
+      "sha256": "a7872a14538f1aa98e873cf8c6ea3d107c62d0ce975512a96b700c17f23a20d3"
+    },
+    {
+      "segment_id": "w19-row023",
+      "participant_id": 8,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w19-row023/features/frame_features.npz",
+      "sha256": "00fe50a47d41b6cd3b9d1b260db33f4d7045dc4a6da3e5b98bca68074f9d819d"
+    },
+    {
+      "segment_id": "w19-row024",
+      "participant_id": 8,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w19-row024/features/frame_features.npz",
+      "sha256": "706ccd3fb2989ce2ba592e399ec831752af9f6e977f78784b51fea75719493ee"
+    },
+    {
+      "segment_id": "w19-row025",
+      "participant_id": 8,
+      "path": "data/processed/supervised_preparation/stage4_3/v1/segments/w19-row025/features/frame_features.npz",
+      "sha256": "dfe05e6efd148659e87758542274d7691ee0d4e9598a928000192a7789bd3f42"
+    }
+  ],
+  "temporal_parameters": "initial conservative engineering heuristics, not fitted to counting ground truth or test participants",
+  "reference_counts_available": false,
+  "original_series_repetitions_used": false
+}

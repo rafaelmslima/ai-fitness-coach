@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "validated_at_utc": "2026-11-17T01:28:57.508372+00:00",
+  "historical_files_verified_unchanged": 2157,
+  "old_frame_values_and_metadata_exact": true,
+  "old_window_values_and_latest_label_eligibility_exact": true,
+  "new_npz_jsonl_rows_and_values_verified": 1560,
+  "new_preview_frames_decoded": 1560,
+  "new_preview_codec": "VP8",
+  "new_masks_schema_and_policy_verified": true,
+  "new_model_human_approvals": 0,
+  "pending_new_overlays": 13,
+  "participant_overlap": false,
+  "split_status": "explicit_proposal_for_this_version_only; previous_dataset_unchanged; no_training_activation",
+  "proposed_participant_groups": {
+    "0": "train",
+    "1": "train",
+    "2": "train",
+    "5": "train",
+    "8": "train",
+    "6": "validation",
+    "7": "test",
+    "9": "test",
+    "3": "validation",
+    "4": "test"
+  },
+  "all_nan_masks_consistent": true,
+  "prediction_columns": 36,
+  "metadata_kept_separate_from_X": true,
+  "old_overlay_decisions_preserved_in_inventory_and_windows": true,
+  "complete_candidates_with_explicit_existing_overlay_review": 31,
+  "new_complete_candidates_still_pending_overlay_review": 46,
+  "local_html_links_verified": 48,
+  "new_output_files_hash_verified": 244,
+  "source_code_sha256": {
+    "src/data/incremental_processing.py": "60e518a61731c2492c176141201840036e7d5191e2f504cfbeaa9e26a7c04308",
+    "src/reporting/incremental_report.py": "2733153972f3d2ac9863f68b24e9d89cdd43fd88ba346ecbb1a88dbfd0364a0c",
+    "scripts/process_new_participants.py": "6b0694ff37413c4e7a4751bbcf2efb6833d65756e57a9d2950bd9cb5eda14ec7",
+    "tests/test_incremental_processing.py": "da120e35da0a38142e3aa5cff218dbff615f5475d3e3c1f5d1b45ee0dea66975"
+  },
+  "pytest": {
+    "command": "python -m pytest -q -p no:cacheprovider --tb=short",
+    "passed": 299,
+    "elapsed_seconds": 7.27,
+    "exit_code": 0
+  },
+  "pip_check": {
+    "exit_code": 0,
+    "stdout": "No broken requirements found."
+  },
+  "output_manifest_sha256": "7160a980ac31711dadc13f2435a97309ef1e01fd2af63da08a7fc61d7659b545",
+  "documentation_sha256": "9099d6068a17a767557ff3fbaa239df659a3bcdcf65696b33ea9ba3c550f73fb",
+  "no_dataset_downloads": true,
+  "no_classifiers_trained": true
+}

@@ -1,0 +1,59 @@
+{
+  "policy": {
+    "low_speed_body_per_second": 0.15,
+    "low_motion_fraction": 0.8,
+    "minimum_pair_coverage": 0.8,
+    "minimum_visible_joints": 6
+  },
+  "windows": [
+    {
+      "frame_start": 78292,
+      "frame_end": 78321,
+      "motion_pair_coverage": 0.6551724137931034,
+      "low_motion_fraction": 0.0,
+      "max_joint_speed_median_body_per_s": 5.663672823433185,
+      "reasons": [
+        "insufficient_motion_observability"
+      ],
+      "label_status": "needs_review",
+      "original_segment_label_unchanged": true
+    },
+    {
+      "frame_start": 78322,
+      "frame_end": 78351,
+      "motion_pair_coverage": 0.5862068965517241,
+      "low_motion_fraction": 0.0,
+      "max_joint_speed_median_body_per_s": 4.849962983868213,
+      "reasons": [
+        "insufficient_motion_observability"
+      ],
+      "label_status": "needs_review",
+      "original_segment_label_unchanged": true
+    },
+    {
+      "frame_start": 78352,
+      "frame_end": 78381,
+      "motion_pair_coverage": 0.6896551724137931,
+      "low_motion_fraction": 0.0,
+      "max_joint_speed_median_body_per_s": 5.084729804338856,
+      "reasons": [
+        "insufficient_motion_observability"
+      ],
+      "label_status": "needs_review",
+      "original_segment_label_unchanged": true
+    },
+    {
+      "frame_start": 78382,
+      "frame_end": 78411,
+      "motion_pair_coverage": 0.7241379310344828,
+      "low_motion_fraction": 0.0,
+      "max_joint_speed_median_body_per_s": 5.6414884229713875,
+      "reasons": [
+        "insufficient_motion_observability"
+      ],
+      "label_status": "needs_review",
+      "original_segment_label_unchanged": true
+    }
+  ],
+  "scores_do_not_confirm_pause": true
+}

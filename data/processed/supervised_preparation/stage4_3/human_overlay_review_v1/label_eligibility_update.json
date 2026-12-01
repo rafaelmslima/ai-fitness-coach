@@ -1,0 +1,56 @@
+{
+  "source_window_features_path": "data/processed/supervised_preparation/stage4_3/v1/dataset/window_features.npz",
+  "source_window_features_sha256": "13b2b2b11888439409a2939d0dafd62524b1ecc2b5efcdebc4e012f5f29a9898",
+  "previous_complete_case_candidates": 244,
+  "revised_complete_case_candidates": 236,
+  "previous_candidates_with_missing": 254,
+  "revised_candidates_with_missing": 246,
+  "previous_uncertain_windows": 22,
+  "revised_uncertain_windows": 30,
+  "additional_review_windows": 8,
+  "new_confirmed_rest_windows": 0,
+  "automatic_trimming": false,
+  "existing_window_values_or_y_modified": false,
+  "only_eligibility_overlay_and_new_subsets_created": true,
+  "complete_case_by_split_class": {
+    "train": {
+      "squats": 59,
+      "bicep_curls": 62,
+      "jumping_jacks": 34
+    },
+    "validation": {
+      "squats": 16,
+      "bicep_curls": 5,
+      "jumping_jacks": 8
+    },
+    "test": {
+      "squats": 24,
+      "bicep_curls": 24,
+      "jumping_jacks": 4
+    }
+  },
+  "candidates_with_missing_by_split_class": {
+    "train": {
+      "squats": 60,
+      "bicep_curls": 64,
+      "jumping_jacks": 34
+    },
+    "validation": {
+      "squats": 16,
+      "bicep_curls": 12,
+      "jumping_jacks": 8
+    },
+    "test": {
+      "squats": 24,
+      "bicep_curls": 24,
+      "jumping_jacks": 4
+    }
+  },
+  "w20-row027": {
+    "pose_review_status": "aprovado_com_ressalvas",
+    "windows_remain_candidates": 4,
+    "tracking_caveat_must_remain_visible": true,
+    "precision_not_certified": true
+  },
+  "readiness": "Reassess active-exercise windows before the first training. Numerically complete test jumping-jack candidates now consist only of four w20-row027 windows, which carry an explicit tracking caveat. No classifier or statistical preprocessor was fitted."
+}

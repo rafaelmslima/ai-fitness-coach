@@ -1,0 +1,66 @@
+{
+  "verified_at_utc": "2026-11-16T14:03:50.749564+00:00",
+  "expected_segments": 69,
+  "completed_segments": 69,
+  "new_extractions": 66,
+  "reused_segments": 3,
+  "frames": 8302,
+  "new_frames": 7942,
+  "reused_frames": 360,
+  "windows": 276,
+  "subsets": {
+    "all_windows": 276,
+    "candidates_with_missing": 254,
+    "candidates_complete_case": 244,
+    "uncertain_windows": 22,
+    "no_eligible_features": 0
+  },
+  "all_approved_segments_accounted_for": true,
+  "documented_errors": [],
+  "all_rejected_segments_excluded": true,
+  "historical_files_unchanged": 836,
+  "output_files_hash_verified": 1171,
+  "model_sha256": "4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad",
+  "segment_processing_code_hashes_unchanged": true,
+  "all_new_pose_arrays_and_jsonl_preserve_participant": true,
+  "participant_split_has_no_overlap": true,
+  "same_feature_schema_and_order": true,
+  "raw_and_derived_reuse_values_identical": true,
+  "no_overlapping_selected_frame_intervals_within_sessions": true,
+  "all_preview_codecs_vp8": true,
+  "all_preview_fps_30": true,
+  "audited_html_local_targets": 353,
+  "new_overlay_human_approvals": 0,
+  "no_preprocessors_or_classifier_fitted": true,
+  "additional_download_bytes": 0,
+  "pytest": {
+    "passed": 235,
+    "new_tests": 14,
+    "elapsed_seconds": 25.82,
+    "exit_code": 0
+  },
+  "pip_check": {
+    "stdout": "No broken requirements found.",
+    "exit_code": 0
+  },
+  "dataset_report_sha256": "106f4adff36f07f42787b62d2ccdbe3aa08d6fcb06825f6001ce74db806d0630",
+  "output_manifest_sha256": "9827bf80fba4b8277297444a5470100a90bf6969a87eb215c28744e12dcf80f3",
+  "markdown_report_sha256": "683252442da7c91da76813317a20c306b61c27c4078102745b4fd7c8e6c339bc",
+  "new_source_code_sha256": {
+    "src/pose/extraction.py": "3b412d50a11ad373651c146e02fe51b45170b0f6ed217a85ab712754d5a0d06b",
+    "src/data/supervised_processing.py": "0b7a8b2dcd593abf1bc3ef7fb9d83559a6023147ae9597e3b62ef0062ed84e0c",
+    "src/data/processing_run.py": "bd4fdc63588cf7e5cba571f86cea9ddfc7ca2fd7d59b7e09fe9810bdc903e067",
+    "src/data/processing_dataset.py": "446ce88f74197c46e7f18dfbcc496fc3e4fd33ddf204a9e3df1e88ea0ecd7aa6",
+    "src/reporting/processing_report.py": "e0ecb2786e999778b8fa65d9b56e22ebba847ace274cdd9b87337939b9095c3a",
+    "scripts/process_approved_segments.py": "1941cdb9d085ecebe39dc44a480bd4858afc0ae5604c8aad17205055ae1b0dc3",
+    "tests/test_supervised_processing.py": "191f9e104ed6352f820fa47e2f7f020a897165434188be408134855a1eb735af"
+  },
+  "free_disk_bytes_after": 28562280448,
+  "checks_note": "pytest and pip results collected from actual command executions; verification does not approve poses or calibrate CSV alignment.",
+  "runtime_warning_categories_observed": [
+    "sparse tensors",
+    "input tensor memory alignment",
+    "NORM_RECT projection",
+    "OpenCV VP80 tag in WebM"
+  ]
+}

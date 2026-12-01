@@ -1,0 +1,80 @@
+{
+  "segment_id": "w17-row033",
+  "participant_id": 6,
+  "split": "validation",
+  "exercise": "jumping_jacks",
+  "status": "ok",
+  "repetitions": 3,
+  "observed_complete_cycles": 3,
+  "events": [
+    {
+      "number": 1,
+      "start_frame": 65400,
+      "end_frame": 65423,
+      "start_timestamp_msec": 2180000.0,
+      "target_timestamp_msec": 2180266.6666666665,
+      "completion_timestamp_msec": 2180766.6666666665,
+      "cycle_seconds": 0.7666666666664241
+    },
+    {
+      "number": 2,
+      "start_frame": 65432,
+      "end_frame": 65454,
+      "start_timestamp_msec": 2181066.6666666665,
+      "target_timestamp_msec": 2181366.666666667,
+      "completion_timestamp_msec": 2181800.0,
+      "cycle_seconds": 0.7333333333335759
+    },
+    {
+      "number": 3,
+      "start_frame": 65463,
+      "end_frame": 65486,
+      "start_timestamp_msec": 2182100.0,
+      "target_timestamp_msec": 2182366.666666667,
+      "completion_timestamp_msec": 2182866.666666667,
+      "cycle_seconds": 0.7666666666668789
+    }
+  ],
+  "warnings": [
+    "[PRELIMINARY] Regras exploratórias; precisão em vídeos reais ainda sem referência humana suficiente.",
+    "[COMPLETE_CYCLES_ONLY] Ciclos parciais no início/fim não entram; não é a contagem da série MM-Fit completa."
+  ],
+  "config": {
+    "version": "RA04-preliminary-v1",
+    "squat_bottom_deg": 110.0,
+    "squat_top_deg": 160.0,
+    "curl_flexed_deg": 60.0,
+    "curl_extended_deg": 150.0,
+    "jack_closed_shoulder_deg": 40.0,
+    "jack_open_shoulder_deg": 100.0,
+    "jack_closed_ankles_body": 0.5,
+    "jack_open_ankles_body": 0.9,
+    "smoothing_seconds": 0.067,
+    "minimum_state_seconds": 0.06,
+    "minimum_cycle_seconds": 0.4,
+    "minimum_between_reps_seconds": 0.4,
+    "maximum_cycle_seconds": 8.0,
+    "maximum_gap_seconds": 0.2,
+    "minimum_observation_seconds": 0.5,
+    "curl_mode": "bilateral"
+  },
+  "preliminary": true,
+  "diagnostics": {
+    "frames": 120,
+    "required_feature_indices": [
+      4,
+      5,
+      6
+    ],
+    "valid_frames": 120,
+    "valid_fraction": 1.0,
+    "longest_continuous_observation_seconds": 3.9666666666662422,
+    "reset_frames": 0,
+    "reset_events": [],
+    "inconclusive_reasons": [],
+    "baseline_seen": true,
+    "final_state": "baseline",
+    "count_target": "full cycles wholly inside supplied interval; not full annotated series",
+    "no_activity_or_technique_assessment": true
+  }
+}

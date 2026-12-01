@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { CircleAlert, CirclePause, Film, LoaderCircle, Play, RotateCcw, ScanLine, Sun, UserRound, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { LlmOpinion } from "@/components/LlmOpinion";
 import { ResultPanel } from "@/components/ResultPanel";
 import { VideoDropzone } from "@/components/VideoDropzone";
 import {
@@ -270,6 +271,8 @@ export function AnalysisPage() {
           }}
         />
       )}
+
+      {resultView && file && !showDemoBanner && <LlmOpinion file={file} />}
     </div>
   );
 }

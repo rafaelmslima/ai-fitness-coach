@@ -8,7 +8,7 @@ OpenAI:
 
 ```bash
 export OPENAI_API_KEY=YOUR_OPENAI_API_KEY
-python scripts/live_camera_llm.py --provider openai --model gpt-4o-mini
+python scripts/live_camera_llm.py --provider openai --model gpt-4.1-mini
 ```
 
 API local compatível:
@@ -25,7 +25,7 @@ A configuração local pode ser mantida em `.env`, que é ignorado pelo Git:
 ```dotenv
 LLM_PROVIDER=openai
 OPENAI_API_KEY=YOUR_OPENAI_API_KEY
-LLM_MODEL=gpt-4o-mini
+LLM_MODEL=gpt-4.1-mini
 CAMERA_INDEX=0
 ```
 
@@ -41,7 +41,7 @@ Variáveis opcionais:
 
 - `LLM_PROVIDER`, `openai` ou `compatible`
 - `OPENAI_API_KEY`, chave da API OpenAI; deve ser preenchida fora do Git
-- `LLM_MODEL`, padrão por provedor: `gpt-4o-mini` ou `llama3.2:3b`
+- `LLM_MODEL`, padrão por provedor: `gpt-4.1-mini` ou `llama3.2:3b`
 - `LLM_BASE_URL`, padrão para API compatível: `http://127.0.0.1:11434/v1`
 - `LLM_API_KEY`, chave opcional para API compatível
 - `CAMERA_INDEX`, padrão `0`
@@ -55,7 +55,7 @@ Isso é um protótipo separado. O Random Forest continua responsável pela class
 ## Alterações implementadas
 
 - Adicionado cliente HTTP padrão para APIs compatíveis com OpenAI, sem SDK adicional.
-- Adicionado `OpenAIClient` com endpoint `https://api.openai.com/v1` e modelo `gpt-4o-mini` como padrão.
+- Adicionado `OpenAIClient` com endpoint `https://api.openai.com/v1` e modelo `gpt-4.1-mini` como padrão.
 - Adicionado seletor `--provider` para `openai` ou `compatible`.
 - Adicionado suporte a `OPENAI_API_KEY`, `LLM_API_KEY`, `LLM_MODEL`, `LLM_BASE_URL`, `LLM_PROVIDER` e `CAMERA_INDEX`.
 - Adicionado carregamento automático de `.env` ignorado pelo Git, sem dependência de `python-dotenv`.

@@ -40,12 +40,24 @@ _assets_lock = Lock()
 # do ruído da pose com a webcam perto: parado na frente do PC, o movimento medido foi 0,018-0,038
 # (teste de 30/11), então a série não fechava. Exercício fica em 0,10-0,50. LIVE_REST_THRESHOLD muda.
 LIVE_REST_THRESHOLD = 0.045
+# Tempo parado para fechar a série. O calibrado (2,0 s) inclui a janela de 1 s do movimento, então ~1 s
+# de pé entre dois agachamentos já fechava a série e a seguinte recomeçava em "Reconhecendo" (teste de
+# 30/11). 3,0 s exige ~2 s realmente parado; descanso entre séries passa disso. LIVE_ENTER_REST_SECONDS muda.
+LIVE_ENTER_REST_SECONDS = 3.0
+
+
+def live_rest_config():
+    """Configuração de repouso do ao vivo: a calibrada com os ajustes da webcam (limiar e tempo)."""
+    from src.live.rest_detector import load_config
+
+    return replace(load_config(),
+                   threshold=float(os.environ.get("LIVE_REST_THRESHOLD", LIVE_REST_THRESHOLD)),
+                   enter_rest_seconds=float(os.environ.get("LIVE_ENTER_REST_SECONDS", LIVE_ENTER_REST_SECONDS)))
 
 
 def real_session_factory(app):
     """Cria (sessão, encerrar) com o detector MediaPipe em modo VIDEO; roda na thread dedicada."""
     from src.live.exercise_gate import load_gate, load_segmenter
-    from src.live.rest_detector import load_config
     from src.models.video_engine import DEFAULT_MODEL, load_assets
     from src.pose.extraction import mediapipe_detector
 
@@ -72,7 +84,7 @@ def real_session_factory(app):
         analysis.shutdown(wait=False, cancel_futures=True)
         context.__exit__(None, None, None)
 
-    config = replace(load_config(), threshold=float(os.environ.get("LIVE_REST_THRESHOLD", LIVE_REST_THRESHOLD)))
+    config = live_rest_config()
     require_count = os.environ.get("LIVE_REQUIRE_COUNT", "1") == "1"
     return LiveSession(detect, predictor, config, executor=analysis, gate=gate, segmenter=segmenter,
                        require_count=require_count), release

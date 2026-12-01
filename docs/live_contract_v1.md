@@ -70,7 +70,8 @@ elegíveis, ou o líder com menos de 2/3 dos votos). Isso vale só para a tela; 
   - Medição offline em w17 + w12: 12 de 15 séries corretas, contra 10 sem filtro; 5 falsas, contra 162; nenhuma série juntada.
 - **Regra de movimento (padrão):** a série começa ~0,7 s depois do início do movimento e é analisada desde
   esse início, então as repetições feitas antes do nome aparecer entram na contagem.
-  - **rest:** `motion_score` abaixo do limiar por `enter_rest_seconds` (2,0 s) seguidos.
+  - **rest:** `motion_score` abaixo do limiar por `enter_rest_seconds` seguidos (2,0 s calibrado;
+    o servidor ao vivo usa 3,0 s, `LIVE_ENTER_REST_SECONDS`, para a pausa de pé entre agachamentos não fechar a série).
   - **active:** `motion_score` acima do limiar por `exit_rest_seconds` (0,7 s) seguidos.
 - **Série:** trecho ativo contínuo. Enquanto dura, o servidor reanalisa a série inteira com o
   pipeline do upload a cada 1,0 s. Ao entrar em `rest`/`no_person` faz a análise final.

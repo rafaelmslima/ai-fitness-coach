@@ -50,7 +50,7 @@ def main():
     if args.provider == "openai":
         if not args.api_key:
             raise SystemExit("OPENAI_API_KEY não configurada.")
-        client = OpenAIClient(api_key=args.api_key, model=args.model or "gpt-4o-mini")
+        client = OpenAIClient(api_key=args.api_key, model=args.model or "gpt-4.1-mini")
     else:
         client = OpenAICompatibleClient(
             base_url=args.base_url,

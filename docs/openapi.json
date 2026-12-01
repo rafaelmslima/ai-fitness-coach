@@ -267,6 +267,140 @@
           }
         }
       }
+    },
+    "/api/v1/llm/status": {
+      "get": {
+        "tags": [
+          "llm (experimental)"
+        ],
+        "summary": "Llm Status",
+        "description": "Indica se o servidor tem um LLM configurado. Não chama o LLM nem expõe a chave.",
+        "operationId": "getLlmStatus",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LLMStatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/llm/feedback": {
+      "post": {
+        "tags": [
+          "llm (experimental)"
+        ],
+        "summary": "Llm Feedback",
+        "description": "Mesmo upload de `/analyze`. O motor identifica exercício e repetições; o LLM avalia a execução.",
+        "operationId": "getLlmFeedback",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "file"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LLMFeedbackResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "EMPTY_UPLOAD",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LLMFeedbackResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "FILE_TOO_LARGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LLMFeedbackResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "UNSUPPORTED_FORMAT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LLMFeedbackResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "INVALID_REQUEST / INVALID_VIDEO / VIDEO_TOO_LONG / INSUFFICIENT_POSE / NO_ELIGIBLE_WINDOWS / TIED_VOTES / NOT_ENOUGH_MOTION",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LLMFeedbackResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LLMFeedbackResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "LLM_FAILED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LLMFeedbackResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "LLM_UNAVAILABLE / MODEL_UNAVAILABLE / SERVICE_BUSY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LLMFeedbackResponse"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -491,6 +625,197 @@
           "engine_available"
         ],
         "title": "HealthResponse"
+      },
+      "LLMFeedbackPoint": {
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "attention",
+              "risk"
+            ],
+            "title": "Level",
+            "description": "ok = bom; attention = dá para melhorar; risk = pode sobrecarregar articulações."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Title"
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Detail"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "level",
+          "title",
+          "detail"
+        ],
+        "title": "LLMFeedbackPoint"
+      },
+      "LLMFeedbackResponse": {
+        "properties": {
+          "experimental": {
+            "type": "boolean",
+            "const": true,
+            "title": "Experimental",
+            "default": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "success",
+              "error"
+            ],
+            "title": "Status"
+          },
+          "exercise": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "squats",
+                  "bicep_curls",
+                  "jumping_jacks"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exercise",
+            "description": "Do motor (Random Forest), não do LLM."
+          },
+          "repetitions": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repetitions",
+            "description": "Do contador do motor, não do LLM."
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/LLMFeedbackPoint"
+            },
+            "type": "array",
+            "title": "Points"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "openai",
+                  "compatible"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Message",
+            "description": "Português. Erros começam com [CODIGO]."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "exercise",
+          "repetitions",
+          "summary",
+          "points",
+          "provider",
+          "model",
+          "message"
+        ],
+        "title": "LLMFeedbackResponse"
+      },
+      "LLMStatusResponse": {
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "openai",
+                  "compatible"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "available",
+          "provider",
+          "model",
+          "message"
+        ],
+        "title": "LLMStatusResponse"
       }
     }
   }
